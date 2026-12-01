@@ -1,7 +1,7 @@
 ---
 import { mark } from '../i18n/mark';
 // The brief, one tap at a time. Questions branch on earlier answers (no ad budget question if they don't run ads,
-// no "what do you sell" for an event), and the brief card fills in as they go and names the plan that fits.
+// no "what do you sell" for a creator or a company), and the brief card fills in as they go and names the plan that fits.
 // With a Web3Forms key it emails Gecko; without one it opens WhatsApp with the brief filled in. Once it is sent,
 // the page glides down to pricing with that plan open (on the home page), or links to it.
 // Numbers 1 to 9 answer from the keyboard.
@@ -74,7 +74,7 @@ const recs: Record<string, string> = {
   </div>
 
   <form class="flow rv" style="--d:120ms" data-bw={href(lang, 'brand-world')} data-offers={href(lang, 'pricing')} data-flow data-key={site.formKey} data-wa={wa} data-intro={s.waIntro}
-    data-meta={JSON.stringify(meta)} data-plans={JSON.stringify(plans)} data-recs={JSON.stringify(recs)} data-cheers={JSON.stringify(a.cheers)} data-contact-row={a.contactRow}
+    data-meta={JSON.stringify(meta)} data-plans={JSON.stringify(plans)} data-recs={JSON.stringify(recs)} data-contact-row={a.contactRow}
     action="https://api.web3forms.com/submit" method="POST" novalidate>
     <input type="hidden" name="access_key" value={site.formKey} />
     <input type="hidden" name="subject" value="New brief from the Gecko website" />
@@ -83,7 +83,6 @@ const recs: Record<string, string> = {
     <p class="plan-pill" data-plan-pill hidden><span>{a.plan}{lang === 'fr' ? '\u00a0: ' : ': '}<b data-plan-name></b></span><button type="button" data-plan-clear aria-label={a.clear}>×</button></p>
     <div class="top">
       <p class="count" aria-live="polite"><span class="sr">{a.step} </span><b data-count>1</b> / <span data-total></span></p>
-      <p class="cheer" data-cheer aria-hidden="true"></p>
       <div class="bar" aria-hidden="true"><i data-fill></i></div>
     </div>
 
@@ -155,11 +154,10 @@ const recs: Record<string, string> = {
     const root = form.closest('.apply')!;
     const meta: Meta[] = JSON.parse(form.dataset.meta!);
     const recs: Record<string, string> = JSON.parse(form.dataset.recs!);
-    const cheers: string[] = JSON.parse(form.dataset.cheers!);
     const steps = [...form.querySelectorAll<HTMLElement>('[data-step]')];
     const last = steps.length - 1;
     const $ = <T extends HTMLElement>(sel: string) => form.querySelector<T>(sel)!;
-    const count = $('[data-count]'), total = $('[data-total]'), fill = $('[data-fill]'), cheer = $('[data-cheer]');
+    const count = $('[data-count]'), total = $('[data-total]'), fill = $('[data-fill]');
     const back = $<HTMLButtonElement>('[data-back]'), done = $('[data-done]'), msg = $('[data-msg]');
     const rows = root.querySelector<HTMLElement>('[data-rows]')!, empty = root.querySelector<HTMLElement>('[data-brief-empty]')!;
     const suggBox = root.querySelector<HTMLElement>('[data-sugg]')!, suggText = root.querySelector<HTMLElement>('[data-sugg-text]')!;
@@ -184,7 +182,7 @@ const recs: Record<string, string> = {
       count.textContent = String(i + 1); total.textContent = String(p.length);
       fill.style.transform = `scaleX(${(i + 1) / p.length})`;
     };
-    // Answers that no longer apply (switching from "a shop" to "an event") are dropped.
+    // Answers that no longer apply (switching from "a shop" to "a company") are dropped.
     const prune = () => meta.forEach((m, k) => { if (!shows(k) && ans[m.key]) { delete ans[m.key]; steps[k].querySelectorAll('.chip').forEach((c) => { c.classList.remove('picked'); c.setAttribute('aria-pressed', 'false'); }); steps[k].querySelector<HTMLInputElement>('input[type=hidden]')!.value = ''; } });
 
     const brief = () => {
@@ -204,12 +202,12 @@ const recs: Record<string, string> = {
       if (pick && suggText.textContent !== pick) { suggText.textContent = pick; suggBox.hidden = false; anim(suggBox, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
       if (!pick) suggBox.hidden = true;
     };
-    // Where we'd start. Films, events and shoots are quoted; monthly ads follow the budget (or the ad spend when
+    // Where we'd start. Films, identity, websites and strategy are quoted; monthly ads follow the budget (or the ad spend when
     // the budget is open); one project, or not sure yet, starts with the Test.
     const rec = () => {
       if (has('make', 8)) return 'brandworld';
       if (!ans.make && !ans.rhythm) return '';
-      const bigger = has('make', 2, 4, 5, 6) || has('type', 4);
+      const bigger = has('make', 2, 4, 5, 6);
       const ads = has('make', 0, 1, 7);
       if (has('rhythm', 1) && (ads || !bigger)) {
         if (has('budget', 0)) return 'test';
@@ -234,7 +232,6 @@ const recs: Record<string, string> = {
       prune(); brief();
       const p = path(); const next = p.find((k) => k > at) ?? last;
       history.push(at);
-      if (!still && at < last) { cheer.textContent = cheers[Math.floor(Math.random() * cheers.length)]; cheer.classList.remove('show'); void cheer.offsetWidth; cheer.classList.add('show'); }
       setTimeout(() => go(next), meta[at]?.multi ? 0 : 280);
     };
     back.addEventListener('click', () => { const prev = history.pop(); if (prev !== undefined) go(prev, -1); });
@@ -400,9 +397,6 @@ const recs: Record<string, string> = {
   .count b { font-size: 28px; letter-spacing: -0.04em; color: var(--fg); }
   .bar { display: none; width: clamp(110px, 16vw, 200px); height: 4px; border-radius: 999px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px #000; }
   .bar i { display: block; height: 100%; border-radius: inherit; background: var(--ink); transform-origin: left; transform: scaleX(0); transition: transform 620ms cubic-bezier(.22, 1, .36, 1); }
-  .cheer { margin: 0 auto 0 0; font-weight: 700; font-size: 14px; padding: 5px 11px; border-radius: 999px; background: #000; color: #fff; opacity: 0; }
-  .cheer.show { animation: cheer 1600ms var(--ease) both; }
-  @keyframes cheer { 0% { opacity: 0; transform: translateY(6px) scale(.9); } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
   .hint { margin: -12px 0 0; font-size: 15px; font-weight: 500; }
   .next { justify-self: start; }
   .sl { display: inline-flex; align-items: center; gap: 8px; }

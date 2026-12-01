@@ -1,7 +1,8 @@
 ---
 // One picture per solution, drawn in HTML and CSS on the solution's colour (home, the Solutions switcher). Not a
 // document: each shows the thing itself, made small. The brand in them, "nour.", is invented for the example.
-// Everything here is decoration: the words that matter sit beside it, in the switcher.
+// Everything here is decoration: the words that matter sit beside it, in the switcher. Real client footage appears
+// only on the Video ads panel, where it is the work itself; it never stands in for another service.
 import BrandScene from './BrandScene.astro';
 import type { Locale } from '../i18n/strings';
 import { ads } from '../data/work';
@@ -12,8 +13,8 @@ const fr = lang === 'fr';
 const R = ads.slice(0, 4);
 const price = fr ? `Test ${fmt(test.launch!, lang)} TND · plans dès ${fmt(monthly[0].launch!, lang)} TND / mois` : `Test ${fmt(test.launch!, lang)} TND · plans from ${fmt(monthly[0].launch!, lang)} TND / month`;
 const W = fr
-  ? { order: 'Nouvelle commande', add: 'Ajouter', shop: 'Boutique', new: 'Nouveau', serum: 'Sérum', cream: 'Crème', oil: 'Huile', deck: 'Brand deck', type: 'Typo', colours: 'Couleurs', posts: 'publications', angles: 'Angles à tester', a: ['L’étagère de sérums à moitié vides', 'Le même visage, matin et soir', 'Le prix d’une goutte'], comp: 'Pubs des concurrents', test: 'On teste ça d’abord', one: 'Un tournage', every: 'Chaque format' }
-  : { order: 'New order', add: 'Add', shop: 'Shop', new: 'New', serum: 'Serum', cream: 'Cream', oil: 'Oil', deck: 'Brand deck', type: 'Type', colours: 'Colours', posts: 'posts', angles: 'Angles to test', a: ['The shelf of half-used serums', 'Same face, morning and evening', 'The price of one drop'], comp: 'Competitor ads', test: 'We test this first', one: 'One shoot', every: 'Every format' };
+  ? { order: 'Nouvelle commande', add: 'Ajouter', shop: 'Boutique', new: 'Nouveau', serum: 'Sérum', cream: 'Crème', oil: 'Huile', deck: 'Brand deck', type: 'Typo', colours: 'Couleurs', posts: 'publications', angles: 'Angles à tester', a: ['L’étagère de sérums à moitié vides', 'Le même visage, matin et soir', 'Le prix d’une goutte'], test: 'On teste ça d’abord', one: 'Un tournage', every: 'Chaque format' }
+  : { order: 'New order', add: 'Add', shop: 'Shop', new: 'New', serum: 'Serum', cream: 'Cream', oil: 'Oil', deck: 'Brand deck', type: 'Type', colours: 'Colours', posts: 'posts', angles: 'Angles to test', a: ['The shelf of half-used serums', 'Same face, morning and evening', 'The price of one drop'], test: 'We test this first', one: 'One shoot', every: 'Every format' };
 ---
 <div class={`sc sc-${slug}`} data-tone={tone} aria-hidden="true">
   {slug === 'ads' && (
@@ -27,11 +28,11 @@ const W = fr
 
   {slug === 'campaigns' && (
     <div class="camp">
-      <span class="wide"><img src={R[2].poster} alt="" width="540" height="960" loading="lazy" decoding="async" /><b>16:9</b></span>
+      <span class="wide"><span class="btl"></span><b>16:9</b></span>
       <div class="cuts">
-        <span class="c916"><img src={R[2].poster} alt="" width="270" height="480" loading="lazy" decoding="async" /><b>9:16</b></span>
-        <span class="c45"><img src={R[2].poster} alt="" width="270" height="480" loading="lazy" decoding="async" /><b>4:5</b></span>
-        <span class="c11"><img src={R[2].poster} alt="" width="270" height="480" loading="lazy" decoding="async" /><b>1:1</b></span>
+        <span class="c916"><b>9:16</b></span>
+        <span class="c45"><b>4:5</b></span>
+        <span class="c11"><b>1:1</b></span>
       </div>
     </div>
   )}
@@ -83,13 +84,13 @@ const W = fr
       <div class="phone">
         <div class="prof"><span class="av">n.</span><b>nour.tn</b><span>24 {W.posts}</span></div>
         <ul class="feed">
-          <li><img src={R[0].poster} alt="" width="270" height="480" loading="lazy" decoding="async" /></li>
+          <li class="t y"><span class="btl"></span></li>
           <li class="t p">nour.</li>
-          <li><img src={R[3].poster} alt="" width="270" height="480" loading="lazy" decoding="async" /></li>
+          <li class="t b">{W.new}</li>
           <li class="t k">Aa</li>
-          <li><img src={R[1].poster} alt="" width="270" height="480" loading="lazy" decoding="async" /></li>
+          <li class="t p"><span class="btl"></span></li>
           <li class="t b"><span class="btl"></span></li>
-          <li><img src={R[2].poster} alt="" width="270" height="480" loading="lazy" decoding="async" /></li>
+          <li class="t k">nour.</li>
           <li class="t y">{W.new}</li>
           <li class="t k"><span class="btl w"></span></li>
         </ul>
@@ -102,8 +103,6 @@ const W = fr
       <div class="board">
         <p class="k">{W.angles}</p>
         <ul class="notes">{W.a.map((x, i) => <li class={`n${i}`}>{x}{i === 0 && <em>{W.test}</em>}</li>)}</ul>
-        <p class="k">{W.comp}</p>
-        <ul class="comp">{[1, 2, 3, 0].map((i) => <li><img src={R[i].poster} alt="" width="270" height="480" loading="lazy" decoding="async" /></li>)}</ul>
       </div>
     </div>
   )}
@@ -133,9 +132,12 @@ const W = fr
   /* Campaign films: the film, and its cut-downs. */
   .camp { position: relative; width: 86%; }
   .camp .wide, .cuts > span { position: relative; display: block; overflow: hidden; border-radius: 14px; background: #000; box-shadow: 0 0 0 3px #000; }
-  .camp b { position: absolute; left: 10px; top: 10px; padding: 4px 9px; border-radius: 999px; background: #fff; color: #000; font-size: 12px; }
+  .camp b { z-index: 1; position: absolute; left: 10px; top: 10px; padding: 4px 9px; border-radius: 999px; background: #fff; color: #000; font-size: 12px; }
   .camp .wide { aspect-ratio: 16 / 9; }
-  .camp .wide img { object-position: 50% 30%; }
+  .camp .wide { display: grid; place-items: center; background: #fff; }
+  .camp .wide .btl { width: 9%; }
+  .camp .wide b { background: #000; color: #fff; }
+  .cuts > span { background: var(--yellow); } .cuts .c45 { background: var(--blue); } .cuts .c11 { background: #fff; }
   .cuts { position: absolute; right: -4%; bottom: -16%; display: flex; align-items: flex-end; gap: 10px; }
   .cuts .c916 { width: 72px; aspect-ratio: 9 / 16; } .cuts .c45 { width: 96px; aspect-ratio: 4 / 5; } .cuts .c11 { width: 104px; aspect-ratio: 1; }
   .sc-campaigns .pill { left: 24px; top: 24px; bottom: auto; }
@@ -207,14 +209,12 @@ const W = fr
   .feed .p { background: var(--pink); } .feed .k { background: #000; color: #fff; } .feed .b { background: var(--blue); } .feed .y { background: var(--yellow); }
   .feed .btl { width: 22%; } .feed .btl.w { background: #000; box-shadow: inset 0 0 0 2px #fff; }
 
-  /* Creative strategy: the angles worth testing, beside the competition. */
+  /* Creative strategy: the angles worth testing. */
   .str { position: relative; width: 84%; }
   .board { display: grid; gap: 14px; padding: 22px; border-radius: 20px; background: #fff; }
   .notes { list-style: none; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .notes li { aspect-ratio: 1; padding: 12px; border-radius: 12px; background: var(--yellow); font-weight: 800; font-size: clamp(13px, 2.2cqw, 18px); line-height: 1.12; letter-spacing: -0.02em; }
   .notes .n0 { transform: rotate(-3deg); } .notes .n1 { background: var(--pink); transform: rotate(2deg); } .notes .n2 { background: var(--blue); transform: rotate(-1deg); }
-  .comp { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .comp li { aspect-ratio: 9 / 12; overflow: hidden; border-radius: 10px; }
   .notes li { position: relative; }
   .notes em { position: absolute; left: 10px; bottom: 10px; padding: 5px 9px; border-radius: 999px; background: #000; color: #fff; font-style: normal; font-weight: 700; font-size: 11px; letter-spacing: 0; }
 

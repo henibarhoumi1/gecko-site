@@ -36,7 +36,7 @@ const flag = (m: Offer) => (m.key === 'test' ? L.start : m.key === 'pro' ? L.low
     <p class="price">
       {m.custom ? <b class="quote">{L.custom}</b> : <><b>{fmt(m.launch, lang)}</b><span>{o.currency}{' '}{m.once ? p.once : p.month}</span></>}
     </p>
-    <p class="works">{m.key === 'test' ? L.testWorks : m.custom ? L.partnerWorks : L.perReel(perReel(m))}</p>
+    {m.key !== 'test' && <p class="works">{m.custom ? L.partnerWorks : L.perReel(perReel(m))}</p>}
     <ul class="gives">{list(m).map((x) => <li>{x}</li>)}</ul>
     <a class="go" href={`${apply}?plan=${m.key}`} aria-label={`${m.custom ? L.talk : L.choose}: ${m.name}`}>{m.custom ? L.talk : `${L.choose} ${m.name}`} <span class="arr" aria-hidden="true">→</span></a>
   </article>
