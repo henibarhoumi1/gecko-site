@@ -79,6 +79,7 @@ const faqs = [1, 10, 3, 5].map((i) => s.faq[i]);
           </li>
         ))}
       </ol>
+      <p class="w-credit rv">{lang === 'fr' ? 'Réalisés avant Gecko, par Heni Barhoumi.' : 'Made before Gecko, directed by Heni Barhoumi.'}</p>
     </div>
   </section>
 
@@ -210,6 +211,7 @@ const faqs = [1, 10, 3, 5].map((i) => s.faq[i]);
   .loud .c-on { opacity: 1; transform: none; }
   .c-cap { display: flex; align-items: baseline; gap: 10px; margin: 0; padding-top: 14px; white-space: nowrap; font-size: 16px; font-weight: 700; letter-spacing: 0; color: #fff; }
   .c-cap span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .w-credit { margin: 28px 0 0; font-size: 14px; line-height: 1.5; color: #fff; }
   .c-cap i { flex: none; margin-left: auto; font-style: normal; font-size: 14px; font-weight: 500; }
   @media (max-width: 960px) {
     .deck { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }

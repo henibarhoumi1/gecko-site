@@ -76,8 +76,8 @@ const en = {
     direct: 'Rather talk now?',
     // Each question: key, question, row label for the brief, options as [emoji, label] (flag:xx shows the flag image from /flags). `when` shows it only after certain answers (by option number).
     qs: [
-      { key: 'type', q: 'First, who are we talking to?', row: 'You', opts: [['🛍️', 'A brand that sells online'], ['🏪', 'A shop, café or local business'], ['🙋', 'A personal brand or creator'], ['🏢', 'A company or startup'], ['🎤', 'An event, artist or cultural project'], ['✨', 'Something else']] },
-      { key: 'make', q: 'What should we make first?', row: 'Making', hint: 'The main one. We’ll cover the rest together.', opts: [['📱', 'Video ads'], ['🎞️', 'Social media content'], ['🎬', 'A brand film'], ['📦', 'Product photos and video'], ['🎉', 'Event coverage'], ['📸', 'A photo shoot'], ['🧭', 'Creative direction'], ['🤔', 'Not sure yet'], ['🌍', 'The whole brand world']] },
+      { key: 'type', q: 'First, who are we talking to?', row: 'You', opts: [['🛍️', 'A brand that sells online'], ['🏪', 'A shop, café or local business'], ['🙋', 'A personal brand or creator'], ['🏢', 'A company or startup'], ['✨', 'Something else']] },
+      { key: 'make', q: 'What should we make first?', row: 'Making', hint: 'The main one. We’ll cover the rest together.', opts: [['📱', 'Video ads'], ['🎞️', 'Social media content'], ['🎬', 'A campaign or brand film'], ['📦', 'Product photography'], ['🔤', 'Brand identity'], ['🛒', 'A website or store'], ['🧭', 'Creative strategy'], ['🤔', 'Not sure yet'], ['🌍', 'The whole brand world']] },
       { key: 'sector', q: 'What do you sell?', row: 'Sells', when: { type: [0, 1] }, opts: [['💄', 'Beauty and skincare'], ['🍔', 'Food and drinks'], ['👗', 'Fashion'], ['💪', 'Health and wellness'], ['🏠', 'Home and tech'], ['🛠️', 'Services'], ['✨', 'Something else']] },
       { key: 'ads', q: 'Do you run paid ads today?', row: 'Paid ads', when: { type: [0, 1, 2, 3], make: [0, 1, 7] }, opts: [['🔥', 'Yes, every month'], ['🌤️', 'Now and then'], ['🌱', 'Not yet, but I want to'], ['🙅', 'No']] },
       { key: 'spend', q: 'Roughly how much a month on ads?', row: 'Ad spend', when: { ads: [0, 1] }, opts: [['', 'Under 1,500 TND'], ['', '1,500 to 3,000 TND'], ['', '3,000 to 6,000 TND'], ['', 'Over 6,000 TND'], ['🤷', 'Not sure']] },
@@ -189,8 +189,8 @@ const en = {
     ],
     heniLabel: 'The founder',
     heniTitle: 'Heni Barhoumi',
-    heniRole: 'Director, cinematographer, editor and creative director',
-    heniText: 'Heni is a Tunisian director who also shoots, edits and leads the creative. He started Gecko to build an independent creative company around advertising: the idea, the production and the thinking behind why an ad sells, all done with care. Before Gecko, he led the Glucélia campaign at CreativesLab.',
+    heniRole: 'Creative director and filmmaker, Tunis',
+    heniText: 'Heni started behind the camera, shooting and editing, and learned how images get made. Today he spends more of his time on what comes before the shoot: what the ad is for, how it should feel, who needs to be in it. He started Gecko to do that for brands that sell, and he stays on every project until the last cut.',
     answersTitle: 'Gecko, in six answers.',
     answers: [
       { t: 'Why Gecko exists', d: 'Too many brands get content that looks fine and sells nothing. We started Gecko to make ads that earn their place in the feed, and to learn from every one.' },
@@ -360,8 +360,8 @@ const fr: Copy = {
     sub: 'Quelques questions rapides. On vous indique le plan qui vous correspond.',
     direct: 'Vous préférez parler tout de suite ?',
     qs: [
-      { key: 'type', q: 'D’abord, qui êtes-vous ?', row: 'Vous', opts: [['🛍️', 'Une marque qui vend en ligne'], ['🏪', 'Une boutique, un café ou un commerce local'], ['🙋', 'Une marque personnelle ou un créateur'], ['🏢', 'Une entreprise ou une startup'], ['🎤', 'Un événement, un artiste ou un projet culturel'], ['✨', 'Autre chose']] },
-      { key: 'make', q: 'On commence par quoi ?', row: 'À créer', hint: 'Le principal. Le reste, on en parle ensemble.', opts: [['📱', 'Des pubs vidéo'], ['🎞️', 'Du contenu pour les réseaux'], ['🎬', 'Un film de marque'], ['📦', 'Photos et vidéos produit'], ['🎉', 'Couverture d’événement'], ['📸', 'Un shooting photo'], ['🧭', 'Direction créative'], ['🤔', 'Pas encore sûr'], ['🌍', 'Tout l’univers de marque']] },
+      { key: 'type', q: 'D’abord, qui êtes-vous ?', row: 'Vous', opts: [['🛍️', 'Une marque qui vend en ligne'], ['🏪', 'Une boutique, un café ou un commerce local'], ['🙋', 'Une marque personnelle ou un créateur'], ['🏢', 'Une entreprise ou une startup'], ['✨', 'Autre chose']] },
+      { key: 'make', q: 'On commence par quoi ?', row: 'À créer', hint: 'Le principal. Le reste, on en parle ensemble.', opts: [['📱', 'Des pubs vidéo'], ['🎞️', 'Du contenu pour les réseaux'], ['🎬', 'Une campagne ou un film de marque'], ['📦', 'De la photo produit'], ['🔤', 'Une identité de marque'], ['🛒', 'Un site ou une boutique'], ['🧭', 'De la stratégie créative'], ['🤔', 'Pas encore sûr'], ['🌍', 'Tout l’univers de marque']] },
       { key: 'sector', q: 'Que vendez-vous ?', row: 'Vend', when: { type: [0, 1] }, opts: [['💄', 'Beauté et soin'], ['🍔', 'Food et boissons'], ['👗', 'Mode'], ['💪', 'Santé et bien-être'], ['🏠', 'Maison et tech'], ['🛠️', 'Services'], ['✨', 'Autre chose']] },
       { key: 'ads', q: 'Faites-vous de la pub payante aujourd’hui ?', row: 'Pub payante', when: { type: [0, 1, 2, 3], make: [0, 1, 7] }, opts: [['🔥', 'Oui, chaque mois'], ['🌤️', 'De temps en temps'], ['🌱', 'Pas encore, mais je veux'], ['🙅', 'Non']] },
       { key: 'spend', q: 'Combien par mois en pub, à peu près ?', row: 'Budget pub', when: { ads: [0, 1] }, opts: [['', 'Moins de 1 500 TND'], ['', '1 500 à 3 000 TND'], ['', '3 000 à 6 000 TND'], ['', 'Plus de 6 000 TND'], ['🤷', 'Je ne sais pas']] },
@@ -471,8 +471,8 @@ const fr: Copy = {
     ],
     heniLabel: 'Le fondateur',
     heniTitle: 'Heni Barhoumi',
-    heniRole: 'Réalisateur, chef opérateur, monteur et directeur de création',
-    heniText: 'Heni est un réalisateur tunisien qui tourne, monte et dirige la création. Il a fondé Gecko pour bâtir une entreprise créative indépendante autour de la publicité\u00a0: l’idée, la production et la réflexion sur ce qui fait vendre une pub, le tout fait avec soin. Avant Gecko, il a mené la campagne Glucélia chez CreativesLab.',
+    heniRole: 'Directeur de création et réalisateur, Tunis',
+    heniText: 'Heni a commencé derrière la caméra, à tourner et à monter, et il a appris comment se fabriquent les images. Aujourd’hui, il passe plus de temps sur ce qui vient avant le tournage\u00a0: à quoi sert la pub, ce qu’elle doit faire ressentir, qui doit être dedans. Il a fondé Gecko pour faire ça avec des marques qui vendent, et il reste sur chaque projet jusqu’au dernier montage.',
     answersTitle: 'Gecko, en six réponses.',
     answers: [
       { t: 'Pourquoi Gecko', d: 'Trop de marques reçoivent du contenu joli qui ne vend rien. On a créé Gecko pour faire des pubs qui méritent leur place dans le fil, et apprendre de chacune.' },
