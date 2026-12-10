@@ -59,7 +59,7 @@ Cloudflare Workers serves `dist/` (`wrangler.jsonc`) on `gecko-creative.com`. Se
 Redirects: `public/_redirects` (`/` to `/en/`, French addresses to English for now, pages of the previous site to
 the matching home section). Build variable `PUBLIC_LIVE=1` on the live build hides draft projects.
 
-The previous site (French and English, pricing, solutions, FAQ…) is kept as the git tag `site-v3-archive`.
+The previous site (French and English, pricing, solutions, FAQ…) is kept on the branch `archive/site-v3`.
 
 ## Still open
 
