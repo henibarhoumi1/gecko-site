@@ -26,6 +26,8 @@ npm run build    # static files in dist/
 | Logo SVGs (lockup, short), stitched gecko | `src/assets/brand/` |
 | Colours, type, buttons, shared styles | `src/styles/site.css` |
 | Home page sections | `src/components/home/` |
+| Pages: work, services, packages, studio, contact, join, privacy | `src/pages/[lang]/` |
+| The camera HUD (readouts, dither field, viewfinder, end of take, page heads) | `src/components/hud/` |
 | Header, footer, logo | `src/components/` |
 | Where enquiries go | `src/scripts/intake.ts` |
 | Motion: smooth scroll, glitch, block reveals, bands, rings | `src/scripts/motion.ts` |

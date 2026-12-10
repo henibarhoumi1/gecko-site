@@ -2,26 +2,26 @@
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/home/Hero.astro';
 import Bands from '../../components/Bands.astro';
+import HomeWork from '../../components/home/HomeWork.astro';
 import Statement from '../../components/home/Statement.astro';
-import Work from '../../components/home/Work.astro';
 import Services from '../../components/home/Services.astro';
 import Packages from '../../components/home/Packages.astro';
 import Process from '../../components/home/Process.astro';
 import About from '../../components/home/About.astro';
-import Contact from '../../components/home/Contact.astro';
+import Cta from '../../components/home/Cta.astro';
 import { home } from '../../data/home';
-import { langPaths, type Locale } from '../../i18n/locales';
+import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 ---
 <Base lang={lang} title={home.meta.title} description={home.meta.description} org>
   <Hero />
   <Bands />
+  <HomeWork lang={lang} />
   <Statement />
-  <Work lang={lang} />
-  <Services />
-  <Packages />
+  <Services more={href(lang, 'services')} />
+  <Packages more={href(lang, 'packages')} contact={href(lang, 'contact')} />
   <Process />
-  <About />
-  <Contact lang={lang} />
+  <About more={href(lang, 'studio')} />
+  <Cta lang={lang} />
 </Base>

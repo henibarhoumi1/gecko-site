@@ -1,0 +1,5 @@
+---
+interface Props { take?: string; line?: string; class?: string }
+const { take = '27', line = 'The good one stays', class: cls = '' } = Astro.props;
+---
+<p class={`eot ${cls}`}><span class="dash"></span>End of take {take}<span class="dash"></span><b>{line}</b></p>

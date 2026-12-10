@@ -3,6 +3,8 @@ import { Picture } from 'astro:assets';
 import portrait from '../../assets/photos/heni-barhoumi.jpg';
 import Ring from '../Ring.astro';
 import { home, em, plain } from '../../data/home';
+interface Props { more?: string }
+const { more } = Astro.props;
 const a = home.about;
 ---
 <section class="section about" id="about" aria-labelledby="about-title">
@@ -23,6 +25,7 @@ const a = home.about;
           <div><dt>Studio</dt><dd>Tunis · Worldwide</dd></div>
         </dl>
         <p class="sign rv" style="--d:260ms"><em>{a.sign}</em></p>
+        {more && <a class="link rv" href={more}>Inside the studio <span class="arr" aria-hidden="true">→</span></a>}
       </div>
     </div>
   </div>

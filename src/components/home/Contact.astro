@@ -76,6 +76,9 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
     const status = form.querySelector<HTMLElement>('[data-status]')!;
     const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
     const v = (n: string) => $(n).value.trim();
+    // ?type=… (from a package button) picks the project type.
+    const want = new URLSearchParams(location.search).get('type');
+    if (want) { const sel = $('project_type') as unknown as HTMLSelectElement; if ([...sel.options].some((o) => o.value === want)) sel.value = want; }
     const digits = (s: string) => s.replace(/\D/g, '');
     const setErr = (n: string, msg: string) => {
       const el = $(n); const f = el.closest('.field') as HTMLElement; const e = f.querySelector('.err')!;

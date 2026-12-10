@@ -1,0 +1,16 @@
+---
+// The camera's readouts: where, what time it is in Tunis (live), the running timecode and take, the status.
+// Filled in live by src/scripts/motion.ts; the static values are what shows without JavaScript.
+interface Props { scene?: string; class?: string }
+const { scene = 'Home', class: cls = '' } = Astro.props;
+---
+<div class={`hud ${cls}`} aria-hidden="true">
+  <p><span class="k">Location</span><span>Tunis, TN</span></p>
+  <p><span class="k">Time zone</span><span>CET · UTC+1</span></p>
+  <p><span class="k">Rec</span><span class="rec" data-timecode>00:00:00:00</span></p>
+  <p><span class="k">Status</span><span>Rolling</span></p>
+  <p><span class="k">Coords</span><span>36.80 N · 10.18 E</span></p>
+  <p><span class="k">Local time</span><span data-clock>--:--:--</span></p>
+  <p><span class="k">Scene</span><span>{scene} · Take <span data-take>27</span></span></p>
+  <p><span class="k">Signal</span><span>Clear</span></p>
+</div>

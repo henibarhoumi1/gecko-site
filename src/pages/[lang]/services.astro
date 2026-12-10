@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/hud/PageHead.astro';
+import Process from '../../components/home/Process.astro';
+import Cta from '../../components/home/Cta.astro';
+import Ring from '../../components/Ring.astro';
+import { services } from '../../data/services';
+import { home } from '../../data/home';
+import { href, langPaths, type Locale } from '../../i18n/locales';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Locale;
+// Which pillar each service belongs to, in order.
+const pillar = ['Ads', 'Ads', 'Films', 'Ads', 'Films', 'Films', 'Identity', 'Identity'];
+const types = ['Short-form ads', 'Short-form ads', 'Commercial or brand film', 'Short-form ads', 'Commercial or brand film', 'Product and lifestyle photography', 'Brand identity', 'Website and digital creative'];
+---
+<Base lang={lang} title="Services | GECKO Creative Studio" description="Creative strategy, hooks and scripts, art direction, short-form ads, brand films, product photography, brand identity and websites. One studio in Tunis.">
+  <PageHead scene="Services" label="02 · What we make" title="From the first idea to the *final frame.*" count="08 disciplines"
+    intro="The creative work and the production belong together. <b>Ads first.</b> Then the films, the photographs and the identity around them." />
+  <section class="pillars-sec">
+    <div class="wrap">
+      <dl class="spec pil rv">
+        {home.services.pillars.map((p, i) => (
+          <div><dt>Pillar 0{i + 1}</dt><dd><span class="pn">{p}</span><small>{['Ideas, hooks, scripts and the short films that sell.', 'Commercials and brand films, with photography around them.', 'Identities and websites for brands with a clear direction.'][i]}</small></dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <section class="section svc">
+    <div class="wrap">
+      <ol class="rows">
+        {services.map((x, i) => (
+          <li class="row rv" data-glitch-host>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <div class="main">
+              <h2 class="nm" data-glitch>{x.name}</h2>
+              <p class="ln">{x.line}</p>
+            </div>
+            <p class="tag label">{pillar[i]}</p>
+            <a class="go" href={`${href(lang, 'contact')}?type=${encodeURIComponent(types[i])}`}>Start with this <span class="arr" aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ol>
+      <div class="ring-row rv">
+        <Ring id="ring-svc" text={home.services.ring} class="r"><span class="stars">***</span></Ring>
+        <p class="say">No stock footage. No templates. <b>No media buying:</b> we make the ads, you run them.</p>
+      </div>
+    </div>
+  </section>
+  <Process />
+  <Cta lang={lang} />
+</Base>
+<style>
+  .pillars-sec { padding-bottom: clamp(24px, 3vw, 40px); }
+  .pil { --cols: repeat(3, minmax(0, 1fr)); }
+  .pil dd { display: grid; gap: 10px; }
+  .pn { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.4vw, 72px); line-height: .95; letter-spacing: -0.03em; }
+  .pil div:nth-child(2) .pn { font-style: italic; }
+  .pil small { font-size: 16px !important; font-weight: 300 !important; }
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--black); }
+  .row { position: relative; isolation: isolate; display: grid; grid-template-columns: 80px 1fr 120px 200px; gap: 16px 24px; align-items: baseline; padding: clamp(28px, 3vw, 44px) 0; border-bottom: 1.5px solid var(--black); }
+  .row::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(var(--m) * -1); background: var(--lilac); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 500ms var(--ease-in-out); }
+  .row:hover::before { transform: scaleY(1); }
+  .n { font: 600 12px/1 var(--sans); letter-spacing: .08em; }
+  .nm { margin: 0; font-family: var(--sans); font-weight: 500; font-size: clamp(30px, 3.6vw, 60px); line-height: 1; letter-spacing: -0.035em; }
+  .ln { margin: 14px 0 0; font-weight: 300; font-size: clamp(17px, 1.4vw, 21px); max-width: 34rem; }
+  .go { justify-self: end; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+  .go:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .ring-row { display: flex; align-items: center; gap: clamp(24px, 4vw, 56px); margin-top: clamp(56px, 7vw, 104px); }
+  .ring-row :global(.r) { width: 150px; flex: none; }
+  .ring-row .say { font-size: clamp(24px, 2.6vw, 42px); }
+  @media (max-width: 900px) { .row { grid-template-columns: 48px 1fr; } .tag { grid-column: 2; } .go { grid-column: 2; justify-self: start; } .pil { --cols: 1fr !important; } }
+  @media (max-width: 600px) { .ring-row { flex-direction: column; align-items: flex-start; } }
+</style>

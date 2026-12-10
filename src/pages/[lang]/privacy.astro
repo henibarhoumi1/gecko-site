@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/hud/PageHead.astro';
 import { site } from '../../data/site';
 import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
@@ -12,12 +13,10 @@ const blocks = [
 ];
 ---
 <Base lang={lang} title="Privacy | GECKO Creative Studio" description="What the GECKO forms collect, why, and how to ask us to change or delete it.">
+  <PageHead scene="Privacy" label="Privacy" title="What our forms *collect.*" intro="Only what you type into our forms, <b>to reply to you.</b>" />
   <section class="page">
     <div class="wrap grid">
-      <div class="h">
-        <p class="label sec-label">Privacy</p>
-        <h1 class="title">What our forms collect, and why.</h1>
-      </div>
+      <div class="h"></div>
       <div class="b">
         {blocks.map(([t, d]) => <div class="row"><h2 class="name">{t}</h2><p class="text">{d}</p></div>)}
         <p class="mail"><a class="btn" href={`mailto:${site.email}`}>Write to us: {site.email}</a></p>
@@ -26,7 +25,7 @@ const blocks = [
   </section>
 </Base>
 <style>
-  .page { padding-top: calc(var(--header) + clamp(48px, 7vw, 104px)); padding-bottom: var(--section); }
+  .page { padding-bottom: var(--section); }
   .h { grid-column: 1 / span 6; }
   .b { grid-column: 7 / -1; border-bottom: 1px solid var(--hair); }
   .row { display: grid; gap: 12px; padding: 24px 0; border-top: 1px solid var(--hair); }

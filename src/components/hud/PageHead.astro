@@ -1,0 +1,27 @@
+---
+// The top of every inner page: live readouts, the label row, a big title, a light intro line.
+import Readouts from './Readouts.astro';
+import Dither from './Dither.astro';
+import { em, plain } from '../../data/home';
+interface Props { label: string; title: string; intro?: string; scene: string; count?: string }
+const { label, title, intro, scene, count } = Astro.props;
+---
+<header class="ph">
+  <Dither class="ph-dither" density={6} />
+  <div class="wrap ph-in">
+    <Readouts scene={scene} class="rv" />
+    <div class="s-row" data-in><p class="label" data-scramble>{label}</p><span class="rule"></span>{count && <p class="label">{count}</p>}</div>
+    <h1 class="display ph-t" data-glitch data-glitch-in set:html={em(title)} aria-label={plain(title)} />
+    {intro && <p class="say ph-i rv" style="--d:200ms" set:html={intro} />}
+    <slot />
+  </div>
+</header>
+<style>
+  .ph { position: relative; overflow: hidden; padding-top: calc(var(--header) + clamp(28px, 4vw, 56px)); padding-bottom: clamp(56px, 7vw, 112px); }
+  .ph :global(.ph-dither) { left: 45%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%); opacity: .9; }
+  .ph-in { position: relative; z-index: 1; }
+  .ph-in > :global(.hud) { margin-bottom: clamp(40px, 5vw, 72px); }
+  .ph-t { font-size: clamp(64px, 11vw, 184px); }
+  .ph-i { margin-top: clamp(32px, 4vw, 56px); max-width: 22em; }
+  @media (max-width: 860px) { .ph :global(.ph-dither) { left: 45%; bottom: 60%; opacity: .6; } }
+</style>

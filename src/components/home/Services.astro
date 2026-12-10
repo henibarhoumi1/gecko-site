@@ -2,6 +2,8 @@
 import Ring from '../Ring.astro';
 import { home, em, plain } from '../../data/home';
 import { services } from '../../data/services';
+interface Props { more?: string }
+const { more } = Astro.props;
 const s = home.services;
 ---
 <section class="section services" id="services" aria-labelledby="services-title">
@@ -15,6 +17,7 @@ const s = home.services;
           <Ring id="ring-formats" text={s.ring} class="fring"><span class="stars">***</span></Ring>
           <ol aria-label="Three pillars">{s.pillars.map((p, i) => <li><span class="num">0{i + 1}</span><span class="pn">{p}</span></li>)}</ol>
         </div>
+        {more && <a class="link rv" href={more}>All services, in detail <span class="arr" aria-hidden="true">→</span></a>}
       </div>
       <ol class="index">
         {services.map((x, i) => (

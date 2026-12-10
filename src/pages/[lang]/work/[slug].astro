@@ -3,6 +3,9 @@
 // description, production, deliverables, results.
 import Base from '../../../layouts/Base.astro';
 import { render } from 'astro:content';
+import Readouts from '../../../components/hud/Readouts.astro';
+import Vf from '../../../components/hud/Vf.astro';
+import EndOfTake from '../../../components/hud/EndOfTake.astro';
 import { getWork, type Project } from '../../../data/work';
 import { locales, href, type Locale } from '../../../i18n/locales';
 import { site } from '../../../data/site';
@@ -31,9 +34,10 @@ const schema = d.video ? {
 ---
 <Base lang={lang} title={`${d.title} — Selected work | GECKO Creative Studio`} description={d.concept ?? `${d.title}, a film from GECKO's selected work.`} schema={schema}>
   <article class="project">
+    <div class="wrap"><Readouts scene={`Fig ${fig}`} class="rv hudp" /></div>
     <div class="wrap grid top">
       <div class="info">
-        <p class="label sec-label"><a href={`${href(lang)}#work`}>Selected work</a> · {n}</p>
+        <p class="label sec-label"><a href={href(lang, 'work')}>Selected work</a> · {n}</p>
         <h1 class="display t" data-glitch data-glitch-in>{d.title}</h1>
         {meta.length > 0 && (
           <dl class="spec" style={`--cols: repeat(${meta.length}, minmax(0, 1fr))`}>{meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
@@ -43,16 +47,16 @@ const schema = d.video ? {
         {d.production?.length ? <div class="block"><h2 class="label">Production</h2><ul class="list">{d.production.map((x) => <li>{x}</li>)}</ul></div> : null}
         {d.deliverables?.length ? <div class="block"><h2 class="label">Deliverables</h2><ul class="list">{d.deliverables.map((x) => <li>{x}</li>)}</ul></div> : null}
         {d.results?.length ? <div class="block"><h2 class="label">Results</h2><dl class="spec">{d.results.map((r) => <div><dt class="label">{r.label}</dt><dd>{r.value}</dd></div>)}</dl></div> : null}
-        {d.credit && <p class="caption credit">{d.credit}</p>}
+        {d.credit && <EndOfTake take={fig} line={d.credit.replace(/\.$/, '')} />}
       </div>
       <figure class="fig film">
-        <div class="frame">
+        <Vf tag={`FIG ${fig}`}><div class="frame">
           {d.video ? (
             <video controls playsinline preload="none" poster={d.poster} width="720" height="1280" aria-label={`${d.title}, full film`}>
               <source src={d.video} type="video/mp4" />
             </video>
           ) : d.poster && <img src={d.poster} alt={`Still from “${d.title}”.`} width="720" height="1280" />}
-        </div>
+        </div></Vf>
         <figcaption class="caption">Fig. {fig} — {d.title}{d.format ? ` · ${d.format}` : ''}</figcaption>
       </figure>
     </div>
@@ -62,12 +66,13 @@ const schema = d.video ? {
     </nav>
     <div class="wrap cta">
       <p class="title">Have a product worth showing?</p>
-      <a class="btn" href={`${href(lang)}#contact`}>Start a project <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </article>
 </Base>
 <style>
   .project { padding-top: calc(var(--header) + clamp(40px, 6vw, 88px)); }
+  :global(.hudp) { margin-bottom: clamp(40px, 5vw, 72px); }
   .top { row-gap: 56px; align-items: start; }
   .info { grid-column: 1 / span 6; display: grid; gap: 32px; align-content: start; }
   .sec-label a { text-decoration: none; }

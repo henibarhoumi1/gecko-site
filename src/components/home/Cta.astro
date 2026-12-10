@@ -1,0 +1,26 @@
+---
+import Dither from '../hud/Dither.astro';
+import { href, type Locale } from '../../i18n/locales';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+---
+<section class="cta dark" aria-labelledby="cta-title">
+  <Dither class="cta-d" density={8} />
+  <div class="wrap in">
+    <p class="label" data-scramble>06 · Start a project</p>
+    <h2 class="display t" id="cta-title" data-glitch data-glitch-in>Let’s make your <em>next ad.</em></h2>
+    <div class="row">
+      <p class="say s">Have a product, a launch or an idea worth developing? <b>Tell us what you’re working on.</b></p>
+      <a class="btn inv" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta { position: relative; overflow: hidden; padding-block: clamp(96px, 12vw, 184px); }
+  .cta :global(.cta-d) { opacity: .5; -webkit-mask-image: radial-gradient(circle at 80% 30%, #000 0, transparent 60%); mask-image: radial-gradient(circle at 80% 30%, #000 0, transparent 60%); }
+  .in { position: relative; z-index: 1; display: grid; gap: clamp(32px, 4vw, 56px); }
+  .t { font-size: clamp(60px, 10.5vw, 176px); }
+  .row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; }
+  .s { font-size: clamp(22px, 2.2vw, 36px); max-width: 20em; }
+  .inv { background: var(--white); color: var(--black); border-color: var(--white); }
+</style>

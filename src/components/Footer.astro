@@ -17,11 +17,11 @@ const d = (await import('../assets/brand/stitched-gecko.svg?raw')).default.match
     <div class="grid top">
       <div class="lead-col">
         <p class="stars big-stars" data-glitch data-glitch-in>***</p>
-        <a class="line title" href={`${h}#contact`} set:html={em(f.line)} aria-label={plain(f.line)} />
+        <a class="line title" href={href(lang, 'contact')} set:html={em(f.line)} aria-label={plain(f.line)} />
       </div>
       <dl class="spec cols-box">
         <div><dt>Pages</dt><dd class="links">
-          <a href={`${h}#work`}>Selected work</a><a href={`${h}#services`}>Services</a><a href={`${h}#offer`}>Packages</a><a href={`${h}#about`}>About</a><a href={`${h}#contact`}>Contact</a>
+          <a href={href(lang, 'work')}>Selected work</a><a href={href(lang, 'services')}>Services</a><a href={href(lang, 'packages')}>Packages</a><a href={href(lang, 'studio')}>Studio</a><a href={href(lang, 'contact')}>Contact</a>
         </dd></div>
         <div><dt>Contact</dt><dd class="links">
           <a href={`mailto:${site.email}`}>{site.email}</a><a href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a><a href={site.instagram} rel="noopener">Instagram {site.instagramHandle}</a><a href={href(lang, 'join')}>Work with us</a>
