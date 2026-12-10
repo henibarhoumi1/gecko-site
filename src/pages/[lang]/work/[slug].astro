@@ -1,68 +1,97 @@
 ---
+// One page per published project. Only what is filled in shows: brand (when allowed), category, concept,
+// description, production, deliverables, results.
 import Base from '../../../layouts/Base.astro';
-import Ad from '../../../components/Ad.astro';
-import { t, locales, type Locale } from '../../../i18n/strings';
-import { href } from '../../../i18n/paths';
-import { cases, type Case } from '../../../data/work';
-export const getStaticPaths = () => locales.flatMap((lang) => cases.map((c) => ({ params: { lang, slug: c.slug }, props: { c } })));
+import { render } from 'astro:content';
+import { getWork, isDraft, type Project } from '../../../data/work';
+import { locales, href, type Locale } from '../../../i18n/locales';
+import { site } from '../../../data/site';
+export async function getStaticPaths() {
+  const work = (await getWork()).filter((p) => !isDraft(p));
+  return locales.flatMap((lang) => work.map((p, i) => ({
+    params: { lang, slug: p.id },
+    props: { p, i, prev: work[(i - 1 + work.length) % work.length], next: work[(i + 1) % work.length] },
+  })));
+}
+interface Props { p: Project; i: number; prev: Project; next: Project }
+const { p, i, prev, next } = Astro.props;
 const lang = Astro.params.lang as Locale;
-const { c } = Astro.props as { c: Case };
-const s = t(lang);
-const w = s.work;
+const d = p.data;
+const { Content } = await render(p);
+const hasBody = !!p.body?.trim();
+const n = String(i + 1).padStart(2, '0');
+const fig = String(i + 2).padStart(2, '0'); // same figure number as on the home page
+const meta = [d.showBrand && d.brand ? ['Brand', d.brand] : null, d.category ? ['Category', d.category] : null, d.format ? ['Format', d.format] : null, d.year ? ['Year', d.year] : null].filter(Boolean) as [string, string][];
+const abs = (x: string) => new URL(x, Astro.site).href;
+const schema = d.video ? {
+  '@context': 'https://schema.org', '@type': 'VideoObject', name: d.title, description: d.concept ?? d.title,
+  thumbnailUrl: d.poster ? abs(d.poster) : undefined, contentUrl: abs(d.video), uploadDate: d.year ? `${d.year}-01-01` : undefined,
+  creator: { '@type': 'Organization', name: site.name },
+} : undefined;
 ---
-<Base lang={lang} title={c.brand} noindex={c.sample}>
-  <section class="on-white page-head">
-    <div class="wrap stack" style="--gap:24px">
-      <a class="label link" href={href(lang, 'work')}>← {w.back}</a>
-      <p class="label">{c.sample ? `${s.sample} · ` : ''}{c.sector[lang]} · {c.year}</p>
-      <h1 class="h1">{c.brand}</h1>
-      <div class="lead">
-        <p class="num">{c.number}</p>
-        <p class="label">{c.numberLabel[lang]}</p>
+<Base lang={lang} title={`${d.title} — Selected work | GECKO Creative Studio`} description={d.concept ?? `${d.title}, a film from GECKO's selected work.`} schema={schema}>
+  <article class="project">
+    <div class="wrap grid top">
+      <div class="info">
+        <p class="label sec-label"><a href={`${href(lang)}#work`}>Selected work</a> · {n}</p>
+        <h1 class="display t">{d.title}</h1>
+        {meta.length > 0 && (
+          <dl class="meta">{meta.map(([k, v]) => <div><dt class="label">{k}</dt><dd>{v}</dd></div>)}</dl>
+        )}
+        {d.concept && <div class="block"><h2 class="label">The idea</h2><p class="lead">{d.concept}</p></div>}
+        {hasBody && <div class="block body"><Content /></div>}
+        {d.production?.length ? <div class="block"><h2 class="label">Production</h2><ul class="list">{d.production.map((x) => <li>{x}</li>)}</ul></div> : null}
+        {d.deliverables?.length ? <div class="block"><h2 class="label">Deliverables</h2><ul class="list">{d.deliverables.map((x) => <li>{x}</li>)}</ul></div> : null}
+        {d.results?.length ? <div class="block"><h2 class="label">Results</h2><dl class="meta">{d.results.map((r) => <div><dt class="label">{r.label}</dt><dd>{r.value}</dd></div>)}</dl></div> : null}
+        {d.credit && <p class="caption credit">{d.credit}</p>}
       </div>
-      <p class="text text-l measure">{c.line[lang]}</p>
+      <figure class="fig film">
+        <div class="frame">
+          {d.video ? (
+            <video controls playsinline preload="none" poster={d.poster} width="720" height="1280" aria-label={`${d.title}, full film`}>
+              <source src={d.video} type="video/mp4" />
+            </video>
+          ) : d.poster && <img src={d.poster} alt={`Still from “${d.title}”.`} width="720" height="1280" />}
+        </div>
+        <figcaption class="caption">Fig. {fig} — {d.title}{d.format ? ` · ${d.format}` : ''}</figcaption>
+      </figure>
     </div>
-  </section>
-  <section class="on-pink section">
-    <div class="wrap grid g3 scroll-row">{c.ads.map((a) => <Ad ad={a} lang={lang} showBrand={false} />)}</div>
-  </section>
-  <section class="on-white section">
-    <div class="wrap">
-      <dl class="rows story">
-        <div><dt class="label">{w.brief}</dt><dd class="text text-l">{c.brief[lang]}</dd></div>
-        <div><dt class="label">{w.before}</dt><dd class="text text-l">{c.story.before[lang]}</dd></div>
-        <div><dt class="label">{w.tried}</dt><dd class="text text-l">{c.story.tried[lang]}</dd></div>
-        <div><dt class="label">{w.angles}</dt><dd class="text text-l">{c.angles[lang].join(' · ')}</dd></div>
-        <div><dt class="label">{w.happened}</dt><dd class="text text-l">{c.story.happened[lang]}</dd></div>
-      </dl>
-    </div>
-  </section>
-  {c.results && c.results.length > 0 && (
-    <section class="on-white section">
-      <div class="wrap">
-        <div class="head"><p class="label">{w.results}</p></div>
-        <div class="grid g3">{c.results.map((r) => <div class="res"><p class="num">{r.value}</p><p class="label">{r.label[lang]}</p></div>)}</div>
-      </div>
-    </section>
-  )}
-  {c.quote && (
-    <section class="on-white section"><div class="wrap"><blockquote class="h2 quote">“{c.quote.text[lang]}”<footer class="label">{c.quote.who}</footer></blockquote></div></section>
-  )}
-  <section class="on-yellow section">
+    <nav class="wrap pn" aria-label="More work">
+      <a class="pn-a" href={href(lang, `work/${prev.id}`)} rel="prev"><span class="label">Previous</span><span class="name">{prev.data.title}</span></a>
+      <a class="pn-a nx" href={href(lang, `work/${next.id}`)} rel="next"><span class="label">Next</span><span class="name">{next.data.title}</span></a>
+    </nav>
     <div class="wrap cta">
-      <h2 class="h2">{w.next}</h2>
-      <a class="btn primary" href={href(lang, 'apply')}>{s.nav.apply} <span class="arr" aria-hidden="true">→</span></a>
+      <p class="title">Have a product worth showing?</p>
+      <a class="btn" href={`${href(lang)}#contact`}>Start a project <span class="arr" aria-hidden="true">→</span></a>
     </div>
-  </section>
+  </article>
 </Base>
 <style>
-  .lead { display: grid; gap: 6px; margin-top: 16px; }
-  .num { margin: 0; font-weight: 700; font-size: clamp(56px, 7vw, 104px); line-height: .95; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-  .story { margin: 0; }
-  .story > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 24px; padding-block: 28px; }
-  .story dd { margin: 0; max-width: 46rem; }
-  .res { padding-top: 16px; display: grid; gap: 8px; }
-  .quote { margin: 0; max-width: 60rem; display: grid; gap: 24px; }
-  .cta { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
-  @media (max-width: 760px) { .story > div { grid-template-columns: 1fr; gap: 8px; } }
+  .project { padding-top: calc(var(--header) + clamp(40px, 6vw, 88px)); }
+  .top { row-gap: 56px; align-items: start; }
+  .info { grid-column: 1 / span 6; display: grid; gap: 32px; align-content: start; }
+  .sec-label a { text-decoration: none; }
+  .sec-label a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .t { font-size: clamp(52px, 7.4vw, 124px); }
+  .meta { display: grid; margin: 0; border-bottom: 1px solid var(--hair); }
+  .meta div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--hair); }
+  .meta dd { margin: 0; }
+  .block { display: grid; gap: 12px; }
+  .block h2 { margin: 0; }
+  .body :global(p) { margin: 0 0 1em; max-width: 34rem; }
+  .list { margin: 0; padding-left: 1.1em; }
+  .film { grid-column: 8 / span 5; position: sticky; top: calc(var(--header) + 24px); }
+  .film .frame { aspect-ratio: 9 / 16; background: var(--black); max-height: calc(100svh - var(--header) - 90px); margin-inline: auto; }
+  .film video, .film img { width: 100%; height: 100%; object-fit: contain; background: var(--black); }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(80px, 10vw, 140px); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+  .pn-a { display: grid; gap: 8px; padding: 28px 0; text-decoration: none; }
+  .pn-a.nx { text-align: right; justify-items: end; border-left: 1px solid var(--hair); }
+  .pn-a:hover .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .cta { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; padding-block: clamp(64px, 8vw, 120px); }
+  .cta .title { font-size: clamp(36px, 4.4vw, 68px); max-width: 12em; }
+  @media (max-width: 960px) {
+    .info, .film { grid-column: 1 / -1; }
+    .film { position: static; order: -1; max-width: 420px; width: 100%; }
+    .film .frame { max-height: none; }
+  }
 </style>

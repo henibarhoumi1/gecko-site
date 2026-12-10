@@ -1,34 +1,15 @@
 ---
-// Sends visitors to French, the main language (Heni, 14 Nov), unless their browser asks for English.
-// Link previews (WhatsApp, Instagram, Facebook) don't run the script, so this page carries the same share card as /fr/.
-import { m } from '../i18n/meta';
-const origin = (Astro.site?.origin ?? 'https://gecko-creative.com');
-const desc = m('fr').desc.home;
+// The home address. Cloudflare redirects / to /en/ (public/_redirects); this page is the fallback.
+const origin = Astro.site?.origin ?? 'https://gecko-creative.com';
 ---
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Gecko · Pubs vidéo courtes pour les marques, Tunis</title>
-    <meta name="description" content={desc} />
-    <link rel="canonical" href={`${origin}/fr/`} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Gecko" />
-    <meta property="og:url" content={`${origin}/`} />
-    <meta property="og:title" content="Gecko · Pubs vidéo courtes pour les marques, Tunis" />
-    <meta property="og:description" content={desc} />
-    <meta property="og:image" content={`${origin}/brand/og-fr-v2.png`} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta http-equiv="refresh" content="0; url=fr/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script is:inline>
-      try { location.replace((navigator.language || '').toLowerCase().startsWith('en') ? 'en/' : 'fr/'); } catch (e) {}
-    </script>
-    <meta name="theme-color" content="#FFFFFF" />
-    <style>html,body{margin:0;background:#fff}</style>
+    <title>GECKO Creative Studio</title>
+    <link rel="canonical" href={`${origin}/en/`} />
+    <meta http-equiv="refresh" content="0; url=/en/" />
+    <meta name="robots" content="noindex" />
   </head>
-  <body><a href="fr/" style="color:#000;font-family:Helvetica,Arial,sans-serif;display:block;padding:24px">Gecko</a></body>
+  <body><a href="/en/">GECKO Creative Studio</a></body>
 </html>

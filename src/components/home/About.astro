@@ -1,0 +1,33 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../../assets/photos/heni-barhoumi.jpg';
+import { home } from '../../data/home';
+const a = home.about;
+---
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="wrap grid">
+    <figure class="fig portrait reveal">
+      <div class="frame"><Picture src={portrait} alt={a.alt} widths={[400, 640, 900]} sizes="(max-width: 860px) 90vw, 36vw" formats={['avif', 'webp']} loading="lazy" /></div>
+      <figcaption class="caption">{a.figure}</figcaption>
+    </figure>
+    <div class="txt">
+      <p class="label sec-label">{a.label}</p>
+      <h2 class="title rv" id="about-title" tabindex="-1">{a.title}</h2>
+      <div class="lines rv" style="--d:100ms">{a.lines.map((l) => <p class="lead">{l}</p>)}</div>
+      <p class="sign rv" style="--d:160ms">{a.sign}</p>
+      <p class="who rv" style="--d:200ms"><span class="pname">{a.person}</span><span class="label">{a.role}</span></p>
+    </div>
+  </div>
+</section>
+<style>
+  .portrait { grid-column: 1 / span 5; }
+  .portrait .frame { aspect-ratio: 4 / 5; }
+  .portrait :global(picture), .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .txt { grid-column: 7 / -1; align-self: center; display: grid; gap: 28px; }
+  .lines { display: grid; gap: 14px; }
+  .sign { margin: 8px 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(30px, 3vw, 46px); line-height: 1.05; }
+  .who { display: grid; gap: 6px; margin: 0; padding-top: 20px; border-top: 1px solid var(--hair); max-width: 22rem; }
+  .pname { font-family: var(--serif); font-size: 28px; line-height: 1; }
+  @media (max-width: 860px) { .portrait { grid-column: 1 / span 10; } .txt { grid-column: 1 / -1; margin-top: 48px; } }
+  @media (max-width: 520px) { .portrait { grid-column: 1 / -1; } }
+</style>

@@ -1,12 +1,13 @@
-# Gecko website
+# GECKO website
 
-The public site for Gecko, a video ad studio in Tunis. English and French, static, built with [Astro](https://astro.build).
+The public site for GECKO Creative Studio, Tunis. English, static, built with [Astro](https://astro.build), served by Cloudflare.
+Website V1 (December 2026), in the brand world v1 identity.
 
 ## Run it
 
 ```
 npm install
-npm run dev      # http://localhost:4321
+npm run dev      # http://localhost:4321/en/
 npm run build    # static files in dist/
 ```
 
@@ -14,23 +15,54 @@ npm run build    # static files in dist/
 
 | What | File |
 |---|---|
-| Every word on the site (EN and FR) | `src/i18n/strings.ts` |
-| Offers and prices (from `gecko/plan/offers-and-pricing.md`) | `src/data/offers.ts` |
-| Proof: hero ad, logos, numbers, case studies, ad grid, shoot photos | `src/data/work.ts`, media in `public/work/<slug>/` and `public/team/` |
-| Contact details, form key, client portal address | `src/data/site.ts` |
-| Brand tokens and font (copied from `gecko/brand/`, v3) | `src/styles/brand.css`, `public/fonts/` |
-| Layout and components | `src/styles/site.css`, `src/components/` |
+| Every heading and line on the home page | `src/data/home.ts` |
+| The services list (add a line to add a service) | `src/data/services.ts` |
+| The Creative Test: price, inclusions, exclusions | `src/data/offer.ts` |
+| Contact details, Web3Forms key, client login address | `src/data/site.ts` |
+| Project types and budget ranges in the enquiry form | `src/data/enquiry.ts` |
+| Selected work: one Markdown file per project | `src/content/work/*.md` (fields explained in `src/content.config.ts`) |
+| Reels and posters | `public/work/` |
+| Photographs (the site makes AVIF/WebP sizes itself) | `src/assets/photos/` |
+| Logo SVGs (lockup, short), stitched gecko | `src/assets/brand/` |
+| Colours, type, buttons, shared styles | `src/styles/site.css` |
+| Home page sections | `src/components/home/` |
+| Header, footer, logo | `src/components/` |
+| Where enquiries go | `src/scripts/intake.ts` |
+
+### Add or publish a project
+
+Copy a file in `src/content/work/`, change the fields, put the reel and poster in `public/work/`.
+`status: draft` keeps it off the live site: on preview builds it shows as a marked placeholder; on live builds it
+does not exist. `status: published` puts it on the home page and gives it its own page at `/en/work/<file-name>/`.
+`showBrand: true` only with the brand's written OK.
+
+## Fonts
+
+- **Instrument Serif** (logo, headlines, names) and **Archivo** (everything you read): SIL Open Font License,
+  `public/fonts/OFL-*.txt`. Latin subsets, self-hosted.
+- **The loud voice** (the statement and the price) runs in Archivo at 125% width, weight 900.
+  The brand face for it is **Monument Extended** (Pangram Pangram). GECKO's copy is personal-use only and may not be
+  redistributed, so it is **not in this repo**. After buying a commercial web licence, follow the note at the top
+  of `src/styles/site.css` (one `@font-face` and one variable).
+- Fraunces is no longer used.
+
+## Enquiries
+
+The contact form saves each enquiry as a website lead in GECKO's Pipeline in the Gecko app (repo `gecko-ops`,
+Supabase function `submit_website_lead`). Builds of `main` write to the live database, every other build to the
+testing one. "Sent" only shows once the enquiry is saved. If saving fails: with a Web3Forms key in
+`site.formKey` it is emailed; without one, the visitor gets WhatsApp with the enquiry filled in.
 
 ## Hosting
 
-Cloudflare Workers serves `dist/` (see `wrangler.jsonc`) on `gecko-creative.com`. Security headers are in `public/_headers`, redirects in `public/_redirects`.
+Cloudflare Workers serves `dist/` (`wrangler.jsonc`) on `gecko-creative.com`. Security headers: `public/_headers`.
+Redirects: `public/_redirects` (`/` to `/en/`, French addresses to English for now, pages of the previous site to
+the matching home section). Build variable `PUBLIC_LIVE=1` on the live build hides draft projects.
 
-1. Cloudflare > Workers & Pages > Create > Import a repository > `gecko-site`. Build command `npm run build`, deploy command `npx wrangler deploy`.
-2. Build variable `PUBLIC_LIVE=1`: live builds drop every `sample` entry in `src/data/work.ts`, and a section with nothing real left in it is hidden.
-3. The worker's Settings > Domains & Routes: add `gecko-creative.com` and `www.gecko-creative.com`.
-
-The client portal is not part of this site: it is the Gecko app (repo `gecko-ops`) on `client.gecko-creative.com`, linked in the footer.
+The previous site (French and English, pricing, solutions, FAQ…) is kept on the branch `archive/site-v3`.
 
 ## Still open
 
-- A free Web3Forms key for the Gecko inbox in `site.formKey`. Until then the forms open WhatsApp with the answers filled in.
+- A free Web3Forms key in `site.formKey`, so every enquiry is also emailed.
+- A commercial Monument Extended web licence, if the loud voice should use it.
+- French version (add `'fr'` in `src/i18n/locales.ts` and French copy).

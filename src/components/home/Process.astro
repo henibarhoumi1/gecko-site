@@ -1,0 +1,52 @@
+---
+import { Picture } from 'astro:assets';
+import monitor from '../../assets/photos/monitor.jpg';
+import { home } from '../../data/home';
+const p = home.process;
+---
+<section class="section process" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="head grid">
+      <div class="h-l">
+        <p class="label sec-label">{p.label}</p>
+        <h2 class="title rv" id="process-title" tabindex="-1">{p.title}</h2>
+      </div>
+      <figure class="fig small-fig reveal">
+        <div class="frame"><Picture src={monitor} alt={p.alt} widths={[320, 480, 640]} sizes="(max-width: 860px) 60vw, 22vw" formats={['avif', 'webp']} loading="lazy" /></div>
+        <figcaption class="caption">{p.figure}</figcaption>
+      </figure>
+    </div>
+    <ol class="steps" data-in>
+      {p.steps.map(([name, line], i) => (
+        <li class="step rv" style={`--d:${i * 120}ms`}>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="name">{name}</h3>
+          <p class="text">{line}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .head { align-items: end; row-gap: 40px; margin-bottom: clamp(56px, 7vw, 104px); }
+  .h-l { grid-column: 1 / span 8; }
+  .small-fig { grid-column: 10 / -1; }
+  .small-fig .frame { aspect-ratio: 1; }
+  .small-fig :global(picture), .small-fig :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 28px 0 0; list-style: none; }
+  /* The line above the stages fills from left to right as it comes into view. */
+  .steps::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--soft); }
+  .steps::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--black); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1800ms var(--ease-in-out) 200ms; }
+  :global(html:not(.js)) .steps::after, .steps.in::after { transform: scaleX(1); }
+  .step { display: grid; align-content: start; gap: 14px; }
+  @media (max-width: 960px) {
+    .h-l { grid-column: 1 / -1; }
+    .small-fig { grid-column: 1 / span 7; }
+    .steps { grid-template-columns: 1fr; gap: 0; padding: 0; }
+    .steps::before, .steps::after { display: none; }
+    .step { grid-template-columns: 52px 1fr; column-gap: 12px; padding: 24px 0; border-top: 1px solid var(--hair); }
+    .step:last-child { border-bottom: 1px solid var(--hair); }
+    .step .num { padding-top: 10px; }
+    .step .text { grid-column: 2; }
+  }
+</style>

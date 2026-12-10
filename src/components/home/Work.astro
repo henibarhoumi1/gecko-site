@@ -1,0 +1,116 @@
+---
+import { home } from '../../data/home';
+import { getWork, isDraft } from '../../data/work';
+import { href, type Locale } from '../../i18n/locales';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const w = home.work;
+const work = await getWork();
+const published = work.filter((p) => !isDraft(p));
+const credit = published.find((p) => p.data.credit)?.data.credit;
+---
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="head grid">
+      <div class="h-l">
+        <p class="label sec-label">{w.label}</p>
+        <h2 class="title rv" id="work-title" tabindex="-1">{w.title}</h2>
+      </div>
+      <div class="h-r rv" style="--d:100ms">
+        {w.lines.map((l) => <p class="lead">{l}</p>)}
+      </div>
+    </div>
+
+    <ol class="rail" data-rail aria-label="Selected work">
+      {work.map((p, i) => isDraft(p) ? (
+        <li class="item draft">
+          <div class="frame ph" aria-hidden="true"></div>
+          <p class="caption cap"><span class="label">Placeholder · not public</span></p>
+          <p class="caption">{p.data.category} — {p.data.title}</p>
+        </li>
+      ) : (
+        <li class="item" style={`--d:${i * 90}ms`}>
+          <a class="card" href={href(lang, `work/${p.id}`)} data-card>
+            <span class="frame">
+              <img src={p.data.poster} alt={`Still from “${p.data.title}”, a vertical ad film.`} width="720" height="1280" loading="lazy" decoding="async" />
+              {p.data.clip && <video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true" data-src={p.data.clip}></video>}
+              <span class="play label" aria-hidden="true">Watch</span>
+            </span>
+            <span class="caption cap"><span class="fig">Fig. {String(i + 2).padStart(2, '0')}</span> — <span class="t">{p.data.title}</span></span>
+            {p.data.format && <span class="caption fmt">{p.data.format}</span>}
+          </a>
+        </li>
+      ))}
+    </ol>
+    <div class="foot">
+      {credit && <p class="caption credit rv">{credit}</p>}
+      <p class="caption count" data-count aria-hidden="true"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Previews: a reel's short silent loop plays while the pointer is on it (desktop) or while it is the one in
+  // the middle of the swipe row (phones). Nothing plays with reduced motion or data saver on.
+  const rail = document.querySelector<HTMLElement>('[data-rail]');
+  if (rail) {
+    const cards = [...rail.querySelectorAll<HTMLAnchorElement>('[data-card]')];
+    const allowed = !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator as any).connection?.saveData;
+    const play = (c: HTMLElement) => { const v = c.querySelector('video'); if (!v || !allowed) return; if (!v.src) v.src = v.dataset.src!; v.play().then(() => c.classList.add('live')).catch(() => {}); };
+    const stop = (c: HTMLElement) => { const v = c.querySelector('video'); if (!v) return; v.pause(); c.classList.remove('live'); };
+    const hover = matchMedia('(hover: hover) and (pointer: fine)');
+    cards.forEach((c) => {
+      c.addEventListener('pointerenter', () => hover.matches && play(c));
+      c.addEventListener('pointerleave', () => hover.matches && stop(c));
+      c.addEventListener('focus', () => play(c));
+      c.addEventListener('blur', () => stop(c));
+    });
+    // Phones: the swipe row plays the card in the middle and shows "2 / 4".
+    const count = document.querySelector<HTMLElement>('[data-count]');
+    const items = [...rail.children] as HTMLElement[];
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const c = e.target.querySelector<HTMLElement>('[data-card]');
+      if (hover.matches) return;
+      if (e.intersectionRatio > 0.8) {
+        if (c) play(c);
+        if (count) count.textContent = `${items.indexOf(e.target as HTMLElement) + 1} / ${items.length}`;
+      } else if (c) stop(c);
+    }), { root: null, threshold: [0, 0.8] });
+    items.forEach((it) => io.observe(it));
+  }
+</script>
+
+<style>
+  .head { align-items: end; row-gap: 24px; margin-bottom: clamp(48px, 6vw, 88px); }
+  .h-l { grid-column: 1 / span 7; }
+  .h-r { grid-column: 9 / -1; display: grid; gap: 6px; }
+  .rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; align-items: start; }
+  .item { min-width: 0; }
+  /* An editorial stagger: the frames don't sit on one line. */
+  .item:nth-child(4n + 2) { margin-top: clamp(40px, 7vw, 112px); }
+  .item:nth-child(4n + 3) { margin-top: clamp(16px, 2.5vw, 40px); }
+  .item:nth-child(4n + 4) { margin-top: clamp(64px, 10vw, 160px); }
+  .card { display: grid; gap: 4px; text-decoration: none; }
+  .frame { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: var(--soft); margin-bottom: 10px; }
+  .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
+  .frame video { opacity: 0; transition: opacity 500ms var(--ease), transform 900ms var(--ease); }
+  .live .frame video { opacity: 1; }
+  .card:hover .frame img, .card:hover .frame video, .card:focus-visible .frame video { transform: scale(1.035); }
+  .play { position: absolute; left: 12px; bottom: 12px; padding: 7px 9px 6px; background: var(--white); color: var(--black); opacity: 0; transform: translateY(6px); transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
+  .card:hover .play, .card:focus-visible .play { opacity: 1; transform: none; }
+  .cap { font-size: 15px; }
+  .cap .t { font-family: var(--serif); font-size: 22px; letter-spacing: -0.01em; }
+  .card:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .fmt { color: var(--black); }
+  .ph { background: var(--white); border: 1px solid var(--black); background-image: linear-gradient(to top right, transparent calc(50% - .5px), var(--black) calc(50% - .5px), var(--black) calc(50% + .5px), transparent calc(50% + .5px)); }
+  .foot { display: flex; justify-content: space-between; gap: 16px; margin-top: clamp(32px, 4vw, 56px); }
+  .count { display: none; font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) {
+    .h-l, .h-r { grid-column: 1 / -1; }
+    /* Phones: a swipe row, contained, so the page itself never scrolls sideways. */
+    .rail { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--m) * -1); padding-inline: var(--m); scroll-padding-inline: var(--m); scrollbar-width: none; overscroll-behavior-x: contain; }
+    .rail::-webkit-scrollbar { display: none; }
+    .item { flex: 0 0 min(72%, 300px); scroll-snap-align: start; margin-top: 0 !important; }
+    .count { display: block; }
+  }
+</style>

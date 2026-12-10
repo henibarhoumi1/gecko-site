@@ -9,16 +9,10 @@
   Cross-Origin-Opener-Policy: same-origin
 
 # Caching. Pages stay fresh on every visit (Cloudflare's default). Files whose names change when they change are kept
-# for a year; the font keeps its name, so rename it if it is ever replaced. Reels, photos and brand files: one week.
+# for a year; fonts keep their names, so rename a font file if it is ever replaced. Reels: one week.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /work/*
-  Cache-Control: public, max-age=604800
-/brand/*
-  Cache-Control: public, max-age=604800
-/team/*
-  Cache-Control: public, max-age=604800
-/flags/*
   Cache-Control: public, max-age=604800

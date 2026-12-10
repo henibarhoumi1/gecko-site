@@ -1,0 +1,22 @@
+---
+import { home } from '../../data/home';
+const s = home.statement;
+---
+<section class="section statement" aria-labelledby="statement-title">
+  <div class="wrap grid">
+    <h2 class="loud big" id="statement-title" data-in>
+      {s.before} <span class="struck">{s.struck}</span><br />{s.after}
+    </h2>
+    <div class="side rv">
+      {s.lines.map((l) => <p class="lead">{l}</p>)}
+    </div>
+  </div>
+</section>
+<style>
+  .big { grid-column: 1 / -1; font-size: clamp(30px, 6.1vw, 98px); max-width: 15em; }
+  .struck { position: relative; white-space: nowrap; }
+  .struck::after { content: ''; position: absolute; left: -.04em; right: -.04em; top: 50%; height: .07em; background: var(--black); transform-origin: 0 50%; transform: scaleX(0); transition: transform 800ms var(--ease-in-out) 400ms; }
+  :global(html:not(.js)) .struck::after, .in .struck::after { transform: scaleX(1); }
+  .side { grid-column: 7 / -1; display: grid; gap: 6px; margin-top: clamp(32px, 4vw, 56px); }
+  @media (max-width: 860px) { .side { grid-column: 1 / -1; } }
+</style>

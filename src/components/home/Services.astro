@@ -1,0 +1,46 @@
+---
+import { home } from '../../data/home';
+import { services } from '../../data/services';
+const s = home.services;
+---
+<section class="section services" id="services" aria-labelledby="services-title">
+  <div class="wrap grid">
+    <div class="intro">
+      <p class="label sec-label">{s.label}</p>
+      <h2 class="title rv" id="services-title" tabindex="-1">{s.title}</h2>
+      <p class="lead rv" style="--d:80ms">{s.line}</p>
+      <ol class="pillars rv" style="--d:160ms" aria-label="Three pillars">
+        {s.pillars.map((p, i) => <li><span class="num">0{i + 1}</span><span class="pn">{p}</span></li>)}
+      </ol>
+    </div>
+    <ol class="index">
+      {services.map((x, i) => (
+        <li class="row rv" style={`--d:${i * 40}ms`}>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="name">{x.name}</h3>
+          <p class="text">{x.line}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .intro { grid-column: 1 / span 5; align-self: start; position: sticky; top: calc(var(--header) + 40px); display: grid; gap: 28px; }
+  .pillars { margin: 16px 0 0; padding: 0; list-style: none; }
+  .pillars li { display: flex; align-items: baseline; gap: 16px; padding: 6px 0; }
+  .pn { font-family: var(--serif); font-size: clamp(40px, 4.4vw, 72px); line-height: 1; letter-spacing: -0.02em; }
+  .index { grid-column: 7 / -1; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--hair); }
+  .row { position: relative; isolation: isolate; display: grid; grid-template-columns: 52px 1fr; column-gap: 12px; row-gap: 8px; padding: 24px 12px 26px 0; border-top: 1px solid var(--hair); }
+  .row .num { padding-top: 10px; }
+  .row .text { grid-column: 2; max-width: 30rem; }
+  /* The lilac film: sweeps across the row under the pointer. */
+  .row::before { content: ''; position: absolute; z-index: -1; inset: 0 -12px; background: var(--lilac); opacity: .55; transform: scaleX(0); transform-origin: 0 50%; transition: transform 520ms var(--ease-in-out); }
+  .row:hover::before { transform: scaleX(1); }
+  .row .name { transition: transform 420ms var(--ease); }
+  .row:hover .name { transform: translateX(6px); }
+  @media (max-width: 960px) {
+    .intro { grid-column: 1 / -1; position: static; margin-bottom: 48px; }
+    .index { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) { .row { grid-template-columns: 40px 1fr; } }
+</style>
