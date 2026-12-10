@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/hud/PageHead.astro';
+import Packages from '../../components/home/Packages.astro';
+import Cta from '../../components/home/Cta.astro';
+import EndOfTake from '../../components/hud/EndOfTake.astro';
+import { href, langPaths, type Locale } from '../../i18n/locales';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Locale;
+const steps = [
+  ['Briefing', 'We learn the product, the audience and what the ad has to do.'],
+  ['Three angles', 'Three different reasons to watch, each with its own hook and script.'],
+  ['Production', 'One planned session: direction, camera, light, talent if needed.'],
+  ['Three films', 'Three edited short-form videos, ready for Reels, TikTok and Stories.'],
+  ['One revision', 'One consolidated round of changes, then the final files.'],
+];
+---
+<Base lang={lang} title="Packages | GECKO Creative Studio" description="The Creative Test at 999 TND, monthly plans from 2,900 TND, and Creative Partner, quoted for your volume. Prices in TND, excluding VAT.">
+  <PageHead scene="Packages" label="03 · Packages" title="Four ways *in.*" count="TND · excl. VAT"
+    intro="One clear way in, then a rhythm. <b>The Creative Test</b> shows you how we think on your own product, before any monthly plan." />
+  <Packages contact={href(lang, 'contact')} />
+  <section class="section how">
+    <div class="wrap">
+      <div class="s-row"><p class="label" data-scramble>How the Creative Test runs</p><span class="rule"></span><p class="label">05 steps</p></div>
+      <ol class="spec steps rv" style="--cols: repeat(5, minmax(0, 1fr))">
+        {steps.map(([k, v], i) => <li><p class="k">Step {String(i + 1).padStart(2, '0')}</p><div class="v"><span class="nm">{k}</span><small>{v}</small></div></li>)}
+      </ol>
+      <EndOfTake take="03" line="Three hooks · one winner" class="eot-p" />
+    </div>
+  </section>
+  <Cta lang={lang} />
+</Base>
+<style>
+  .steps { list-style: none; }
+  .steps li { display: grid; grid-template-rows: auto 1fr; background: var(--bg); }
+  .steps .nm { display: block; }
+  .steps small { font-size: 15px !important; font-weight: 300 !important; letter-spacing: 0 !important; }
+  :global(.eot-p) { margin-top: 40px; }
+  @media (max-width: 1100px) { .steps { --cols: repeat(2, minmax(0, 1fr)) !important; } }
+</style>

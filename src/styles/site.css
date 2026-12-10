@@ -1,7 +1,8 @@
 /* GECKO — brand tokens and shared styles (brand world v1, December 2026).
-   Colours: white ground, black type, one bold blue used as tape, sky and lilac as quiet support. Nothing else.
-   Type: Instrument Serif is the main voice (logo, headlines, names); Archivo carries everything you read;
-   the loud voice (--loud) is for one or two typographic moments per page.
+   Colours: white ground, black type, one bold blue used as tape, sky and lilac as the pastel support
+   (quiet grounds, films, bands, glitch channels). Nothing else.
+   Type: Instrument Serif is the main voice (logo, headlines, names, italics for emphasis); Archivo carries
+   everything you read; the loud voice (--loud) is for statements, prices and bands.
 
    THE LOUD VOICE AND MONUMENT EXTENDED
    The brand's loud face is Monument Extended (Pangram Pangram). The copy GECKO has is personal-use only and
@@ -12,9 +13,8 @@
 
 @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: 'Archivo'; src: url('/fonts/archivo.woff2') format('woff2'); font-weight: 400 900; font-stretch: 100% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('/fonts/archivo.woff2') format('woff2'); font-weight: 300 900; font-stretch: 100% 125%; font-style: normal; font-display: swap; }
 /* @font-face { font-family: 'Monument Extended'; src: url('/fonts/monument-extended-ultrabold.woff2') format('woff2'); font-weight: 800; font-display: swap; } */
-/* Stand-ins while the fonts load, sized close to the real ones so the page doesn't jump. */
 @font-face { font-family: 'Serif Fallback'; src: local('Times New Roman'), local('Times'), local('Georgia'); size-adjust: 88%; ascent-override: 102%; descent-override: 26%; }
 @font-face { font-family: 'Sans Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'); size-adjust: 104%; ascent-override: 90%; descent-override: 22%; }
 
@@ -26,6 +26,8 @@
   --lilac: #AEB1E3;
   --hair: #0A0A0A;
   --soft: #E2E2E2;
+  --fg: var(--black);
+  --bg: var(--white);
 
   --serif: 'Instrument Serif', 'Serif Fallback', Georgia, serif;
   --sans: 'Archivo', 'Sans Fallback', Arial, sans-serif;
@@ -33,104 +35,235 @@
   --loud-stretch: 125%;
   --loud-weight: 900;
 
-  --page: 1440px;
-  --m: clamp(20px, 4.4vw, 64px);          /* side margin */
-  --gap: clamp(16px, 2.2vw, 32px);        /* grid gutter */
-  --section: clamp(88px, 11vw, 168px);    /* space above and below a section */
-  --header: 68px;
+  --page: 1520px;
+  --m: clamp(20px, 4.2vw, 72px);
+  --gap: clamp(14px, 2vw, 32px);
+  --section: clamp(96px, 12vw, 184px);
+  --bar: 36px;
+  --header: 104px;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
   --ease-in-out: cubic-bezier(.65, 0, .35, 1);
 }
+@media (max-width: 860px) { :root { --header: 96px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--white); color: var(--black); scroll-padding-top: calc(var(--header) + 12px); -webkit-text-size-adjust: 100%; }
-body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.55; font-weight: 400; background: var(--white); color: var(--black); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.55; font-weight: 400; background: var(--white); color: var(--black); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-kerning: normal; overflow-x: clip; }
 img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
-::selection { background: var(--blue); color: var(--black); }
-:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
+::selection { background: var(--lilac); color: var(--black); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 12px 16px; background: var(--black); color: var(--white); text-decoration: none; }
 .skip:focus { top: 12px; }
+html.locked { overflow: hidden; }
 
 /* Layout */
 .wrap { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: var(--m); }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
-.section { padding-block: var(--section); border-top: 1px solid var(--hair); }
+.section { position: relative; padding-block: var(--section); }
+.dark { --fg: var(--white); --bg: var(--black); --hair: rgba(255, 255, 255, .9); --soft: #2A2A2A; background: var(--black); color: var(--white); }
+.on-sky { --bg: var(--sky); --soft: #9FBFDD; background: var(--sky); color: var(--black); }
 
-/* Type */
-.display { font-family: var(--serif); font-weight: 400; font-size: clamp(54px, 9.4vw, 164px); line-height: .92; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
-.title { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6.2vw, 100px); line-height: .95; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
-.name { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 2.7vw, 42px); line-height: 1.02; letter-spacing: -0.012em; margin: 0; }
-.loud { font-family: var(--loud); font-stretch: var(--loud-stretch); font-weight: var(--loud-weight); text-transform: uppercase; letter-spacing: -0.02em; line-height: .98; margin: 0; }
-.lead { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.5; margin: 0; max-width: 36rem; text-wrap: pretty; }
-.text { margin: 0; max-width: 34rem; text-wrap: pretty; }
-.label { font-family: var(--sans); font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; line-height: 1.2; margin: 0; }
-.caption { font-size: 13px; line-height: 1.4; margin: 0; }
-.num { font-size: 13px; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+/* Type
+   Display and titles: Instrument Serif, tight, sentence case. <em> inside a title is the italic cut. */
+.display, .title, .name { font-family: var(--serif); font-weight: 400; margin: 0; font-feature-settings: 'kern', 'liga'; }
+.display { font-size: clamp(64px, 13vw, 212px); line-height: .84; letter-spacing: -0.04em; }
+.title { font-size: clamp(50px, 7.4vw, 124px); line-height: .9; letter-spacing: -0.032em; text-wrap: balance; }
+.name { font-size: clamp(28px, 2.6vw, 42px); line-height: 1; letter-spacing: -0.015em; }
+.display em, .title em, .name em { font-style: italic; letter-spacing: -0.02em; padding-right: .04em; }
+.loud { font-family: var(--loud); font-stretch: var(--loud-stretch); font-weight: var(--loud-weight); text-transform: uppercase; letter-spacing: -0.025em; line-height: .94; margin: 0; }
+.lead { font-size: clamp(18px, 1.4vw, 21px); line-height: 1.45; margin: 0; max-width: 30rem; text-wrap: pretty; }
+.text { margin: 0; max-width: 32rem; text-wrap: pretty; }
+.label { font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1.25; margin: 0; }
+.caption { font-size: 12.5px; line-height: 1.45; letter-spacing: .01em; margin: 0; }
+.num { font-size: 12px; font-weight: 600; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.stars { font-family: var(--loud); font-stretch: var(--loud-stretch); font-weight: 900; letter-spacing: .02em; line-height: 1; }
 
-/* The blue tape: a block behind one word. Draws in left to right once it comes into view. */
+/* The section head: label row (label · rule · side note), then the title, then a short line set to the right. */
+.s-head { margin-bottom: clamp(56px, 7vw, 112px); }
+.s-row { display: flex; align-items: center; gap: 16px; margin-bottom: clamp(28px, 3.4vw, 52px); }
+.s-row .rule { flex: 1; height: 1px; background: currentColor; transform-origin: 0 50%; }
+html.js .s-row .rule { transform: scaleX(0); transition: transform 1200ms var(--ease-in-out) 150ms; }
+html.js .in .s-row .rule, html.js .s-row.in .rule { transform: scaleX(1); }
+.s-head .title { grid-column: 1 / span 9; }
+.s-head .s-line { grid-column: 9 / -1; align-self: end; margin-top: clamp(24px, 3vw, 40px); }
+@media (max-width: 960px) { .s-head .title, .s-head .s-line { grid-column: 1 / -1; } }
+
+/* The blue tape: a block behind one word. Draws in left to right once in view. */
 .tape { background: linear-gradient(var(--blue), var(--blue)) 0 78% / 100% 80% no-repeat; color: var(--black); padding: 0 .1em; margin: 0 -.02em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-html.js .tape[data-draw] { background-size: 0 80%; transition: background-size 900ms var(--ease-in-out) 350ms; }
+html.js .tape[data-draw] { background-size: 0 80%; transition: background-size 900ms var(--ease-in-out) 450ms; }
 html.js .in .tape[data-draw], html.js .tape[data-draw].in { background-size: 100% 80%; }
 
-/* Section label: number and name over a short rule. */
-.sec-label { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(28px, 3.4vw, 48px); }
-.sec-label::after { content: ''; flex: 0 0 48px; height: 1px; background: var(--black); }
-
-/* Buttons and links. Square corners: the main action is a black block that turns blue on hover. */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 26px; border: 1px solid var(--black); background: var(--black); color: var(--white); font: 500 15px/1 var(--sans); letter-spacing: .01em; text-decoration: none; cursor: pointer; transition: background 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease); }
+/* Buttons and links. Square corners: the main action is a block that turns blue on hover. */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 54px; padding: 0 28px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); font: 500 15px/1 var(--sans); letter-spacing: .01em; text-decoration: none; cursor: pointer; overflow: hidden; transition: background 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease); }
 .btn:hover { background: var(--blue); border-color: var(--blue); color: var(--black); }
-.btn .arr { transition: transform 260ms var(--ease); }
-.btn:hover .arr { transform: translateX(4px); }
-.btn.line { background: transparent; color: var(--black); }
-.btn.line:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+.btn .arr { transition: transform 300ms var(--ease-out); }
+.btn:hover .arr { transform: translateX(5px); }
+.btn.line { background: transparent; color: var(--fg); }
+.btn.line:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .link { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; text-decoration: none; }
-.link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: currentColor; transform-origin: 0 50%; transition: transform 360ms var(--ease-in-out); }
+.link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: currentColor; transform-origin: 0 50%; transition: transform 380ms var(--ease-in-out); }
 .link:hover::after { transform: scaleX(0); transform-origin: 100% 50%; }
-.link .arr { transition: transform 260ms var(--ease); }
-.link:hover .arr { transform: translateX(4px); }
+.link .arr { transition: transform 300ms var(--ease-out); }
+.link:hover .arr { transform: translateX(5px); }
 
-/* Figures: real photographs, framed, with a caption. Never stretched across the page. */
+/* Figures: real photographs, framed, with a caption. */
 .fig { margin: 0; }
 .fig .frame { position: relative; overflow: hidden; background: var(--soft); }
 .fig img { width: 100%; height: 100%; object-fit: cover; }
-.fig figcaption { margin-top: 12px; }
+.fig figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; }
 
-/* Reveals: things rise into place the first time they come into view; photos uncover from the bottom. */
-html.js .rv { opacity: 0; transform: translateY(18px); transition: opacity 800ms var(--ease), transform 900ms var(--ease); transition-delay: var(--d, 0ms); }
+
+/* PREMIUM TEXT ------------------------------------------------------------------------------------------
+   .say: a big, light statement in Archivo, the way a good studio talks. <b> inside it is the semibold cut.
+   .intro: a centred line under a statement, light with one bold phrase. */
+.say { font-family: var(--sans); font-weight: 300; font-size: clamp(30px, 4.2vw, 68px); line-height: 1.15; letter-spacing: -0.028em; margin: 0; max-width: 23em; text-wrap: pretty; }
+.say b, .intro b { font-weight: 600; }
+.say em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; font-size: 1.08em; }
+.intro { font-family: var(--sans); font-weight: 300; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.3; letter-spacing: -0.015em; margin: 0; text-align: center; }
+
+/* The spec box: an outlined table, fine rules, small labels on top, bold values under them. */
+.spec { display: grid; grid-template-columns: var(--cols, repeat(4, minmax(0, 1fr))); gap: 1.5px; margin: 0; padding: 0; background: var(--fg); border: 1.5px solid var(--fg); border-radius: 14px; overflow: hidden; }
+.spec > div { display: grid; grid-template-rows: auto 1fr; background: var(--bg); min-width: 0; }
+.spec dt, .spec .k { padding: 20px 24px 18px; border-bottom: 1.5px solid var(--fg); font: 500 12.5px/1.2 var(--sans); letter-spacing: .03em; text-transform: uppercase; margin: 0; }
+.spec dd, .spec .v { margin: 0; padding: 24px 24px 28px; font: 600 clamp(20px, 2vw, 32px)/1.15 var(--sans); letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.spec .v small { display: block; margin-top: 8px; font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 1.4; }
+.spec a { text-decoration: none; }
+.spec a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+@media (max-width: 860px) { .spec { --cols: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 480px) { .spec { --cols: 1fr !important; } .spec dd, .spec .v { padding: 18px 20px 22px; } .spec dt, .spec .k { padding: 16px 20px 14px; } }
+
+/* MOTION ---------------------------------------------------------------------------------------------
+   Reveals: things rise in once. Headlines arrive line by line. Photos resolve through a grid of blocks
+   (a signal coming in). Titles glitch for a few frames, in sky, lilac and blue channels. All of it is off
+   with reduced motion. */
+html.js .rv { opacity: 0; transform: translateY(24px); transition: opacity 900ms var(--ease-out), transform 1100ms var(--ease-out); transition-delay: var(--d, 0ms); }
 html.js .rv.in { opacity: 1; transform: none; }
-html.js .reveal .frame { clip-path: inset(100% 0 0 0); transition: clip-path 1100ms var(--ease-in-out) var(--d, 0ms); }
-html.js .reveal.in .frame { clip-path: inset(0 0 0 0); }
-html.js .reveal .frame img { transform: scale(1.06); transition: transform 1600ms var(--ease) var(--d, 0ms); }
-html.js .reveal.in .frame img { transform: none; }
+.lines-in .ln { display: block; overflow: hidden; padding: .06em 0 .14em; margin: -.06em 0 -.14em; }
+.lines-in .ln-in { display: inline-block; }
+html.js .lines-in .ln-in { transform: translateY(108%); transition: transform 1200ms var(--ease-out); transition-delay: calc(var(--d, 0ms) + var(--l, 0) * 110ms); }
+html.js .lines-in.in .ln-in { transform: none; }
+
+/* Block reveal: cells over the photo switch off in a random order. */
+.px { position: absolute; inset: 0; z-index: 2; display: grid; pointer-events: none; }
+.px i { background: var(--bg); }
+.px i.flash { background: var(--lilac); }
+.px i.flash2 { background: var(--sky); }
+.px i.off { opacity: 0; }
+
+/* Glitch: two copies of the text, sliced and pushed sideways for ~450 ms. */
+[data-glitch] { position: relative; }
+.glitching { animation: g-shake 450ms steps(2) both; }
+.glitching::before, .glitching::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; }
+.glitching::before { color: var(--sky); animation: g-slice-a 450ms steps(1) both; }
+.glitching::after { color: var(--lilac); animation: g-slice-b 450ms steps(1) both; }
+@keyframes g-shake { 0% { transform: translate(0); } 20% { transform: translate(-2px, 1px); } 40% { transform: translate(2px, -1px); } 60% { transform: translate(-1px, 0); } 80% { transform: translate(1px, 1px); } 100% { transform: none; } }
+@keyframes g-slice-a {
+  0% { clip-path: inset(10% 0 70% 0); transform: translate(-6px, 0); }
+  20% { clip-path: inset(55% 0 20% 0); transform: translate(5px, 0); }
+  40% { clip-path: inset(30% 0 50% 0); transform: translate(-3px, 0); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(7px, 0); }
+  80% { clip-path: inset(5% 0 85% 0); transform: translate(-4px, 0); }
+  100% { clip-path: inset(50% 0 50% 0); transform: none; } }
+@keyframes g-slice-b {
+  0% { clip-path: inset(65% 0 15% 0); transform: translate(6px, 0); }
+  20% { clip-path: inset(15% 0 65% 0); transform: translate(-5px, 0); }
+  40% { clip-path: inset(70% 0 10% 0); transform: translate(4px, 0); }
+  60% { clip-path: inset(25% 0 60% 0); transform: translate(-7px, 0); }
+  80% { clip-path: inset(45% 0 35% 0); transform: translate(3px, 0); }
+  100% { clip-path: inset(50% 0 50% 0); transform: none; } }
+
+/* Rotating rings of text (WATCH TWICE, the formats). */
+.ring { position: relative; aspect-ratio: 1; }
+.ring svg { width: 100%; height: 100%; overflow: visible; }
+.ring text { font-family: var(--sans); font-weight: 600; font-size: 13px; letter-spacing: .24em; fill: currentColor; }
+.ring .spin { transform-origin: 50% 50%; will-change: transform; }
+.ring .core { position: absolute; inset: 0; display: grid; place-items: center; }
+
+/* Running rows (bands and strips): moved by src/scripts/motion.ts, faster and reversed with the scroll. */
+.run { display: flex; width: max-content; will-change: transform; }
+.run ul { display: flex; list-style: none; margin: 0; padding: 0; }
+.run li { display: flex; align-items: center; white-space: nowrap; }
+.run .st { flex: none; width: .55em; height: .55em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* Scroll progress, under the header. */
+.progress { position: fixed; z-index: 60; left: 0; top: 0; height: 2px; width: 100%; background: var(--blue); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
 
 /* Forms */
 .field { display: grid; gap: 8px; }
-.field label, .field .lab { font-size: 13px; font-weight: 600; letter-spacing: .02em; }
-.field .opt { font-weight: 400; }
-.input { width: 100%; min-height: 52px; padding: 14px 0 12px; border: 0; border-bottom: 1px solid var(--black); border-radius: 0; background: transparent; font-size: 17px; line-height: 1.3; appearance: none; transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease); }
-.input:focus { outline: none; box-shadow: 0 1px 0 0 var(--black); }
+.field label, .field .lab { font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.field .opt { font-weight: 400; text-transform: none; letter-spacing: .01em; }
+.input { width: 100%; min-height: 52px; padding: 14px 0 12px; border: 0; border-bottom: 1px solid var(--black); border-radius: 0; background: transparent; font-size: 18px; line-height: 1.3; appearance: none; transition: box-shadow 200ms var(--ease), background 200ms var(--ease); }
+.input:focus { outline: none; box-shadow: 0 1px 0 0 var(--black); background: linear-gradient(to top, color-mix(in srgb, var(--sky) 50%, transparent), transparent 75%); }
 .input::placeholder { color: #6B6B6B; }
 textarea.input { min-height: 120px; resize: vertical; padding-top: 14px; }
 select.input { padding-right: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230A0A0A' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat; cursor: pointer; }
-.field[data-bad] .input { border-bottom-color: var(--black); box-shadow: 0 2px 0 0 var(--blue); }
+.field[data-bad] .input { box-shadow: 0 2px 0 0 var(--blue); }
 .err { font-size: 13px; font-weight: 500; margin: 0; }
 .err:empty { display: none; }
 
-@media (max-width: 860px) { :root { --header: 60px; } }
-html.locked { overflow: hidden; }
-
-/* Same-document links glide; pages cross-fade (browsers that support view transitions). */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   html.js .rv { opacity: 1; transform: none; }
-  html.js .reveal .frame { clip-path: none; }
-  html.js .reveal .frame img { transform: none; }
+  html.js .lines-in .ln-in { transform: none; }
   html.js .tape[data-draw] { background-size: 100% 80%; }
+  html.js .s-row .rule { transform: none; }
+  .px { display: none; }
   @view-transition { navigation: none; }
 }
+
+/* V2 · ALWAYS ROLLING ------------------------------------------------------------------------------------
+   The site reads like a camera that never stops: a viewfinder HUD (REC, timecode, take, local time), frame
+   corners on photos, a sky and lilac dither field, highlighter marks, and "end of take" sign-offs. */
+
+/* Highlighter: a pastel block drawn behind words (many allowed; the blue tape stays for two words a page). */
+.mark { background: linear-gradient(var(--sky), var(--sky)) 0 82% / 100% 78% no-repeat; padding: 0 .08em; margin: 0 -.02em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.mark.lilac { background-image: linear-gradient(var(--lilac), var(--lilac)); }
+html.js .mark[data-draw] { background-size: 0 78%; transition: background-size 900ms var(--ease-in-out) var(--md, 300ms); }
+html.js .in .mark[data-draw], html.js .mark[data-draw].in { background-size: 100% 78%; }
+
+/* HUD readouts: small caps pairs, the camera's own text. */
+.hud { display: grid; grid-template-columns: repeat(var(--hud-cols, 4), minmax(0, 1fr)); gap: 10px var(--gap); font: 500 11px/1.45 var(--sans); letter-spacing: .1em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.hud p { margin: 0; display: grid; grid-template-columns: max-content 1fr; column-gap: 10px; }
+.hud .k { opacity: .62; }
+.hud .k::after { content: ' :'; }
+.hud .rec { display: inline-flex; align-items: center; gap: 7px; }
+.hud .rec::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #E5484D; animation: rec 1.2s steps(1) infinite; }
+@keyframes rec { 50% { opacity: .15; } }
+@media (max-width: 860px) { .hud { --hud-cols: 2 !important; } }
+
+/* Viewfinder: corner marks around a frame, and a REC tag that appears on hover. */
+.vf { position: relative; }
+.vf > .c { position: absolute; z-index: 4; width: 18px; height: 18px; border-color: var(--white); border-style: solid; border-width: 0; pointer-events: none; transition: transform 400ms var(--ease-out); }
+.vf > .c.tl { top: 12px; left: 12px; border-top-width: 2px; border-left-width: 2px; }
+.vf > .c.tr { top: 12px; right: 12px; border-top-width: 2px; border-right-width: 2px; }
+.vf > .c.bl { bottom: 12px; left: 12px; border-bottom-width: 2px; border-left-width: 2px; }
+.vf > .c.br { bottom: 12px; right: 12px; border-bottom-width: 2px; border-right-width: 2px; }
+.vf:hover > .c.tl { transform: translate(-4px, -4px); } .vf:hover > .c.tr { transform: translate(4px, -4px); }
+.vf:hover > .c.bl { transform: translate(-4px, 4px); } .vf:hover > .c.br { transform: translate(4px, 4px); }
+.vf > .tc { position: absolute; z-index: 4; top: 16px; left: 50%; transform: translateX(-50%); padding: 4px 8px; background: rgba(10, 10, 10, .55); color: var(--white); font: 600 10px/1 var(--sans); letter-spacing: .12em; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 300ms var(--ease); pointer-events: none; white-space: nowrap; }
+.vf:hover > .tc { opacity: 1; }
+
+/* Chips: square outlined tags (filters, areas). */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1.5px solid var(--fg); border-radius: 8px; background: transparent; color: var(--fg); font: 500 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background 200ms var(--ease), color 200ms var(--ease); }
+.chip:hover { background: var(--sky); color: var(--black); }
+.chip[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+
+/* End of take: the sign-off line under a block. */
+.eot { display: flex; align-items: center; gap: 14px; margin: 0; font: 600 11px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.eot .dash { width: 28px; height: 1.5px; background: currentColor; }
+.eot b { font-weight: 600; padding: 3px 6px; background: var(--sky); color: var(--black); }
+
+/* The dither field (canvas) sits behind a block; it fades out towards the text. */
+.dither { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.dither canvas { width: 100%; height: 100%; display: block; }

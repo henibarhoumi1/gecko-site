@@ -1,0 +1,10 @@
+---
+// Viewfinder corners around whatever is inside (a photo frame or a film), plus a timecode tag on hover.
+interface Props { class?: string; tag?: string }
+const { class: cls = '', tag = 'REC' } = Astro.props;
+---
+<div class={`vf ${cls}`}>
+  <slot />
+  <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+  <span class="tc" data-tc-tag={tag}>● {tag} <span data-timecode-mini>00:00:00</span></span>
+</div>

@@ -1,0 +1,19 @@
+---
+// One straight running strip, full width. The words follow the scroll (src/scripts/motion.ts).
+interface Props { items: readonly string[]; tone?: 'ink' | 'sky' | 'lilac'; speed?: number; rev?: boolean }
+const { items, tone = 'ink', speed = 50, rev = false } = Astro.props;
+const star = '<path d="M8 1v14M1 8h14M3 3l10 10M13 3L3 13" />';
+---
+<div class={`strip ${tone}`} aria-hidden="true">
+  <div class="run" data-run={speed} data-rev={rev ? '' : undefined}>
+    {[0, 1, 2, 3].map(() => <ul>{items.map((x) => <li>{x}<svg class="st" viewBox="0 0 16 16" set:html={star} /></li>)}</ul>)}
+  </div>
+</div>
+<style>
+  .strip { overflow: hidden; }
+  .ink { background: var(--black); color: var(--white); }
+  .ink .st { stroke: var(--lilac); }
+  .sky { background: var(--sky); } .lilac { background: var(--lilac); }
+  .strip li { gap: clamp(20px, 2.4vw, 40px); padding: clamp(18px, 2vw, 28px) clamp(20px, 2.4vw, 40px) clamp(18px, 2vw, 28px) 0; font-family: var(--serif); font-size: clamp(30px, 3.6vw, 60px); line-height: 1; letter-spacing: -0.02em; }
+  .strip li:nth-child(even) { font-style: italic; }
+</style>

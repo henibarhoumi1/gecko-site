@@ -1,0 +1,7 @@
+---
+// A field of small squares in sky and lilac that drifts like a signal and clears around the pointer.
+// Drawn by src/scripts/motion.ts on a canvas; nothing is drawn with reduced motion (a still frame instead).
+interface Props { class?: string; density?: number }
+const { class: cls = '', density = 7 } = Astro.props;
+---
+<div class={`dither ${cls}`} aria-hidden="true"><canvas data-dither={density}></canvas></div>

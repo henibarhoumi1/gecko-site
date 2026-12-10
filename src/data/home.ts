@@ -1,51 +1,66 @@
 // Every heading and line on the home page. Change the words here; the layout follows.
-// `tape` is the one word that sits on the blue tape (two per page at most: the hero and the offer price).
+// In titles, *word* sets that word in italic. `tape` is the word on the blue tape (two per page: the hero
+// and the Creative Test price).
 export const home = {
   meta: {
     title: 'GECKO Creative Studio | Advertising & Film Production in Tunis',
     description: 'GECKO is a creative studio in Tunis producing advertising films, short-form ad creatives, product visuals and brand experiences for businesses in Tunisia and worldwide.',
   },
   hero: {
-    label: 'Tunis · Creative studio',
-    headline: 'Ads made to be watched',
+    label: 'Creative studio — Tunis',
+    coords: '36.80° N · 10.18° E',
+    line1: 'Ads made to be',
+    line2: 'watched',
     tape: 'twice.',
-    lines: [
-      'We develop advertising ideas and produce the films around them.',
-      'Creative direction, scripts, art direction and production — from the first hook to the final cut.',
-    ],
+    lead: 'We find the idea, write the hook and produce the film around it.',
+    sub: 'Creative direction, scripts, art direction and production. From the first hook to the final cut.',
     primary: 'Selected work',
     secondary: 'Start a project',
     figure: 'Fig. 01 — On set, Tunis',
     alt: 'On set in Tunis: a camera on a tripod films two people talking at a table.',
+    ring: 'WATCH TWICE *** WATCH TWICE *** ',
+  },
+  bands: {
+    big: ['Ads', 'Films', 'Identity'],
+    small: ['Made in Tunis', 'Made for the feed', 'Three hooks. One winner.', 'The good one stays.'],
+    formats: ['Reels', 'TikTok', 'Stories', 'Campaign films', 'Product photography', 'Brand identity'],
   },
   statement: {
-    // The crossed-out word is drawn through as the line comes into view.
     before: 'We don’t make',
     struck: 'content.',
     after: 'We make ads.',
-    lines: ['Scripts, hooks, direction, production and editing.', 'Stopping the scroll is the minimum.'],
+    notes: [
+      ['01', 'Scripts, hooks, direction, production and editing.'],
+      ['02', 'Stopping the scroll is the minimum.'],
+      ['03', 'The second watch is the goal.'],
+    ],
+    feed: 'your feed',
+    us: 'us',
+    caption: 'This is us, stopping your thumb for two seconds.',
   },
   work: {
     label: '01 · Selected work',
-    title: 'The work speaks.',
-    lines: ['Different products. Different audiences. Different reasons to watch.', 'Each project starts with an idea.'],
-    hint: 'Hover to preview. Open a project to watch it with sound.',
+    title: 'Watch them *twice.*',
+    line: 'Four films, four ideas. Each one built on a single reason to keep watching.',
+    hint: 'Hover to preview · open to watch with sound',
   },
   services: {
     label: '02 · What we make',
-    title: 'From the first idea to the final frame.',
-    line: 'The creative work and the production belong together.',
+    title: 'From the first idea to the *final frame.*',
+    line: 'The thinking and the making belong together. So we do both.',
+    ring: 'REELS *** TIKTOK *** STORIES *** FILMS *** PHOTO *** IDENTITY *** ',
     pillars: ['Ads', 'Films', 'Identity'],
   },
-  offer: {
-    label: '03 · The offer',
-    title: 'Start with three.',
-    statement: 'Three reels. One brand. One production session.',
-    cta: 'Discuss your project',
+  packages: {
+    label: '03 · Packages',
+    title: 'Start with *three.*',
+    line: 'Test us on one product first. If it works, we keep the rhythm going, month after month.',
   },
+  strip: ['Three hooks. One winner.', 'The good one stays.', 'Day two. Take 27.', 'Made for the feed.'],
   process: {
     label: '04 · How we work',
-    title: 'A good frame has a process behind it.',
+    title: 'A good frame has a *process* behind it.',
+    line: 'Four stages, one team, no hand-offs between the idea and the cut.',
     figure: 'Fig. 03 — The monitor, on set',
     alt: 'The camera monitor on set, showing the shot being filmed.',
     steps: [
@@ -57,11 +72,12 @@ export const home = {
   },
   about: {
     label: '05 · The studio',
-    title: 'A creative studio in Tunis.',
-    lines: [
+    title: 'A creative studio in *Tunis.*',
+    statement: 'The first idea comes before the camera.',
+    columns: [
       'GECKO develops advertising ideas and produces the films around them.',
-      'We work across ads, films and identity, bringing creative direction and production together.',
-      'From the first angle to the final cut, the work is built around a clear reason to exist.',
+      'We work across ads, films and identity, with creative direction and production under one roof.',
+      'From the first angle to the final cut, every piece is built around a clear reason to exist.',
     ],
     sign: 'Made in Tunis. Made for the feed.',
     person: 'Heni Barhoumi',
@@ -71,12 +87,18 @@ export const home = {
   },
   contact: {
     label: '06 · Start a project',
-    title: 'Let’s make your next ad.',
-    lines: ['Have a product, a launch or an idea worth developing?', 'Tell us what you’re working on.'],
+    title: 'Let’s make your *next ad.*',
+    line: 'Have a product, a launch or an idea worth developing? Tell us what you’re working on. We reply by email or WhatsApp.',
+    stack: ['(gecko)', '(your brand)'],
+    stackTag: 'NEXT*AD',
   },
   footer: {
-    line: 'Let’s make your next ad.',
+    line: 'Let’s make your *next ad.*',
     rights: '© 2026 GECKO Creative Studio. All rights reserved.',
     reuse: 'Unless noted otherwise, the films, photographs and text on this site belong to GECKO Creative Studio or to their respective owners. Please ask before reusing them.',
   },
 };
+
+// *word* → <em>word</em> (titles only; the text is ours, not visitors').
+export const em = (s: string) => s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+export const plain = (s: string) => s.replace(/\*/g, '');

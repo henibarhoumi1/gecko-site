@@ -2,6 +2,7 @@
 // Hiring: talent, creators and crew. The application opens in WhatsApp (or goes by email with a Web3Forms key),
 // with everything filled in. Files travel as links, or in the WhatsApp chat.
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/hud/PageHead.astro';
 import { site } from '../../data/site';
 import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
@@ -11,13 +12,10 @@ const levels = ['Just starting', '1 to 3 years', '3 years or more'];
 const wa = site.whatsapp.replace('https://wa.me/', '');
 ---
 <Base lang={lang} title="Work with us | GECKO Creative Studio" description="Talent, creators, camera, editors and crew: show us your work and make ads with GECKO in Tunis.">
+  <PageHead scene="Join" label="Work with us" title="Make ads *with us.*" intro="We work with people in front of the camera and behind it. <b>Show us your work,</b> and we’ll reach out when a project fits." />
   <section class="page">
     <div class="wrap grid">
-      <div class="h">
-        <p class="label sec-label">Work with us</p>
-        <h1 class="title">Make ads with us.</h1>
-        <p class="lead">We work with people in front of the camera and behind it. Tell us what you do, show us your work, and we’ll reach out when a project fits.</p>
-      </div>
+      <div class="h"><p class="label">Talent · creators · crew</p></div>
       <form class="form" data-join novalidate data-wa={wa} data-key={site.formKey} action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value={site.formKey} />
         <input type="hidden" name="subject" value="New application from gecko-creative.com" />
@@ -71,7 +69,7 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
   }
 </script>
 <style>
-  .page { padding-top: calc(var(--header) + clamp(48px, 7vw, 104px)); padding-bottom: var(--section); }
+  .page { padding-bottom: var(--section); }
   .h { grid-column: 1 / span 5; display: grid; gap: 28px; align-content: start; }
   .form { grid-column: 7 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--gap); }
   .half { grid-column: span 1; } .full { grid-column: 1 / -1; }

@@ -1,0 +1,14 @@
+---
+// A ring of text that turns slowly, and faster with the scroll (src/scripts/motion.ts).
+interface Props { text: string; size?: number; class?: string; id: string }
+const { text, class: cls = '', id } = Astro.props;
+---
+<div class={`ring ${cls}`} data-ring aria-hidden="true">
+  <svg viewBox="0 0 200 200">
+    <g class="spin">
+      <defs><path id={id} d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+      <text><textPath href={`#${id}`} textLength="488" lengthAdjust="spacing">{text}</textPath></text>
+    </g>
+  </svg>
+  <div class="core"><slot /></div>
+</div>

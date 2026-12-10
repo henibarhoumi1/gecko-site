@@ -1,0 +1,73 @@
+---
+import { home, em, plain } from '../../data/home';
+import { packages, packageNotes as n } from '../../data/packages';
+interface Props { more?: string; contact?: string }
+const { more, contact = '#contact' } = Astro.props;
+const p = home.packages;
+---
+<section class="section packages on-sky" id="offer" aria-labelledby="offer-title">
+  <div class="wrap">
+    <div class="s-row"><p class="label" data-scramble>{p.label}</p><span class="rule"></span><p class="label">TND · excl. VAT</p></div>
+    <div class="grid head">
+      <h2 class="title" id="offer-title" tabindex="-1" data-glitch data-glitch-in set:html={em(p.title)} aria-label={plain(p.title)} />
+      <p class="say side rv" style="--d:100ms">Test us on one product first. <b>If it works, we keep the rhythm going,</b> month after month.</p>
+    </div>
+    <ol class="plans">
+      {packages.map((x, i) => (
+        <li class={`plan rv${x.first ? ' first' : ''}`} style={`--d:${i * 90}ms`}>
+          <div class="k"><span>{x.name}</span><span class="num">{String(i + 1).padStart(2, '0')}</span></div>
+          <div class="price">
+            <p class="amount">{x.first ? <span class="tape" data-draw data-in>{x.price}</span> : x.price}</p>
+            <p class="per">{x.per}</p>
+          </div>
+          <p class="for">{x.for}</p>
+          <ul class="items">{x.items.map((it) => <li>{it}</li>)}</ul>
+          <a class="go" href={`${contact}?type=${encodeURIComponent(x.pick)}`} data-pick-type={x.pick}>{x.cta} <span class="arr" aria-hidden="true">→</span></a>
+        </li>
+      ))}
+    </ol>
+    <dl class="spec notes rv" style="--cols: 1.2fr 1fr 1fr">
+      <div><dt>Production costs</dt><dd>{n.external}</dd></div>
+      <div><dt>Schedule</dt><dd>{n.schedule}</dd></div>
+      <div><dt>Media</dt><dd>{n.media}</dd></div>
+    </dl>
+    <p class="note rv"><span class="stars">***</span> <em>{n.note}</em></p>
+    {more && <p class="more rv"><a class="link" href={more}>How the packages work <span class="arr" aria-hidden="true">→</span></a></p>}
+  </div>
+</section>
+<script>
+  // A package's button picks the matching project type in the enquiry form.
+  document.querySelectorAll<HTMLAnchorElement>('[data-pick-type]').forEach((a) => a.addEventListener('click', () => {
+    const sel = document.querySelector<HTMLSelectElement>('#f-type');
+    if (sel) { sel.value = a.dataset.pickType!; sel.dispatchEvent(new Event('change')); }
+  }));
+</script>
+<style>
+  .head { align-items: end; row-gap: 32px; margin-bottom: clamp(56px, 7vw, 104px); }
+  .head .title { grid-column: 1 / span 6; }
+  .side { grid-column: 7 / -1; font-size: clamp(22px, 1.9vw, 32px); }
+  .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5px; margin: 0; padding: 0; list-style: none; background: var(--black); border: 1.5px solid var(--black); border-radius: 14px; overflow: hidden; }
+  .plan { display: flex; flex-direction: column; background: var(--sky); min-width: 0; transition: background 400ms var(--ease); }
+  .plan.first { background: var(--white); }
+  .plan:hover { background: color-mix(in srgb, var(--lilac) 70%, var(--sky)); }
+  .plan.first:hover { background: var(--white); }
+  .k { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 24px 18px; border-bottom: 1.5px solid var(--black); font: 500 12.5px/1.2 var(--sans); letter-spacing: .03em; text-transform: uppercase; }
+  .price { padding: 28px 24px 0; }
+  .amount { margin: 0; font-family: var(--loud); font-stretch: 125%; font-weight: 900; font-size: clamp(36px, 3.6vw, 60px); line-height: 1; letter-spacing: -0.03em; }
+  .per { margin: 10px 0 0; font-size: 14px; font-weight: 500; }
+  .for { margin: 0; padding: 22px 24px 0; font-weight: 300; font-size: 18px; line-height: 1.4; min-height: 6.2em; }
+  .items { margin: 20px 24px 0; padding: 0; list-style: none; border-top: 1.5px solid var(--black); flex: 1; }
+  .items li { padding: 11px 0; border-bottom: 1px solid color-mix(in srgb, var(--black) 25%, transparent); font-size: 15px; }
+  .go { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; padding: 20px 24px; border-top: 1.5px solid var(--black); font-weight: 600; font-size: 15px; text-decoration: none; transition: background 250ms var(--ease), color 250ms var(--ease); }
+  .go:hover { background: var(--black); color: var(--white); }
+  .go .arr { transition: transform 300ms var(--ease-out); }
+  .go:hover .arr { transform: translateX(5px); }
+  .notes { margin-top: clamp(28px, 3vw, 40px); --bg: var(--sky); }
+  .notes dd { font-weight: 400; font-size: 16px; line-height: 1.5; letter-spacing: 0; }
+  .note { margin: clamp(40px, 5vw, 72px) 0 0; display: flex; align-items: center; gap: 18px; justify-content: center; font-family: var(--serif); font-size: clamp(28px, 2.8vw, 46px); line-height: 1.1; }
+  .note .stars { font-size: 18px; }
+  .more { margin: 24px 0 0; text-align: center; }
+  @media (max-width: 1100px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 960px) { .head .title, .side { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .plans { grid-template-columns: 1fr; } .for { min-height: 0; } .note { flex-direction: column; text-align: center; } }
+</style>

@@ -1,33 +1,51 @@
 ---
 import { Picture } from 'astro:assets';
 import portrait from '../../assets/photos/heni-barhoumi.jpg';
-import { home } from '../../data/home';
+import Ring from '../Ring.astro';
+import { home, em, plain } from '../../data/home';
+interface Props { more?: string }
+const { more } = Astro.props;
 const a = home.about;
 ---
 <section class="section about" id="about" aria-labelledby="about-title">
-  <div class="wrap grid">
-    <figure class="fig portrait reveal">
-      <div class="frame"><Picture src={portrait} alt={a.alt} widths={[400, 640, 900]} sizes="(max-width: 860px) 90vw, 36vw" formats={['avif', 'webp']} loading="lazy" /></div>
-      <figcaption class="caption">{a.figure}</figcaption>
-    </figure>
-    <div class="txt">
-      <p class="label sec-label">{a.label}</p>
-      <h2 class="title rv" id="about-title" tabindex="-1">{a.title}</h2>
-      <div class="lines rv" style="--d:100ms">{a.lines.map((l) => <p class="lead">{l}</p>)}</div>
-      <p class="sign rv" style="--d:160ms">{a.sign}</p>
-      <p class="who rv" style="--d:200ms"><span class="pname">{a.person}</span><span class="label">{a.role}</span></p>
+  <div class="wrap">
+    <div class="s-row"><p class="label" data-scramble>{a.label}</p><span class="rule"></span><p class="label">Tunis · since 2026</p></div>
+    <h2 class="title big" id="about-title" tabindex="-1" data-glitch data-glitch-in set:html={em(a.title)} aria-label={plain(a.title)} />
+    <div class="grid body">
+      <figure class="fig portrait rv">
+        <div class="frame" data-px="6"><Picture src={portrait} alt={a.alt} widths={[400, 640, 900]} sizes="(max-width: 860px) 80vw, 34vw" formats={['avif', 'webp']} loading="lazy" /></div>
+        <figcaption class="caption"><span>{a.figure}</span><span>***</span></figcaption>
+        <Ring id="ring-about" text="(GECKO) *** (GECKO) *** (GECKO) *** " class="stamp"><span class="stars">***</span></Ring>
+      </figure>
+      <div class="txt">
+        <p class="say rv">The first idea comes <b>before the camera.</b></p>
+        <div class="cols rv" style="--d:120ms">{a.columns.map((c, i) => <p><span class="num">0{i + 1}</span>{c}</p>)}</div>
+        <dl class="spec rv" style="--d:200ms; --cols: 1.2fr 1fr">
+          <div><dt>Creative lead</dt><dd>{a.person}</dd></div>
+          <div><dt>Studio</dt><dd>Tunis · Worldwide</dd></div>
+        </dl>
+        <p class="sign rv" style="--d:260ms"><em>{a.sign}</em></p>
+        {more && <a class="link rv" href={more}>Inside the studio <span class="arr" aria-hidden="true">→</span></a>}
+      </div>
     </div>
   </div>
 </section>
 <style>
-  .portrait { grid-column: 1 / span 5; }
-  .portrait .frame { aspect-ratio: 4 / 5; }
+  .big { font-size: clamp(56px, 10vw, 176px); margin-bottom: clamp(56px, 7vw, 112px); }
+  .body { row-gap: 56px; align-items: start; }
+  .portrait { position: relative; grid-column: 1 / span 5; }
+  .portrait .frame { aspect-ratio: 4 / 5; border-radius: 14px; }
   .portrait :global(picture), .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .txt { grid-column: 7 / -1; align-self: center; display: grid; gap: 28px; }
-  .lines { display: grid; gap: 14px; }
-  .sign { margin: 8px 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(30px, 3vw, 46px); line-height: 1.05; }
-  .who { display: grid; gap: 6px; margin: 0; padding-top: 20px; border-top: 1px solid var(--hair); max-width: 22rem; }
-  .pname { font-family: var(--serif); font-size: 28px; line-height: 1; }
-  @media (max-width: 860px) { .portrait { grid-column: 1 / span 10; } .txt { grid-column: 1 / -1; margin-top: 48px; } }
-  @media (max-width: 520px) { .portrait { grid-column: 1 / -1; } }
+  .portrait :global(.stamp) { position: absolute; width: 128px; right: -40px; top: -48px; z-index: 3; }
+  .portrait :global(.stamp .stars) { font-size: 13px; }
+  .txt { grid-column: 7 / -1; display: grid; gap: clamp(36px, 4vw, 56px); }
+  .txt .say { font-size: clamp(32px, 3.6vw, 60px); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .cols p { margin: 0; display: grid; gap: 12px; align-content: start; font-weight: 300; font-size: 17px; line-height: 1.5; padding-top: 16px; border-top: 1.5px solid var(--black); }
+  .sign { margin: 0; font-family: var(--serif); font-size: clamp(32px, 3vw, 50px); line-height: 1.05; letter-spacing: -0.02em; }
+  @media (max-width: 960px) {
+    .portrait { grid-column: 1 / span 9; }
+    .txt { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } .portrait { grid-column: 1 / span 11; } .portrait :global(.stamp) { right: -12px; width: 104px; } }
 </style>

@@ -3,20 +3,45 @@ import { home } from '../../data/home';
 const s = home.statement;
 ---
 <section class="section statement" aria-labelledby="statement-title">
-  <div class="wrap grid">
-    <h2 class="loud big" id="statement-title" data-in>
-      {s.before} <span class="struck">{s.struck}</span><br />{s.after}
-    </h2>
-    <div class="side rv">
-      {s.lines.map((l) => <p class="lead">{l}</p>)}
+  <div class="wrap">
+    <div class="grid">
+      <h2 class="loud big" id="statement-title" data-in data-glitch-in data-glitch>
+        {s.before} <span class="struck">{s.struck}</span><br />{s.after}
+      </h2>
+      <figure class="us rv" style="--d:200ms" aria-label={s.caption}>
+        <svg viewBox="0 0 320 300" data-in aria-hidden="true">
+          <circle cx="130" cy="130" r="118" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <text x="130" y="72" text-anchor="middle" class="t">{s.feed}</text>
+          <path class="lead-line" d="M140 150 L300 262" fill="none" stroke="currentColor" stroke-width="1.5" pathLength="1" />
+          <circle class="pulse" cx="132" cy="144" r="10" fill="none" stroke="var(--blue)" stroke-width="1.5" />
+          <circle cx="132" cy="144" r="9" fill="var(--blue)" />
+          <text x="132" y="178" text-anchor="middle" class="t sm">{s.us}</text>
+        </svg>
+        <figcaption class="caption">{s.caption}</figcaption>
+      </figure>
     </div>
+    <p class="say notes rv" style="--d:120ms">
+      {s.notes[0][1]} <b>{s.notes[1][1]}</b> {s.notes[2][1]}
+    </p>
   </div>
 </section>
 <style>
-  .big { grid-column: 1 / -1; font-size: clamp(30px, 6.1vw, 98px); max-width: 15em; }
+  .big { grid-column: 1 / span 8; font-size: clamp(34px, 5.6vw, 96px); }
   .struck { position: relative; white-space: nowrap; }
-  .struck::after { content: ''; position: absolute; left: -.04em; right: -.04em; top: 50%; height: .07em; background: var(--black); transform-origin: 0 50%; transform: scaleX(0); transition: transform 800ms var(--ease-in-out) 400ms; }
+  .struck::after { content: ''; position: absolute; left: -.04em; right: -.04em; top: 52%; height: .075em; background: var(--black); transform-origin: 0 50%; transform: scaleX(0); transition: transform 900ms var(--ease-in-out) 500ms; }
   :global(html:not(.js)) .struck::after, .in .struck::after { transform: scaleX(1); }
-  .side { grid-column: 7 / -1; display: grid; gap: 6px; margin-top: clamp(32px, 4vw, 56px); }
-  @media (max-width: 860px) { .side { grid-column: 1 / -1; } }
+  .us { grid-column: 9 / -1; margin: 0; align-self: center; display: grid; gap: 10px; }
+  .us svg { width: 100%; max-width: 360px; overflow: visible; }
+  .t { font-family: var(--sans); font-size: 15px; fill: currentColor; }
+  .t.sm { font-size: 13px; font-weight: 600; letter-spacing: .08em; }
+  .lead-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1400ms var(--ease-in-out) 500ms; }
+  .in .lead-line { stroke-dashoffset: 0; }
+  .pulse { transform-origin: 132px 144px; animation: pulse 2.4s var(--ease-out) infinite; }
+  @keyframes pulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
+  .us figcaption { max-width: 18rem; margin-left: auto; }
+  .notes { margin-top: clamp(64px, 8vw, 120px); max-width: 21em; }
+  @media (max-width: 960px) {
+    .big { grid-column: 1 / -1; }
+    .us { grid-column: 1 / -1; margin-top: 48px; max-width: 320px; }
+  }
 </style>
