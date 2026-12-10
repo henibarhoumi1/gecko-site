@@ -1,0 +1,56 @@
+---
+import { Picture } from 'astro:assets';
+import onSet from '../../assets/photos/on-set.jpg';
+import { home } from '../../data/home';
+const h = home.hero;
+// Two lines: the headline up to its last word, then the last word and the taped word.
+const words = h.headline.split(' ');
+const first = words.slice(0, -1).join(' ');
+const last = words[words.length - 1];
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap grid in-grid">
+    <div class="copy">
+      <p class="label up" style="--d:80ms">{h.label}</p>
+      <h1 class="display" id="hero-title">
+        <span class="ln"><span class="ln-in" style="--l:0">{first}</span></span>
+        <span class="ln"><span class="ln-in" style="--l:1">{last} <span class="tape" data-draw data-in>{h.tape}</span></span></span>
+      </h1>
+      <div class="lines up" style="--d:520ms">
+        {h.lines.map((l) => <p class="lead">{l}</p>)}
+      </div>
+      <div class="act up" style="--d:640ms">
+        <a class="btn" href="#work">{h.primary} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="link" href="#contact">{h.secondary} <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <figure class="fig photo reveal" style="--d:200ms">
+      <div class="frame">
+        <Picture src={onSet} alt={h.alt} widths={[480, 720, 960, 1200]} sizes="(max-width: 860px) 100vw, 34vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+      </div>
+      <figcaption class="caption">{h.figure}</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .hero { padding-top: calc(var(--header) + clamp(40px, 7vh, 96px)); padding-bottom: clamp(64px, 9vh, 120px); }
+  .in-grid { align-items: end; row-gap: 48px; }
+  .copy { grid-column: 1 / span 8; display: grid; gap: clamp(24px, 3vw, 40px); }
+  .display { font-size: clamp(56px, 10vw, 156px); white-space: nowrap; }
+  .ln { display: block; overflow: hidden; padding: .04em 0 .12em; margin: -.04em 0 -.12em; }
+  .ln-in { display: inline-block; animation: rise 1100ms var(--ease) both; animation-delay: calc(120ms + var(--l) * 120ms); }
+  @keyframes rise { from { transform: translateY(105%); } }
+  .lines { display: grid; gap: 10px; max-width: 34rem; }
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+  .up { animation: up 900ms var(--ease) both; animation-delay: var(--d); }
+  @keyframes up { from { opacity: 0; transform: translateY(14px); } }
+  .photo { grid-column: 9 / span 4; }
+  .photo .frame { aspect-ratio: 4 / 5; }
+  .photo :global(picture), .photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 860px) {
+    .copy, .photo { grid-column: 1 / -1; }
+    .display { font-size: min(16vw, 92px); white-space: normal; }
+    .photo { max-width: 520px; }
+    .act .btn { flex: 1 1 100%; }
+  }
+</style>

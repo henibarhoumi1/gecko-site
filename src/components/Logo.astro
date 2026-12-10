@@ -1,9 +1,12 @@
 ---
-import svg from './logo.svg.txt?raw';
-interface Props { class?: string }
-const { class: cls = '' } = Astro.props;
+// The GECKO logo, from the brand kit (Instrument Serif, -48 tracking), without the ® until the trademark is
+// registered. When the hand-drawn version is ready, replace the two SVG files in src/assets/brand/.
+import lockup from '../assets/brand/logo-lockup.svg?raw';
+import short from '../assets/brand/logo-short.svg?raw';
+interface Props { variant?: 'lockup' | 'short'; class?: string }
+const { variant = 'lockup', class: cls = '' } = Astro.props;
 ---
-<span class={`logo ${cls}`} set:html={svg} />
+<span class={`logo ${variant} ${cls}`} set:html={variant === 'lockup' ? lockup : short} />
 <style>
   .logo { display: inline-block; line-height: 0; color: inherit; }
   .logo :global(svg) { width: 100%; height: auto; }

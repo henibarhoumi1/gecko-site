@@ -1,75 +1,68 @@
 ---
-// Dark footer, kept short: an optional call to action, then the monogram, pages, contact and socials in one row.
-import { c } from '../i18n/copy';
-import { t, type Locale } from '../i18n/strings';
-import { href } from '../i18n/paths';
+import Logo from './Logo.astro';
+import stitched from '../assets/brand/stitched-gecko.svg?raw';
+import { home } from '../data/home';
 import { site } from '../data/site';
-import { launch } from '../i18n/launch';
-import { sc } from '../data/solutions';
-interface Props { lang: Locale; cta?: boolean }
-const { lang, cta = true } = Astro.props;
-const s = t(lang);
-const k = c(lang);
-const n = k.nav;
+import { href, type Locale } from '../i18n/locales';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const h = href(lang);
+const f = home.footer;
 ---
-<footer class="site-footer on-black">
-  {cta && <div class="wrap wide">
-    <a class="big" href={href(lang, 'apply')}>{n.apply} <span aria-hidden="true">→</span></a>
-  </div>}
-  <div class="wrap wide inner">
-    <a href={href(lang)} class="mark" aria-label="Gecko"><img src="/brand/monogram-white.svg" alt="" width="58" height="102" /></a>
-    <nav class="col" aria-label="Footer">
-      <p class="h">{k.footer.pages}</p>
-      <div class="pages">
-        <a href={href(lang, 'solutions')}>{sc(lang).nav}</a>
-        <a href={href(lang, 'work')}>{n.work}</a>
-        <a href={href(lang, 'brand-world')}>{launch(lang).bw.nav}</a>
-        <a href={href(lang, 'pricing')}>{n.offers}</a>
-        <a href={href(lang, 'process')}>{n.process}</a>
-        <a href={href(lang, 'about')}>{n.about}</a>
-        <a href={href(lang, 'faq')}>{n.faq}</a>
-        <a href={href(lang, 'contact')}>{n.contact}</a>
+<footer class="ft">
+  <div class="wrap">
+    <div class="top grid">
+      <div class="lead-col">
+        <a class="brand" href={h} aria-label="GECKO Creative Studio, home"><Logo /></a>
+        <p class="title line">{f.line}</p>
+        <p class="label where">{site.reach}</p>
       </div>
-    </nav>
-    <div class="col">
-      <p class="h">{k.footer.reach}</p>
-      <a href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a>
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-      <span>{s.footer.address}</span>
+      <nav class="col" aria-label="Footer">
+        <p class="label">Pages</p>
+        <a href={`${h}#work`}>Selected work</a>
+        <a href={`${h}#services`}>Services</a>
+        <a href={`${h}#offer`}>Offer</a>
+        <a href={`${h}#about`}>About</a>
+        <a href={`${h}#contact`}>Contact</a>
+      </nav>
+      <div class="col">
+        <p class="label">Contact</p>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a>
+        <a href={site.instagram} rel="noopener">Instagram {site.instagramHandle}</a>
+        <a href={href(lang, 'join')}>Work with us</a>
+      </div>
     </div>
-    <div class="col">
-      <p class="h">{k.footer.follow}</p>
-      {site.socials.map((x) => <a href={x.url} rel="noopener">{x.name} {x.handle}</a>)}
-      <a href={href(lang, 'join')}>{k.join.nav}</a>
+    <div class="sign" aria-hidden="true" set:html={stitched} />
+    <div class="base">
+      <p>{f.rights}</p>
+      <p class="reuse">{f.reuse}</p>
+      <p class="links"><a href={href(lang, 'privacy')}>Privacy</a><a href={site.portal} rel="noopener">Client login</a></p>
     </div>
   </div>
-  <div class="wrap wide"><div class="base">
-    <p>© {new Date().getFullYear()} Gecko · <a href={href(lang, 'privacy')}>{launch(lang).privacy.nav}</a></p>
-    <span class="links">
-      <a href={site.portal} rel="noopener">{s.footer.portal}</a>
-    </span>
-  </div></div>
 </footer>
 <style>
-  .site-footer { padding-block: clamp(56px, 7vw, 112px) 22px; background: var(--bg); color: var(--fg); }
-  .big { display: block; font-weight: 800; font-size: clamp(48px, 11vw, 190px); letter-spacing: -0.03em; line-height: .9; text-decoration: none; color: var(--fg); padding-bottom: clamp(24px, 3vw, 40px); margin-bottom: clamp(28px, 3.5vw, 48px); }
-  .big span { display: inline-block; color: var(--pink); transition: transform 360ms var(--ease); }
-  .big:hover span { transform: translateX(16px); }
-  .inner { display: grid; grid-template-columns: 1fr auto auto auto; gap: 28px clamp(36px, 5vw, 96px); align-items: start; }
-  .mark { display: block; width: clamp(44px, 6vw, 96px); }
-  .mark img { width: 100%; height: auto; }
-  .h { margin: 0 0 4px; font-weight: 700; font-size: 13px; }
-  .col { display: grid; align-content: start; gap: 10px; font-size: 15px; }
-  .pages { display: grid; grid-template-columns: repeat(2, auto); gap: 10px 36px; justify-content: start; }
-  .col a { text-decoration: none; color: var(--fg); width: fit-content; white-space: nowrap; display: inline-block; padding-block: 6px; margin-block: -6px; }
-  .col a:hover { color: var(--pink); }
-  .base { margin-top: clamp(32px, 4vw, 52px); padding-top: 16px; display: flex; justify-content: space-between; gap: 16px; font-size: 13px; }
+  .ft { border-top: 1px solid var(--hair); padding-top: clamp(64px, 8vw, 120px); padding-bottom: 28px; }
+  .top { row-gap: 48px; }
+  .lead-col { grid-column: 1 / span 6; display: grid; align-content: start; gap: 28px; }
+  .brand { display: block; width: min(320px, 100%); color: var(--black); }
+  .line { font-size: clamp(40px, 5vw, 76px); max-width: 9.5em; }
+  .col { grid-column: span 3; display: grid; align-content: start; gap: 4px; font-size: 15px; }
+  .col .label { margin-bottom: 10px; }
+  .col a { width: fit-content; padding: 7px 0; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 1px no-repeat; transition: background-size 320ms var(--ease-in-out); }
+  .col a:hover { background-size: 100% 1px; }
+  .sign { width: min(760px, 92%); margin: clamp(56px, 8vw, 120px) auto 0; color: var(--black); }
+  .sign :global(svg) { width: 100%; height: auto; }
+  .base { display: grid; grid-template-columns: auto 1fr auto; gap: 12px 32px; align-items: start; margin-top: clamp(40px, 5vw, 64px); padding-top: 18px; border-top: 1px solid var(--hair); font-size: 13px; line-height: 1.5; }
   .base p { margin: 0; }
-  .base a { color: inherit; text-decoration: none; display: inline-block; padding-block: 8px; margin-block: -8px; }
-  .base a:hover { color: var(--fg); }
-  .base .links { display: flex; gap: 20px; flex-wrap: wrap; }
-  /* Narrow screens: the monogram steps aside (the bar already carries the logo) and the columns wrap onto a new line
-     when they don't fit side by side, so the footer never pushes the page sideways (560 to 650 px used to). */
-  @media (max-width: 860px) { .inner { display: flex; flex-wrap: wrap; gap: 28px 48px; } .mark { display: none; } }
-  @media (max-width: 560px) { .inner { display: grid; grid-template-columns: 1fr; gap: 28px; } .pages { grid-template-columns: repeat(3, auto); gap: 10px 28px; } .col { font-size: 15px; } .col a { white-space: nowrap; } }
+  .reuse { max-width: 46rem; }
+  .links { display: flex; gap: 20px; }
+  .links a { text-decoration: none; padding: 4px 0; }
+  .links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 860px) {
+    .lead-col { grid-column: 1 / -1; }
+    .col { grid-column: span 6; }
+    .base { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) { .col { grid-column: 1 / -1; } }
 </style>

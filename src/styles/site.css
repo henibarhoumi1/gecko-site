@@ -1,154 +1,136 @@
-/* Layout and shared components. Tokens come from brand.css. */
+/* GECKO — brand tokens and shared styles (brand world v1, December 2026).
+   Colours: white ground, black type, one bold blue used as tape, sky and lilac as quiet support. Nothing else.
+   Type: Instrument Serif is the main voice (logo, headlines, names); Archivo carries everything you read;
+   the loud voice (--loud) is for one or two typographic moments per page.
+
+   THE LOUD VOICE AND MONUMENT EXTENDED
+   The brand's loud face is Monument Extended (Pangram Pangram). The copy GECKO has is personal-use only and
+   may not be redistributed, so it is NOT in this public repo and NOT served by the site. Until a commercial
+   web licence is bought, the loud voice is Archivo at its widest and heaviest (same file, nothing extra).
+   After buying the licence: put the licensed .woff2 in public/fonts/, uncomment the @font-face below and
+   change --loud to start with 'Monument Extended'. */
+
+@font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('/fonts/archivo.woff2') format('woff2'); font-weight: 400 900; font-stretch: 100% 125%; font-style: normal; font-display: swap; }
+/* @font-face { font-family: 'Monument Extended'; src: url('/fonts/monument-extended-ultrabold.woff2') format('woff2'); font-weight: 800; font-display: swap; } */
+/* Stand-ins while the fonts load, sized close to the real ones so the page doesn't jump. */
+@font-face { font-family: 'Serif Fallback'; src: local('Times New Roman'), local('Times'), local('Georgia'); size-adjust: 88%; ascent-override: 102%; descent-override: 26%; }
+@font-face { font-family: 'Sans Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'); size-adjust: 104%; ascent-override: 90%; descent-override: 22%; }
 
 :root {
-  --gutter: clamp(16px, 4vw, 48px);
-  --section: clamp(60px, 7vw, 108px);
-  --max: 1280px;
-  /* Wide sections run almost edge to edge, left aligned to the page margin. Capped for very large screens. */
-  --wide: 1840px;
-  --header: 80px;
+  --white: #FFFFFF;
+  --black: #0A0A0A;
+  --blue: #3A6BFF;   /* tape only, black text on it, large words only */
+  --sky: #B9D3EC;
+  --lilac: #AEB1E3;
+  --hair: #0A0A0A;
+  --soft: #E2E2E2;
+
+  --serif: 'Instrument Serif', 'Serif Fallback', Georgia, serif;
+  --sans: 'Archivo', 'Sans Fallback', Arial, sans-serif;
+  --loud: 'Archivo', 'Sans Fallback', Arial, sans-serif;
+  --loud-stretch: 125%;
+  --loud-weight: 900;
+
+  --page: 1440px;
+  --m: clamp(20px, 4.4vw, 64px);          /* side margin */
+  --gap: clamp(16px, 2.2vw, 32px);        /* grid gutter */
+  --section: clamp(88px, 11vw, 168px);    /* space above and below a section */
+  --header: 68px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--header); }
-.locked, .locked body { overflow: hidden; }
-body { margin: 0; font-size: var(--body); line-height: 1.5; }
+html { background: var(--white); color: var(--black); scroll-padding-top: calc(var(--header) + 12px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.55; font-weight: 400; background: var(--white); color: var(--black); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; }
-strong, b { font-weight: 800; }
-::selection { background: var(--pink); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
-/* Keyboard users can jump past the header: the link shows only when it has focus. */
-.skip { position: fixed; left: 16px; top: 12px; z-index: 1000; padding: 12px 18px; border-radius: 999px; background: #000; color: #fff; font-weight: 700; text-decoration: none; transform: translateY(-200%); }
-.skip:focus-visible { transform: none; }
-main:focus { outline: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: var(--blue); color: var(--black); }
+:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 12px 16px; background: var(--black); color: var(--white); text-decoration: none; }
+.skip:focus { top: 12px; }
 
-.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
-.wrap.wide { max-width: var(--wide); }
-.section { padding-block: var(--section); }
-.page-head { padding-top: calc(var(--header) + clamp(48px, 7vw, 104px)); padding-bottom: clamp(40px, 5vw, 72px); }
-.page-head .h1 { max-width: 16ch; }
-.page-head .lede { max-width: 38rem; }
-/* Centred page heads: the title and its one line sit in the middle. */
-.page-head.mid :is(.h1, .lede) { margin-left: auto; margin-right: auto; text-align: center; }
-.page-head.mid .lede { text-wrap: balance; }
-.lede, .text-l { text-wrap: pretty; }
-.center { text-align: center; justify-items: center; margin-inline: auto; }
-.center .h1, .center .h2 { margin-inline: auto; }
+/* Layout */
+.wrap { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: var(--m); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.section { padding-block: var(--section); border-top: 1px solid var(--hair); }
 
-/* A section that fills one screen on desktop, content centred. */
-.screen { min-height: 100svh; display: grid; align-content: center; padding-block: clamp(88px, 11vh, 128px); }
-.screen > * { min-width: 0; }
-@media (max-width: 760px), (max-height: 640px) { .screen { min-height: 0; padding-block: var(--section); } }
+/* Type */
+.display { font-family: var(--serif); font-weight: 400; font-size: clamp(54px, 9.4vw, 164px); line-height: .92; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+.title { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6.2vw, 100px); line-height: .95; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.name { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 2.7vw, 42px); line-height: 1.02; letter-spacing: -0.012em; margin: 0; }
+.loud { font-family: var(--loud); font-stretch: var(--loud-stretch); font-weight: var(--loud-weight); text-transform: uppercase; letter-spacing: -0.02em; line-height: .98; margin: 0; }
+.lead { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.5; margin: 0; max-width: 36rem; text-wrap: pretty; }
+.text { margin: 0; max-width: 34rem; text-wrap: pretty; }
+.label { font-family: var(--sans); font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; line-height: 1.2; margin: 0; }
+.caption { font-size: 13px; line-height: 1.4; margin: 0; }
+.num { font-size: 13px; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 
+/* The blue tape: a block behind one word. Draws in left to right once it comes into view. */
+.tape { background: linear-gradient(var(--blue), var(--blue)) 0 78% / 100% 80% no-repeat; color: var(--black); padding: 0 .1em; margin: 0 -.02em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+html.js .tape[data-draw] { background-size: 0 80%; transition: background-size 900ms var(--ease-in-out) 350ms; }
+html.js .in .tape[data-draw], html.js .tape[data-draw].in { background-size: 100% 80%; }
 
-.text-l { font-size: var(--body-l); line-height: 1.45; }
-.small { font-size: var(--small); }
-.measure { max-width: 34rem; }
-.stack { display: grid; gap: var(--gap, 20px); align-content: start; }
-.text, .h1, .h2, .h3, .label { margin: 0; }
+/* Section label: number and name over a short rule. */
+.sec-label { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(28px, 3.4vw, 48px); }
+.sec-label::after { content: ''; flex: 0 0 48px; height: 1px; background: var(--black); }
 
-/* Section head: title on the left, an optional link or note on the right */
-.head { display: flex; justify-content: space-between; align-items: end; gap: 20px 48px; flex-wrap: wrap; margin-bottom: clamp(32px, 4.5vw, 64px); }
-.head .h2 { max-width: 15ch; }
-.head .sub { max-width: 28rem; }
+/* Buttons and links. Square corners: the main action is a black block that turns blue on hover. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 26px; border: 1px solid var(--black); background: var(--black); color: var(--white); font: 500 15px/1 var(--sans); letter-spacing: .01em; text-decoration: none; cursor: pointer; transition: background 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease); }
+.btn:hover { background: var(--blue); border-color: var(--blue); color: var(--black); }
+.btn .arr { transition: transform 260ms var(--ease); }
+.btn:hover .arr { transform: translateX(4px); }
+.btn.line { background: transparent; color: var(--black); }
+.btn.line:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+.link { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; text-decoration: none; }
+.link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: currentColor; transform-origin: 0 50%; transition: transform 360ms var(--ease-in-out); }
+.link:hover::after { transform: scaleX(0); transform-origin: 100% 50%; }
+.link .arr { transition: transform 260ms var(--ease); }
+.link:hover .arr { transform: translateX(4px); }
 
-/* Running strips (scripts/marquee.ts sets --mq-w, one copy's width, and --mq-t, its duration). A CSS animation runs
-   on the compositor, so the strips never hold up scrolling. */
-.mq { animation: mq var(--mq-t, 40s) linear infinite; }
-.mq-rev { animation-direction: reverse; }
-.mq-off { animation-play-state: paused; }
-@keyframes mq { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--mq-w, -50%), 0, 0); } }
+/* Figures: real photographs, framed, with a caption. Never stretched across the page. */
+.fig { margin: 0; }
+.fig .frame { position: relative; overflow: hidden; background: var(--soft); }
+.fig img { width: 100%; height: 100%; object-fit: cover; }
+.fig figcaption { margin-top: 12px; }
 
-/* Reveal on scroll */
-html.js .rv { opacity: 0; transition: opacity 450ms var(--ease); transition-delay: min(var(--d, 0ms), 120ms); }
+/* Reveals: things rise into place the first time they come into view; photos uncover from the bottom. */
+html.js .rv { opacity: 0; transform: translateY(18px); transition: opacity 800ms var(--ease), transform 900ms var(--ease); transition-delay: var(--d, 0ms); }
 html.js .rv.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { html.js .rv { opacity: 1; transform: none; transition: none; } }
-
-/* Buttons and links */
-.btn { cursor: pointer; }
-.btn { transition: background 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease), transform 160ms var(--ease); }
-.btn:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
-.btn.primary:hover { background: var(--pink); border-color: var(--pink); color: var(--ink); }
-.btn:active { transform: scale(.98); }
-.btn .arr { transition: transform 200ms var(--ease); }
-.btn:hover .arr { transform: translateX(3px); }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.center .actions { justify-content: center; }
-.link { font-weight: 600; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
-.link:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-/* Cards */
-.card-soft { background: var(--surface); border-radius: var(--r); }
-
-.grid { display: grid; gap: clamp(12px, 1.6vw, 20px); }
-.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 960px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .g2, .g3 { grid-template-columns: 1fr; } }
-
-/* Media frames */
-.frame { position: relative; overflow: hidden; background: var(--ink); color: #fff; border-radius: var(--r); }
-.frame.r916 { aspect-ratio: 9 / 16; }
-.frame.r45 { aspect-ratio: 4 / 5; }
-.frame.r32 { aspect-ratio: 3 / 2; }
-.frame video, .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.frame .empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; }
-.tag { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 6px 10px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; }
-
-/* Lists of what's included: a short dash before each line, no icons. */
-.ticks-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
-.ticks-list li { padding-left: 22px; position: relative; line-height: 1.4; }
-.ticks-list li::before { content: ''; position: absolute; left: 0; top: .7em; width: 10px; height: 2px; background: currentColor; }
-
-/* FAQ: questions as plain large rows with space between, a plus that turns into a minus when open. */
-.faq { display: grid; gap: clamp(8px, 1vw, 16px); }
-.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: clamp(14px, 1.4vw, 20px) 0; font-weight: 800; letter-spacing: -0.02em; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.2; transition: color 200ms var(--ease); }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
-.faq .pm { flex: none; width: 14px; height: 14px; position: relative; color: var(--fg); }
-.faq .pm::before, .faq .pm::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -.75px; background: currentColor; }
-.faq .pm::after { transform: rotate(90deg); transition: transform 300ms var(--ease); }
-.faq details[open] .pm::after { transform: rotate(0deg); }
-.faq .a { margin: 0; padding: 0 48px clamp(20px, 1.8vw, 26px) 0; max-width: 46rem; }
+html.js .reveal .frame { clip-path: inset(100% 0 0 0); transition: clip-path 1100ms var(--ease-in-out) var(--d, 0ms); }
+html.js .reveal.in .frame { clip-path: inset(0 0 0 0); }
+html.js .reveal .frame img { transform: scale(1.06); transition: transform 1600ms var(--ease) var(--d, 0ms); }
+html.js .reveal.in .frame img { transform: none; }
 
 /* Forms */
 .field { display: grid; gap: 8px; }
-.field label { font: 700 13px/1.2 var(--font); }
-.field input, .field select, .field textarea { font: 500 17px/1.4 var(--font); color: var(--fg); width: 100%; background: var(--surface); border: 1px solid var(--hair-2); border-radius: 12px; padding: 14px 16px; -webkit-appearance: none; appearance: none; transition: border-color 200ms var(--ease), background 200ms var(--ease), box-shadow 200ms var(--ease); }
-.field select { background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
-.field select option { color: var(--fg); background: var(--surface); }
-.field input:focus, .field select:focus, .field textarea:focus { background: var(--surface); border-color: var(--fg); outline: 2px solid var(--fg); outline-offset: 2px; }
-.field input::placeholder, .field textarea::placeholder { color: var(--fg); opacity: 1; }
+.field label, .field .lab { font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.field .opt { font-weight: 400; }
+.input { width: 100%; min-height: 52px; padding: 14px 0 12px; border: 0; border-bottom: 1px solid var(--black); border-radius: 0; background: transparent; font-size: 17px; line-height: 1.3; appearance: none; transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease); }
+.input:focus { outline: none; box-shadow: 0 1px 0 0 var(--black); }
+.input::placeholder { color: #6B6B6B; }
+textarea.input { min-height: 120px; resize: vertical; padding-top: 14px; }
+select.input { padding-right: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230A0A0A' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat; cursor: pointer; }
+.field[data-bad] .input { border-bottom-color: var(--black); box-shadow: 0 2px 0 0 var(--blue); }
+.err { font-size: 13px; font-weight: 500; margin: 0; }
+.err:empty { display: none; }
 
-[hidden] { display: none !important; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 860px) { :root { --header: 60px; } }
+html.locked { overflow: hidden; }
 
-/* Horizontal scroll rows on phones */
-@media (max-width: 760px) {
-  .scroll-row { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); gap: 12px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); padding-bottom: 8px; scrollbar-width: none; }
-  .scroll-row::-webkit-scrollbar { display: none; }
-  .scroll-row > * { flex: 0 0 68%; scroll-snap-align: start; }
-}
-
-/* Moving between pages: a quick cross-fade on white while the top bar stays where it is. Nothing slides, so nothing
-   can show behind the page, and the new page is readable at once. Browsers without cross-page transitions simply
-   change page. (The old lift-and-slide passed a sheet of the retired mat colour underneath: it showed as a black strip
-   at the top and made every page change take about 0.8 s.) */
+/* Same-document links glide; pages cross-fade (browsers that support view transitions). */
 @view-transition { navigation: auto; }
-::view-transition { background-color: var(--bg); }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; animation-timing-function: ease; }
-.site-header .bar { view-transition-name: gecko-bar; }
-::view-transition-group(gecko-bar), ::view-transition-old(gecko-bar), ::view-transition-new(gecko-bar) { animation-duration: 180ms; }
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
-/* Until the page has drawn its first frames, nothing in the top bar animates, so it never visibly settles on load. */
-html.pre .site-header, html.pre .site-header * { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; }
 
-/* Section labels: a number and a name above the title. No rules. */
-.kick { display: flex; align-items: center; gap: 14px; margin: 0 0 clamp(18px, 2vw, 28px); font-weight: 700; font-size: 13px; letter-spacing: 0; }
-.kick span { font-variant-numeric: tabular-nums; }
-
-
-/* Page heads: plain white, no line under them. */
-.lit { position: relative; background: var(--bg); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  html.js .rv { opacity: 1; transform: none; }
+  html.js .reveal .frame { clip-path: none; }
+  html.js .reveal .frame img { transform: none; }
+  html.js .tape[data-draw] { background-size: 100% 80%; }
+  @view-transition { navigation: none; }
+}

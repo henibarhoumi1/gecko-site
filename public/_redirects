@@ -1,8 +1,22 @@
-# The old "get filmed" page now lives inside the hiring page.
+# The home address goes to the English site.
+/ /en/ 301
+# English only for now (Dec 2026): French addresses go to the English page until the French version is back.
+# 302 (temporary) so search engines keep the French addresses for later.
+/fr/ /en/ 302
+/fr/work/* /en/work/:splat 302
+/fr/privacy/ /en/privacy/ 302
+/fr/join/ /en/join/ 302
+/fr/* /en/ 302
+# Pages of the previous site, now sections of the home page.
+/en/work/ /en/#work 301
+/en/pricing/ /en/#offer 301
+/en/offers/ /en/#offer 301
+/en/process/ /en/#process 301
+/en/about/ /en/#about 301
+/en/contact/ /en/#contact 301
+/en/apply/ /en/#contact 301
+/en/faq/ /en/ 301
+/en/brand-world/ /en/#services 301
+/en/solutions/ /en/#services 301
+/en/solutions/* /en/#services 301
 /en/creators/ /en/join/ 301
-/fr/creators/ /fr/join/ 301
-# Offers became Pricing (21 Nov 2026).
-/en/offers/ /en/pricing/ 301
-/fr/offers/ /fr/pricing/ 301
-/en/offers /en/pricing/ 301
-/fr/offers /fr/pricing/ 301

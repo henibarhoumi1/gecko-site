@@ -1,128 +1,81 @@
 ---
-import '../styles/brand.css';
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { t, type Locale } from '../i18n/strings';
-import { swapLang } from '../i18n/paths';
-import { m, type Page } from '../i18n/meta';
 import { site } from '../data/site';
-interface Props { lang: Locale; title?: string; page?: Page; description?: string; noindex?: boolean; footerCta?: boolean; theme?: string }
-const { lang, title, page, description, noindex, footerCta = true, theme = '#FFFFFF' } = Astro.props;
-const s = t(lang);
-// Page titles say what Gecko is and where, so a search result makes sense on its own ("Offres et prix · Gecko, studio de pubs à Tunis").
-const where = lang === 'fr' ? 'Gecko, studio de pubs à Tunis' : 'Gecko, ad studio in Tunis';
-const fullTitle = title ? `${title.replace(/\.$/, '')} · ${noindex ? 'Gecko' : where}` : `Gecko · ${m(lang).home}`;
-const desc = description ?? (page ? m(lang).desc[page] : s.meta.description);
-const path = Astro.url.pathname;
-// Full addresses for Google: this page, and the same page in each language (French is the default).
+import { services } from '../data/services';
+import { offer } from '../data/offer';
+import { home } from '../data/home';
+import type { Locale } from '../i18n/locales';
+interface Props { lang: Locale; title: string; description: string; image?: string; noindex?: boolean; schema?: Record<string, unknown>; org?: boolean }
+const { lang, title, description, image = '/og.png', noindex = false, schema, org = false } = Astro.props;
 const abs = (p: string) => new URL(p, Astro.site).href;
-const localised = /^\/(en|fr)(\/|$)/.test(path);
-// Who we are, for search engines: the studio, its city and how to reach it.
-const org = JSON.stringify({
-  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Gecko', url: abs('/'), logo: abs('/apple-touch-icon.png'),
-  description: m(lang).desc.home, email: site.email, telephone: site.phone, areaServed: 'TN',
-  address: { '@type': 'PostalAddress', addressLocality: 'Tunis', addressCountry: 'TN' }, sameAs: site.socials.map((x) => x.url),
-});
+const url = abs(Astro.url.pathname);
+// Who GECKO is, for search engines: the studio, where it is, how to reach it, what it makes, the Creative Test.
+const orgData = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': abs('/#studio'), name: site.name, alternateName: 'GECKO',
+  url: abs('/en/'), logo: abs('/icon-512.png'), image: abs('/og.png'), description: home.meta.description,
+  email: site.email, telephone: site.phone, areaServed: ['Tunisia', 'Worldwide'],
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.country }, sameAs: [site.instagram],
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'What we make', itemListElement: [
+    ...services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.line } })),
+    { '@type': 'Offer', name: offer.name, price: String(offer.price), priceCurrency: offer.currency, description: offer.includes.join(', ') + '.',
+      itemOffered: { '@type': 'Service', name: `${offer.name}: three short-form ads` } },
+  ] },
+};
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={desc} />
-    <meta name="theme-color" content={theme} />
-    {noindex && <meta name="robots" content="noindex" />}
-    <!-- Archivo, served from this site (src/styles/brand.css): fetched early so the headline doesn't wait for it. -->
-    <link rel="preload" href="/fonts/archivo-latin.woff" as="font" type="font/woff" crossorigin />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {!noindex && <link rel="canonical" href={abs(path)} />}
-    {!noindex && localised && (
-      <>
-        <link rel="alternate" hreflang="en" href={abs(swapLang(path, 'en'))} />
-        <link rel="alternate" hreflang="fr" href={abs(swapLang(path, 'fr'))} />
-        <link rel="alternate" hreflang="x-default" href={abs(swapLang(path, 'fr'))} />
-      </>
-    )}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Gecko" />
-    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
-    <meta property="og:locale:alternate" content={lang === 'fr' ? 'en_US' : 'fr_FR'} />
-    <meta property="og:url" content={abs(path)} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={desc} />
-    <meta property="og:image" content={abs(lang === 'fr' ? '/brand/og-fr-v2.png' : '/brand/og-v2.png')} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={abs(image)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    {!noindex && page === 'home' && <script type="application/ld+json" set:html={org} />}
-    <script is:inline>document.documentElement.classList.add('pre', 'js'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+    {org && <script type="application/ld+json" set:html={JSON.stringify(orgData)} />}
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <a class="skip" href="#main">{lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>
+    <a class="skip" href="#main">Skip to content</a>
     <Header lang={lang} />
     <main id="main" tabindex="-1"><slot /></main>
-    <Footer lang={lang} cta={footerCta} />
+    <Footer lang={lang} />
     <script>
       import { track } from '../scripts/intake';
-      // Counts only: one page view, and each tap on a WhatsApp link (src/scripts/intake.ts).
-      if ((document as any).prerendering) document.addEventListener('prerenderingchange', () => track('view'), { once: true });
-      else track('view');
-      document.addEventListener('click', (e) => {
-        const a = (e.target as Element).closest?.('a[href*="wa.me/"]');
-        if (a) track('wa_click');
-      });
-      // A new page always opens at the top (unless the link points to a section).
-      // Inside a frame (the preview link), the page around it is brought back up too after an internal click.
-      const framed = window !== window.top && !!document.referrer && new URL(document.referrer).origin === location.origin;
-      const toTop = () => {
-        if (location.hash) return;
-        scrollTo(0, 0);
-        if (framed) document.body.scrollIntoView({ block: 'start' });
-      };
-      toTop();
-      let touched = false;
-      ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, () => (touched = true), { once: true, passive: true }));
-      addEventListener('load', () => { if (!touched) toTop(); }, { once: true });
-      addEventListener('pageshow', (e) => { if (!(e as PageTransitionEvent).persisted) toTop(); });
+      // An anonymous count only: one page view, and each tap on a WhatsApp link (src/scripts/intake.ts).
+      track('view');
+      document.addEventListener('click', (e) => { if ((e.target as Element).closest?.('a[href*="wa.me/"]')) track('wa_click'); });
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // Native scrolling everywhere: it runs on the browser's own scrolling thread, so it never stutters while the page
-      // is busy, it can't lag behind the hand, and a trackpad or a phone keeps its own feel. Links to a section of the
-      // same page glide there (the header's height is kept clear by scroll-padding-top in site.css).
-      document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-        const id = a.getAttribute('href')!; if (id.length < 2) return;
-        const el = document.querySelector(id); if (!el) return;
-        e.preventDefault(); el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-      }));
-      // Things marked .rv rise into place the first time they come into view.
-      // A page loaded ahead of time (on hover) waits until it is actually shown before anything rises.
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-      const reveal = () => document.querySelectorAll('.rv').forEach((el) => io.observe(el));
-      if ((document as any).prerendering) document.addEventListener('prerenderingchange', reveal, { once: true });
-      else reveal();
-      // Swipe rows on phones: the card nearest the middle sits full size, the ones beside it shrink and fade a little.
-      const phone = matchMedia('(max-width: 760px)');
-      document.querySelectorAll<HTMLElement>('[data-swipe]').forEach((row) => {
-        const items = [...row.children] as HTMLElement[];
-        let ticking = false;
-        const tick = () => {
-          ticking = false;
-          if (!phone.matches || still) { items.forEach((el) => el.style.removeProperty('--near')); return; }
-          const r = row.getBoundingClientRect(); const mid = r.left + r.width * .4;
-          items.forEach((el) => {
-            const b = el.getBoundingClientRect();
-            const d = Math.min(1, Math.abs(b.left + b.width / 2 - mid) / b.width);
-            el.style.setProperty('--near', (1 - d).toFixed(3));
-          });
-        };
-        const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
-        row.addEventListener('scroll', ask, { passive: true });
-        addEventListener('resize', ask);
-        tick();
+      // Links to a section of this page glide there; the header's height is kept clear (scroll-padding-top).
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+        if (!a || a.origin !== location.origin || a.pathname !== location.pathname || a.hash.length < 2) return;
+        const el = document.getElementById(decodeURIComponent(a.hash.slice(1))); if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+        history.pushState(null, '', a.hash);
+        if (el.querySelector('h2')) (el.querySelector('h2') as HTMLElement).focus({ preventScroll: true });
       });
+      // Things marked .rv or .reveal come in once, the first time they are seen.
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+      document.querySelectorAll('.rv, .reveal, [data-in]').forEach((el) => io.observe(el));
     </script>
   </body>
 </html>

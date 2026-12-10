@@ -1,331 +1,90 @@
 ---
-// Hiring: talent, UGC creators, camera, editors and every other creative role. One page, one form in three parts:
-// what you do, your work (links and files), and about you. There is no upload server: on phones the files go out
-// through the share sheet with the application; elsewhere WhatsApp opens with the application and the visitor
-// attaches the files there (or emails them). With a Web3Forms key the text part is emailed instead.
+// Hiring: talent, creators and crew. The application opens in WhatsApp (or goes by email with a Web3Forms key),
+// with everything filled in. Files travel as links, or in the WhatsApp chat.
 import Base from '../../layouts/Base.astro';
-import Wa from '../../components/Wa.astro';
-import { type Locale } from '../../i18n/strings';
-import { c } from '../../i18n/copy';
-import { langPaths } from '../../i18n/static';
 import { site } from '../../data/site';
+import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
-const j = c(lang).join;
+const roles = ['On-camera talent', 'UGC creator', 'DOP / camera', 'Editor', 'Motion designer', 'Photographer', 'Scriptwriter', 'Stylist / makeup', 'Sound', 'Something else'];
+const levels = ['Just starting', '1 to 3 years', '3 years or more'];
 const wa = site.whatsapp.replace('https://wa.me/', '');
-const icon: Record<string, string> = {
-  talent: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/>',
-  ugc: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/><circle cx="12" cy="9.5" r="2"/>',
-  dop: '<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/>',
-  editor: '<circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.5 8l11 9M8.5 16l11-9"/>',
-  motion: '<path d="M4 17c3-9 6-9 8 0s5 9 8 0"/><circle cx="4" cy="17" r="1.2"/><circle cx="20" cy="17" r="1.2"/>',
-  photo: '<rect x="3" y="6.5" width="18" height="13" rx="2.5"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 6.5l1.5-2.5h4l1.5 2.5"/>',
-  writer: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
-  style: '<path d="M9 3.5c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M9 3.5L4 6l2 4 2-1v11.5h8V9l2 1 2-4-5-2.5"/>',
-  sound: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
-  other: '<circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/>',
-};
 ---
-<Base lang={lang} footerCta={false} title={j.nav} page="join">
-  <section class="lit page-head join-head">
-    <div class="wrap wide jh">
-      <div class="stack" style="--gap:22px">
-        <h1 class="h1 rv" style="--d:60ms">{j.title}</h1>
-        <p class="text text-l lede rv" style="--d:120ms">{j.intro}</p>
+<Base lang={lang} title="Work with us | GECKO Creative Studio" description="Talent, creators, camera, editors and crew: show us your work and make ads with GECKO in Tunis.">
+  <section class="page">
+    <div class="wrap grid">
+      <div class="h">
+        <p class="label sec-label">Work with us</p>
+        <h1 class="title">Make ads with us.</h1>
+        <p class="lead">We work with people in front of the camera and behind it. Tell us what you do, show us your work, and we’ll reach out when a project fits.</p>
       </div>
-      <ul class="role-cloud rv" style="--d:180ms" aria-hidden="true">
-        {j.roles.slice(0, 9).map(([, name], i) => <li style={`--i:${i}`}>{name}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap jgrid">
-      <ol class="rail" aria-hidden="true" data-rail>
-        {j.steps.map((st, i) => <li data-rail-step={i}><i>{i + 1}</i><span>{st}</span></li>)}
-      </ol>
-
-      <form class="join" data-join novalidate data-wa={wa} data-key={site.formKey} data-intro={j.waIntro} data-rows={JSON.stringify(j.rows)}
-        action="https://api.web3forms.com/submit" method="POST">
+      <form class="form" data-join novalidate data-wa={wa} data-key={site.formKey} action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value={site.formKey} />
-        <input type="hidden" name="subject" value="New application from the Gecko website" />
-
-        <fieldset class="part" data-part="0">
-          <legend class="h3">{j.rolesQ}</legend>
-          <p class="hint">{j.rolesHint}</p>
-          <div class="roles">
-            {j.roles.map(([key, name, d]) => (
-              <button type="button" class="role" aria-pressed="false" data-role={key} data-name={name}>
-                <span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={icon[key]} /></span>
-                <span class="rn">{name}</span>
-                <span class="rd">{d}</span>
-                <span class="tick" aria-hidden="true"></span>
-              </button>
-            ))}
-          </div>
-          <p class="err" data-err="roles" hidden>{j.needRole}</p>
-
-          <div class="talent" data-talent hidden>
-            <p class="sub">{j.talentQ}</p>
-            <div class="field age"><label for="join-age">{j.age}</label><input id="join-age" name="age" type="number" min="5" max="99" inputmode="numeric" /></div>
-            <p class="hint">{j.talentVideo}</p>
-          </div>
-
-          <div class="pair">
-            <div>
-              <p class="sub">{j.levelQ}</p>
-              <div class="seg" role="radiogroup" aria-label={j.levelQ} data-seg="level">
-                {j.levels.map((l) => <button type="button" role="radio" aria-checked="false" data-v={l}>{l}</button>)}
-              </div>
-            </div>
-            <div>
-              <p class="sub">{j.modeQ}</p>
-              <div class="seg" role="radiogroup" aria-label={j.modeQ} data-seg="mode">
-                {j.modes.map((l) => <button type="button" role="radio" aria-checked="false" data-v={l}>{l}</button>)}
-              </div>
-            </div>
-          </div>
+        <input type="hidden" name="subject" value="New application from gecko-creative.com" />
+        <fieldset class="full">
+          <legend class="lab">What do you do? <span class="opt">Pick everything that fits.</span></legend>
+          <div class="roles">{roles.map((r) => <label class="chk"><input type="checkbox" name="role" value={r} /><span>{r}</span></label>)}</div>
+          <p class="err" data-err="role"></p>
         </fieldset>
-
-        <fieldset class="part" data-part="1">
-          <legend class="h3">{j.workQ}</legend>
-          <div class="links" data-links>
-            <div class="field"><label for="join-link-0">{j.links}</label><input id="join-link-0" type="url" inputmode="url" placeholder="https://" data-link /></div>
-          </div>
-          <button type="button" class="add" data-add-link>+ {j.addLink}</button>
-
-          <label class="drop" data-drop>
-            <input type="file" multiple accept="image/*,video/*,application/pdf" data-files />
-            <span class="di" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/></svg></span>
-            <span class="dt">{j.drop}</span>
-            <span class="db">{j.browse}</span>
-            <span class="dh">{j.dropHint}</span>
-          </label>
-          <ul class="thumbs" data-thumbs data-remove={j.remove}></ul>
-          <p class="err" data-err="work" hidden>{j.needWork}</p>
+        <fieldset class="full">
+          <legend class="lab">How long have you been doing it?</legend>
+          <div class="roles">{levels.map((r) => <label class="chk"><input type="radio" name="level" value={r} /><span>{r}</span></label>)}</div>
         </fieldset>
-
-        <fieldset class="part" data-part="2">
-          <legend class="h3">{j.aboutQ}</legend>
-          <div class="fields">
-            <div class="field"><label for="join-name">{j.name}</label><input id="join-name" name="name" required autocomplete="name" /></div>
-            <div class="field"><label for="join-city">{j.city}</label><input id="join-city" name="city" autocomplete="address-level2" /></div>
-            <div class="field"><label for="join-phone">{j.phone}</label><input id="join-phone" name="phone" type="tel" required autocomplete="tel" /></div>
-            <div class="field"><label for="join-email">{j.email} <span class="opt">({j.optional})</span></label><input id="join-email" name="email" type="email" autocomplete="email" /></div>
-            <div class="field wide"><label for="join-note">{j.note} <span class="opt">({j.optional})</span></label><textarea id="join-note" name="note" rows="3"></textarea></div>
-          </div>
-          <button class="btn primary send" type="submit">{site.formKey ? j.send : <><Wa /> {j.sendWa}</>} <span class="arr" aria-hidden="true">→</span></button>
-        </fieldset>
-
-        <div class="done" data-done hidden>
-          <p class="h3">{j.doneTitle}</p>
-          <p class="text" data-done-shared hidden>{j.doneShared}</p>
-          <p class="text" data-done-wa hidden>{j.doneWa} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-        </div>
+        <div class="field full"><label for="j-links">Your work: portfolio, Instagram, Drive or Vimeo links</label><textarea class="input" id="j-links" name="links" rows="2" required></textarea><p class="err" data-err="links"></p></div>
+        <div class="field half"><label for="j-name">Name</label><input class="input" id="j-name" name="name" autocomplete="name" required /><p class="err" data-err="name"></p></div>
+        <div class="field half"><label for="j-city">City <span class="opt">(optional)</span></label><input class="input" id="j-city" name="city" autocomplete="address-level2" /></div>
+        <div class="field half"><label for="j-phone">WhatsApp</label><input class="input" id="j-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required /><p class="err" data-err="phone"></p></div>
+        <div class="field half"><label for="j-email">Email <span class="opt">(optional)</span></label><input class="input" id="j-email" name="email" type="email" autocomplete="email" /></div>
+        <div class="field full"><label for="j-note">Anything else? <span class="opt">(optional)</span></label><textarea class="input" id="j-note" name="note" rows="3"></textarea></div>
+        <div class="full send"><button class="btn" type="submit">{site.formKey ? 'Send my application' : 'Send on WhatsApp'} <span class="arr" aria-hidden="true">→</span></button></div>
+        <div class="full status" role="status" aria-live="polite" data-status></div>
       </form>
     </div>
   </section>
 </Base>
-
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-join]');
   if (form) {
-    const $ = <T extends Element = HTMLElement>(q: string) => form.querySelector<T>(q)!;
-    const rows = JSON.parse(form.dataset.rows!);
-    const roles = [...form.querySelectorAll<HTMLButtonElement>('[data-role]')];
-    const talent = $('[data-talent]');
-    const rail = [...document.querySelectorAll<HTMLElement>('[data-rail-step]')];
-    const files: File[] = [];
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const pop = (el: Element) => { if (!still) el.animate([{ transform: 'scale(.95)' }, { transform: 'scale(1.02)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.34,1.4,.64,1)' }); };
-
-    // The rail on the left lights up each part once it has what it needs.
-    const picked = () => roles.filter((r) => r.getAttribute('aria-pressed') === 'true');
-    const links = () => [...form.querySelectorAll<HTMLInputElement>('[data-link]')].map((i) => i.value.trim()).filter(Boolean);
-    const status = () => {
-      const ok = [picked().length > 0, links().length + files.length > 0, !!($<HTMLInputElement>('#join-name').value.trim() && $<HTMLInputElement>('#join-phone').value.trim())];
-      rail.forEach((el, i) => el.classList.toggle('ok', ok[i]));
-      return ok;
-    };
-
-    roles.forEach((r) => r.addEventListener('click', () => {
-      const on = r.getAttribute('aria-pressed') !== 'true';
-      r.setAttribute('aria-pressed', String(on)); pop(r);
-      talent.hidden = !roles.find((x) => x.dataset.role === 'talent' && x.getAttribute('aria-pressed') === 'true');
-      $('[data-err="roles"]').hidden = true; status();
-    }));
-    form.querySelectorAll<HTMLElement>('[data-seg]').forEach((seg) => seg.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => {
-      seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', String(x === b))); pop(b);
-    })));
-
-    // Links: up to five.
-    $('[data-add-link]').addEventListener('click', () => {
-      const box = $('[data-links]'); const n = box.children.length;
-      if (n >= 5) return;
-      const f = box.firstElementChild!.cloneNode(true) as HTMLElement;
-      const input = f.querySelector('input')!; input.value = ''; input.id = `join-link-${n}`;
-      f.querySelector('label')!.htmlFor = input.id;
-      box.append(f); input.focus();
-      if (n + 1 >= 5) ($('[data-add-link]') as HTMLButtonElement).hidden = true;
-    });
-
-    // Files: dropped or chosen, shown as thumbnails that can be removed.
-    const thumbs = $('[data-thumbs]');
-    const size = (b: number) => (b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`);
-    const draw = () => {
-      thumbs.innerHTML = '';
-      files.forEach((f, i) => {
-        const li = document.createElement('li');
-        const url = URL.createObjectURL(f);
-        const media = f.type.startsWith('image/') ? Object.assign(document.createElement('img'), { src: url, alt: '' })
-          : f.type.startsWith('video/') ? Object.assign(document.createElement('video'), { src: `${url}#t=0.1`, muted: true, playsInline: true, preload: 'metadata' })
-          : Object.assign(document.createElement('span'), { className: 'doc', textContent: 'PDF' });
-        const meta = document.createElement('span'); meta.className = 'tm'; meta.textContent = `${f.name} · ${size(f.size)}`;
-        const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.setAttribute('aria-label', `${thumbs.dataset.remove} ${f.name}`); x.textContent = '×';
-        x.addEventListener('click', () => { files.splice(i, 1); draw(); status(); });
-        li.append(media, meta, x); thumbs.append(li);
-        if (!still) li.animate([{ opacity: 0, transform: 'translateY(8px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: i * 40, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
-      });
-    };
-    const add = (list: FileList | null) => { if (!list) return; files.push(...[...list].filter((f) => /^(image|video)\//.test(f.type) || f.type === 'application/pdf')); draw(); $('[data-err="work"]').hidden = true; status(); };
-    const drop = $('[data-drop]'); const picker = $<HTMLInputElement>('[data-files]');
-    picker.addEventListener('change', () => { add(picker.files); picker.value = ''; });
-    ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
-    ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
-    drop.addEventListener('drop', (e) => add((e as DragEvent).dataTransfer?.files ?? null));
-    form.addEventListener('input', status);
-
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const val = (n: string) => (form.querySelector<HTMLInputElement>(`[name="${n}"]`)?.value ?? '').trim();
+    const err = (k: string, m: string) => { form.querySelector(`[data-err="${k}"]`)!.textContent = m; };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const [r, w] = status();
-      $('[data-err="roles"]').hidden = r; $('[data-err="work"]').hidden = w;
-      const name = $<HTMLInputElement>('#join-name'), phone = $<HTMLInputElement>('#join-phone');
-      const bad = !r ? roles[0] : !w ? $('[data-links] input') : !name.value.trim() ? name : !phone.value.trim() ? phone : null;
-      if (bad) { (bad as HTMLElement).scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); (bad as HTMLElement).focus({ preventScroll: true }); return; }
-      const seg = (k: string) => form.querySelector<HTMLElement>(`[data-seg="${k}"] [aria-checked="true"]`)?.dataset.v ?? '';
-      const val = (id: string) => $<HTMLInputElement>(`#${id}`).value.trim();
-      const lines = [
-        [rows.roles, picked().map((x) => x.dataset.name).join(', ')], [rows.level, seg('level')], [rows.mode, seg('mode')],
-        [rows.age, talent.hidden ? '' : val('join-age')], [rows.links, links().join('  ')], [rows.files, files.map((f) => f.name).join(', ')],
-        [rows.name, val('join-name')], [rows.city, val('join-city')], [rows.phone, val('join-phone')], [rows.email, val('join-email')], [rows.note, val('join-note')],
-      ].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
-      const text = [form.dataset.intro, '', ...lines].join('\n');
-      const finish = (shared: boolean) => {
-        form.querySelectorAll<HTMLElement>('[data-part]').forEach((p) => (p.hidden = true));
-        $('[data-done]').hidden = false; $('[data-done-shared]').hidden = !shared; $('[data-done-wa]').hidden = shared || !files.length;
-        $('[data-done]').scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
-      };
-      // Phones (and some computers) can hand the files over with the text in one go.
-      const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
-      if (files.length && nav.canShare?.({ files, text })) {
-        try { await navigator.share({ files, text }); finish(true); return; } catch (err) { if ((err as Error).name === 'AbortError') return; }
-      }
+      const roles = [...form.querySelectorAll<HTMLInputElement>('[name=role]:checked')].map((x) => x.value);
+      const level = form.querySelector<HTMLInputElement>('[name=level]:checked')?.value ?? '';
+      err('role', roles.length ? '' : 'Pick at least one.');
+      err('links', val('links') ? '' : 'Add a link so we can see your work.');
+      err('name', val('name') ? '' : 'Your name, please.');
+      err('phone', val('phone').replace(/\D/g, '').length >= 8 ? '' : 'Your WhatsApp number, please.');
+      const first = form.querySelector('.err:not(:empty)'); if (first) { (first.closest('fieldset, .field')!.querySelector('input, textarea') as HTMLElement).focus(); return; }
+      const text = ['Hi GECKO, I’d like to work with you.', `Roles: ${roles.join(', ')}`, level && `Experience: ${level}`, `Work: ${val('links')}`, `Name: ${val('name')}`, val('city') && `City: ${val('city')}`, `WhatsApp: ${val('phone')}`, val('email') && `Email: ${val('email')}`, val('note') && `Note: ${val('note')}`].filter(Boolean).join('\n');
       if (form.dataset.key) {
-        const data = new FormData(); data.append('access_key', form.dataset.key); data.append('subject', 'New application from the Gecko website'); data.append('message', text);
-        try { const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } }); if (res.ok) { finish(false); return; } } catch {}
+        try {
+          const fd = new FormData(form); fd.set('message', text);
+          const r = await fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+          if (!r.ok) throw new Error(); form.reset(); status.innerHTML = '<p class="ok"><b>Thank you, it’s on its way.</b></p>'; return;
+        } catch { /* WhatsApp below */ }
       }
       open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-      finish(false);
+      status.innerHTML = '<p class="ok"><b>WhatsApp is open with your application.</b> Press send there, and attach any files in the chat.</p>';
     });
   }
 </script>
-
 <style>
-  /* Head: the roles float on the right like name tags. */
-  .join-head { padding-bottom: clamp(56px, 7vw, 104px); }
-  /* Centred like every other page head: the label, title and line, then the roles as a loose row under them. */
-  .jh { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(28px, 4vw, 48px); text-align: center; }
-  .jh .stack { justify-items: center; }
-  .join-head .h1 { max-width: 11ch; margin-inline: auto; }
-  .lede { margin: 0 auto; max-width: 36rem; text-wrap: balance; }
-  .join-head .kick span { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); opacity: 1; font-size: 0; }
-  .role-cloud { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 52rem; }
-  .role-cloud li { padding: 10px 16px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px #000; color: #000; font-weight: 700; font-size: clamp(14px, 1.2vw, 17px);
-    transform: rotate(calc((var(--i) - 4) * 1.4deg)); animation: jh-bob 4s ease-in-out calc(var(--i) * -.45s) infinite; }
-  .role-cloud li:nth-child(3n) { background: var(--blue); box-shadow: none; }
-  @keyframes jh-bob { 50% { translate: 0 -6px; } }
-
-  .jgrid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
-  .rail { position: sticky; top: calc(var(--header) + 24px); list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .rail li { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-weight: 700; font-size: 15px; color: var(--fg-3); transition: color 300ms var(--ease); }
-  .rail i { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--hair-2); font-style: normal; font-size: 13px; transition: background 300ms var(--ease), color 300ms var(--ease), transform 400ms cubic-bezier(.34, 1.4, .64, 1); }
-  .rail li.ok { color: var(--fg); }
-  .rail li.ok i { background: var(--fg); border-color: var(--fg); color: transparent; transform: scale(1.06);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.4l2.6 2.6L14 7.6' fill='none' stroke='%230A0A0B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-size: 20px; background-position: center; background-repeat: no-repeat; }
-
-  .join { display: grid; gap: clamp(36px, 4vw, 56px); min-width: 0; }
-  .part { margin: 0; padding: 0 0 clamp(36px, 4vw, 56px); border: 0; display: grid; gap: 18px; min-width: 0; }
-  .part:last-of-type { border-bottom: 0; padding-bottom: 0; }
-  .part legend { padding: 0; margin-bottom: 6px; font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -0.04em; }
-  .hint { margin: 0; font-size: 15px; color: var(--fg-2); }
-  .sub { margin: 0 0 10px; font-weight: 700; font-size: 15px; }
-  .err { margin: 0; padding: 10px 14px; border-radius: 12px; background: #000; color: #fff; font-weight: 600; font-size: 15px; }
-
-  .roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-  .role { position: relative; display: grid; gap: 6px; align-content: start; justify-items: start; padding: 16px; text-align: left; border: 0; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1.5px #000; color: #000; font: inherit; cursor: pointer; transition: background 200ms var(--ease), border-color 200ms var(--ease), transform 260ms var(--ease); }
-  .role:hover { transform: translateY(-2px); border-color: var(--hair-2); }
-  .role[aria-pressed='true'] { background: #000; box-shadow: none; color: #fff; transform: translateY(-2px); }
-  .ri { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--blue); margin-bottom: 4px; transition: background 200ms var(--ease), transform 300ms var(--ease); }
-  .role:hover .ri { transform: rotate(-6deg); }
-  .role[aria-pressed='true'] .ri { background: #fff; }
-  .ri svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .role[aria-pressed='true'] .ri svg { stroke: var(--ink); }
-  .rn { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
-  .rd { font-size: 14px; line-height: 1.4; color: var(--fg-2); }
-  .role[aria-pressed='true'] .rd { color: #fff; }
-  .tick { position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--hair-2); transition: background 200ms var(--ease); }
-  .role[aria-pressed='true'] .tick { border-color: #fff; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.4l2.6 2.6L14 7.6' fill='none' stroke='%232E6B4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; }
-
-  .talent { display: grid; gap: 10px; padding: 18px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1.5px #000; }
-  .talent .sub { margin: 0; }
-  .age { max-width: 160px; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; margin-top: 6px; }
-  .seg { display: flex; flex-wrap: wrap; gap: 8px; }
-  .seg button { padding: 11px 16px; border-radius: 999px; border: 1px solid var(--hair-2); background: transparent; color: var(--fg); font: 700 14px/1 var(--font); cursor: pointer; transition: background 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease); }
-  .seg button:hover { background: #000; color: #fff; }
-  .seg button[aria-checked='true'] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
-
-  .links { display: grid; gap: 12px; }
-  .add { justify-self: start; padding: 10px 0; border: 0; background: none; color: var(--fg); font: 700 15px/1.4 var(--font); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-  .drop { position: relative; display: grid; justify-items: center; gap: 4px; padding: clamp(24px, 3vw, 40px) 20px; border: 1.5px dashed var(--hair-2); border-radius: 20px; background: transparent; text-align: center; cursor: pointer; transition: background 200ms var(--ease), border-color 200ms var(--ease), transform 300ms var(--ease); }
-  .drop:hover, .drop.over { background: var(--blue); border-color: var(--fg); color: #000; }
-  .drop.over { transform: scale(1.01); }
-  .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .di { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--fg); margin-bottom: 8px; transition: transform 400ms cubic-bezier(.34, 1.4, .64, 1); }
-  .drop:hover .di, .drop.over .di { transform: translateY(-4px); }
-  .di svg { width: 24px; height: 24px; fill: none; stroke: var(--bg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .dt { font-weight: 700; font-size: 17px; }
-  .db { font-size: 15px; text-decoration: underline; text-underline-offset: 3px; color: var(--fg-2); }
-  .dh { margin-top: 6px; font-size: 13px; color: var(--fg-3); }
-  .thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
-  .thumbs:empty { display: none; }
-  .thumbs :global(li) { position: relative; display: grid; gap: 6px; }
-  .thumbs :global(img), .thumbs :global(video), .thumbs :global(.doc) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; background: #000; }
-  .thumbs :global(.doc) { display: grid; place-items: center; color: #fff; font-weight: 700; }
-  .thumbs :global(.tm) { font-size: 12px; line-height: 1.3; color: var(--fg-3); overflow-wrap: anywhere; }
-  .thumbs :global(.x) { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: var(--fg); color: var(--bg); font: 700 16px/1 var(--font); cursor: pointer; }
-
-  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
-  .field.wide { grid-column: 1 / -1; }
-  .field textarea { resize: vertical; }
-  .opt { font-weight: 400; color: var(--fg-3); }
-  .send { justify-self: start; margin-top: 8px; padding: 17px 24px; font-size: 16px; }
-  .done { display: grid; gap: 12px; padding: clamp(24px, 3vw, 40px); border-radius: 24px; background: var(--blue); color: #000; }
-  .done .text { margin: 0; color: var(--fg-2); }
-
-  @media (max-width: 960px) { .role-cloud { justify-content: center; } }
-  @media (max-width: 860px) {
-    .jgrid { grid-template-columns: 1fr; }
-    .rail { position: static; grid-auto-flow: column; justify-content: start; gap: 18px; padding: 0; }
-    .rail span { font-size: 13px; }
-    .rail i { width: 26px; height: 26px; }
-  }
-  @media (max-width: 620px) {
-    .pair, .fields { grid-template-columns: 1fr; }
-    .roles { grid-template-columns: 1fr 1fr; gap: 8px; }
-    .role { padding: 12px; }
-    .rd { display: none; }
-    .rail span { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { .role-cloud li { animation: none; } }
+  .page { padding-top: calc(var(--header) + clamp(48px, 7vw, 104px)); padding-bottom: var(--section); }
+  .h { grid-column: 1 / span 5; display: grid; gap: 28px; align-content: start; }
+  .form { grid-column: 7 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--gap); }
+  .half { grid-column: span 1; } .full { grid-column: 1 / -1; }
+  fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 12px; }
+  .lab { font-size: 13px; font-weight: 600; padding: 0; }
+  .lab .opt { font-weight: 400; margin-left: 6px; }
+  .roles { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chk { position: relative; cursor: pointer; }
+  .chk input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chk span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--black); font-size: 15px; transition: background 200ms var(--ease), color 200ms var(--ease); }
+  .chk input:checked + span { background: var(--black); color: var(--white); }
+  .chk input:focus-visible + span { outline: 2px solid var(--black); outline-offset: 3px; }
+  .status :global(.ok) { margin: 0; padding: 18px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+  @media (max-width: 960px) { .h, .form { grid-column: 1 / -1; } .form { margin-top: 48px; } }
+  @media (max-width: 560px) { .form { grid-template-columns: 1fr; } .half { grid-column: 1 / -1; } }
 </style>

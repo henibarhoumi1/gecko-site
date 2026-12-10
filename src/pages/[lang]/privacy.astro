@@ -1,37 +1,36 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { type Locale } from '../../i18n/strings';
-import { launch } from '../../i18n/launch';
-import { langPaths } from '../../i18n/static';
 import { site } from '../../data/site';
+import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
-const P = launch(lang).privacy;
+const blocks = [
+  ['What we collect', 'Only what you type into our forms: your name, brand, email, WhatsApp number, website or Instagram, and what you tell us about your project. On the hiring page, also the links you share. We also count page views and taps on WhatsApp, without any detail about you.'],
+  ['Why', 'To reply to you, to understand your project and to prepare a proposal. On the hiring page, to look at your work.'],
+  ['Where it goes', 'To the GECKO team only: into our team workspace and, when set up, our inbox. If you choose WhatsApp, your message goes through WhatsApp.'],
+  ['Your choices', 'Write to us at the address below to see, correct or delete what you sent. We will answer you.'],
+];
 ---
-<Base lang={lang} title={P.nav} page="privacy">
-  <section class="page-head lit mid">
-    <div class="wrap wide">
-      <h1 class="h1 rv">{P.title}</h1>
-      <p class="text-l lede rv" style="--d:60ms">{P.lede}</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrap wide">
-      <div class="blocks">
-        {P.blocks.map(([t, d], i) => (
-          <article class={`rv b${i % 3}`} style={`--d:${i * 60}ms`}><h2 class="h3">{t}</h2><p class="text">{d}</p></article>
-        ))}
+<Base lang={lang} title="Privacy | GECKO Creative Studio" description="What the GECKO forms collect, why, and how to ask us to change or delete it.">
+  <section class="page">
+    <div class="wrap grid">
+      <div class="h">
+        <p class="label sec-label">Privacy</p>
+        <h1 class="title">What our forms collect, and why.</h1>
       </div>
-      <p class="mail rv"><a class="btn primary lg" href={`mailto:${site.email}`}>{P.contact}: {site.email}</a></p>
+      <div class="b">
+        {blocks.map(([t, d]) => <div class="row"><h2 class="name">{t}</h2><p class="text">{d}</p></div>)}
+        <p class="mail"><a class="btn" href={`mailto:${site.email}`}>Write to us: {site.email}</a></p>
+      </div>
     </div>
   </section>
 </Base>
-
 <style>
-  .blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); }
-  .blocks article { display: grid; align-content: start; gap: 12px; padding: clamp(22px, 2.4vw, 36px); border-radius: var(--r-lg); color: #000; }
-  .b0, .b1, .b2 { background: var(--yellow); }
-  .blocks .text { margin: 0; }
-  .mail { margin: clamp(28px, 3vw, 44px) 0 0; }
-  @media (max-width: 860px) { .blocks { grid-template-columns: 1fr; } }
+  .page { padding-top: calc(var(--header) + clamp(48px, 7vw, 104px)); padding-bottom: var(--section); }
+  .h { grid-column: 1 / span 6; }
+  .b { grid-column: 7 / -1; border-bottom: 1px solid var(--hair); }
+  .row { display: grid; gap: 12px; padding: 24px 0; border-top: 1px solid var(--hair); }
+  .mail { margin: 0; padding: 28px 0; }
+  .mail .btn { max-width: 100%; white-space: normal; text-align: left; padding-block: 14px; }
+  @media (max-width: 860px) { .h, .b { grid-column: 1 / -1; } .b { margin-top: 48px; } }
 </style>
