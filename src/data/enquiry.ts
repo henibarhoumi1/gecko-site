@@ -1,6 +1,7 @@
+import { packages } from './packages';
 // The choices in the project enquiry form (contact section).
 export const projectTypes = [
-  'Creative Test (999 TND)',
+  ...packages.map((p) => p.pick),
   'Short-form ads',
   'Commercial or brand film',
   'Product and lifestyle photography',

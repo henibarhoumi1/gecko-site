@@ -1,0 +1,30 @@
+---
+// Three bands crossing the width, like tape: black in front (Ads · Films · Identity), sky behind it, lilac behind
+// both. Their words run sideways and speed up with the scroll (src/scripts/motion.ts).
+import { home } from '../data/home';
+const b = home.bands;
+const star = '<path d="M8 1v14M1 8h14M3 3l10 10M13 3L3 13" />';
+const rep = (n: number) => Array.from({ length: n });
+---
+<div class="bands" aria-hidden="true">
+  <div class="band lilac"><div class="run" data-run="34">{rep(4).map(() => <ul>{b.formats.map((x) => <li>{x}<svg class="st" viewBox="0 0 16 16" set:html={star} /></li>)}</ul>)}</div></div>
+  <div class="band sky"><div class="run" data-run="42" data-rev>{rep(4).map(() => <ul>{b.small.map((x) => <li>{x}<svg class="st" viewBox="0 0 16 16" set:html={star} /></li>)}</ul>)}</div></div>
+  <div class="band ink"><div class="run" data-run="70">{rep(4).map(() => <ul>{b.big.map((x) => <li>{x}<svg class="st" viewBox="0 0 16 16" set:html={star} /></li>)}</ul>)}</div></div>
+</div>
+<style>
+  .bands { position: relative; overflow: hidden; overflow: clip; height: clamp(260px, 30vw, 440px); }
+  .band { position: absolute; left: -10%; width: 120%; top: 50%; overflow: hidden; }
+  .band li { gap: clamp(18px, 2vw, 32px); padding-right: clamp(18px, 2vw, 32px); }
+  .ink { z-index: 3; background: var(--black); color: var(--white); transform: translateY(-50%) rotate(-3.2deg); }
+  .ink li { padding-block: clamp(14px, 1.6vw, 24px); font-family: var(--loud); font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 5.6vw, 92px); line-height: 1; letter-spacing: -0.02em; }
+  .ink .st { stroke: var(--sky); }
+  .sky { z-index: 2; background: var(--sky); color: var(--black); transform: translateY(-50%) rotate(4.5deg); }
+  .lilac { z-index: 1; background: var(--lilac); color: var(--black); transform: translateY(-50%) rotate(-9deg); }
+  .sky li, .lilac li { padding-block: 14px; font-size: clamp(14px, 1.2vw, 17px); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .sky .st, .lilac .st { width: 12px; height: 12px; }
+  @media (max-width: 760px) {
+    .ink { transform: translateY(-50%) rotate(-6deg); }
+    .sky { transform: translateY(-50%) rotate(8deg); }
+    .lilac { transform: translateY(-50%) rotate(-14deg); }
+  }
+</style>

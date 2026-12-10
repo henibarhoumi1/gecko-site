@@ -1,27 +1,31 @@
 ---
 import { Picture } from 'astro:assets';
 import monitor from '../../assets/photos/monitor.jpg';
-import { home } from '../../data/home';
+import { home, em, plain } from '../../data/home';
 const p = home.process;
 ---
 <section class="section process" id="process" aria-labelledby="process-title">
   <div class="wrap">
-    <div class="head grid">
+    <div class="s-row"><p class="label" data-scramble>{p.label}</p><span class="rule"></span><p class="label">04 stages</p></div>
+    <div class="grid head">
       <div class="h-l">
-        <p class="label sec-label">{p.label}</p>
-        <h2 class="title rv" id="process-title" tabindex="-1">{p.title}</h2>
+        <h2 class="title" id="process-title" tabindex="-1" data-glitch data-glitch-in set:html={em(p.title)} aria-label={plain(p.title)} />
+        <p class="say line rv" style="--d:100ms">Four stages, one team. <b>No hand-offs between the idea and the cut.</b></p>
       </div>
-      <figure class="fig small-fig reveal">
-        <div class="frame"><Picture src={monitor} alt={p.alt} widths={[320, 480, 640]} sizes="(max-width: 860px) 60vw, 22vw" formats={['avif', 'webp']} loading="lazy" /></div>
-        <figcaption class="caption">{p.figure}</figcaption>
+      <figure class="fig small-fig rv" style="--d:160ms">
+        <div class="frame" data-px="6"><Picture src={monitor} alt={p.alt} widths={[320, 480, 640]} sizes="(max-width: 860px) 60vw, 24vw" formats={['avif', 'webp']} loading="lazy" /></div>
+        <figcaption class="caption"><span>{p.figure}</span><span>***</span></figcaption>
       </figure>
     </div>
     <ol class="steps" data-in>
       {p.steps.map(([name, line], i) => (
-        <li class="step rv" style={`--d:${i * 120}ms`}>
-          <span class="num">{String(i + 1).padStart(2, '0')}</span>
-          <h3 class="name">{name}</h3>
-          <p class="text">{line}</p>
+        <li class="step" style={`--i:${i}`} data-glitch-host>
+          <p class="k"><span>Stage</span><span class="num">{String(i + 1).padStart(2, '0')} / 04</span></p>
+          <div class="v">
+            <span class="big-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="sname" data-glitch>{name}</h3>
+            <p class="sline">{line}</p>
+          </div>
         </li>
       ))}
     </ol>
@@ -29,24 +33,27 @@ const p = home.process;
 </section>
 <style>
   .head { align-items: end; row-gap: 40px; margin-bottom: clamp(56px, 7vw, 104px); }
-  .h-l { grid-column: 1 / span 8; }
+  .h-l { grid-column: 1 / span 8; display: grid; gap: 32px; }
+  .line { font-size: clamp(22px, 1.9vw, 32px); }
   .small-fig { grid-column: 10 / -1; }
-  .small-fig .frame { aspect-ratio: 1; }
+  .small-fig .frame { aspect-ratio: 1; border-radius: 14px; }
   .small-fig :global(picture), .small-fig :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 28px 0 0; list-style: none; }
-  /* The line above the stages fills from left to right as it comes into view. */
-  .steps::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--soft); }
-  .steps::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--black); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1800ms var(--ease-in-out) 200ms; }
-  :global(html:not(.js)) .steps::after, .steps.in::after { transform: scaleX(1); }
-  .step { display: grid; align-content: start; gap: 14px; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5px; margin: 0; padding: 0; list-style: none; background: var(--black); border: 1.5px solid var(--black); border-radius: 14px; overflow: hidden; }
+  .step { background: var(--white); display: grid; grid-template-rows: auto 1fr; position: relative; isolation: isolate; }
+  .step::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--sky); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 600ms var(--ease-in-out); }
+  .step:hover::before { transform: scaleY(1); }
+  .k { display: flex; justify-content: space-between; margin: 0; padding: 20px 24px 18px; border-bottom: 1.5px solid var(--black); font: 500 12.5px/1.2 var(--sans); letter-spacing: .03em; text-transform: uppercase; }
+  .v { display: grid; align-content: start; gap: 14px; padding: 28px 24px 32px; }
+  .big-n { font-family: var(--serif); font-style: italic; font-size: clamp(72px, 7vw, 120px); line-height: .8; letter-spacing: -0.04em; }
+  .sname { margin: 12px 0 0; font-family: var(--sans); font-weight: 600; font-size: clamp(22px, 1.9vw, 30px); letter-spacing: -0.025em; line-height: 1.1; }
+  .sline { margin: 0; font-weight: 300; font-size: 17px; line-height: 1.45; }
+  html:global(.js) .step { opacity: 0; transform: translateY(24px); transition: opacity 800ms var(--ease-out), transform 1000ms var(--ease-out); transition-delay: calc(var(--i) * 130ms); }
+  .steps:global(.in) .step { opacity: 1; transform: none; }
   @media (max-width: 960px) {
     .h-l { grid-column: 1 / -1; }
     .small-fig { grid-column: 1 / span 7; }
-    .steps { grid-template-columns: 1fr; gap: 0; padding: 0; }
-    .steps::before, .steps::after { display: none; }
-    .step { grid-template-columns: 52px 1fr; column-gap: 12px; padding: 24px 0; border-top: 1px solid var(--hair); }
-    .step:last-child { border-bottom: 1px solid var(--hair); }
-    .step .num { padding-top: 10px; }
-    .step .text { grid-column: 2; }
+    .steps { grid-template-columns: 1fr 1fr; }
   }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .small-fig { grid-column: 1 / span 9; } }
+  @media (prefers-reduced-motion: reduce) { html:global(.js) .step { opacity: 1; transform: none; } }
 </style>

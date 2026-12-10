@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 import { services } from '../data/services';
-import { offer } from '../data/offer';
+import { test } from '../data/packages';
 import { home } from '../data/home';
 import type { Locale } from '../i18n/locales';
 interface Props { lang: Locale; title: string; description: string; image?: string; noindex?: boolean; schema?: Record<string, unknown>; org?: boolean }
@@ -19,8 +19,8 @@ const orgData = {
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.country }, sameAs: [site.instagram],
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'What we make', itemListElement: [
     ...services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.line } })),
-    { '@type': 'Offer', name: offer.name, price: String(offer.price), priceCurrency: offer.currency, description: offer.includes.join(', ') + '.',
-      itemOffered: { '@type': 'Service', name: `${offer.name}: three short-form ads` } },
+    { '@type': 'Offer', name: test.name, price: test.price, priceCurrency: 'TND', description: test.items.join(', ') + '.',
+      itemOffered: { '@type': 'Service', name: `${test.name}: three short-form ads` } },
   ] },
 };
 ---
@@ -54,6 +54,7 @@ const orgData = {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" data-progress aria-hidden="true"></div>
     <Header lang={lang} />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer lang={lang} />
@@ -62,20 +63,7 @@ const orgData = {
       // An anonymous count only: one page view, and each tap on a WhatsApp link (src/scripts/intake.ts).
       track('view');
       document.addEventListener('click', (e) => { if ((e.target as Element).closest?.('a[href*="wa.me/"]')) track('wa_click'); });
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // Links to a section of this page glide there; the header's height is kept clear (scroll-padding-top).
-      document.addEventListener('click', (e) => {
-        const a = (e.target as Element).closest?.('a[href*="#"]') as HTMLAnchorElement | null;
-        if (!a || a.origin !== location.origin || a.pathname !== location.pathname || a.hash.length < 2) return;
-        const el = document.getElementById(decodeURIComponent(a.hash.slice(1))); if (!el) return;
-        e.preventDefault();
-        el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-        history.pushState(null, '', a.hash);
-        if (el.querySelector('h2')) (el.querySelector('h2') as HTMLElement).focus({ preventScroll: true });
-      });
-      // Things marked .rv or .reveal come in once, the first time they are seen.
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-      document.querySelectorAll('.rv, .reveal, [data-in]').forEach((el) => io.observe(el));
+      import '../scripts/motion';
     </script>
   </body>
 </html>

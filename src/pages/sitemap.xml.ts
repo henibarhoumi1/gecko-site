@@ -1,10 +1,10 @@
 import type { APIRoute } from 'astro';
 import { locales } from '../i18n/locales';
-import { getWork, isDraft } from '../data/work';
+import { getWork } from '../data/work';
 
 // Every public page. Draft projects are never listed.
 export const GET: APIRoute = async ({ site }) => {
-  const work = (await getWork()).filter((p) => !isDraft(p)).map((p) => `work/${p.id}`);
+  const work = (await getWork()).map((p) => `work/${p.id}`);
   const pages = ['', ...work, 'join', 'privacy'];
   const url = (lang: string, p: string) => new URL(`/${lang}/${p ? `${p}/` : ''}`, site).href;
   const entries = locales.flatMap((lang) => pages.map((p) => `  <url><loc>${url(lang, p)}</loc></url>`));

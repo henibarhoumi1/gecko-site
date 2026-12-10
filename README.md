@@ -17,7 +17,7 @@ npm run build    # static files in dist/
 |---|---|
 | Every heading and line on the home page | `src/data/home.ts` |
 | The services list (add a line to add a service) | `src/data/services.ts` |
-| The Creative Test: price, inclusions, exclusions | `src/data/offer.ts` |
+| Packages (Creative Test, Regular, Pro, Creative Partner) and their notes | `src/data/packages.ts` |
 | Contact details, Web3Forms key, client login address | `src/data/site.ts` |
 | Project types and budget ranges in the enquiry form | `src/data/enquiry.ts` |
 | Selected work: one Markdown file per project | `src/content/work/*.md` (fields explained in `src/content.config.ts`) |
@@ -28,12 +28,13 @@ npm run build    # static files in dist/
 | Home page sections | `src/components/home/` |
 | Header, footer, logo | `src/components/` |
 | Where enquiries go | `src/scripts/intake.ts` |
+| Motion: smooth scroll, glitch, block reveals, bands, rings | `src/scripts/motion.ts` |
+| Bands, strip, rings | `src/components/Bands.astro`, `Strip.astro`, `Ring.astro` |
 
 ### Add or publish a project
 
 Copy a file in `src/content/work/`, change the fields, put the reel and poster in `public/work/`.
-`status: draft` keeps it off the live site: on preview builds it shows as a marked placeholder; on live builds it
-does not exist. `status: published` puts it on the home page and gives it its own page at `/en/work/<file-name>/`.
+`status: draft` keeps it off the site entirely (no card, no page). `status: published` puts it on the home page and gives it its own page at `/en/work/<file-name>/`.
 `showBrand: true` only with the brand's written OK.
 
 ## Fonts

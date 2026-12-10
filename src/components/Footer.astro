@@ -1,68 +1,69 @@
 ---
 import Logo from './Logo.astro';
-import stitched from '../assets/brand/stitched-gecko.svg?raw';
-import { home } from '../data/home';
+import Strip from './Strip.astro';
+import { home, em, plain } from '../data/home';
 import { site } from '../data/site';
 import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const h = href(lang);
 const f = home.footer;
+// The stitched "gecko", drawn as if sewn in, once it comes into view.
+const d = (await import('../assets/brand/stitched-gecko.svg?raw')).default.match(/ d="([^"]+)"/)![1];
 ---
 <footer class="ft">
+  <Strip items={home.strip} tone="ink" speed={46} rev />
   <div class="wrap">
-    <div class="top grid">
+    <div class="grid top">
       <div class="lead-col">
-        <a class="brand" href={h} aria-label="GECKO Creative Studio, home"><Logo /></a>
-        <p class="title line">{f.line}</p>
-        <p class="label where">{site.reach}</p>
+        <p class="stars big-stars" data-glitch data-glitch-in>***</p>
+        <a class="line title" href={`${h}#contact`} set:html={em(f.line)} aria-label={plain(f.line)} />
       </div>
-      <nav class="col" aria-label="Footer">
-        <p class="label">Pages</p>
-        <a href={`${h}#work`}>Selected work</a>
-        <a href={`${h}#services`}>Services</a>
-        <a href={`${h}#offer`}>Offer</a>
-        <a href={`${h}#about`}>About</a>
-        <a href={`${h}#contact`}>Contact</a>
-      </nav>
-      <div class="col">
-        <p class="label">Contact</p>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-        <a href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a>
-        <a href={site.instagram} rel="noopener">Instagram {site.instagramHandle}</a>
-        <a href={href(lang, 'join')}>Work with us</a>
-      </div>
+      <dl class="spec cols-box">
+        <div><dt>Pages</dt><dd class="links">
+          <a href={`${h}#work`}>Selected work</a><a href={`${h}#services`}>Services</a><a href={`${h}#offer`}>Packages</a><a href={`${h}#about`}>About</a><a href={`${h}#contact`}>Contact</a>
+        </dd></div>
+        <div><dt>Contact</dt><dd class="links">
+          <a href={`mailto:${site.email}`}>{site.email}</a><a href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a><a href={site.instagram} rel="noopener">Instagram {site.instagramHandle}</a><a href={href(lang, 'join')}>Work with us</a>
+        </dd></div>
+      </dl>
     </div>
-    <div class="sign" aria-hidden="true" set:html={stitched} />
+    <svg class="sign" viewBox="-620 -1650 4700 2500" data-in aria-hidden="true">
+      <defs><mask id="stitch-mask"><path d={d} fill="none" stroke="#fff" stroke-width="140" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw" /></mask></defs>
+      <path d={d} fill="none" stroke="currentColor" stroke-width="16" stroke-dasharray="1 52" stroke-linecap="round" stroke-linejoin="round" mask="url(#stitch-mask)" />
+    </svg>
     <div class="base">
+      <a class="brand" href={h} aria-label="GECKO Creative Studio, home"><Logo /></a>
+      <p class="where label">{site.reach}</p>
+      <p class="links2"><a href={href(lang, 'privacy')}>Privacy</a><a href={site.portal} rel="noopener">Client login</a></p>
+    </div>
+    <div class="legal">
       <p>{f.rights}</p>
       <p class="reuse">{f.reuse}</p>
-      <p class="links"><a href={href(lang, 'privacy')}>Privacy</a><a href={site.portal} rel="noopener">Client login</a></p>
     </div>
   </div>
 </footer>
 <style>
-  .ft { border-top: 1px solid var(--hair); padding-top: clamp(64px, 8vw, 120px); padding-bottom: 28px; }
-  .top { row-gap: 48px; }
-  .lead-col { grid-column: 1 / span 6; display: grid; align-content: start; gap: 28px; }
-  .brand { display: block; width: min(320px, 100%); color: var(--black); }
-  .line { font-size: clamp(40px, 5vw, 76px); max-width: 9.5em; }
-  .col { grid-column: span 3; display: grid; align-content: start; gap: 4px; font-size: 15px; }
-  .col .label { margin-bottom: 10px; }
-  .col a { width: fit-content; padding: 7px 0; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 1px no-repeat; transition: background-size 320ms var(--ease-in-out); }
-  .col a:hover { background-size: 100% 1px; }
-  .sign { width: min(760px, 92%); margin: clamp(56px, 8vw, 120px) auto 0; color: var(--black); }
-  .sign :global(svg) { width: 100%; height: auto; }
-  .base { display: grid; grid-template-columns: auto 1fr auto; gap: 12px 32px; align-items: start; margin-top: clamp(40px, 5vw, 64px); padding-top: 18px; border-top: 1px solid var(--hair); font-size: 13px; line-height: 1.5; }
-  .base p { margin: 0; }
-  .reuse { max-width: 46rem; }
-  .links { display: flex; gap: 20px; }
-  .links a { text-decoration: none; padding: 4px 0; }
-  .links a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 860px) {
-    .lead-col { grid-column: 1 / -1; }
-    .col { grid-column: span 6; }
-    .base { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 520px) { .col { grid-column: 1 / -1; } }
+  .ft { padding-bottom: 28px; }
+  .top { row-gap: 56px; padding-top: clamp(80px, 10vw, 160px); align-items: start; }
+  .lead-col { grid-column: 1 / span 6; display: grid; gap: 28px; align-content: start; }
+  .big-stars { font-size: clamp(28px, 3vw, 48px); margin: 0; }
+  .line { font-size: clamp(48px, 6.4vw, 108px); text-decoration: none; }
+  .line:hover :global(em) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  .cols-box { grid-column: 8 / -1; --cols: 1fr 1.3fr; }
+  .links { display: grid; gap: 8px; font-size: 16px !important; font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1.3 !important; }
+  .sign { width: min(860px, 94%); margin: clamp(64px, 9vw, 140px) auto 0; color: var(--black); overflow: visible; }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 3600ms var(--ease-in-out) 200ms; }
+  :global(html:not(.js)) .draw, .sign:global(.in) .draw { stroke-dashoffset: 0; }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; margin-top: clamp(48px, 6vw, 88px); padding-top: 22px; border-top: 1.5px solid var(--black); }
+  .brand { display: block; width: 260px; color: var(--black); }
+  .links2 { display: flex; gap: 24px; margin: 0; font-size: 14px; }
+  .links2 a { text-decoration: none; }
+  .links2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .legal { display: grid; grid-template-columns: auto 1fr; gap: 8px 40px; margin-top: 18px; font-size: 12.5px; line-height: 1.5; }
+  .legal p { margin: 0; }
+  .reuse { max-width: 52rem; justify-self: end; text-align: right; }
+  @media (max-width: 960px) { .lead-col, .cols-box { grid-column: 1 / -1; } }
+  @media (max-width: 700px) { .legal { grid-template-columns: 1fr; } .reuse { justify-self: start; text-align: left; } .brand { width: 220px; } }
+  @media (prefers-reduced-motion: reduce) { .draw { stroke-dashoffset: 0; } }
 </style>

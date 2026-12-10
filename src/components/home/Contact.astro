@@ -3,7 +3,7 @@
 // (src/scripts/intake.ts, Supabase function submit_website_lead). "Sent" only shows once it is saved.
 // If saving fails: with a Web3Forms key (site.formKey) the enquiry is emailed instead; without one, WhatsApp
 // opens with the enquiry filled in, and the visitor is told so.
-import { home } from '../../data/home';
+import { home, em, plain } from '../../data/home';
 import { site } from '../../data/site';
 import { projectTypes, budgets } from '../../data/enquiry';
 import { href, type Locale } from '../../i18n/locales';
@@ -13,19 +13,26 @@ const c = home.contact;
 const wa = site.whatsapp.replace('https://wa.me/', '');
 ---
 <section class="section contact" id="contact" aria-labelledby="contact-title">
-  <div class="wrap grid">
-    <div class="l">
-      <p class="label sec-label">{c.label}</p>
-      <h2 class="title rv" id="contact-title" tabindex="-1">{c.title}</h2>
-      <div class="lines rv" style="--d:80ms">{c.lines.map((l) => <p class="lead">{l}</p>)}</div>
-      <dl class="reach rv" style="--d:140ms">
-        <div><dt class="label">Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-        <div><dt class="label">WhatsApp</dt><dd><a href={site.whatsapp} rel="noopener">{site.phone}</a></dd></div>
-        <div><dt class="label">Web</dt><dd>{site.domain}</dd></div>
-        <div><dt class="label">Instagram</dt><dd><a href={site.instagram} rel="noopener">{site.instagramHandle}</a></dd></div>
-      </dl>
+  <div class="wrap">
+    <div class="s-row"><p class="label" data-scramble>{c.label}</p><span class="rule"></span><p class="label">Reply by email or WhatsApp</p></div>
+    <div class="grid head">
+      <h2 class="title" id="contact-title" tabindex="-1" data-glitch data-glitch-in set:html={em(c.title)} aria-label={plain(c.title)} />
+      <div class="stack rv" aria-hidden="true">
+        <span class="logo-t">{c.stack[0]}</span><span class="logo-t">{c.stack[1]}</span><span class="tag">{c.stackTag}</span>
+      </div>
     </div>
-
+    <p class="say line rv">Have a product, a launch or an idea worth developing? <b>Tell us what you’re working on.</b></p>
+    <dl class="spec reach rv" style="--d:120ms">
+      <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      <div><dt>WhatsApp</dt><dd><a href={site.whatsapp} rel="noopener">{site.phone}</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href={site.instagram} rel="noopener">{site.instagramHandle}</a></dd></div>
+      <div><dt>Web</dt><dd>{site.domain}</dd></div>
+    </dl>
+    <div class="grid fwrap">
+      <div class="fnote">
+        <p class="label">Project enquiry</p>
+        <p class="text">Ten questions. Five are required. The more we know, the better the first reply.</p>
+      </div>
     <form class="form" data-enquiry novalidate data-key={site.formKey} data-wa={wa} data-mail={site.email} action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value={site.formKey} />
       <input type="hidden" name="subject" value="New project enquiry from gecko-creative.com" />
@@ -57,6 +64,7 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
       </div>
       <div class="status full" role="status" aria-live="polite" data-status></div>
     </form>
+    </div>
   </div>
 </section>
 
@@ -138,22 +146,26 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
 </script>
 
 <style>
-  .l { grid-column: 1 / span 5; display: grid; align-content: start; gap: 28px; }
-  .lines { display: grid; gap: 6px; }
-  .reach { margin: 12px 0 0; display: grid; border-bottom: 1px solid var(--hair); }
-  .reach div { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; gap: 12px; padding: 14px 0; border-top: 1px solid var(--hair); }
-  .reach dd { margin: 0; font-size: 17px; overflow-wrap: anywhere; }
-  .reach a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
-  .reach a:hover { background-size: 0 1px; background-position: 100% 100%; transition: background-size 320ms var(--ease-in-out); }
-  .form { grid-column: 7 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--gap); align-content: start; }
+  .head { align-items: end; row-gap: 32px; }
+  .head .title { grid-column: 1 / span 8; font-size: clamp(56px, 9vw, 156px); }
+  .stack { grid-column: 10 / -1; justify-self: end; display: flex; flex-direction: column; align-items: flex-start; }
+  .logo-t { font-family: var(--serif); font-size: clamp(30px, 2.6vw, 44px); line-height: 1; letter-spacing: -0.048em; }
+  .tag { margin-top: 10px; padding: 4px 10px 3px; background: var(--sky); font-family: var(--serif); font-size: clamp(22px, 1.8vw, 30px); letter-spacing: -0.03em; }
+  .line { margin-top: clamp(40px, 5vw, 72px); font-size: clamp(24px, 2.4vw, 40px); }
+  .reach { margin-top: clamp(40px, 5vw, 72px); }
+  .reach dd { font-size: clamp(17px, 1.5vw, 24px); }
+  .fwrap { margin-top: clamp(64px, 8vw, 120px); row-gap: 32px; }
+  .fnote { grid-column: 1 / span 3; display: grid; gap: 14px; align-content: start; }
+  .fnote .text { font-weight: 300; font-size: 16px; }
+  .form { grid-column: 5 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 30px var(--gap); align-content: start; }
   .half { grid-column: span 1; } .full { grid-column: 1 / -1; }
   .hint { margin-top: -16px; }
   .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 8px; }
   .send .btn[data-busy] { opacity: .6; pointer-events: none; }
-  .status { min-height: 1px; font-size: 16px; }
-  .status :global(.ok) { margin: 0; padding: 18px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+  .status { min-height: 1px; font-size: 17px; }
+  .status :global(.ok) { margin: 0; padding: 20px 24px; border: 1.5px solid var(--black); border-radius: 14px; background: var(--sky); }
   .status :global(a) { text-underline-offset: 3px; }
-  @media (max-width: 960px) { .l, .form { grid-column: 1 / -1; } .form { margin-top: 56px; } }
+  @media (max-width: 960px) { .head .title, .fnote, .form { grid-column: 1 / -1; } .stack { grid-column: 1 / -1; justify-self: start; } }
   @media (max-width: 560px) { .form { grid-template-columns: 1fr; } .half { grid-column: 1 / -1; } .hint { margin-top: -14px; } }
 </style>
