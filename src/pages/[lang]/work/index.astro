@@ -12,7 +12,7 @@ const work = await getWork();
 const formats = [...new Set(work.map((p) => p.data.format?.split('·').pop()?.trim()).filter(Boolean))] as string[];
 ---
 <Base lang={lang} title="Selected Work | GECKO Creative Studio" description="Explore advertising films and creative projects developed around different products, formats and ideas.">
-  <PageHead scene="Work" label="01 · Selected work" title="The *work.*" count={`Showing ${String(work.length).padStart(2, '0')} of ${String(work.length).padStart(2, '0')}`}
+  <PageHead title="The *work.*"
     intro="Different products, formats and audiences. <b>Each project takes its direction from the brief.</b>" />
   <section class="list">
     <div class="wrap">

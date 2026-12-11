@@ -3,7 +3,6 @@
 // description, production, deliverables, results.
 import Base from '../../../layouts/Base.astro';
 import { render } from 'astro:content';
-import Readouts from '../../../components/hud/Readouts.astro';
 import Vf from '../../../components/hud/Vf.astro';
 import EndOfTake from '../../../components/hud/EndOfTake.astro';
 import { getWork, type Project } from '../../../data/work';
@@ -34,7 +33,6 @@ const schema = d.video ? {
 ---
 <Base lang={lang} title={`${d.title} — Selected work | GECKO Creative Studio`} description={d.concept ?? `${d.title}, a film from GECKO's selected work.`} schema={schema}>
   <article class="project">
-    <div class="wrap"><Readouts scene={`Fig ${fig}`} class="rv hudp" /></div>
     <div class="wrap grid top">
       <div class="info">
         <p class="label sec-label"><a href={href(lang, 'work')}>Selected work</a> · {n}</p>
@@ -72,7 +70,6 @@ const schema = d.video ? {
 </Base>
 <style>
   .project { padding-top: calc(var(--header) + clamp(40px, 6vw, 88px)); }
-  :global(.hudp) { margin-bottom: clamp(40px, 5vw, 72px); }
   .top { row-gap: 56px; align-items: start; }
   .info { grid-column: 1 / span 6; display: grid; gap: 32px; align-content: start; }
   .sec-label a { text-decoration: none; }

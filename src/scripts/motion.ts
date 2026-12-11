@@ -161,31 +161,23 @@ if (!lenis) { let py = scrollY; addEventListener('scroll', () => { velocity = sc
 // Stop smooth scrolling while the menu sheet is open.
 new MutationObserver(() => { if (!lenis) return; root.classList.contains('locked') ? lenis.stop() : lenis.start(); }).observe(root, { attributes: true, attributeFilter: ['class'] });
 
-// ---- Camera readouts: Tunis local time, running timecode, take counter ----------------------------------
-const clocks = [...document.querySelectorAll<HTMLElement>('[data-clock]')];
-const tcs = [...document.querySelectorAll<HTMLElement>('[data-timecode]')];
+// ---- Viewfinder timecode ------------------------------------------------------------------------------
 const tcMini = [...document.querySelectorAll<HTMLElement>('[data-timecode-mini]')];
-const takes = [...document.querySelectorAll<HTMLElement>('[data-take]')];
-const t0 = performance.now();
-const pad = (n: number) => String(Math.floor(n)).padStart(2, '0');
-const fmtTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Tunis', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-let lastSec = -1;
-const tickHud = () => {
-  const ms = performance.now() - t0;
-  const s = ms / 1000;
-  const tc = `${pad(s / 3600)}:${pad((s / 60) % 60)}:${pad(s % 60)}:${pad(((ms % 1000) / 1000) * 25)}`;
-  tcs.forEach((e) => (e.textContent = tc));
-  if (Math.floor(s) !== lastSec) {
-    lastSec = Math.floor(s);
-    const now = fmtTime.format(new Date());
-    clocks.forEach((e) => (e.textContent = now));
-    tcMini.forEach((e) => (e.textContent = tc.slice(3)));
-    // A new take every 20 seconds you stay.
-    takes.forEach((e) => (e.textContent = String(27 + Math.floor(s / 20))));
-  }
-  requestAnimationFrame(tickHud);
-};
-if (clocks.length || tcs.length || tcMini.length) requestAnimationFrame(tickHud);
+if (tcMini.length) {
+  const t0 = performance.now();
+  const pad = (n: number) => String(Math.floor(n)).padStart(2, '0');
+  let lastSec = -1;
+  const tickTimecode = () => {
+    const s = (performance.now() - t0) / 1000;
+    if (Math.floor(s) !== lastSec) {
+      lastSec = Math.floor(s);
+      const tc = `${pad((s / 60) % 60)}:${pad(s % 60)}:${pad(((s * 1000) % 1000) / 1000 * 25)}`;
+      tcMini.forEach((e) => (e.textContent = tc));
+    }
+    requestAnimationFrame(tickTimecode);
+  };
+  requestAnimationFrame(tickTimecode);
+}
 
 // ---- Film cards: silent loop on hover (desktop) or in the middle of the screen (phones) -------------------
 {
