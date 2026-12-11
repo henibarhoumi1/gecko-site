@@ -5,8 +5,10 @@ import { home } from '../data/home';
 const b = home.bands;
 const star = '<path d="M8 1v14M1 8h14M3 3l10 10M13 3L3 13" />';
 const rep = (n: number) => Array.from({ length: n });
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
 ---
-<div class="bands" aria-hidden="true">
+<div class={`bands${compact ? ' compact' : ''}`} aria-hidden="true">
   <div class="band lilac"><div class="run" data-run="34">{rep(4).map(() => <ul>{b.formats.map((x) => <li>{x}<svg class="st" viewBox="0 0 16 16" set:html={star} /></li>)}</ul>)}</div></div>
   <div class="band sky"><div class="run" data-run="42" data-rev>{rep(4).map(() => <ul>{b.small.map((x) => <li>{x}<svg class="st" viewBox="0 0 16 16" set:html={star} /></li>)}</ul>)}</div></div>
   <div class="band ink"><div class="run" data-run="70">{rep(4).map(() => <ul>{b.big.map((x) => <li>{x}<svg class="st" viewBox="0 0 16 16" set:html={star} /></li>)}</ul>)}</div></div>
@@ -22,9 +24,11 @@ const rep = (n: number) => Array.from({ length: n });
   .lilac { z-index: 1; background: var(--lilac); color: var(--black); transform: translateY(-50%) rotate(-9deg); }
   .sky li, .lilac li { padding-block: 14px; font-size: clamp(14px, 1.2vw, 17px); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
   .sky .st, .lilac .st { width: 12px; height: 12px; }
+  .compact { height: clamp(192px, calc(19vw + 52px), 420px); }
   @media (max-width: 760px) {
     .ink { transform: translateY(-50%) rotate(-6deg); }
     .sky { transform: translateY(-50%) rotate(8deg); }
     .lilac { transform: translateY(-50%) rotate(-14deg); }
+    .compact { height: clamp(170px, 40vw, 280px); }
   }
 </style>

@@ -74,7 +74,7 @@ const scramble = (el: HTMLElement) => {
   requestAnimationFrame(step);
 };
 
-// ---- Block reveal on photos ----------------------------------------------------------------------------
+// ---- Block reveal on reel frames -----------------------------------------------------------------------
 const pixels = (frame: HTMLElement) => {
   if (still) return;
   const cols = Number(frame.dataset.px) || 8;

@@ -1,48 +1,42 @@
 ---
 import { Picture } from 'astro:assets';
 import portrait from '../../assets/photos/heni-barhoumi.jpg';
-import Ring from '../Ring.astro';
 import { home, em, plain } from '../../data/home';
-interface Props { more?: string }
-const { more } = Astro.props;
+interface Props { homeStyle?: boolean }
+const { homeStyle = false } = Astro.props;
 const a = home.about;
+const title = `${em(a.title)}${homeStyle ? ' <span class="stars" aria-hidden="true">***</span>' : ''}`;
 ---
 <section class="section about" id="about" aria-labelledby="about-title">
   <div class="wrap">
     <div class="s-row"><p class="label" data-scramble>{a.label}</p><span class="rule"></span><p class="label">Tunis · since 2026</p></div>
-    <h2 class="title big" id="about-title" tabindex="-1" data-glitch data-glitch-in set:html={em(a.title)} aria-label={plain(a.title)} />
+    <h2 class={`title big${homeStyle ? ' home-section-title' : ''}`} id="about-title" tabindex="-1" data-glitch data-glitch-in set:html={title} aria-label={plain(a.title)} />
     <div class="grid body">
       <figure class="fig portrait rv">
-        <div class="frame" data-px="6"><Picture src={portrait} alt={a.alt} widths={[400, 640, 900]} sizes="(max-width: 860px) 80vw, 34vw" formats={['avif', 'webp']} loading="lazy" /></div>
-        <figcaption class="caption"><span>{a.figure}</span><span>***</span></figcaption>
-        <Ring id="ring-about" text="(GECKO) *** (GECKO) *** (GECKO) *** " class="stamp"><span class="stars">***</span></Ring>
+        <div class="frame"><Picture src={portrait} alt={a.alt} widths={[400, 640, 900]} sizes="(max-width: 860px) 80vw, 34vw" formats={['avif', 'webp']} loading="lazy" /></div>
       </figure>
       <div class="txt">
         <p class="say rv">The first idea comes <b>before the camera.</b></p>
         <div class="cols rv" style="--d:120ms">{a.columns.map((c, i) => <p><span class="num">0{i + 1}</span>{c}</p>)}</div>
         <dl class="spec rv" style="--d:200ms; --cols: 1.2fr 1fr">
-          <div><dt>Creative lead</dt><dd>{a.person}</dd></div>
+          <div><dt>Founder &amp; Creative Lead</dt><dd>{a.person}</dd></div>
           <div><dt>Studio</dt><dd>Tunis · Worldwide</dd></div>
         </dl>
-        <p class="sign rv" style="--d:260ms"><em>{a.sign}</em></p>
-        {more && <a class="link rv" href={more}>Inside the studio <span class="arr" aria-hidden="true">→</span></a>}
       </div>
     </div>
   </div>
 </section>
 <style>
   .big { font-size: clamp(56px, 10vw, 176px); margin-bottom: clamp(56px, 7vw, 112px); }
+  .big.home-section-title { font-size: var(--home-section-title-size); }
   .body { row-gap: 56px; align-items: start; }
-  .portrait { position: relative; grid-column: 1 / span 5; }
+  .portrait { grid-column: 1 / span 5; }
   .portrait .frame { aspect-ratio: 4 / 5; border-radius: 14px; }
   .portrait :global(picture), .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .portrait :global(.stamp) { position: absolute; width: 128px; right: -40px; top: -48px; z-index: 3; }
-  .portrait :global(.stamp .stars) { font-size: 13px; }
   .txt { grid-column: 7 / -1; display: grid; gap: clamp(36px, 4vw, 56px); }
   .txt .say { font-size: clamp(32px, 3.6vw, 60px); }
   .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
   .cols p { margin: 0; display: grid; gap: 12px; align-content: start; font-weight: 300; font-size: 17px; line-height: 1.5; padding-top: 16px; border-top: 1.5px solid var(--black); }
-  .sign { margin: 0; font-family: var(--serif); font-size: clamp(32px, 3vw, 50px); line-height: 1.05; letter-spacing: -0.02em; }
   @media (max-width: 960px) {
     .portrait { grid-column: 1 / span 9; }
     .txt { grid-column: 1 / -1; }

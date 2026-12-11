@@ -1,17 +1,21 @@
 ---
 import Dither from '../hud/Dither.astro';
+import SectionRule from './SectionRule.astro';
+import { home } from '../../data/home';
 import { href, type Locale } from '../../i18n/locales';
-interface Props { lang: Locale }
-const { lang } = Astro.props;
+interface Props { lang: Locale; centered?: boolean }
+const { lang, centered = false } = Astro.props;
+const c = home.contact;
+const title = `Let’s discuss your <em>next project.</em>${centered ? ' <span class="stars" aria-hidden="true">***</span>' : ''}`;
 ---
-<section class="cta dark" aria-labelledby="cta-title">
+<section class={`cta dark${centered ? ' centered' : ''}`} aria-labelledby="cta-title">
   <Dither class="cta-d" density={8} />
   <div class="wrap in">
-    <p class="label" data-scramble>06 · Start a project</p>
-    <h2 class="display t" id="cta-title" data-glitch data-glitch-in>Let’s make your <em>next ad.</em></h2>
+    {centered ? <SectionRule label={c.label} detail="New projects" /> : <p class="label" data-scramble>{c.label}</p>}
+    <h2 class={`display t${centered ? ' home-section-title' : ''}`} id="cta-title" data-glitch data-glitch-in set:html={title} />
     <div class="row">
-      <p class="say s">Have a product, a launch or an idea worth developing? <b>Tell us what you’re working on.</b></p>
-      <a class="btn inv" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
+      <p class="say s">Tell us about your brand and what the creative needs to achieve. <b>We’ll help shape the next steps.</b></p>
+      <a class="btn inv" href={href(lang, 'contact')}>Discuss a project <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -20,7 +24,14 @@ const { lang } = Astro.props;
   .cta :global(.cta-d) { opacity: .5; -webkit-mask-image: radial-gradient(circle at 80% 30%, #000 0, transparent 60%); mask-image: radial-gradient(circle at 80% 30%, #000 0, transparent 60%); }
   .in { position: relative; z-index: 1; display: grid; gap: clamp(32px, 4vw, 56px); }
   .t { font-size: clamp(60px, 10.5vw, 176px); }
+  .centered .t.home-section-title { font-size: var(--home-section-title-size); }
+  .in :global(.s-row) { margin-bottom: 0; }
   .row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; }
   .s { font-size: clamp(22px, 2.2vw, 36px); max-width: 20em; }
   .inv { background: var(--white); color: var(--black); border-color: var(--white); }
+  .centered { padding-block: clamp(64px, 6vw, 88px); }
+  .centered .in { gap: clamp(28px, 3vw, 40px); justify-items: center; text-align: center; }
+  .centered .t { width: min(100%, 16ch); text-wrap: balance; }
+  .centered .row { width: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+  .centered .s { width: min(100%, 42rem); max-width: none; }
 </style>

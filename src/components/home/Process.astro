@@ -1,21 +1,18 @@
 ---
-import { Picture } from 'astro:assets';
-import monitor from '../../assets/photos/monitor.jpg';
 import { home, em, plain } from '../../data/home';
+interface Props { homeStyle?: boolean }
+const { homeStyle = false } = Astro.props;
 const p = home.process;
+const title = `${em(p.title)}${homeStyle ? ' <span class="stars" aria-hidden="true">***</span>' : ''}`;
 ---
 <section class="section process" id="process" aria-labelledby="process-title">
   <div class="wrap">
     <div class="s-row"><p class="label" data-scramble>{p.label}</p><span class="rule"></span><p class="label">04 stages</p></div>
     <div class="grid head">
       <div class="h-l">
-        <h2 class="title" id="process-title" tabindex="-1" data-glitch data-glitch-in set:html={em(p.title)} aria-label={plain(p.title)} />
-        <p class="say line rv" style="--d:100ms">Four stages, one team. <b>No hand-offs between the idea and the cut.</b></p>
+        <h2 class={`title${homeStyle ? ' home-section-title' : ''}`} id="process-title" tabindex="-1" data-glitch data-glitch-in set:html={title} aria-label={plain(p.title)} />
+        <p class="say line rv" style="--d:100ms">Four clear stages. <b>Creative development and production stay connected throughout.</b></p>
       </div>
-      <figure class="fig small-fig rv" style="--d:160ms">
-        <div class="frame" data-px="6"><Picture src={monitor} alt={p.alt} widths={[320, 480, 640]} sizes="(max-width: 860px) 60vw, 24vw" formats={['avif', 'webp']} loading="lazy" /></div>
-        <figcaption class="caption"><span>{p.figure}</span><span>***</span></figcaption>
-      </figure>
     </div>
     <ol class="steps" data-in>
       {p.steps.map(([name, line], i) => (
@@ -33,11 +30,8 @@ const p = home.process;
 </section>
 <style>
   .head { align-items: end; row-gap: 40px; margin-bottom: clamp(56px, 7vw, 104px); }
-  .h-l { grid-column: 1 / span 8; display: grid; gap: 32px; }
+  .h-l { grid-column: 1 / -1; display: grid; gap: 32px; }
   .line { font-size: clamp(22px, 1.9vw, 32px); }
-  .small-fig { grid-column: 10 / -1; }
-  .small-fig .frame { aspect-ratio: 1; border-radius: 14px; }
-  .small-fig :global(picture), .small-fig :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5px; margin: 0; padding: 0; list-style: none; background: var(--black); border: 1.5px solid var(--black); border-radius: 14px; overflow: hidden; }
   .step { background: var(--white); display: grid; grid-template-rows: auto 1fr; position: relative; isolation: isolate; }
   .step::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--sky); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 600ms var(--ease-in-out); }
@@ -50,10 +44,8 @@ const p = home.process;
   html:global(.js) .step { opacity: 0; transform: translateY(24px); transition: opacity 800ms var(--ease-out), transform 1000ms var(--ease-out); transition-delay: calc(var(--i) * 130ms); }
   .steps:global(.in) .step { opacity: 1; transform: none; }
   @media (max-width: 960px) {
-    .h-l { grid-column: 1 / -1; }
-    .small-fig { grid-column: 1 / span 7; }
     .steps { grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .small-fig { grid-column: 1 / span 9; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { html:global(.js) .step { opacity: 1; transform: none; } }
 </style>

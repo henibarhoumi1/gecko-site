@@ -1,11 +1,11 @@
 // The services index on the home page, in order. Add a service by adding a line.
 export const services: { name: string; line: string }[] = [
-  { name: 'Creative Strategy & Concepts', line: 'Finding the idea, audience angle and direction behind the advertisement.' },
-  { name: 'Hooks & Scripts', line: 'Writing the opening, message and story that give the advertisement a reason to exist.' },
-  { name: 'Art Direction & Set Design', line: 'Building the visual world through composition, lighting, props, styling and detail.' },
-  { name: 'Short-form Advertising', line: 'Advertising creatives made for Reels, TikTok, Stories and digital campaigns.' },
-  { name: 'Commercial & Brand Films', line: 'Films that communicate the world, product and point of view of a brand.' },
-  { name: 'Product & Lifestyle Photography', line: 'Commercial product imagery, campaign photography and lifestyle visuals.' },
-  { name: 'Brand Identity', line: 'Selected identity and visual-system projects for brands with a clear direction.' },
-  { name: 'Websites & Digital Creative', line: 'Digital experiences and visual systems that support the brand around its advertising.' },
+  { name: 'Creative Strategy & Concepts', line: 'Research the product, audience and category to develop useful angles, messages and campaign concepts.' },
+  { name: 'Hooks & Scripts', line: 'Write visual and verbal openings, scripts and stories for ads, brand films and campaigns.' },
+  { name: 'Art Direction & Set Design', line: 'Shape references, sets, props, styling, casting, lighting and product presentation around the concept.' },
+  { name: 'Short-form Advertising', line: 'Paid-social and digital ad assets, including video, statics, carousels and creative variations.' },
+  { name: 'Commercial & Brand Films', line: 'Develop and produce commercial, brand and product films around a clear concept.' },
+  { name: 'Product & Lifestyle Photography', line: 'Product imagery, campaign stills and lifestyle photography for advertising, websites and social.' },
+  { name: 'Brand Identity', line: 'Selected identity projects across brand direction, typography, colour, graphic systems and applications.' },
+  { name: 'Websites & Digital Creative', line: 'Selected digital experiences shaped around the brand, communication and customer journey.' },
 ];

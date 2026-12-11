@@ -10,17 +10,17 @@ import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 // Which pillar each service belongs to, in order.
-const pillar = ['Ads', 'Ads', 'Films', 'Ads', 'Films', 'Films', 'Identity', 'Identity'];
+const pillar = ['Advertising', 'Advertising', 'Campaigns & film', 'Advertising', 'Campaigns & film', 'Campaigns & film', 'Identity & digital', 'Identity & digital'];
 const types = ['Short-form ads', 'Short-form ads', 'Commercial or brand film', 'Short-form ads', 'Commercial or brand film', 'Product and lifestyle photography', 'Brand identity', 'Website and digital creative'];
 ---
-<Base lang={lang} title="Services | GECKO Creative Studio" description="Creative strategy, hooks and scripts, art direction, short-form ads, brand films, product photography, brand identity and websites. One studio in Tunis.">
-  <PageHead scene="Services" label="02 · What we make" title="From the first idea to the *final frame.*" count="08 disciplines"
-    intro="The creative work and the production belong together. <b>Ads first.</b> Then the films, the photographs and the identity around them." />
+<Base lang={lang} title="Creative Strategy, Advertising & Production | GECKO" description="GECKO develops creative strategy, paid-social advertising, campaign concepts, commercial films and product photography in Tunis.">
+  <PageHead scene="Services" label="02 · What we make" title="Advertising, campaigns and *production.*" count="08 disciplines"
+    intro="Advertising is a core focus. We also develop campaign concepts, commercial films, photography and selected identity work." />
   <section class="pillars-sec">
     <div class="wrap">
       <dl class="spec pil rv">
         {home.services.pillars.map((p, i) => (
-          <div><dt>Pillar 0{i + 1}</dt><dd><span class="pn">{p}</span><small>{['Ideas, hooks, scripts and the short films that sell.', 'Commercials and brand films, with photography around them.', 'Identities and websites for brands with a clear direction.'][i]}</small></dd></div>
+          <div><dt>Pillar 0{i + 1}</dt><dd><span class="pn">{p}</span><small>{['Paid-social ads developed around the product, audience and objective.', 'Campaign concepts, commercial films and photography, shaped by the brief.', 'Selected identity and digital projects guided by the brand.'][i]}</small></dd></div>
         ))}
       </dl>
     </div>
@@ -36,13 +36,13 @@ const types = ['Short-form ads', 'Short-form ads', 'Commercial or brand film', '
               <p class="ln">{x.line}</p>
             </div>
             <p class="tag label">{pillar[i]}</p>
-            <a class="go" href={`${href(lang, 'contact')}?type=${encodeURIComponent(types[i])}`}>Start with this <span class="arr" aria-hidden="true">→</span></a>
+            <a class="go" href={`${href(lang, 'contact')}?type=${encodeURIComponent(types[i])}`}>Discuss this service <span class="arr" aria-hidden="true">→</span></a>
           </li>
         ))}
       </ol>
       <div class="ring-row rv">
         <Ring id="ring-svc" text={home.services.ring} class="r"><span class="stars">***</span></Ring>
-        <p class="say">No stock footage. No templates. <b>No media buying:</b> we make the ads, you run them.</p>
+        <p class="say">We develop and produce the creative. <b>Media buying and campaign management stay with your team.</b></p>
       </div>
     </div>
   </section>

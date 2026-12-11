@@ -8,16 +8,16 @@ import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 const steps = [
-  ['Briefing', 'We learn the product, the audience and what the ad has to do.'],
-  ['Three angles', 'Three different reasons to watch, each with its own hook and script.'],
-  ['Production', 'One planned session: direction, camera, light, talent if needed.'],
-  ['Three films', 'Three edited short-form videos, ready for Reels, TikTok and Stories.'],
-  ['One revision', 'One consolidated round of changes, then the final files.'],
+  ['Briefing', 'We learn about the product, audience and what the creative needs to communicate.'],
+  ['Three angles', 'We develop three advertising angles, each with its own hook and script.'],
+  ['Production', 'One planned session, with direction, camera, lighting and talent if needed.'],
+  ['Three films', 'Three edited short-form videos, delivered for the agreed channels.'],
+  ['One revision', 'One consolidated round of changes, followed by final delivery.'],
 ];
 ---
-<Base lang={lang} title="Packages | GECKO Creative Studio" description="The Creative Test at 999 TND, monthly plans from 2,900 TND, and Creative Partner, quoted for your volume. Prices in TND, excluding VAT.">
+<Base lang={lang} title="Creative Production Packages | GECKO Creative Studio" description="Creative production packages in TND, from a one-time Creative Test to monthly production and ongoing creative partnership.">
   <PageHead scene="Packages" label="03 · Packages" title="Four ways *in.*" count="TND · excl. VAT"
-    intro="One clear way in, then a rhythm. <b>The Creative Test</b> shows you how we think on your own product, before any monthly plan." />
+    intro="Choose a defined creative output for a first test, regular monthly production or an ongoing partnership. <b>Packages cover creative production, not guaranteed advertising results.</b>" />
   <Packages contact={href(lang, 'contact')} />
   <section class="section how">
     <div class="wrap">
@@ -25,7 +25,7 @@ const steps = [
       <ol class="spec steps rv" style="--cols: repeat(5, minmax(0, 1fr))">
         {steps.map(([k, v], i) => <li><p class="k">Step {String(i + 1).padStart(2, '0')}</p><div class="v"><span class="nm">{k}</span><small>{v}</small></div></li>)}
       </ol>
-      <EndOfTake take="03" line="Three hooks · one winner" class="eot-p" />
+      <EndOfTake take="03" line="Three angles, one production session" class="eot-p" />
     </div>
   </section>
   <Cta lang={lang} />

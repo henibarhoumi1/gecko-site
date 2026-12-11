@@ -11,9 +11,9 @@ const lang = Astro.params.lang as Locale;
 const work = await getWork();
 const formats = [...new Set(work.map((p) => p.data.format?.split('·').pop()?.trim()).filter(Boolean))] as string[];
 ---
-<Base lang={lang} title="Selected work | GECKO Creative Studio" description="Short ads, each built on one idea: the films, their formats and the thinking behind them.">
+<Base lang={lang} title="Selected Work | GECKO Creative Studio" description="Explore advertising films and creative projects developed around different products, formats and ideas.">
   <PageHead scene="Work" label="01 · Selected work" title="The *work.*" count={`Showing ${String(work.length).padStart(2, '0')} of ${String(work.length).padStart(2, '0')}`}
-    intro="Different products. Different audiences. Different reasons to watch. <b>Each project starts with an idea.</b>" />
+    intro="Different products, formats and audiences. <b>Each project takes its direction from the brief.</b>" />
   <section class="list">
     <div class="wrap">
       <div class="bar">
@@ -27,7 +27,7 @@ const formats = [...new Set(work.map((p) => p.data.format?.split('·').pop()?.tr
       <div class="g" data-grid>
         {work.map((p, i) => <div class="cell rv" style={`--d:${(i % 4) * 90}ms`}><WorkCard p={p} i={i} lang={lang} /></div>)}
       </div>
-      <EndOfTake take={String(work.length).padStart(2, '0')} line="Made before GECKO had a name · directed by Heni Barhoumi" class="eot-w" />
+      <EndOfTake take={String(work.length).padStart(2, '0')} line="Directed by Heni Barhoumi before GECKO was founded" class="eot-w" />
     </div>
   </section>
   <Cta lang={lang} />

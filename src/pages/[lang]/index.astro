@@ -2,10 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/home/Hero.astro';
 import Bands from '../../components/Bands.astro';
+import HomeFacts from '../../components/home/HomeFacts.astro';
 import HomeWork from '../../components/home/HomeWork.astro';
-import Statement from '../../components/home/Statement.astro';
 import Services from '../../components/home/Services.astro';
-import Packages from '../../components/home/Packages.astro';
 import Process from '../../components/home/Process.astro';
 import About from '../../components/home/About.astro';
 import Cta from '../../components/home/Cta.astro';
@@ -14,14 +13,18 @@ import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 ---
-<Base lang={lang} title={home.meta.title} description={home.meta.description} org>
-  <Hero />
-  <Bands />
-  <HomeWork lang={lang} />
-  <Statement />
-  <Services more={href(lang, 'services')} />
-  <Packages more={href(lang, 'packages')} contact={href(lang, 'contact')} />
-  <Process />
-  <About more={href(lang, 'studio')} />
-  <Cta lang={lang} />
+<Base lang={lang} title={home.meta.title} description={home.meta.description} org footerFaq>
+  <div class="home-page">
+    <Hero />
+    <Bands compact />
+    <HomeFacts />
+    <HomeWork lang={lang} />
+    <Services more={href(lang, 'services')} />
+    <Process homeStyle />
+    <About homeStyle />
+    <Cta lang={lang} centered />
+  </div>
 </Base>
+<style>
+  .home-page { --section: clamp(64px, 6vw, 96px); }
+</style>

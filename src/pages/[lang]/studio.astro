@@ -9,24 +9,24 @@ import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 const voice = [
-  ['Say less', 'One idea per line. Short, true, confident.'],
-  ['Facts over adjectives', '“Take 27” beats “amazing shoot”.'],
-  ['Wit, quietly', 'The joke sits small, in a corner. Never shouted.'],
-  ['Talk to one person', 'You and us. Never “clients”, never “synergy”.'],
+  ['Brief before format', 'We start with the brand, audience and objective.'],
+  ['Idea and execution', 'Creative direction and production are developed together.'],
+  ['Flexible team', 'The people and resources depend on the needs of each project.'],
+  ['Advertising and beyond', 'Performance creative and broader brand campaigns both have a place.'],
 ];
-const never = ['Stock footage', 'Templates', 'Media buying', 'Fake numbers'];
+const never = ['Media buying', 'Campaign management', 'Guaranteed ad results', 'Guaranteed ROAS'];
 ---
-<Base lang={lang} title="The studio | GECKO Creative Studio" description="GECKO is a creative studio in Tunis. We develop advertising ideas and produce the films around them.">
-  <PageHead scene="Studio" label="05 · The studio" title="Made in Tunis. *Made for the feed.*" count="Tunis · since 2026"
-    intro="GECKO develops advertising ideas and produces the films around them. <b>Ads, films and identity,</b> with creative direction and production under one roof." />
+<Base lang={lang} title="The Studio | GECKO Creative Studio" description="Founded by Heni Barhoumi, GECKO is an independent creative studio in Tunis developing advertising, campaigns and visual productions.">
+  <PageHead scene="Studio" label="05 · The studio" title="An independent studio in *Tunis.*" count="Tunis · founded 2026"
+    intro="Founded by Heni Barhoumi, GECKO develops advertising, creative campaigns and visual productions. <b>Creative direction and production work together,</b> with a flexible team assembled around each brief." />
   <About />
   <Bands />
   <section class="section voice">
     <div class="wrap">
-      <div class="s-row"><p class="label" data-scramble>How we talk</p><span class="rule"></span><p class="label">Calm · precise · a little cheeky</p></div>
+      <div class="s-row"><p class="label" data-scramble>How we work</p><span class="rule"></span><p class="label">Brief · concept · production</p></div>
       <dl class="spec rv">{voice.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <div class="never rv">
-        <p class="label">What you won’t get from us</p>
+        <p class="label">What we don’t offer or promise</p>
         <ul>{never.map((n) => <li><s>{n}</s></li>)}</ul>
       </div>
     </div>

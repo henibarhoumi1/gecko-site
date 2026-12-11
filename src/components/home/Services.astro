@@ -1,5 +1,6 @@
 ---
 import Ring from '../Ring.astro';
+import SectionRule from './SectionRule.astro';
 import { home, em, plain } from '../../data/home';
 import { services } from '../../data/services';
 interface Props { more?: string }
@@ -8,16 +9,16 @@ const s = home.services;
 ---
 <section class="section services" id="services" aria-labelledby="services-title">
   <div class="wrap">
-    <div class="s-row"><p class="label" data-scramble>{s.label}</p><span class="rule"></span><p class="label">08 disciplines</p></div>
+    <SectionRule label={s.label} detail="08 disciplines" />
     <div class="grid">
       <div class="intro-col">
-        <h2 class="title" id="services-title" tabindex="-1" data-glitch data-glitch-in set:html={em(s.title)} aria-label={plain(s.title)} />
-        <p class="say line rv" style="--d:100ms">The thinking and the making belong together. <b>So we do both.</b></p>
+        <h2 class="title home-section-title" id="services-title" tabindex="-1" data-glitch data-glitch-in set:html={`${em(s.title)} <span class="stars" aria-hidden="true">***</span>`} aria-label={plain(s.title)} />
+        <p class="say line rv" style="--d:100ms">Concept development and production, <b>shaped around the brief.</b></p>
         <div class="pillars rv" style="--d:180ms">
           <Ring id="ring-formats" text={s.ring} class="fring"><span class="stars">***</span></Ring>
           <ol aria-label="Three pillars">{s.pillars.map((p, i) => <li><span class="num">0{i + 1}</span><span class="pn">{p}</span></li>)}</ol>
         </div>
-        {more && <a class="link rv" href={more}>All services, in detail <span class="arr" aria-hidden="true">→</span></a>}
+        {more && <a class="link rv" href={more}>Explore services <span class="arr" aria-hidden="true">→</span></a>}
       </div>
       <ol class="index">
         {services.map((x, i) => (
@@ -34,7 +35,6 @@ const s = home.services;
 </section>
 <style>
   .intro-col { grid-column: 1 / span 5; align-self: start; position: sticky; top: calc(var(--header) + 40px); display: grid; gap: 32px; }
-  .intro-col .title { font-size: clamp(48px, 5.6vw, 96px); }
   .line { font-size: clamp(22px, 1.8vw, 30px); }
   .pillars { display: flex; align-items: center; gap: 28px; margin-top: 8px; }
   .pillars :global(.fring) { width: 132px; flex: none; }

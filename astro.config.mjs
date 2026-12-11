@@ -4,6 +4,7 @@ export default defineConfig({
   // The live address, used for canonical links, the sitemap and share previews. SITE_URL can override it.
   site: process.env.SITE_URL || 'https://gecko-creative.com',
   trailingSlash: 'always',
+  server: { host: '127.0.0.1' },
   // Styles go inside each page, so a page never shows up unstyled if a separate stylesheet fails to load.
   build: { inlineStylesheets: 'always' },
   // The next page loads in the background when a link is hovered, so it is ready on click.

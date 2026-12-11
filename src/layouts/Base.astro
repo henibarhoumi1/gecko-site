@@ -7,8 +7,8 @@ import { services } from '../data/services';
 import { test } from '../data/packages';
 import { home } from '../data/home';
 import type { Locale } from '../i18n/locales';
-interface Props { lang: Locale; title: string; description: string; image?: string; noindex?: boolean; schema?: Record<string, unknown>; org?: boolean }
-const { lang, title, description, image = '/og.png', noindex = false, schema, org = false } = Astro.props;
+interface Props { lang: Locale; title: string; description: string; image?: string; noindex?: boolean; schema?: Record<string, unknown>; org?: boolean; footerFaq?: boolean }
+const { lang, title, description, image = '/og.png', noindex = false, schema, org = false, footerFaq = false } = Astro.props;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const url = abs(Astro.url.pathname);
 // Who GECKO is, for search engines: the studio, where it is, how to reach it, what it makes, the Creative Test.
@@ -57,7 +57,7 @@ const orgData = {
     <div class="progress" data-progress aria-hidden="true"></div>
     <Header lang={lang} />
     <main id="main" tabindex="-1"><slot /></main>
-    <Footer lang={lang} />
+    <Footer lang={lang} faq={footerFaq} />
     <script>
       import { track } from '../scripts/intake';
       // An anonymous count only: one page view, and each tap on a WhatsApp link (src/scripts/intake.ts).

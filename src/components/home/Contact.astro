@@ -21,7 +21,7 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
         <span class="logo-t">{c.stack[0]}</span><span class="logo-t">{c.stack[1]}</span><span class="tag">{c.stackTag}</span>
       </div>
     </div>
-    <p class="say line rv">Have a product, a launch or an idea worth developing? <b>Tell us what you’re working on.</b></p>
+    <p class="say line rv">Tell us about your brand, what you’re working on and what you need the creative to achieve.</p>
     <dl class="spec reach rv" style="--d:120ms">
       <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
       <div><dt>WhatsApp</dt><dd><a href={site.whatsapp} rel="noopener">{site.phone}</a></dd></div>
@@ -31,7 +31,7 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
     <div class="grid fwrap">
       <div class="fnote">
         <p class="label">Project enquiry</p>
-        <p class="text">Ten questions. Five are required. The more we know, the better the first reply.</p>
+        <p class="text">Share a few details about your brand, the project and what you need the creative to achieve.</p>
       </div>
     <form class="form" data-enquiry novalidate data-key={site.formKey} data-wa={wa} data-mail={site.email} action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value={site.formKey} />
@@ -43,19 +43,19 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
       <div class="field half"><label for="f-email">Email</label><input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="e-email h-reach" /><p class="err" id="e-email"></p></div>
       <div class="field half"><label for="f-phone">WhatsApp</label><input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-phone h-reach" /><p class="err" id="e-phone"></p></div>
       <p class="caption hint full" id="h-reach">Email or WhatsApp: one is enough.</p>
-      <div class="field full"><label for="f-link">Website or Instagram <span class="opt">(optional)</span></label><input class="input" id="f-link" name="link" autocomplete="url" placeholder="gecko-creative.com or @yourbrand" /></div>
+      <div class="field full"><label for="f-link">Website or Instagram <span class="opt">(optional)</span></label><input class="input" id="f-link" name="link" autocomplete="url" placeholder="Your website or Instagram profile" /></div>
       <div class="field half"><label for="f-type">Project type</label>
         <select class="input" id="f-type" name="project_type" required aria-describedby="e-type">
-          <option value="">Choose one</option>
+          <option value="">Choose a project type</option>
           {projectTypes.map((t) => <option value={t}>{t}</option>)}
         </select><p class="err" id="e-type"></p></div>
       <div class="field half"><label for="f-budget">Estimated budget <span class="opt">(optional)</span></label>
         <select class="input" id="f-budget" name="budget">
-          <option value="">Choose a range</option>
+          <option value="">Choose a budget range</option>
           {budgets.map((b) => <option value={b}>{b}</option>)}
         </select></div>
-      <div class="field full"><label for="f-create">What are you looking to create?</label><textarea class="input" id="f-create" name="create" rows="4" required aria-describedby="e-create" placeholder="The product, the launch, the idea."></textarea><p class="err" id="e-create"></p></div>
-      <div class="field half"><label for="f-date">Desired production date <span class="opt">(optional)</span></label><input class="input" id="f-date" name="date" placeholder="e.g. late January" /></div>
+      <div class="field full"><label for="f-create">What are you looking to create?</label><textarea class="input" id="f-create" name="create" rows="4" required aria-describedby="e-create" placeholder="Tell us about the brand, the project and its objective."></textarea><p class="err" id="e-create"></p></div>
+      <div class="field half"><label for="f-date">Desired production date <span class="opt">(optional)</span></label><input class="input" id="f-date" name="date" placeholder="For example, late January" /></div>
       <div class="field full"><label for="f-context">Additional context <span class="opt">(optional)</span></label><textarea class="input" id="f-context" name="context" rows="3"></textarea></div>
 
       <div class="send full">
@@ -86,14 +86,14 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
     };
     const check = () => {
       const errs: [string, string][] = [];
-      if (!v('name')) errs.push(['name', 'Your name, please.']);
-      if (!v('brand')) errs.push(['brand', 'Which brand is this for?']);
+      if (!v('name')) errs.push(['name', 'Enter your name.']);
+      if (!v('brand')) errs.push(['brand', 'Enter the brand name.']);
       const email = v('email'), phone = v('phone');
-      if (email && !$('email').checkValidity()) errs.push(['email', 'This email doesn’t look right.']);
-      if (phone && digits(phone).length < 8) errs.push(['phone', 'This number looks too short.']);
-      if (!email && !phone) errs.push(['email', 'Add an email or a WhatsApp number so we can reply.']);
-      if (!v('project_type')) errs.push(['project_type', 'Pick the closest project type.']);
-      if (v('create').length < 10) errs.push(['create', 'A line or two about the project, please.']);
+      if (email && !$('email').checkValidity()) errs.push(['email', 'Enter a valid email address.']);
+      if (phone && digits(phone).length < 8) errs.push(['phone', 'Enter a valid WhatsApp number.']);
+      if (!email && !phone) errs.push(['email', 'Add an email address or WhatsApp number so we can reply.']);
+      if (!v('project_type')) errs.push(['project_type', 'Choose the closest project type.']);
+      if (v('create').length < 10) errs.push(['create', 'Add a little more detail about the project.']);
       ['name', 'brand', 'email', 'phone', 'project_type', 'create'].forEach((n) => setErr(n, ''));
       errs.forEach(([n, m]) => setErr(n, m));
       return errs;
@@ -127,7 +127,7 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
       if (saved) {
         track('contact_done');
         form.reset();
-        done('<p class="ok"><b>Thank you. Your enquiry is with us.</b> We’ll reply by email or WhatsApp.</p>');
+        done('<p class="ok"><b>Thank you. We’ve received your enquiry.</b> We’ll reply by email or WhatsApp.</p>');
         return;
       }
       // Saving failed. Email it with Web3Forms if a key is set; otherwise hand it to WhatsApp, and say so.
@@ -136,14 +136,14 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
           const fd = new FormData(form); fd.set('message', summary());
           const r = await fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
           if (!r.ok) throw new Error();
-          form.reset(); done('<p class="ok"><b>Thank you. Your enquiry is with us.</b> We’ll reply by email or WhatsApp.</p>'); return;
+          form.reset(); done('<p class="ok"><b>Thank you. We’ve received your enquiry.</b> We’ll reply by email or WhatsApp.</p>'); return;
         } catch { /* fall through to WhatsApp */ }
       }
       const text = encodeURIComponent(summary());
       const waUrl = `https://wa.me/${form.dataset.wa}?text=${text}`;
       // Some browsers block a window opened after waiting for the network, so the message also carries the link.
       open(waUrl, '_blank', 'noopener');
-      done(`<p class="ok"><b>We couldn’t save your enquiry just now,</b> so it’s ready to send on WhatsApp instead: <a href="${waUrl}" target="_blank" rel="noopener">open WhatsApp with your enquiry</a> and press send. No WhatsApp? Email it to <a href="mailto:${form.dataset.mail}?subject=${encodeURIComponent('Project enquiry — ' + v('brand'))}&body=${text}">${form.dataset.mail}</a>.</p>`);
+      done(`<p class="ok"><b>We couldn’t save your enquiry,</b> so we’ve prepared it for WhatsApp instead. <a href="${waUrl}" target="_blank" rel="noopener">Open WhatsApp with your enquiry</a> and press send, or email it to <a href="mailto:${form.dataset.mail}?subject=${encodeURIComponent('Project enquiry — ' + v('brand'))}&body=${text}">${form.dataset.mail}</a>.</p>`);
     });
   }
 </script>

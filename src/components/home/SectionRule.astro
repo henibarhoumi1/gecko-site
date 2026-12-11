@@ -1,0 +1,17 @@
+---
+interface Props {
+  label: string;
+  detail: string;
+  full?: boolean;
+}
+
+const { label, detail, full = false } = Astro.props;
+---
+<div class:list={['s-row', { wide: full }]}>
+  <p class="label" data-scramble>{label}</p>
+  <span class="rule" aria-hidden="true"></span>
+  <p class="label">{detail}</p>
+</div>
+<style>
+  .wide { grid-column: 1 / -1; }
+</style>

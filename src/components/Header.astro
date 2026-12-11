@@ -12,7 +12,6 @@ const links = [['work', 'Work'], ['services', 'Services'], ['packages', 'Package
 const path = Astro.url.pathname;
 ---
 <header class="hd" data-header>
-  <div class="announce"><div class="wrap an-in"><p>Ads made to be watched twice. <span class="an-x">This is your first time.</span></p><a href={href(lang, 'work')}>Watch the work <span aria-hidden="true">▶</span></a></div></div>
   <div class="wrap bar">
     <a class="brand" href={home} aria-label="GECKO Creative Studio, home">
       <Logo class="full" /><Logo variant="short" class="mini" />
@@ -72,13 +71,7 @@ const path = Astro.url.pathname;
 <style>
   .hd { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background 300ms var(--ease), box-shadow 300ms var(--ease); }
   .hd.scrolled, .hd.open { background: var(--white); box-shadow: 0 1px 0 var(--hair); }
-  .announce { background: var(--black); color: var(--white); font-size: 12.5px; }
-  .an-in { height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .an-in p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .an-x { opacity: .7; }
-  .announce a { flex: none; padding: 5px 10px; background: var(--sky); color: var(--black); font-weight: 600; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: background 200ms var(--ease); }
-  .announce a:hover { background: var(--lilac); }
-  .bar { height: calc(var(--header) - var(--bar)); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .bar { height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .brand { display: block; color: var(--black); }
   .brand :global(.full) { width: 268px; }
   .brand :global(.mini) { width: 86px; display: none; }
@@ -100,7 +93,6 @@ const path = Astro.url.pathname;
   .sheet-foot a { text-decoration: none; padding: 6px 0; }
   @keyframes sheet-in { from { opacity: 0; transform: translateY(10px); } }
   @media (max-width: 1080px) { .brand :global(.full) { width: 220px; } }
-  @media (max-width: 560px) { .an-x { display: none; } }
   @media (max-width: 860px) {
     .nav { display: none; }
     .menu-b { display: block; }

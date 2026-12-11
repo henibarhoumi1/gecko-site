@@ -1,0 +1,24 @@
+---
+import { site } from '../../data/site';
+import { test } from '../../data/packages';
+import SectionRule from './SectionRule.astro';
+
+const facts = [
+  ['Based in', site.reach],
+  ['What we make', 'Ads, campaigns, production'],
+  ['Starting at', `${test.price} TND`],
+  ['Open to', 'New projects'],
+];
+---
+<section class="section home-facts" aria-labelledby="facts-title">
+  <div class="wrap">
+    <SectionRule label="01 · Studio facts" detail="04 facts" />
+    <h2 class="title home-section-title" id="facts-title">The essentials <span class="stars" aria-hidden="true">***</span></h2>
+    <dl class="spec rv facts-table" style="--d:200ms">
+      {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+  </div>
+</section>
+<style>
+  .home-facts .facts-table { margin-top: clamp(40px, 4vw, 56px); }
+</style>

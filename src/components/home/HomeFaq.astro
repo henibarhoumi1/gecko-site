@@ -1,0 +1,64 @@
+---
+import { packageNotes, test } from '../../data/packages';
+import { site } from '../../data/site';
+import SectionRule from './SectionRule.astro';
+
+const questions = [
+  {
+    question: 'What does GECKO make?',
+    answer: 'Creative direction, advertising campaigns, short-form films and production shaped around your brief.',
+  },
+  {
+    question: 'How does a project start?',
+    answer: 'We align on your brief, audience and objective, then agree on direction, scope, schedule and deliverables before production.',
+  },
+  {
+    question: 'What is included in the Creative Test?',
+    answer: `Three reels for one brand, produced in one session. It starts at ${test.price} TND, excluding VAT.`,
+  },
+  {
+    question: 'Does GECKO manage media buying?',
+    answer: packageNotes.media,
+  },
+  {
+    question: 'Where is GECKO based?',
+    answer: site.reach,
+  },
+];
+const [firstQuestion, ...moreQuestions] = questions;
+---
+<section class="grid top" aria-labelledby="faq-title">
+  <SectionRule label="07 · Questions" detail="05 answers" full />
+  <div class="lead">
+    <h2 class="title home-section-title" id="faq-title">Questions, <em>answered.</em> <span class="stars" aria-hidden="true">***</span></h2>
+  </div>
+  <div class="panel">
+    <details class="item" open>
+      <summary>{firstQuestion.question}</summary>
+      <p>{firstQuestion.answer}</p>
+    </details>
+    {moreQuestions.map(({ question, answer }) => (
+      <details class="item">
+        <summary>{question}</summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  .top { align-items: start; row-gap: 56px; padding-top: clamp(80px, 10vw, 160px); }
+  .top :global(.s-row) { margin-bottom: 0; }
+  .lead { grid-column: 1 / span 6; display: grid; gap: 28px; align-content: start; }
+  .panel { grid-column: 8 / -1; overflow: hidden; border: 1.5px solid var(--black); border-radius: 14px; }
+  .item + .item { border-top: 1.5px solid var(--black); }
+  .item summary { display: flex; justify-content: space-between; align-items: start; gap: 24px; padding: 20px 24px; cursor: pointer; list-style: none; font-size: 16px; font-weight: 500; line-height: 1.3; }
+  .item summary::-webkit-details-marker { display: none; }
+  .item summary::after { content: '+'; flex: none; font-size: 22px; line-height: 1; }
+  .item[open] summary::after { content: '−'; }
+  .item summary:focus-visible { outline: 2px solid var(--black); outline-offset: -4px; }
+  .item p { margin: 0; padding: 0 24px 20px; font-size: 16px; line-height: 1.5; }
+  @media (max-width: 960px) {
+    .top { row-gap: 32px; }
+    .lead, .panel { grid-column: 1 / -1; }
+  }
+</style>

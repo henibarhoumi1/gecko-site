@@ -1,11 +1,12 @@
 ---
 import Logo from './Logo.astro';
 import Strip from './Strip.astro';
+import HomeFaq from './home/HomeFaq.astro';
 import { home, em, plain } from '../data/home';
 import { site } from '../data/site';
 import { href, type Locale } from '../i18n/locales';
-interface Props { lang: Locale }
-const { lang } = Astro.props;
+interface Props { lang: Locale; faq?: boolean }
+const { lang, faq = false } = Astro.props;
 const h = href(lang);
 const f = home.footer;
 // The stitched "gecko", drawn as if sewn in, once it comes into view.
@@ -14,20 +15,20 @@ const d = (await import('../assets/brand/stitched-gecko.svg?raw')).default.match
 <footer class="ft">
   <Strip items={home.strip} tone="ink" speed={46} rev />
   <div class="wrap">
-    <div class="grid top">
-      <div class="lead-col">
-        <p class="stars big-stars" data-glitch data-glitch-in>***</p>
-        <a class="line title" href={href(lang, 'contact')} set:html={em(f.line)} aria-label={plain(f.line)} />
-      </div>
-      <dl class="spec cols-box">
-        <div><dt>Pages</dt><dd class="links">
-          <a href={href(lang, 'work')}>Selected work</a><a href={href(lang, 'services')}>Services</a><a href={href(lang, 'packages')}>Packages</a><a href={href(lang, 'studio')}>Studio</a><a href={href(lang, 'contact')}>Contact</a>
-        </dd></div>
-        <div><dt>Contact</dt><dd class="links">
-          <a href={`mailto:${site.email}`}>{site.email}</a><a href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a><a href={site.instagram} rel="noopener">Instagram {site.instagramHandle}</a><a href={href(lang, 'join')}>Work with us</a>
-        </dd></div>
-      </dl>
-    </div>
+    {faq ? <HomeFaq /> : <div class="grid top">
+        <div class="lead-col">
+          <p class="stars big-stars" data-glitch data-glitch-in>***</p>
+          <a class="line title" href={href(lang, 'contact')} set:html={em(f.line)} aria-label={plain(f.line)} />
+        </div>
+        <dl class="spec cols-box">
+          <div><dt>Pages</dt><dd class="links">
+            <a href={href(lang, 'work')}>Selected work</a><a href={href(lang, 'services')}>Services</a><a href={href(lang, 'packages')}>Packages</a><a href={href(lang, 'studio')}>Studio</a><a href={href(lang, 'contact')}>Contact</a>
+          </dd></div>
+          <div><dt>Contact</dt><dd class="links">
+            <a href={`mailto:${site.email}`}>{site.email}</a><a href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a><a href={site.instagram} rel="noopener">Instagram {site.instagramHandle}</a><a href={href(lang, 'join')}>Work with us</a>
+          </dd></div>
+        </dl>
+      </div>}
     <svg class="sign" viewBox="-620 -1650 4700 2500" data-in aria-hidden="true">
       <defs><mask id="stitch-mask"><path d={d} fill="none" stroke="#fff" stroke-width="140" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw" /></mask></defs>
       <path d={d} fill="none" stroke="currentColor" stroke-width="16" stroke-dasharray="1 52" stroke-linecap="round" stroke-linejoin="round" mask="url(#stitch-mask)" />
@@ -39,7 +40,6 @@ const d = (await import('../assets/brand/stitched-gecko.svg?raw')).default.match
     </div>
     <div class="legal">
       <p>{f.rights}</p>
-      <p class="reuse">{f.reuse}</p>
     </div>
   </div>
 </footer>
@@ -60,10 +60,9 @@ const d = (await import('../assets/brand/stitched-gecko.svg?raw')).default.match
   .links2 { display: flex; gap: 24px; margin: 0; font-size: 14px; }
   .links2 a { text-decoration: none; }
   .links2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .legal { display: grid; grid-template-columns: auto 1fr; gap: 8px 40px; margin-top: 18px; font-size: 12.5px; line-height: 1.5; }
+  .legal { display: grid; grid-template-columns: 1fr; gap: 8px 40px; margin-top: 18px; font-size: 12.5px; line-height: 1.5; }
   .legal p { margin: 0; }
-  .reuse { max-width: 52rem; justify-self: end; text-align: right; }
   @media (max-width: 960px) { .lead-col, .cols-box { grid-column: 1 / -1; } }
-  @media (max-width: 700px) { .legal { grid-template-columns: 1fr; } .reuse { justify-self: start; text-align: left; } .brand { width: 220px; } }
+  @media (max-width: 700px) { .brand { width: 220px; } }
   @media (prefers-reduced-motion: reduce) { .draw { stroke-dashoffset: 0; } }
 </style>

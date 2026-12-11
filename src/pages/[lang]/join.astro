@@ -11,8 +11,8 @@ const roles = ['On-camera talent', 'UGC creator', 'DOP / camera', 'Editor', 'Mot
 const levels = ['Just starting', '1 to 3 years', '3 years or more'];
 const wa = site.whatsapp.replace('https://wa.me/', '');
 ---
-<Base lang={lang} title="Work with us | GECKO Creative Studio" description="Talent, creators, camera, editors and crew: show us your work and make ads with GECKO in Tunis.">
-  <PageHead scene="Join" label="Work with us" title="Make ads *with us.*" intro="We work with people in front of the camera and behind it. <b>Show us your work,</b> and we’ll reach out when a project fits." />
+<Base lang={lang} title="Work with GECKO | Creative Studio" description="GECKO works with on-camera talent and production specialists across advertising, campaigns and visual projects.">
+  <PageHead scene="Join" label="Work with us" title="Work on projects *with GECKO.*" intro="We bring together on-camera talent and production specialists for individual projects. <b>Share a link to your work,</b> and we’ll be in touch when there’s a fit." />
   <section class="page">
     <div class="wrap grid">
       <div class="h"><p class="label">Talent · creators · crew</p></div>
@@ -20,15 +20,15 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
         <input type="hidden" name="access_key" value={site.formKey} />
         <input type="hidden" name="subject" value="New application from gecko-creative.com" />
         <fieldset class="full">
-          <legend class="lab">What do you do? <span class="opt">Pick everything that fits.</span></legend>
+          <legend class="lab">What do you work in? <span class="opt">Choose all that apply.</span></legend>
           <div class="roles">{roles.map((r) => <label class="chk"><input type="checkbox" name="role" value={r} /><span>{r}</span></label>)}</div>
           <p class="err" data-err="role"></p>
         </fieldset>
         <fieldset class="full">
-          <legend class="lab">How long have you been doing it?</legend>
+          <legend class="lab">How much experience do you have?</legend>
           <div class="roles">{levels.map((r) => <label class="chk"><input type="radio" name="level" value={r} /><span>{r}</span></label>)}</div>
         </fieldset>
-        <div class="field full"><label for="j-links">Your work: portfolio, Instagram, Drive or Vimeo links</label><textarea class="input" id="j-links" name="links" rows="2" required></textarea><p class="err" data-err="links"></p></div>
+        <div class="field full"><label for="j-links">Links to your work: portfolio, Instagram, Drive or Vimeo</label><textarea class="input" id="j-links" name="links" rows="2" required></textarea><p class="err" data-err="links"></p></div>
         <div class="field half"><label for="j-name">Name</label><input class="input" id="j-name" name="name" autocomplete="name" required /><p class="err" data-err="name"></p></div>
         <div class="field half"><label for="j-city">City <span class="opt">(optional)</span></label><input class="input" id="j-city" name="city" autocomplete="address-level2" /></div>
         <div class="field half"><label for="j-phone">WhatsApp</label><input class="input" id="j-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required /><p class="err" data-err="phone"></p></div>
@@ -50,21 +50,21 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
       e.preventDefault();
       const roles = [...form.querySelectorAll<HTMLInputElement>('[name=role]:checked')].map((x) => x.value);
       const level = form.querySelector<HTMLInputElement>('[name=level]:checked')?.value ?? '';
-      err('role', roles.length ? '' : 'Pick at least one.');
-      err('links', val('links') ? '' : 'Add a link so we can see your work.');
-      err('name', val('name') ? '' : 'Your name, please.');
-      err('phone', val('phone').replace(/\D/g, '').length >= 8 ? '' : 'Your WhatsApp number, please.');
+      err('role', roles.length ? '' : 'Choose at least one role.');
+      err('links', val('links') ? '' : 'Add a link to your work.');
+      err('name', val('name') ? '' : 'Enter your name.');
+      err('phone', val('phone').replace(/\D/g, '').length >= 8 ? '' : 'Enter a valid WhatsApp number.');
       const first = form.querySelector('.err:not(:empty)'); if (first) { (first.closest('fieldset, .field')!.querySelector('input, textarea') as HTMLElement).focus(); return; }
       const text = ['Hi GECKO, I’d like to work with you.', `Roles: ${roles.join(', ')}`, level && `Experience: ${level}`, `Work: ${val('links')}`, `Name: ${val('name')}`, val('city') && `City: ${val('city')}`, `WhatsApp: ${val('phone')}`, val('email') && `Email: ${val('email')}`, val('note') && `Note: ${val('note')}`].filter(Boolean).join('\n');
       if (form.dataset.key) {
         try {
           const fd = new FormData(form); fd.set('message', text);
           const r = await fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
-          if (!r.ok) throw new Error(); form.reset(); status.innerHTML = '<p class="ok"><b>Thank you, it’s on its way.</b></p>'; return;
+          if (!r.ok) throw new Error(); form.reset(); status.innerHTML = '<p class="ok"><b>Thank you. Your application has been sent.</b></p>'; return;
         } catch { /* WhatsApp below */ }
       }
       open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-      status.innerHTML = '<p class="ok"><b>WhatsApp is open with your application.</b> Press send there, and attach any files in the chat.</p>';
+      status.innerHTML = '<p class="ok"><b>Your application is ready in WhatsApp.</b> Press send there, and attach any files in the chat.</p>';
     });
   }
 </script>
