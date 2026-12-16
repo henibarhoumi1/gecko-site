@@ -1,13 +1,11 @@
 ---
-// The GECKO logo, from the brand kit (Instrument Serif, -48 tracking), without the ® until the trademark is
-// registered. When the hand-drawn version is ready, replace the two SVG files in src/assets/brand/.
-import lockup from '../assets/brand/logo-lockup.svg?raw';
-import short from '../assets/brand/logo-short.svg?raw';
+// Use the approved brand-kit SVG lockups without altering their proportions or colour.
 interface Props { variant?: 'lockup' | 'short'; class?: string }
 const { variant = 'lockup', class: cls = '' } = Astro.props;
+const src = variant === 'lockup' ? '/brand/gecko-logo-primary-black.svg' : '/brand/gecko-logo-short-black.svg';
 ---
-<span class={`logo ${variant} ${cls}`} set:html={variant === 'lockup' ? lockup : short} />
+<span class={`logo ${variant} ${cls}`}><img src={src} alt="" aria-hidden="true" /></span>
 <style>
   .logo { display: inline-block; line-height: 0; color: inherit; }
-  .logo :global(svg) { width: 100%; height: auto; }
+  .logo img { width: 100%; height: auto; }
 </style>

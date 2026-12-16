@@ -28,17 +28,17 @@ const meta = [d.showBrand && d.brand ? ['Brand', d.brand] : null, d.category ? [
 const abs = (x: string) => new URL(x, Astro.site).href;
 const schema = d.video ? {
   '@context': 'https://schema.org', '@type': 'VideoObject', name: d.title, description: d.concept ?? d.title,
-  thumbnailUrl: d.poster ? abs(d.poster) : undefined, contentUrl: abs(d.video), uploadDate: d.year ? `${d.year}-01-01` : undefined,
-  creator: { '@type': 'Organization', name: site.name },
+  thumbnailUrl: d.poster ? abs(d.poster) : undefined, contentUrl: abs(d.video),
+  creator: { '@type': 'Person', name: 'Heni Barhoumi' },
 } : undefined;
 ---
-<Base lang={lang} title={`${d.title} — Selected work | GECKO Creative Studio`} description={d.concept ?? `${d.title}, a film from GECKO's selected work.`} schema={schema}>
+<Base lang={lang} title={`${d.title} — Short-form film by Heni Barhoumi`} description={d.concept ?? `${d.title}, an independent short-form film directed by Heni Barhoumi before GECKO was founded.`} image={d.poster ?? '/og.png'} imageWidth={d.poster ? 720 : 1200} imageHeight={d.poster ? 1280 : 630} schema={schema}>
   <article class="project">
     <div class="wrap"><Readouts scene={`Fig ${fig}`} class="rv hudp" /></div>
     <div class="wrap grid top">
       <div class="info">
         <p class="label sec-label"><a href={href(lang, 'work')}>Selected work</a> · {n}</p>
-        <h1 class="display t" data-glitch data-glitch-in>{d.title}</h1>
+        <h1 class="display t">{d.title}</h1>
         {meta.length > 0 && (
           <dl class="spec" style={`--cols: repeat(${meta.length}, minmax(0, 1fr))`}>{meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         )}
@@ -47,7 +47,7 @@ const schema = d.video ? {
         {d.production?.length ? <div class="block"><h2 class="label">Production</h2><ul class="list">{d.production.map((x) => <li>{x}</li>)}</ul></div> : null}
         {d.deliverables?.length ? <div class="block"><h2 class="label">Deliverables</h2><ul class="list">{d.deliverables.map((x) => <li>{x}</li>)}</ul></div> : null}
         {d.results?.length ? <div class="block"><h2 class="label">Results</h2><dl class="spec">{d.results.map((r) => <div><dt class="label">{r.label}</dt><dd>{r.value}</dd></div>)}</dl></div> : null}
-        {d.credit && <EndOfTake take={fig} line={d.credit.replace(/\.$/, '')} />}
+        {d.credit && <div class="credit"><p class="label">Attribution</p><p>{d.credit.replace(/\.$/, '')}</p></div>}
       </div>
       <figure class="fig film">
         <Vf tag={`FIG ${fig}`}><div class="frame">
@@ -65,8 +65,8 @@ const schema = d.video ? {
       <a class="pn-a nx" href={href(lang, `work/${next.id}`)} rel="next"><span class="label">Next</span><span class="name">{next.data.title}</span></a>
     </nav>
     <div class="wrap cta">
-      <p class="title">Have a project in mind?</p>
-      <a class="btn" href={href(lang, 'contact')}>Discuss a project <span class="arr" aria-hidden="true">→</span></a>
+      <p class="title">Have an ad in mind?</p>
+      <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">↗</span></a>
     </div>
   </article>
 </Base>
@@ -81,10 +81,12 @@ const schema = d.video ? {
   .idea { font-size: clamp(24px, 2.2vw, 36px); }
   .block { display: grid; gap: 12px; }
   .block h2 { margin: 0; }
+  .credit { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--black); font-size: 14px; }
+  .credit p { margin: 0; }
   .body :global(p) { margin: 0 0 1em; max-width: 34rem; }
   .list { margin: 0; padding-left: 1.1em; }
   .film { grid-column: 8 / span 5; position: sticky; top: calc(var(--header) + 24px); }
-  .film .frame { aspect-ratio: 9 / 16; border-radius: 14px; background: var(--black); max-height: calc(100svh - var(--header) - 90px); margin-inline: auto; }
+  .film .frame { aspect-ratio: 9 / 16; border: 1px solid var(--black); padding: 8px; background: var(--white); max-height: calc(100svh - var(--header) - 90px); margin-inline: auto; }
   .film video, .film img { width: 100%; height: 100%; object-fit: contain; background: var(--black); }
   .pn { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(80px, 10vw, 140px); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
   .pn-a { display: grid; gap: 8px; padding: 28px 0; text-decoration: none; }

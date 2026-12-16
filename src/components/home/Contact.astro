@@ -3,25 +3,20 @@
 // (src/scripts/intake.ts, Supabase function submit_website_lead). "Sent" only shows once it is saved.
 // If saving fails: with a Web3Forms key (site.formKey) the enquiry is emailed instead; without one, WhatsApp
 // opens with the enquiry filled in, and the visitor is told so.
-import { home, em, plain } from '../../data/home';
 import { site } from '../../data/site';
 import { projectTypes, budgets } from '../../data/enquiry';
 import { href, type Locale } from '../../i18n/locales';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
-const c = home.contact;
 const wa = site.whatsapp.replace('https://wa.me/', '');
 ---
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <div class="s-row"><p class="label" data-scramble>{c.label}</p><span class="rule"></span><p class="label">Reply by email or WhatsApp</p></div>
     <div class="grid head">
-      <h2 class="title" id="contact-title" tabindex="-1" data-glitch data-glitch-in set:html={em(c.title)} aria-label={plain(c.title)} />
-      <div class="stack rv" aria-hidden="true">
-        <span class="logo-t">{c.stack[0]}</span><span class="logo-t">{c.stack[1]}</span><span class="tag">{c.stackTag}</span>
-      </div>
+      <h1 class="title" id="contact-title" tabindex="-1">Let’s talk about the brief.</h1>
     </div>
-    <p class="say line rv">Tell us about your brand, what you’re working on and what you need the creative to achieve.</p>
+    <p class="say line rv">A little context helps us make the first conversation useful. You don’t need to have everything figured out.</p>
     <dl class="spec reach rv" style="--d:120ms">
       <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
       <div><dt>WhatsApp</dt><dd><a href={site.whatsapp} rel="noopener">{site.phone}</a></dd></div>
@@ -31,7 +26,7 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
     <div class="grid fwrap">
       <div class="fnote">
         <p class="label">Project enquiry</p>
-        <p class="text">Share a few details about your brand, the project and what you need the creative to achieve.</p>
+        <p class="text">A brand, a project type and a short note are enough to start. Email or WhatsApp: one is enough.</p>
       </div>
     <form class="form" data-enquiry novalidate data-key={site.formKey} data-wa={wa} data-mail={site.email} action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value={site.formKey} />
@@ -62,7 +57,7 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
         <button class="btn" type="submit" data-submit>Send project enquiry <span class="arr" aria-hidden="true">→</span></button>
         <p class="caption">What you send goes to the GECKO team only. <a href={href(lang, 'privacy')}>Privacy</a>.</p>
       </div>
-      <div class="status full" role="status" aria-live="polite" data-status></div>
+      <div class="status full" role="status" aria-live="polite" tabindex="-1" data-status></div>
     </form>
     </div>
   </div>
@@ -108,7 +103,7 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
       v('date') && `Production date: ${v('date')}`, `What we want to create: ${v('create')}`, v('context') && `Context: ${v('context')}`,
     ].filter(Boolean).join('\n');
 
-    const done = (html: string) => { status.innerHTML = html; status.focus?.(); };
+      const done = (html: string) => { status.innerHTML = html; status.focus(); };
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -151,9 +146,6 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
 <style>
   .head { align-items: end; row-gap: 32px; }
   .head .title { grid-column: 1 / span 8; font-size: clamp(56px, 9vw, 156px); }
-  .stack { grid-column: 10 / -1; justify-self: end; display: flex; flex-direction: column; align-items: flex-start; }
-  .logo-t { font-family: var(--serif); font-size: clamp(30px, 2.6vw, 44px); line-height: 1; letter-spacing: -0.048em; }
-  .tag { margin-top: 10px; padding: 4px 10px 3px; background: var(--sky); font-family: var(--serif); font-size: clamp(22px, 1.8vw, 30px); letter-spacing: -0.03em; }
   .line { margin-top: clamp(40px, 5vw, 72px); font-size: clamp(24px, 2.4vw, 40px); }
   .reach { margin-top: clamp(40px, 5vw, 72px); }
   .reach dd { font-size: clamp(17px, 1.5vw, 24px); }
@@ -169,6 +161,6 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
   .status { min-height: 1px; font-size: 17px; }
   .status :global(.ok) { margin: 0; padding: 20px 24px; border: 1.5px solid var(--black); border-radius: 14px; background: var(--sky); }
   .status :global(a) { text-underline-offset: 3px; }
-  @media (max-width: 960px) { .head .title, .fnote, .form { grid-column: 1 / -1; } .stack { grid-column: 1 / -1; justify-self: start; } }
+  @media (max-width: 960px) { .head .title, .fnote, .form { grid-column: 1 / -1; } }
   @media (max-width: 560px) { .form { grid-template-columns: 1fr; } .half { grid-column: 1 / -1; } .hint { margin-top: -14px; } }
 </style>

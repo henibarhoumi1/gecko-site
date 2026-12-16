@@ -1,14 +1,12 @@
 ---
-// The top bar: the logo on the left, the five sections on the right. It sits clear at the top of the page and
-// turns white with a fine line once you scroll. The section you are reading is underlined.
-// Phones: the short logo and a Menu button that opens a white sheet with large links.
+// Site navigation using the supplied GECKO lockup and concise route labels.
 import Logo from './Logo.astro';
 import { href, type Locale } from '../i18n/locales';
 import { site } from '../data/site';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const home = href(lang);
-const links = [['work', 'Work'], ['services', 'Services'], ['packages', 'Packages'], ['studio', 'Studio'], ['contact', 'Contact']] as const;
+const links = [['work', 'Work'], ['services', 'Services'], ['packages', 'Offer'], ['studio', 'Studio'], ['contact', 'Contact']] as const;
 const path = Astro.url.pathname;
 ---
 <header class="hd" data-header>
@@ -73,8 +71,8 @@ const path = Astro.url.pathname;
   .hd.scrolled, .hd.open { background: var(--white); box-shadow: 0 1px 0 var(--hair); }
   .bar { height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .brand { display: block; color: var(--black); }
-  .brand :global(.full) { width: 268px; }
-  .brand :global(.mini) { width: 86px; display: none; }
+  .brand :global(.full) { width: 214px; }
+  .brand :global(.mini) { width: 64px; display: none; }
   .nav ul { display: flex; gap: clamp(20px, 2.4vw, 36px); margin: 0; padding: 0; list-style: none; }
   .nav a { position: relative; display: inline-block; padding: 12px 0; font-size: 15px; font-weight: 500; text-decoration: none; }
   .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 320ms var(--ease-in-out); }
@@ -92,7 +90,7 @@ const path = Astro.url.pathname;
   .sheet-foot { display: grid; gap: 6px; font-size: 16px; }
   .sheet-foot a { text-decoration: none; padding: 6px 0; }
   @keyframes sheet-in { from { opacity: 0; transform: translateY(10px); } }
-  @media (max-width: 1080px) { .brand :global(.full) { width: 220px; } }
+  @media (max-width: 1080px) { .brand :global(.full) { width: 190px; } }
   @media (max-width: 860px) {
     .nav { display: none; }
     .menu-b { display: block; }

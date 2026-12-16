@@ -1,22 +1,8 @@
-/* GECKO — brand tokens and shared styles (brand world v1, December 2026).
-   Colours: white ground, black type, one bold blue used as tape, sky and lilac as the pastel support
-   (quiet grounds, films, bands, glitch channels). Nothing else.
-   Type: Instrument Serif is the main voice (logo, headlines, names, italics for emphasis); Archivo carries
-   everything you read; the loud voice (--loud) is for statements, prices and bands.
-
-   THE LOUD VOICE AND MONUMENT EXTENDED
-   The brand's loud face is Monument Extended (Pangram Pangram). The copy GECKO has is personal-use only and
-   may not be redistributed, so it is NOT in this public repo and NOT served by the site. Until a commercial
-   web licence is bought, the loud voice is Archivo at its widest and heaviest (same file, nothing extra).
-   After buying the licence: put the licensed .woff2 in public/fonts/, uncomment the @font-face below and
-   change --loud to start with 'Monument Extended'. */
+/* GECKO brand system: Instrument Serif for expressive display; Archivo for all utility and body text. */
 
 @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Archivo'; src: url('/fonts/archivo.woff2') format('woff2'); font-weight: 300 900; font-stretch: 100% 125%; font-style: normal; font-display: swap; }
-/* @font-face { font-family: 'Monument Extended'; src: url('/fonts/monument-extended-ultrabold.woff2') format('woff2'); font-weight: 800; font-display: swap; } */
-@font-face { font-family: 'Serif Fallback'; src: local('Times New Roman'), local('Times'), local('Georgia'); size-adjust: 88%; ascent-override: 102%; descent-override: 26%; }
-@font-face { font-family: 'Sans Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'); size-adjust: 104%; ascent-override: 90%; descent-override: 22%; }
 
 :root {
   --white: #FFFFFF;
@@ -29,11 +15,8 @@
   --fg: var(--black);
   --bg: var(--white);
 
-  --serif: 'Instrument Serif', 'Serif Fallback', Georgia, serif;
-  --sans: 'Archivo', 'Sans Fallback', Arial, sans-serif;
-  --loud: 'Archivo', 'Sans Fallback', Arial, sans-serif;
-  --loud-stretch: 125%;
-  --loud-weight: 900;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Archivo', Arial, sans-serif;
 
   --page: 1520px;
   --m: clamp(20px, 4.2vw, 72px);
@@ -82,13 +65,13 @@ html.locked { overflow: hidden; }
 .home-section-title .stars { font-size: .22em; vertical-align: .9em; margin-left: .2em; }
 .name { font-size: clamp(28px, 2.6vw, 42px); line-height: 1; letter-spacing: -0.015em; }
 .display em, .title em, .name em { font-style: italic; letter-spacing: -0.02em; padding-right: .04em; }
-.loud { font-family: var(--loud); font-stretch: var(--loud-stretch); font-weight: var(--loud-weight); text-transform: uppercase; letter-spacing: -0.025em; line-height: .94; margin: 0; }
+.loud { font-family: var(--serif); font-weight: 400; line-height: .94; margin: 0; }
 .lead { font-size: clamp(18px, 1.4vw, 21px); line-height: 1.45; margin: 0; max-width: 30rem; text-wrap: pretty; }
 .text { margin: 0; max-width: 32rem; text-wrap: pretty; }
 .label { font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1.25; margin: 0; }
 .caption { font-size: 12.5px; line-height: 1.45; letter-spacing: .01em; margin: 0; }
 .num { font-size: 12px; font-weight: 600; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
-.stars { font-family: var(--loud); font-stretch: var(--loud-stretch); font-weight: 900; letter-spacing: .02em; line-height: 1; }
+.stars { font-family: var(--sans); font-weight: 700; letter-spacing: .02em; line-height: 1; }
 
 /* The section head: label row (label · rule · side note), then the title, then a short line set to the right. */
 .s-head { margin-bottom: clamp(56px, 7vw, 112px); }
@@ -100,14 +83,12 @@ html.js .in .s-row .rule, html.js .s-row.in .rule { transform: scaleX(1); }
 .s-head .s-line { grid-column: 9 / -1; align-self: end; margin-top: clamp(24px, 3vw, 40px); }
 @media (max-width: 960px) { .s-head .title, .s-head .s-line { grid-column: 1 / -1; } }
 
-/* The blue tape: a block behind one word. Draws in left to right once in view. */
-.tape { background: linear-gradient(var(--blue), var(--blue)) 0 78% / 100% 80% no-repeat; color: var(--black); padding: 0 .1em; margin: 0 -.02em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-html.js .tape[data-draw] { background-size: 0 80%; transition: background-size 900ms var(--ease-in-out) 450ms; }
-html.js .in .tape[data-draw], html.js .tape[data-draw].in { background-size: 100% 80%; }
+/* Blue is reserved for small tape accents with black text. */
+.tape { background-color: var(--blue); color: var(--black); padding: 0 .1em; margin: 0 -.02em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* Buttons and links. Square corners: the main action is a block that turns blue on hover. */
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 54px; padding: 0 28px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); font: 500 15px/1 var(--sans); letter-spacing: .01em; text-decoration: none; cursor: pointer; overflow: hidden; transition: background 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease); }
-.btn:hover { background: var(--blue); border-color: var(--blue); color: var(--black); }
+.btn:hover { background: var(--black); border-color: var(--black); color: var(--white); }
 .btn .arr { transition: transform 300ms var(--ease-out); }
 .btn:hover .arr { transform: translateX(5px); }
 .btn.line { background: transparent; color: var(--fg); }
@@ -148,12 +129,12 @@ html.js .in .tape[data-draw], html.js .tape[data-draw].in { background-size: 100
    Reveals: things rise in once. Headlines arrive line by line. Photos resolve through a grid of blocks
    (a signal coming in). Titles glitch for a few frames, in sky, lilac and blue channels. All of it is off
    with reduced motion. */
-html.js .rv { opacity: 0; transform: translateY(24px); transition: opacity 900ms var(--ease-out), transform 1100ms var(--ease-out); transition-delay: var(--d, 0ms); }
-html.js .rv.in { opacity: 1; transform: none; }
+html.js.motion-ready .rv { opacity: 0; transform: translateY(24px); transition: opacity 900ms var(--ease-out), transform 1100ms var(--ease-out); transition-delay: var(--d, 0ms); }
+html.js.motion-ready .rv.in { opacity: 1; transform: none; }
 .lines-in .ln { display: block; overflow: hidden; padding: .06em 0 .14em; margin: -.06em 0 -.14em; }
 .lines-in .ln-in { display: inline-block; }
-html.js .lines-in .ln-in { transform: translateY(108%); transition: transform 1200ms var(--ease-out); transition-delay: calc(var(--d, 0ms) + var(--l, 0) * 110ms); }
-html.js .lines-in.in .ln-in { transform: none; }
+html.js.motion-ready .lines-in .ln-in { transform: translateY(108%); transition: transform 1200ms var(--ease-out); transition-delay: calc(var(--d, 0ms) + var(--l, 0) * 110ms); }
+html.js.motion-ready .lines-in.in .ln-in { transform: none; }
 
 /* Block reveal: cells over the photo switch off in a random order. */
 .px { position: absolute; inset: 0; z-index: 2; display: grid; pointer-events: none; }
@@ -197,19 +178,16 @@ html.js .lines-in.in .ln-in { transform: none; }
 .run li { display: flex; align-items: center; white-space: nowrap; }
 .run .st { flex: none; width: .55em; height: .55em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
-/* Scroll progress, under the header. */
-.progress { position: fixed; z-index: 60; left: 0; top: 0; height: 2px; width: 100%; background: var(--blue); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
-
 /* Forms */
 .field { display: grid; gap: 8px; }
 .field label, .field .lab { font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .field .opt { font-weight: 400; text-transform: none; letter-spacing: .01em; }
 .input { width: 100%; min-height: 52px; padding: 14px 0 12px; border: 0; border-bottom: 1px solid var(--black); border-radius: 0; background: transparent; font-size: 18px; line-height: 1.3; appearance: none; transition: box-shadow 200ms var(--ease), background 200ms var(--ease); }
-.input:focus { outline: none; box-shadow: 0 1px 0 0 var(--black); background: linear-gradient(to top, color-mix(in srgb, var(--sky) 50%, transparent), transparent 75%); }
+.input:focus { outline: none; box-shadow: 0 1px 0 0 var(--black); background: transparent; }
 .input::placeholder { color: #6B6B6B; }
 textarea.input { min-height: 120px; resize: vertical; padding-top: 14px; }
 select.input { padding-right: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230A0A0A' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat; cursor: pointer; }
-.field[data-bad] .input { box-shadow: 0 2px 0 0 var(--blue); }
+.field[data-bad] .input { box-shadow: 0 2px 0 0 var(--black); }
 .err { font-size: 13px; font-weight: 500; margin: 0; }
 .err:empty { display: none; }
 
@@ -218,9 +196,8 @@ select.input { padding-right: 28px; background: url("data:image/svg+xml,%3Csvg x
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  html.js .rv { opacity: 1; transform: none; }
-  html.js .lines-in .ln-in { transform: none; }
-  html.js .tape[data-draw] { background-size: 100% 80%; }
+  html.js.motion-ready .rv { opacity: 1; transform: none; }
+  html.js.motion-ready .lines-in .ln-in { transform: none; }
   html.js .s-row .rule { transform: none; }
   .px { display: none; }
   @view-transition { navigation: none; }
@@ -230,11 +207,9 @@ select.input { padding-right: 28px; background: url("data:image/svg+xml,%3Csvg x
    The site reads like a camera that never stops: a viewfinder HUD (REC, timecode, take, local time), frame
    corners on photos, a sky and lilac dither field, highlighter marks, and "end of take" sign-offs. */
 
-/* Highlighter: a pastel block drawn behind words (many allowed; the blue tape stays for two words a page). */
-.mark { background: linear-gradient(var(--sky), var(--sky)) 0 82% / 100% 78% no-repeat; padding: 0 .08em; margin: 0 -.02em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.mark.lilac { background-image: linear-gradient(var(--lilac), var(--lilac)); }
-html.js .mark[data-draw] { background-size: 0 78%; transition: background-size 900ms var(--ease-in-out) var(--md, 300ms); }
-html.js .in .mark[data-draw], html.js .mark[data-draw].in { background-size: 100% 78%; }
+/* Quiet editorial highlight. */
+.mark { background-color: var(--sky); padding: 0 .08em; margin: 0 -.02em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.mark.lilac { background-color: var(--lilac); }
 
 /* HUD readouts: small caps pairs, the camera's own text. */
 .hud { display: grid; grid-template-columns: repeat(var(--hud-cols, 4), minmax(0, 1fr)); gap: 10px var(--gap); font: 500 11px/1.45 var(--sans); letter-spacing: .1em; text-transform: uppercase; font-variant-numeric: tabular-nums; }

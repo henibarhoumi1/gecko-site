@@ -1,94 +1,73 @@
-// Every heading and line on the home page. Change the words here; the layout follows.
-// In titles, *word* sets that word in italic. `tape` is the word on the blue tape (two per page: the hero
-// and the Creative Test price).
+// Editorial copy used by the homepage and shared section components.
 export const home = {
   meta: {
-    title: 'GECKO Creative Studio | Advertising, Campaigns & Production',
-    description: 'GECKO is an independent creative studio in Tunis working across advertising, performance creative, brand campaigns, commercial films and visual production.',
+    title: 'GECKO — Independent Creative Studio in Tunis',
+    description: 'GECKO is an independent creative studio in Tunis. We develop advertising ideas, write the hook and make the ad.',
   },
   hero: {
-    line1: 'Ads & films',
-    line2: 'for',
-    tape: 'brands.',
-    lead: 'GECKO is an independent creative studio in Tunis.',
-    sub: 'We develop advertising, campaigns and visual productions around the brief, the audience and what the brand needs to achieve.',
-    alt: 'A camera on a tripod films two people talking at a table.',
-    ring: 'GECKO CREATIVE STUDIO *** TUNIS *** ',
-  },
-  bands: {
-    big: ['Advertising', 'Campaigns', 'Production'],
-    small: ['Creative direction', 'Product launches', 'Campaign films', 'Product photography'],
-    formats: ['Paid social', 'Campaign films', 'Product photography', 'Brand identity', 'Product demonstrations', 'Creative concepts'],
-  },
-  statement: {
-    before: 'Don’t start with',
-    struck: 'the format.',
-    after: 'Start with the brief.',
-    notes: [
-      ['01', 'Performance ads may need a clear hook, product proof and next step.'],
-      ['02', 'Brand campaigns may need a central idea, a story and a visual language.'],
-      ['03', 'The objective shapes the execution.'],
-    ],
-    feed: 'the brief',
-    us: 'the work',
-    caption: 'The brief shapes the work.',
+    eyebrow: 'Independent creative studio · Tunis',
+    line1: 'Ads made to be',
+    line2: 'watched',
+    tape: 'twice.',
+    lead: 'A creative studio in Tunis. We develop the idea, write the hook and make the ad — from the first thought to the final cut.',
+    alt: 'A camera and crew filming a scene on set in Tunis.',
+    caption: 'Fig. 01 — On set, Tunis',
   },
   work: {
-    label: '02 · Selected work',
-    title: 'Selected *work.*',
-    line: 'Four projects, each developed around its format, audience and central idea.',
-    hint: 'Hover to preview · open to watch with sound',
+    label: 'Selected work',
+    title: 'The work speaks first.',
+    line: 'A few ideas, written, directed and made for the screen.',
+    credit: 'Independent work · Directed by Heni Barhoumi · Before GECKO',
   },
   services: {
-    label: '03 · What we make',
-    title: 'Creative direction through *production.*',
-    line: 'Concept development and production, shaped around the brief.',
-    ring: 'REELS *** TIKTOK *** STORIES *** FILMS *** PHOTO *** IDENTITY *** ',
-    pillars: ['Advertising', 'Campaigns & film', 'Identity & digital'],
+    label: 'Services',
+    title: 'Ads first. Then the work around them.',
+    line: 'The idea, the production and the pieces that help a brand show up consistently. One clear creative direction, shaped around the brief.',
+    pillars: ['Advertising', 'Film & production', 'Brand & digital'],
+  },
+  statement: {
+    title: 'We don’t make content. We make ads.',
+    line: 'The second watch is the ambition.',
   },
   packages: {
-    label: '03 · Packages',
-    title: 'Creative production with a clear *scope.*',
-    line: 'Choose a defined creative output, from a first test to ongoing monthly production.',
+    label: 'The offer',
+    title: 'A clear place to start.',
+    line: 'Start with a focused creative test, or build a monthly rhythm around the work your brand needs.',
   },
-  strip: ['Advertising', 'Campaign concepts', 'Film production', 'Product photography'],
   process: {
-    label: '04 · How we work',
-    title: 'A clear process from brief to *delivery.*',
-    line: 'We align on the brief, develop the work, produce it and prepare the final delivery.',
+    label: 'The process',
+    title: 'From first thought to final cut.',
+    line: 'The direction is agreed before production starts. The deliverables and schedule are set out in the proposal.',
     steps: [
-      ['Direction', 'Understand the brand, brief, product and objective before choosing an approach.'],
-      ['Preparation', 'Develop the creative direction, concepts, scripts and production plan.'],
-      ['Production', 'Produce the agreed work with the right locations, talent, crew and resources.'],
-      ['Delivery', 'Complete post-production, quality checks and delivery in the agreed formats.'],
+      ['Idea', 'We start with the brief, the audience and what the ad needs to say.'],
+      ['Script', 'We shape the hook and the idea into something you can review before production.'],
+      ['Shoot', 'Production is planned around the approved direction. Nothing should be a surprise on the day.'],
+      ['Cut', 'The edit is refined for its intended formats and delivered as agreed.'],
     ],
   },
   about: {
-    label: '05 · The studio',
-    title: 'An independent studio in *Tunis.*',
-    statement: 'Founded by Heni Barhoumi, GECKO brings creative direction and production together.',
+    label: 'The studio',
+    title: 'Independent by design.',
+    statement: 'GECKO is an independent creative studio in Tunis, founded by Heni Barhoumi. The work brings creative direction and production closer together — so the thinking behind an ad stays connected to what actually gets made.',
     columns: [
-      'Advertising and creative production for e-commerce and product-based brands.',
-      'A flexible team of creatives and production specialists comes together around each brief.',
-      'Selected campaigns, films, photography and visual identity projects.',
+      'Advertising begins with what a brand needs to communicate.',
+      'Creative direction and production are shaped around the brief.',
+      'The work shown here was directed by Heni before GECKO.',
     ],
     person: 'Heni Barhoumi',
     role: 'Founder & Creative Lead',
-    alt: 'Black and white portrait of Heni Barhoumi, founder and creative lead of GECKO.',
+    alt: 'Black and white portrait of Heni Barhoumi.',
   },
   contact: {
-    label: '06 · Start a project',
-    title: 'Let’s talk about your *next project.*',
-    line: 'Tell us about your brand, what you’re working on and what you need the creative to achieve.',
-    stack: ['(gecko)', '(your brand)'],
-    stackTag: 'PROJECT',
+    label: 'Start a project',
+    title: 'Have an ad in mind?',
+    line: 'Tell us what you’re working on. A few useful details are enough to start a conversation.',
   },
   footer: {
-    line: 'Let’s discuss your *next project.*',
     rights: '© 2026 GECKO Creative Studio. All rights reserved.',
   },
 };
 
-// *word* → <em>word</em> (titles only; the text is ours, not visitors').
+// Titles in this file are trusted editorial copy; asterisks mark italic emphasis.
 export const em = (s: string) => s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
 export const plain = (s: string) => s.replace(/\*/g, '');

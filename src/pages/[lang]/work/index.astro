@@ -9,53 +9,30 @@ import { langPaths, type Locale } from '../../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 const work = await getWork();
-const formats = [...new Set(work.map((p) => p.data.format?.split('·').pop()?.trim()).filter(Boolean))] as string[];
+const credit = 'Independent work · Directed by Heni Barhoumi · Before GECKO';
 ---
 <Base lang={lang} title="Selected Work | GECKO Creative Studio" description="Explore advertising films and creative projects developed around different products, formats and ideas.">
   <PageHead scene="Work" label="01 · Selected work" title="The *work.*" count={`Showing ${String(work.length).padStart(2, '0')} of ${String(work.length).padStart(2, '0')}`}
     intro="Different products, formats and audiences. <b>Each project takes its direction from the brief.</b>" />
   <section class="list">
     <div class="wrap">
-      <div class="bar">
-        <p class="label">Formats</p>
-        <ul class="chips" data-filters>
-          <li><button type="button" class="chip" aria-pressed="true" data-f="all">All</button></li>
-          {formats.map((f) => <li><button type="button" class="chip" aria-pressed="false" data-f={f.toLowerCase()}>{f}</button></li>)}
-        </ul>
-        <p class="label" data-shown>[{String(work.length).padStart(2, '0')}] films</p>
-      </div>
       <div class="g" data-grid>
         {work.map((p, i) => <div class="cell rv" style={`--d:${(i % 4) * 90}ms`}><WorkCard p={p} i={i} lang={lang} /></div>)}
       </div>
+      <p class="credit">{credit}</p>
       <EndOfTake take={String(work.length).padStart(2, '0')} line="Directed by Heni Barhoumi before GECKO was founded" class="eot-w" />
     </div>
   </section>
   <Cta lang={lang} />
 </Base>
-<script>
-  // Format filter. ?format=… in the address picks one on arrival.
-  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filters] [data-f]')];
-  const cells = [...document.querySelectorAll<HTMLElement>('[data-grid] .cell')];
-  const shown = document.querySelector<HTMLElement>('[data-shown]');
-  const pick = (f: string) => {
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === f)));
-    let n = 0;
-    cells.forEach((c) => { const ok = f === 'all' || c.querySelector<HTMLElement>('[data-format]')?.dataset.format === f; c.hidden = !ok; if (ok) n++; });
-    if (shown) shown.textContent = `[${String(n).padStart(2, '0')}] films`;
-  };
-  chips.forEach((c) => c.addEventListener('click', () => pick(c.dataset.f!)));
-  const q = new URLSearchParams(location.search).get('format');
-  if (q && chips.some((c) => c.dataset.f === q)) pick(q);
-</script>
 <style>
   .list { padding-bottom: var(--section); }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 18px 0; margin-bottom: clamp(40px, 5vw, 72px); border-top: 1.5px solid var(--black); border-bottom: 1.5px solid var(--black); }
-  .bar [data-shown] { margin-left: auto; }
   .g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) var(--gap); }
   .cell:nth-child(4n + 2) { margin-top: clamp(0px, 6vw, 96px); }
   .cell:nth-child(4n + 4) { margin-top: clamp(0px, 9vw, 140px); }
   .cell[hidden] { display: none; }
-  :global(.eot-w) { margin-top: clamp(56px, 7vw, 104px); }
+  .credit { margin: clamp(40px, 5vw, 72px) 0 0; padding-top: 14px; border-top: 1px solid var(--black); font-size: 12px; }
+  :global(.eot-w) { margin-top: 28px; }
   @media (max-width: 1000px) { .g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cell { margin-top: 0 !important; } }
   @media (max-width: 480px) { .g { grid-template-columns: 1fr; } }
 </style>

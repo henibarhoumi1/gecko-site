@@ -22,16 +22,16 @@ export const packages: Package[] = [
     cta: 'Ask about Pro', pick: 'Pro plan (3,800 TND / month)',
   },
   {
-    key: 'partner', name: 'Creative Partner', price: 'Quoted', per: 'for your volume',
+    key: 'partner', name: 'Creative Partnership', price: 'Custom', per: 'quotation',
     for: 'An ongoing, higher-volume creative partnership, planned around agreed deliverables.',
-    items: ['3 hooks per reel', 'Statics, carousels and recut ads', 'Market analysis for your category', 'Targets set and tracked together', 'Priority shoot dates'],
-    cta: 'Talk about a partnership', pick: 'Creative Partner',
+    items: ['Creative support', 'Hooks and creative development', 'Static, carousel and recut assets as agreed', 'Category or market analysis where agreed', 'Jointly defined targets where appropriate', 'Priority shoot dates where agreed'],
+    cta: 'Discuss a partnership', pick: 'Creative Partnership',
   },
 ];
 
 export const packageNotes = {
   vat: 'Prices in TND, excluding VAT.',
-  schedule: 'The exact schedule and deliverables are agreed at the proposal stage.',
+  schedule: 'The proposal confirms the schedule, exact asset definitions and what the monthly results review covers.',
   external: 'Camera and studio rental, talent, locations, props, travel and special crew are quoted separately and approved and funded before anything is reserved.',
   media: 'GECKO produces the creative. Media buying and campaign management are not included.',
   note: 'Defined creative output, not a guaranteed advertising result.',
