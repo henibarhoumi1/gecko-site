@@ -215,11 +215,10 @@ html.js .wipe.in > :first-child { transform: none; }
 /* ---------- phone ---------- */
 /* Reels are shown inside a modern phone: a titanium rim, a black bezel, the island at the top and the side keys.
    Sizes follow the phone's own width (container units), so it scales cleanly anywhere. */
-.phone { position: relative; display: block; container-type: inline-size; aspect-ratio: 9 / 19.2; border-radius: 15.5cqw; padding: 3.1cqw; background: linear-gradient(150deg, #3b3c40, #121214 38%, #1d1e21 62%, #4a4b50); box-shadow: inset 0 0 0 .5cqw #9a9ca1, inset 0 0 0 1cqw #26272a, 0 50px 90px -45px rgba(10, 10, 10, .55), 0 18px 30px -22px rgba(10, 10, 10, .4); }
-.phone::before, .phone::after { content: ''; position: absolute; width: 1cqw; border-radius: 2px; background: linear-gradient(90deg, #6d6f74, #b9bbc0); }
-.phone::before { left: -.7cqw; top: 22%; height: 7%; box-shadow: 0 12cqw 0 #8c8e93, 0 26cqw 0 #8c8e93; }
-.phone::after { right: -.7cqw; top: 30%; height: 12%; }
-.phone .screen { position: relative; display: block; height: 100%; border-radius: 12.6cqw; overflow: hidden; background: #000; isolation: isolate; }
+/* The phone: Heni's iPhone 18 Pro front (public/img/iphone-18-pro.png, 389 x 800) laid over the reel. The screen
+   is cut to the PNG's transparent glass, tucked 2px under the bezel so no gap shows; the island is in the PNG. */
+.phone { position: relative; display: block; container-type: inline-size; aspect-ratio: 389 / 800; filter: drop-shadow(0 30px 34px rgba(10, 10, 10, .22)); }
+.phone::after { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url('/img/iphone-18-pro.png') center / 100% 100% no-repeat; }
+.phone .screen { position: absolute; left: 3.86%; right: 3.6%; top: 1.5%; bottom: 1.5%; display: block; border-radius: 14.4% / 6.7%; overflow: hidden; background: #0a0a0a; isolation: isolate; }
+.phone .island { display: none; }
 .phone .screen img, .phone .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.phone .island { position: absolute; z-index: 6; left: 50%; top: 5.4cqw; width: 29cqw; height: 8.4cqw; translate: -50% 0; border-radius: 99px; background: #000; }
-.phone .island::after { content: ''; position: absolute; right: 3cqw; top: 50%; width: 2.6cqw; height: 2.6cqw; translate: 0 -50%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #3a3f5c, #0b0c12 70%); }

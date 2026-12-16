@@ -111,7 +111,7 @@ const make = [
     </ul>
   </section>
 
-  <Strip items={['Hooks that stop the scroll', 'Before and after', 'Tutorials', 'Skits', 'Launch films', 'Ads that convert']} tone="lilac" speed={42} tilt={1.5} rev />
+  <div class="strip-gap"><Strip items={['Hooks that stop the scroll', 'Before and after', 'Tutorials', 'Skits', 'Launch films', 'Ads that convert']} tone="lilac" speed={42} tilt={1.5} rev /></div>
 
   <section class="section f-sky" id="workspace" aria-labelledby="ws-title">
     <div class="wrap">
@@ -160,7 +160,7 @@ const make = [
   .slide { position: absolute; inset: 0; opacity: 0; }
   .slide.on { opacity: 1; }
   .hud { position: absolute; z-index: 5; padding: 6px 9px; border-radius: 999px; background: rgba(10, 10, 10, .5); color: var(--white); font: 600 10px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; overflow: hidden; max-width: calc(100% - 12cqw); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  .tl { left: 6cqw; top: 6.4cqw; animation: rec 1.6s steps(2) infinite; }
+  .tl { left: 7cqw; top: 7.4cqw; animation: rec 1.6s steps(2) infinite; }
   .br { bottom: 6cqw; left: 50%; translate: -50% 0; }
   @keyframes rec { 50% { color: rgba(255, 255, 255, .5); } }
   /* The cut between films: the screen splits into colour channels for a moment. */
@@ -206,11 +206,12 @@ const make = [
   .worlds li { border-bottom: 1px solid var(--hair); transition: background 400ms var(--ease); }
   .worlds li:hover { background: var(--paper); }
   .w-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; align-items: baseline; gap: 16px var(--gap); padding-block: clamp(14px, 1.6vw, 24px); }
-  .w-row .title { font-size: clamp(44px, 6vw, 104px); }
+  .w-row .title { font-size: clamp(38px, 4.6vw, 76px); }
   @media (max-width: 760px) { .w-row { grid-template-columns: 40px minmax(0, 1fr); } .w-row .body { grid-column: 2; } }
 
   /* 05 Workspace */
-  .ws-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: 24px var(--gap); }
+  .strip-gap { padding-bottom: clamp(56px, 7vw, 112px); }
+  .ws-head { display: grid; gap: 24px; }
   .ws-head .lead { max-width: 22em; }
   .ws-app { margin-top: clamp(40px, 5vw, 72px); }
   @media (max-width: 960px) { .ws-head { grid-template-columns: 1fr; } }

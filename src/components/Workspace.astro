@@ -61,8 +61,13 @@ const work_ = [
           <div class="card insight c" style="--k:8">
             <p class="ct"><span class="label">What’s working</span><span class="label dim">Watch time</span></p>
             <ul class="bars">
-              {work_.map(([n, v]) => <li><span class="sm">{n}</span><span class="track"><i style={`--v:${v / 100}`}></i></span></li>)}
+              {work_.map(([n, v]) => <li><span class="sm row"><span>{n}</span><b>{v}%</b></span><span class="track"><i style={`--v:${v / 100}`}></i></span></li>)}
             </ul>
+            <dl class="hooks">
+              <div><dt class="label dim">Hook B wins</dt><dd>3 of 4</dd></div>
+              <div><dt class="label dim">Saves</dt><dd>+18%</dd></div>
+              <div><dt class="label dim">Ad cuts</dt><dd>4</dd></div>
+            </dl>
             <div class="note">
               <p class="label dim">Next month</p>
               <p class="sm">Open on the product, not the face. Hook B kept more viewers on three reels out of four. More before and after, and one ad cut for each.</p>
@@ -134,6 +139,10 @@ const work_ = [
   .insight { display: flex; flex-direction: column; }
   .bars { display: grid; gap: 12px; }
   .bars li { display: grid; gap: 6px; }
+  .row { display: flex; justify-content: space-between; gap: 8px; } .row b { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .hooks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+  .hooks div { padding: 10px 12px; border-radius: 12px; background: var(--paper); display: grid; gap: 4px; }
+  .hooks dd { font-family: var(--serif); font-size: 22px; line-height: 1; }
   .note { margin-top: auto; padding-top: 16px; display: grid; gap: 6px; border-top: 1px solid var(--hair); }
   .note .sm { display: block; }
   /* The deal */
