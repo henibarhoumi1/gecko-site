@@ -43,7 +43,7 @@ const ways = [
   .v { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 34px); line-height: 1.1; overflow-wrap: anywhere; }
   .go { font-size: 22px; transition: transform 500ms var(--ease-out-lux); }
   .ways a:hover .go { transform: rotate(45deg); }
-  .close { padding-bottom: 0; overflow: hidden; }
+  .close { padding-bottom: 0; overflow: hidden; overflow: clip; }
   .tail { margin-top: var(--section); color: var(--ink); }
   @media (max-width: 960px) { .say, .ways { grid-column: 1 / -1; } }
   @media (max-width: 520px) { .ways a { grid-template-columns: 1fr auto; } .ways .label { grid-column: 1 / -1; } }
