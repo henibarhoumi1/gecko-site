@@ -111,7 +111,6 @@ const seen = (el: Element) => {
 };
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
 document.querySelectorAll('.rv, .lines-in, [data-in], .s-row, [data-px], [data-scramble], [data-glitch-in]').forEach((el) => io.observe(el));
-root.classList.add('motion-ready');
 
 // ---- Running bands -------------------------------------------------------------------------------------
 type Row = { el: HTMLElement; x: number; w: number; speed: number; sign: number; on: boolean };
@@ -125,9 +124,10 @@ document.fonts?.ready.then(measure);
 const rio = new IntersectionObserver((es) => es.forEach((e) => { const r = rows.find((x) => x.el === e.target); if (r) r.on = e.isIntersecting; }), { rootMargin: '200px 0px' });
 rows.forEach((r) => rio.observe(r.el));
 
-// ---- Rings and parallax ------------------------------------------------------------------------------
+// ---- Rings, parallax, progress --------------------------------------------------------------------------
 const rings = [...document.querySelectorAll<SVGElement>('[data-ring] .spin')];
 const par = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
+const bar = document.querySelector<HTMLElement>('[data-progress]');
 
 let last = performance.now();
 let boost = 0;
@@ -151,6 +151,7 @@ const frame = (t: number) => {
     const k = Number(p.dataset.parallax) || 0.08;
     p.style.transform = `translate3d(0,${((b.top + b.height / 2 - innerHeight / 2) * -k).toFixed(1)}px,0)`;
   }
+  if (bar) { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`; }
   if (!lenis) velocity *= 0.9;
   requestAnimationFrame(frame);
 };

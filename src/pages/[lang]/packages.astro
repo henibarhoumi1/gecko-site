@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/hud/PageHead.astro';
 import Packages from '../../components/home/Packages.astro';
 import Cta from '../../components/home/Cta.astro';
+import EndOfTake from '../../components/hud/EndOfTake.astro';
 import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
@@ -24,7 +25,7 @@ const steps = [
       <ol class="spec steps rv" style="--cols: repeat(5, minmax(0, 1fr))">
         {steps.map(([k, v], i) => <li><p class="k">Step {String(i + 1).padStart(2, '0')}</p><div class="v"><span class="nm">{k}</span><small>{v}</small></div></li>)}
       </ol>
-      <p class="caption note">The written proposal confirms the exact scope, schedule, rights, revisions and any separately quoted costs.</p>
+      <EndOfTake take="03" line="Three angles, one production session" class="eot-p" />
     </div>
   </section>
   <Cta lang={lang} />
@@ -34,6 +35,6 @@ const steps = [
   .steps li { display: grid; grid-template-rows: auto 1fr; background: var(--bg); }
   .steps .nm { display: block; }
   .steps small { font-size: 15px !important; font-weight: 300 !important; letter-spacing: 0 !important; }
-  .note { max-width: 48rem; margin: 32px 0 0; }
+  :global(.eot-p) { margin-top: 40px; }
   @media (max-width: 1100px) { .steps { --cols: repeat(2, minmax(0, 1fr)) !important; } }
 </style>

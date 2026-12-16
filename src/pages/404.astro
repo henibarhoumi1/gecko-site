@@ -4,16 +4,14 @@ import Base from '../layouts/Base.astro';
 <Base lang="en" title="Page not found | GECKO Creative Studio" description="This page doesn’t exist." noindex>
   <section class="nf">
     <div class="wrap">
-      <p class="label sec-label">404 · Page not found</p>
-      <h1 class="display">This page can’t be <em>found.</em></h1>
-      <p class="say">The address may have changed. Head back to the work or start at the beginning.</p>
-      <p class="act"><a class="btn" href="/en/work/">See selected work <span class="arr" aria-hidden="true">↗</span></a> <a class="home" href="/en/">GECKO home</a></p>
+      <p class="label sec-label" data-scramble data-in>404 · Page not found</p>
+      <h1 class="display" data-glitch data-glitch-in data-glitch-loop>This page can’t be <em>found.</em></h1>
+      <p class="say">The address may be outdated, or the page may have moved.</p>
+      <p class="act"><a class="btn" href="/en/">Visit GECKO <span class="arr" aria-hidden="true">→</span></a></p>
     </div>
   </section>
 </Base>
 <style>
   .nf { min-height: 80svh; display: grid; align-items: center; padding-top: calc(var(--header) + 48px); padding-bottom: 96px; }
   .nf .wrap { display: grid; gap: 28px; justify-items: start; }
-  .act { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
-  .home { min-height: 44px; display: inline-flex; align-items: center; }
 </style>
