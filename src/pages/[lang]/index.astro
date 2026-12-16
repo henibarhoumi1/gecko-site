@@ -180,6 +180,7 @@ const make = [
      small tags float around like notes on a set. The crossing strips run over the bottom of the phones. */
   .hero-ast { position: absolute; left: clamp(16px, 9vw, 160px); top: clamp(-10px, 1vw, 20px); }
   .copy { position: relative; }
+  @media (max-width: 860px) { .hero-ast { left: auto; right: 12px; top: -30px; --s: 40px !important; } }
   .hero { position: relative; padding-top: calc(var(--header) + clamp(36px, 5vw, 72px)); overflow: hidden; overflow: clip; isolation: isolate; }
   .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: -1; pointer-events: none; background: linear-gradient(rgba(247, 243, 236, 0), var(--paper)); }
