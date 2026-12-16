@@ -68,6 +68,7 @@ p, h1, h2, h3, h4, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 b, strong { font-weight: 600; }
 button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
 ::selection { background: var(--sky); color: var(--ink); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 main:focus { outline: none; }
