@@ -116,17 +116,14 @@ const make = [
 
   <section class="section f-sky" id="workspace" aria-labelledby="ws-title">
     <div class="wrap">
-      <div class="ws-head">
-        <Sh n="05" name="Your workspace" id="ws-title" title="Your whole month, in one *place*" />
-        <p class="lead rv">Scripts to approve, shoot days, every file, and what’s working. Private to you.</p>
-      </div>
+      <Sh n="05" name="Your workspace" id="ws-title" title="Your whole month, in one *place*" lead="Scripts to approve, shoot days, every file and what’s working. Private to you." center />
       <div class="ws-app rv" style="--d:150ms"><Workspace /></div>
     </div>
   </section>
 
   <section class="section" id="plans" aria-labelledby="plans-title">
     <div class="wrap">
-      <Sh n="06" name="Plans" id="plans-title" title="(plans)(and)(prices)" lead="Try us once with the Test, then choose a month that fits." />
+      <Sh n="06" name="Plans" id="plans-title" title="(plans)(and)(prices)" lead="Try us once with the Test, then choose a month that fits." center />
       <Plans lang={lang} terms={false} />
       <p class="more rv"><a class="link" href={href(lang, 'offer')}>Everything in the offer <span aria-hidden="true">→</span></a></p>
     </div>
@@ -239,12 +236,8 @@ const make = [
 
   /* 05 Workspace */
   .strip-gap { padding-bottom: clamp(56px, 7vw, 112px); }
-  .ws-head { display: grid; gap: 24px; }
-  .ws-head .lead { max-width: 22em; }
-  .ws-app { margin-top: clamp(40px, 5vw, 72px); }
-  @media (max-width: 960px) { .ws-head { grid-template-columns: 1fr; } }
 
-  .more { margin-top: 32px; }
+  .more { margin-top: 32px; text-align: center; }
 
   @media (prefers-reduced-motion: reduce) { .stage .phone { animation: none; } }
 </style>

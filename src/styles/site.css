@@ -33,7 +33,7 @@
   --t-label: 12px;
   --t-body: 17px;
   --t-name: clamp(19px, 1.5vw, 22px);
-  --t-lead: clamp(21px, 2vw, 28px);
+  --t-lead: clamp(19px, 1.6vw, 23px);
   --t-head: clamp(28px, 2.7vw, 40px);
   --t-title-s: clamp(44px, 5.4vw, 84px);
   --t-title: clamp(58px, 9.2vw, 156px);
@@ -112,6 +112,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 /* Section head: "01 · Name", the title with its stars, then an optional lead. */
 .sh { display: grid; gap: clamp(20px, 2.4vw, 32px); }
 .sh .lead { max-width: 30em; }
+.sh.c { justify-items: center; text-align: center; }
+.sh.c .lead { margin-inline: auto; }
+.sh.c .acts { justify-content: center; }
 .sh + * { margin-top: clamp(48px, 6vw, 88px); }
 
 /* ---------- actions ---------- */
