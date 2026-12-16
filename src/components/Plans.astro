@@ -1,0 +1,56 @@
+---
+// The plans as four cards that read row for row: the name, the price, what you get in one line, three short
+// points, the button. White cards with an ink outline; the recommended plan is lilac; only Custom, the quoted one,
+// is black. Each button opens the enquiry with that plan already chosen. The terms sit under them on the Offer page.
+import { plans, planTerms } from '../data/plans';
+import { href, type Locale } from '../i18n/locales';
+interface Props { lang: Locale; terms?: boolean }
+const { lang, terms = true } = Astro.props;
+const cta = (id: string, name: string) => (id === 'test' ? 'Start with a test' : id === 'custom' ? 'Ask for a quote' : `Choose ${name}`);
+---
+<div class="plans">
+  {plans.map((p, i) => (
+    <article class:list={['plan rv', { feat: p.featured, 'f-ink': !p.amount }]} style={`--d:${i * 110}ms`}>
+      <header class="hd">
+        <h3 class="pname">{p.name}</h3>
+        {p.tag ? <span class="flag">{p.tag}</span> : <span class="no label">0{i + 1}</span>}
+      </header>
+      <p class="price"><span class="num">{p.price}</span><span class="per">{p.per ?? 'for your month'}</span></p>
+      <p class="key">{p.key}</p>
+      <ul class="inc">{p.short.map((it) => <li>{it}</li>)}</ul>
+      <a class:list={['btn', { ghost: !p.featured && !!p.amount, light: p.featured }]} href={`${href(lang, 'contact')}?type=${encodeURIComponent(p.pick)}`}>{cta(p.id, p.name)} <span class="arr" aria-hidden="true">→</span></a>
+    </article>
+  ))}
+</div>
+{terms && (
+  <ul class="terms rv" style="--d:100ms">
+    {planTerms.map(([t, d]) => <li><p class="name">{t}</p><p class="body">{d}</p></li>)}
+  </ul>
+)}
+<style>
+  .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
+  .plan { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 18px; padding: clamp(22px, 2vw, 30px); border-radius: 24px; box-shadow: inset 0 0 0 1px var(--ink); background: var(--white); color: var(--ink); transition: transform 700ms var(--ease-out-lux), box-shadow 700ms var(--ease-out-lux); }
+  .plan:hover { transform: translateY(-6px); }
+  .plan.feat { background: var(--lilac); box-shadow: none; }
+  .plan.f-ink { background: var(--ink); color: var(--white); box-shadow: none; }
+  .hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 30px; }
+  .pname { font: 400 clamp(28px, 2.3vw, 36px)/1 var(--serif); letter-spacing: -.01em; }
+  .no { opacity: .45; }
+  .flag { font: 500 13px/1 var(--sans); letter-spacing: 0; padding: 8px 12px; border-radius: 999px; background: var(--white); }
+  .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: clamp(18px, 2vw, 34px); }
+  .num { font: 400 clamp(52px, 4.4vw, 72px)/.9 var(--serif); letter-spacing: -.03em; }
+  .per { font-size: 14px; opacity: .65; }
+  .key { padding-top: 16px; border-top: 1px solid var(--hair); font-size: var(--t-name); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
+  .feat .key { border-color: rgba(10, 10, 10, .2); }
+  .f-ink .key { border-color: rgba(255, 255, 255, .18); }
+  .inc { display: grid; gap: 9px; align-content: start; font-size: 15px; line-height: 1.35; }
+  .inc li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: baseline; }
+  .inc li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55; translate: 0 -2px; }
+  .plan .btn { width: 100%; justify-content: space-between; margin-top: 8px; }
+  .btn.light { background: var(--white); }
+  .btn.light::before { background: var(--paper); }
+  .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px var(--gap); margin-top: clamp(40px, 4vw, 64px); }
+  .terms li { display: grid; gap: 8px; align-content: start; }
+  @media (max-width: 1180px) { .plans { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .plans, .terms { grid-template-columns: 1fr; } .price { margin-top: 6px; } }
+</style>

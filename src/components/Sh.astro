@@ -1,0 +1,12 @@
+---
+// A section head: "01 · Name", the headline rising word by word and cutting in with a short glitch, then an optional one-line lead. Titles take *word* for italics.
+import { em, plain } from '../data/text';
+interface Props { n?: string; name: string; title: string; lead?: string; id?: string; as?: 'h1' | 'h2'; size?: 'title' | 'title-s'; glitch?: boolean; center?: boolean }
+const { n, name, title, lead, id, as: Tag = 'h2', size = 'title-s', glitch = true, center = false } = Astro.props;
+---
+<div class={center ? 'sh c' : 'sh'}>
+  <p class="label rv">{n ? `${n} · ${name}` : name}</p>
+  <Tag class={size} id={id} tabindex="-1" aria-label={plain(title)} data-split data-glitch-in={glitch ? '' : undefined}><span set:html={em(title)} /><span class="stars" aria-hidden="true">***</span></Tag>
+  {lead && <p class="lead rv" style="--d:200ms" set:html={em(lead)} />}
+  <slot />
+</div>

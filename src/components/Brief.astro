@@ -1,0 +1,257 @@
+---
+// The home page's last word: a brief in five quick steps, on black. One question at a time, answered with a tap;
+// the brief builds itself on the right as they go. It is saved to the Gecko app like the Contact form
+// (scripts/intake.ts); if saving fails it is handed to WhatsApp instead, and the visitor is told so.
+import { em, plain } from '../data/text';
+import Strip from './Strip.astro';
+import { site } from '../data/site';
+import { niches } from '../data/offer';
+import { budgets } from '../data/enquiry';
+import { href, type Locale } from '../i18n/locales';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const title = 'Got a brand worth *watching?*';
+const wa = site.whatsapp.replace(/\D/g, '');
+const steps = [
+  { key: 'need', q: 'What do you *need?*', hint: 'Pick as many as you like.', multi: true, opts: ['Reels every month', 'A first test', 'A campaign or film', 'Brand identity', 'A website', 'Not sure yet'] },
+  { key: 'kind', q: 'What kind of *brand?*', hint: 'The closest one is fine.', opts: [...niches.map((n) => n.name), 'Something else'] },
+  { key: 'goal', q: 'What should it *move?*', hint: 'The one thing that matters most next month.', opts: ['More sales', 'More bookings', 'More followers', 'A launch', 'A new look'] },
+  { key: 'budget', q: 'Roughly, the *budget?*', hint: 'In DT. It helps us suggest the right plan.', opts: budgets },
+];
+---
+<section class="section f-ink brief" id="start" aria-labelledby="brief-title">
+  <div class="wrap">
+    <div class="top">
+      <p class="label rv">08 · Start a project</p>
+      <h2 class="title" id="brief-title" aria-label={plain(title)} data-split data-glitch-in><span set:html={em(title)} /><span class="stars" aria-hidden="true">***</span></h2>
+      <p class="lead rv" style="--d:250ms">Five taps and your name. We read every brief ourselves and reply by email or WhatsApp.</p>
+    </div>
+
+    <div class="deck rv" style="--d:300ms">
+      <form class="bf" data-brief novalidate data-wa={wa} data-mail={site.email}>
+        <div class="trap" aria-hidden="true"><label for="b-website">Leave this empty</label><input id="b-website" name="botcheck" tabindex="-1" autocomplete="off" /></div>
+        <ol class="rail" aria-hidden="true">
+          {['Need', 'Brand', 'Goal', 'Budget', 'You'].map((r, i) => <li class:list={{ on: i === 0 }} data-rail={i}><span class="rn">{i + 1}</span><span class="rl">{r}</span></li>)}
+        </ol>
+        <span class="big-n" aria-hidden="true" data-big>01</span>
+        <p class="count label sr" data-count>Step 1 of 5</p>
+
+        {steps.map((s, i) => (
+          <fieldset class:list={['step', { on: i === 0 }]} data-step={i} data-key={s.key} data-multi={s.multi ? '' : undefined}>
+            <legend class="q" set:html={em(s.q)} />
+            <p class="hint caption">{s.hint}</p>
+            <div class="chips">
+              {s.opts.map((o, k) => (
+                <label class="chip" style={`--c:${k}`}>
+                  <input type={s.multi ? 'checkbox' : 'radio'} name={s.key} value={o} />
+                  <span>{o}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+
+        <fieldset class="step" data-step="4" data-key="you">
+          <legend class="q" set:html={em('And who are *you?*')} />
+          <p class="hint caption">Email or WhatsApp: one is enough.</p>
+          <div class="fields">
+            <label class="fl"><span>Your name</span><input name="name" autocomplete="name" required /></label>
+            <label class="fl"><span>Brand</span><input name="brand" autocomplete="organization" required /></label>
+            <label class="fl"><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" /></label>
+            <label class="fl"><span>WhatsApp</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" /></label>
+            <label class="fl wide"><span>Instagram or website <em class="opt">(optional)</em></span><input name="link" autocomplete="url" /></label>
+          </div>
+        </fieldset>
+
+        <div class="done" data-done hidden tabindex="-1">
+          <p class="q">Brief <em>received.</em></p>
+          <p class="body" data-done-text>We’ll read it and reply by email or WhatsApp.</p>
+        </div>
+
+        <p class="err" data-err role="alert"></p>
+        <div class="nav" data-nav>
+          <button type="button" class="back" data-back disabled>Back</button>
+          <span class="hint-k label" aria-hidden="true">Enter ↵</span>
+          <button type="button" class="btn" data-next>Next <span class="arr" aria-hidden="true">→</span></button>
+          <button type="submit" class="btn" data-send hidden>Send the brief <span class="arr" aria-hidden="true">→</span></button>
+        </div>
+        <p class="caption small">What you send goes to the Gecko team only. <a href={href(lang, 'privacy')}>Privacy</a>. Prefer a longer form? <a href={href(lang, 'contact')}>Contact page</a>.</p>
+      </form>
+
+      <aside class="card" aria-label="Your brief so far">
+        <div class="ch"><span class="label">Your brief</span><span class="state label" data-state>Draft</span></div>
+        <dl class="sum">
+          <div><dt class="label">Needs</dt><dd data-sum="need">…</dd></div>
+          <div><dt class="label">Brand</dt><dd data-sum="brand">…</dd></div>
+          <div><dt class="label">Goal</dt><dd data-sum="goal">…</dd></div>
+          <div><dt class="label">Budget</dt><dd data-sum="budget">…</dd></div>
+          <div><dt class="label">From</dt><dd data-sum="you">…</dd></div>
+        </dl>
+        <p class="tear caption">Goes straight to the Gecko team. Nobody else sees it.</p>
+        <a class="wa" href={site.whatsapp} rel="noopener">Or message us on WhatsApp <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </div>
+  <div class="tail"><Strip items={['Start a project', 'Tunis', 'Worldwide', 'Reels with a job']} tone="sand" speed={36} tilt={-1.6} rev /></div>
+</section>
+
+<script>
+  import { saveLead, track } from '../scripts/intake';
+  const form = document.querySelector<HTMLFormElement>('[data-brief]');
+  if (form) {
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
+    const total = steps.length;
+    const rail = [...form.querySelectorAll<HTMLElement>('[data-rail]')];
+    const big = form.querySelector<HTMLElement>('[data-big]')!;
+    const state = document.querySelector<HTMLElement>('[data-state]');
+    const count = form.querySelector<HTMLElement>('[data-count]')!;
+    const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+    const send = form.querySelector<HTMLButtonElement>('[data-send]')!;
+    const err = form.querySelector<HTMLElement>('[data-err]')!;
+    const nav = form.querySelector<HTMLElement>('[data-nav]')!;
+    const done = form.querySelector<HTMLElement>('[data-done]')!;
+    const val = (n: string) => (form.querySelector<HTMLInputElement>(`[name="${n}"]`)?.value ?? '').trim();
+    const picked = (n: string) => [...form.querySelectorAll<HTMLInputElement>(`[name="${n}"]:checked`)].map((x) => x.value);
+    let at = 0; let started = false;
+
+    const paint = () => {
+      const put = (k: string, v: string) => { const d = document.querySelector<HTMLElement>(`[data-sum="${k}"]`); if (d && d.textContent !== (v || '…')) { d.textContent = v || '…'; d.classList.remove('pop'); void d.offsetWidth; if (v) d.classList.add('pop'); } };
+      put('need', picked('need').join(', ')); put('brand', picked('kind')[0] ?? ''); put('goal', picked('goal')[0] ?? ''); put('budget', picked('budget')[0] ?? '');
+      put('you', [val('name'), val('brand')].filter(Boolean).join(', '));
+      if (state) state.textContent = picked('need').length && picked('kind').length && picked('goal').length && picked('budget').length && val('name') ? 'Ready to send' : 'Draft';
+    };
+    const show = (n: number) => {
+      steps[at].classList.remove('on'); steps[at].classList.add(n > at ? 'gone' : 'back');
+      const was = steps[at]; setTimeout(() => was.classList.remove('gone', 'back'), 700);
+      at = n; steps[at].classList.add('on');
+      rail.forEach((r, k) => { r.classList.toggle('on', k === at); r.classList.toggle('ok', k < at); });
+      big.textContent = String(at + 1).padStart(2, '0'); big.classList.remove('flip'); void big.offsetWidth; big.classList.add('flip');
+      count.textContent = `Step ${at + 1} of ${total}`;
+      back.disabled = at === 0; next.hidden = at === total - 1; send.hidden = at !== total - 1;
+      err.textContent = '';
+      const first = steps[at].querySelector<HTMLInputElement>('input:not([type=hidden])');
+      if (first && matchMedia('(pointer: fine)').matches) setTimeout(() => first.focus({ preventScroll: true }), 350);
+    };
+    const ok = () => {
+      const key = steps[at].dataset.key!;
+      if (key === 'you') {
+        if (!val('name')) return 'Add your name.';
+        if (!val('brand')) return 'Add the brand’s name.';
+        const email = val('email'), phone = val('phone');
+        if (!email && !phone) return 'Add an email or a WhatsApp number so we can reply.';
+        if (email && !(form.querySelector<HTMLInputElement>('[name="email"]')!).checkValidity()) return 'Check the email address.';
+        if (phone && phone.replace(/\D/g, '').length < 8) return 'Check the WhatsApp number.';
+        return '';
+      }
+      return picked(key).length ? '' : 'Pick one to go on.';
+    };
+    const go = () => { const m = ok(); if (m) { err.textContent = m; return; } if (at < total - 1) show(at + 1); };
+    next.addEventListener('click', go);
+    back.addEventListener('click', () => at > 0 && show(at - 1));
+    form.addEventListener('change', (e) => {
+      if (!started) { started = true; track('brief_start'); }
+      paint(); err.textContent = '';
+      const t = e.target as HTMLInputElement;
+      // A single choice moves on by itself, after a beat, so the pick is seen.
+      if (t.type === 'radio') setTimeout(() => { if (steps[at].contains(t)) go(); }, 380);
+    });
+    form.addEventListener('input', paint);
+    form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && at < total - 1) { e.preventDefault(); go(); } });
+
+    const summary = () => [
+      `Brief from the home page: ${val('brand')}`,
+      `Name: ${val('name')}`, val('email') && `Email: ${val('email')}`, val('phone') && `WhatsApp: ${val('phone')}`, val('link') && `Instagram / website: ${val('link')}`,
+      `Needs: ${picked('need').join(', ')}`, `Brand: ${picked('kind')[0]}`, `Goal: ${picked('goal')[0]}`, `Budget: ${picked('budget')[0]}`,
+    ].filter(Boolean).join('\n');
+    const finish = (html: string) => {
+      steps.forEach((s) => s.classList.remove('on')); nav.hidden = true; count.textContent = 'Sent'; rail.forEach((r) => { r.classList.remove('on'); r.classList.add('ok'); }); if (state) state.textContent = 'Sent';
+      done.hidden = false; form.querySelector<HTMLElement>('[data-done-text]')!.innerHTML = html; done.focus({ preventScroll: true });
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const m = ok(); if (m) { err.textContent = m; return; }
+      send.disabled = true; send.dataset.busy = '';
+      const saved = await saveLead({
+        kind: 'brief', name: val('name'), brand: val('brand'), email: val('email'), phone: val('phone'),
+        plan: picked('need').includes('A first test') ? 'test' : '', message: summary(),
+        answers: { need: picked('need').join(', '), brand_type: picked('kind')[0] ?? '', goal: picked('goal')[0] ?? '', budget: picked('budget')[0] ?? '', link: val('link'), source: 'home brief' },
+        website: val('botcheck'),
+      });
+      send.disabled = false; delete send.dataset.busy;
+      if (saved) { track('brief_done'); finish('We’ll read it and reply by email or WhatsApp.'); return; }
+      const text = encodeURIComponent(summary());
+      const waUrl = `https://wa.me/${form.dataset.wa}?text=${text}`;
+      open(waUrl, '_blank', 'noopener');
+      finish(`We couldn’t save it, so it’s ready in WhatsApp instead. <a href="${waUrl}" target="_blank" rel="noopener">Open WhatsApp with your brief</a> and press send, or email it to <a href="mailto:${form.dataset.mail}?body=${text}">${form.dataset.mail}</a>.`);
+    });
+  }
+</script>
+
+<style>
+  .brief { padding-bottom: 0; overflow: hidden; overflow: clip; }
+  .top { display: grid; justify-items: center; gap: clamp(18px, 2vw, 28px); text-align: center; }
+  .top .label { opacity: .6; }
+  .top .title { max-width: 12em; text-wrap: balance; }
+  .top .lead { opacity: .72; max-width: 26em; text-wrap: balance; }
+  .deck { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap); margin-top: clamp(48px, 6vw, 88px); }
+  .bf { position: relative; display: grid; align-content: start; gap: 18px; min-height: 540px; padding: clamp(24px, 3vw, 44px); border-radius: 28px; background: radial-gradient(120% 90% at 100% 0%, rgba(174, 177, 227, .16), transparent 60%), rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); overflow: hidden; overflow: clip; isolation: isolate; }
+  .rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .rail li { display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 2px solid rgba(255, 255, 255, .14); font-size: 13px; color: rgba(255, 255, 255, .5); transition: border-color 600ms var(--ease-out-lux), color 600ms var(--ease); }
+  .rail .rn { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px currentColor; font-size: 11px; font-weight: 600; transition: background 500ms var(--ease), color 500ms var(--ease); }
+  .rail li.on { border-color: var(--lilac); color: var(--white); }
+  .rail li.on .rn { background: var(--lilac); color: var(--ink); box-shadow: none; }
+  .rail li.ok { border-color: rgba(255, 255, 255, .7); color: rgba(255, 255, 255, .85); }
+  .rail li.ok .rn { background: var(--white); color: var(--ink); box-shadow: none; }
+  .big-n { position: absolute; right: clamp(18px, 2.4vw, 40px); top: clamp(52px, 5vw, 76px); z-index: -1; font: 400 clamp(120px, 13vw, 210px)/.8 var(--serif); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .16); pointer-events: none; }
+  .big-n:global(.flip) { animation: flip 900ms var(--ease-out-lux); }
+  @keyframes flip { from { opacity: 0; transform: translate3d(0, 30px, 0); } }
+  .hint-k { margin-left: auto; opacity: .38; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .step { display: none; border: 0; padding: 0; margin: 0; min-width: 0; }
+  .step.on { display: grid; gap: 14px; animation: stepIn 800ms var(--ease-out-lux) both; }
+  @keyframes stepIn { from { opacity: 0; transform: translate3d(0, 24px, 0); } }
+  .q { font-family: var(--serif); font-size: clamp(40px, 4.4vw, 72px); line-height: 1; letter-spacing: -.02em; padding: 0; margin-top: clamp(18px, 2.4vw, 40px); }
+  .hint { opacity: .6; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .chip { position: relative; cursor: pointer; animation: chipIn 700ms var(--ease-out-lux) both; animation-delay: calc(var(--c) * 55ms + 120ms); }
+  @keyframes chipIn { from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.98); } }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; font-size: 17px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28); transition: background 300ms var(--ease), color 300ms var(--ease), box-shadow 300ms var(--ease), transform 400ms var(--ease-out-lux); }
+  .chip:hover span { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .8); transform: translateY(-2px); }
+  .chip input:checked + span { background: var(--lilac); color: var(--ink); box-shadow: none; }
+  .chip input:checked + span::before { content: '✓'; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--white); font-size: 11px; }
+  .chip input:focus-visible + span { outline: 2px solid var(--white); outline-offset: 3px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px var(--gap); margin-top: 14px; }
+  .fl { display: grid; gap: 8px; font-size: 14px; }
+  .fl span { opacity: .7; } .fl .opt { font-style: normal; opacity: .7; }
+  .fl.wide { grid-column: 1 / -1; }
+  .fl input { min-height: 52px; padding: 0 2px; border: 0; border-bottom: 1.5px solid rgba(255, 255, 255, .3); background: transparent; color: var(--white); font-size: 20px; border-radius: 0; transition: border-color 300ms var(--ease); }
+  .fl input:focus { outline: none; border-color: var(--lilac); }
+  .err { min-height: 1.4em; color: var(--lilac); font-size: 15px; }
+  .nav { display: flex; align-items: center; gap: 16px; margin-top: auto; }
+  .back { min-height: 48px; padding: 0 6px; background: none; border: 0; color: var(--white); font-size: 16px; opacity: .7; cursor: pointer; }
+  .back:disabled { opacity: .25; cursor: default; }
+  .nav [hidden] { display: none; }
+  .btn[data-busy] { opacity: .6; pointer-events: none; }
+  .small { opacity: .5; } .small a { color: inherit; }
+  .done { display: grid; gap: 14px; animation: stepIn 900ms var(--ease-out-lux) both; }
+  .done[hidden] { display: none; }
+  .done a { color: var(--lilac); }
+  .card { display: grid; align-content: start; gap: 18px; padding: clamp(22px, 2.6vw, 36px); border-radius: 28px; background: var(--paper); color: var(--ink); }
+  .ch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+  .state { padding: 6px 10px; border-radius: 999px; background: var(--sand); }
+  .tear { margin-top: 6px; padding-top: 16px; border-top: 1px dashed rgba(10, 10, 10, .35); opacity: .6; }
+  .sum { display: grid; }
+  .sum div { display: grid; gap: 6px; padding-block: 16px; border-bottom: 1px solid var(--hair); }
+  .sum dt { opacity: .55; }
+  .sum dd { font-family: var(--serif); font-size: 24px; line-height: 1.15; }
+  .sum dd:global(.pop) { animation: pop 600ms var(--ease-out-lux); }
+  @keyframes pop { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
+  .wa { align-self: end; font-size: 15px; text-decoration: none; border-bottom: 1px solid currentColor; justify-self: start; }
+  .tail { margin-top: var(--section); padding-block: clamp(26px, 3.4vw, 52px); background: linear-gradient(var(--ink) 50%, var(--white) 50%); color: var(--ink); overflow: hidden; overflow: clip; }
+  @media (max-width: 960px) { .deck { grid-template-columns: 1fr; } .card { display: none; } .bf { min-height: 480px; } }
+  @media (max-width: 620px) { .rail .rl { display: none; } .rail li { justify-content: center; } .hint-k { display: none; } .nav { justify-content: space-between; } }
+  @media (max-width: 560px) { .fields { grid-template-columns: 1fr; } .chip span { min-height: 46px; padding: 0 18px; font-size: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .step.on, .chip, .done, .sum dd:global(.pop) { animation: none; } }
+</style>

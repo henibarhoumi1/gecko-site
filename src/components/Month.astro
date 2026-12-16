@@ -1,0 +1,36 @@
+---
+// How a month works: four steps on one line that draws itself across as it comes into view.
+import { month } from '../data/offer';
+---
+<ol class="steps" data-in>
+  {month.map((s, i) => (
+    <li class="rv" style={`--d:${i * 120}ms`}>
+      <span class="num" aria-hidden="true">{s.n}</span>
+      <p class="head"><em>{s.name}</em></p>
+      <p class="body">{s.line}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  .steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding-top: 36px; }
+  .steps::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1600ms var(--ease); }
+  .steps:global(.in)::before { transform: none; }
+  li { position: relative; display: grid; gap: 10px; align-content: start; }
+  li::before { content: ''; position: absolute; top: -42px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 5px var(--white); }
+  :global(.f-sky) li::before { box-shadow: 0 0 0 5px var(--sky); }
+  :global(.f-sand) li::before { box-shadow: 0 0 0 5px var(--sand); }
+  :global(.f-lilac) li::before { box-shadow: 0 0 0 5px var(--lilac); }
+  :global(.f-paper) li::before { box-shadow: 0 0 0 5px var(--paper); }
+  :global(.f-ink) li::before { background: var(--white); box-shadow: 0 0 0 5px var(--ink); }
+  :global(.f-ink) li:nth-child(odd) .num { color: var(--sky); }
+  :global(.f-ink) li:nth-child(even) .num { color: var(--lilac); }
+  :global(.f-ink) .body { color: rgba(255, 255, 255, .78); }
+  .num { font: 400 clamp(64px, 7vw, 120px)/.85 var(--serif); letter-spacing: -.04em; margin-bottom: 6px; }
+  .body { max-width: 18em; }
+  @media (max-width: 860px) {
+    .steps { grid-template-columns: 1fr; gap: 36px; padding: 0 0 0 32px; }
+    .steps::before { left: 5px; right: auto; top: 0; bottom: 0; width: 1.5px; height: auto; transform: scaleY(0); transform-origin: 50% 0; }
+    li::before { top: 8px; left: -32px; }
+    .num { font-size: 56px; }
+  }
+</style>

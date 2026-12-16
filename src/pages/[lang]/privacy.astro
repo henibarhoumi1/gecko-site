@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/hud/PageHead.astro';
+import Sh from '../../components/Sh.astro';
 import { site } from '../../data/site';
 import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
@@ -13,23 +13,18 @@ const blocks = [
 ];
 ---
 <Base lang={lang} title="Privacy | GECKO Creative Studio" description="What the GECKO forms collect, why, and how to ask us to change or delete it.">
-  <PageHead title="What our forms *collect.*" intro="Only what you type into our forms, <b>to reply to you.</b>" />
-  <section class="page">
-    <div class="wrap grid">
-      <div class="h"></div>
-      <div class="b">
-        {blocks.map(([t, d]) => <div class="row"><h2 class="name">{t}</h2><p class="text">{d}</p></div>)}
-        <p class="mail"><a class="btn" href={`mailto:${site.email}`}>Write to us: {site.email}</a></p>
+  <section class="section first">
+    <div class="wrap">
+      <Sh as="h1" size="title" name="Privacy" title="What our forms *collect*" lead="Only what you type into them, so we can reply to you." />
+      <div class="box rows b rv">
+        {blocks.map(([t, d]) => <div><h2 class="name">{t}</h2><p class="body">{d}</p></div>)}
       </div>
+      <p class="mail"><a class="btn" href={`mailto:${site.email}`}>Write to us: {site.email}</a></p>
     </div>
   </section>
 </Base>
 <style>
-  .page { padding-bottom: var(--section); }
-  .h { grid-column: 1 / span 6; }
-  .b { grid-column: 7 / -1; border-bottom: 1px solid var(--hair); }
-  .row { display: grid; gap: 12px; padding: 24px 0; border-top: 1px solid var(--hair); }
-  .mail { margin: 0; padding: 28px 0; }
-  .mail .btn { max-width: 100%; white-space: normal; text-align: left; padding-block: 14px; }
-  @media (max-width: 860px) { .h, .b { grid-column: 1 / -1; } .b { margin-top: 48px; } }
+  .b { max-width: 980px; }
+  .mail { margin-top: 32px; }
+  .mail .btn { max-width: 100%; white-space: normal; text-align: left; padding-block: 14px; overflow-wrap: anywhere; }
 </style>
