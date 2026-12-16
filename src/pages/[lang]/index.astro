@@ -1,10 +1,11 @@
 ---
-// Home: the promise beside the reels, playing in phones; a running strip; the work; what we make; how a month runs;
+// Home: the promise beside the reels, playing in phones; three crossing strips; the work; what we make; how a month runs;
 // who it's for; a second strip; the workspace; the plans; questions; then a short brief to start, on black, with
 // the third strip. Short lines; the films do the talking.
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
 import Strip from '../../components/Strip.astro';
+import Crossing from '../../components/Crossing.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import Month from '../../components/Month.astro';
 import Workspace from '../../components/Workspace.astro';
@@ -59,7 +60,7 @@ const make = [
     </div>
   </section>
 
-  <Strip items={['Reels', 'Campaigns', 'Photographs', 'Brand identity', 'Websites']} tone="sky" tilt={-2} />
+  <Crossing />
 
   <section class="section" id="work" aria-labelledby="work-title">
     <div class="wrap">
