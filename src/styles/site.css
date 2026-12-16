@@ -252,3 +252,4 @@ html.js .wipe.in > :first-child { transform: none; }
 .ring { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor; font-size: 17px; line-height: 1; transition: background 500ms var(--ease), color 500ms var(--ease), transform 600ms var(--ease-out-lux); }
 a.cell:hover .ring { background: var(--ink); color: var(--white); border-color: var(--ink); transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) { .cell::before, .ring { transition: none; } }
+@media (max-width: 700px) { .cell { min-height: 0; } .cell .head { padding-top: 20px; } .cell .body { min-height: 0; } }
