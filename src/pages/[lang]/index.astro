@@ -81,8 +81,8 @@ const make = [
       <ul class="make ol">
         <li class="k label" aria-hidden="true"><span>Monthly and per project</span><span>Tunis · Worldwide</span></li>
         {make.map((m, i) => (
-          <li class="rv" style={`--d:${i * 90}ms`}>
-            <a class="cell" href={href(lang, m.to)}>
+          <li>
+            <a class="cell rv" style={`--d:${i * 90}ms`} href={href(lang, m.to)}>
               <span class="top"><span class="label">0{i + 1}</span><span class="ring" aria-hidden="true">↗</span></span>
               <span class="head">{m.name}</span>
               <span class="body">{m.line}</span>

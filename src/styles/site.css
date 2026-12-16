@@ -250,7 +250,7 @@ html.js .wipe.in > :first-child { transform: none; }
 .cell .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .cell .top .label { opacity: .6; }
 .cell .head { margin-top: auto; padding-top: 32px; }
-.cell .body { opacity: .78; max-width: 22em; }
+.cell .body { opacity: .78; max-width: 22em; min-height: 3.1em; }
 .ring { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor; font-size: 17px; line-height: 1; transition: background 500ms var(--ease), color 500ms var(--ease), transform 600ms var(--ease-out-lux); }
 a.cell:hover .ring { background: var(--ink); color: var(--white); border-color: var(--ink); transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) { .cell::before, .ring { transition: none; } }
