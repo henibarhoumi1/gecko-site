@@ -16,7 +16,7 @@ const work = await getWork();
     <div class="wrap">
       <Sh as="h1" size="title" name="Work" title="Made to be *watched*" lead={work.length ? 'Reels with one job each.' : 'New work is being shot now.'} />
       {work.length ? (
-        <><ul class="grid-w">{work.map((p, i) => <li data-parallax={i % 2 ? '0.06' : undefined}><WorkCard p={p} lang={lang} d={i * 120} /></li>)}</ul><p class="note label rv">Directed by Heni Barhoumi before Gecko was founded. New work is being shot now.</p></>
+        <><ul class="grid-w">{work.map((p, i) => <li><WorkCard p={p} lang={lang} d={i * 120} /></li>)}</ul><p class="note label rv">Directed by Heni Barhoumi before Gecko was founded. New work is being shot now.</p></>
       ) : (
         <div class="box soon rv">
           <div class="k"><span class="label">Coming soon</span><span class="label">{site.instagramHandle}</span></div>
@@ -34,9 +34,8 @@ const work = await getWork();
   <Close lang={lang} />
 </Base>
 <style>
-  .grid-w { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px var(--gap); }
-  .grid-w li:nth-child(even) { margin-top: 64px; }
+  .grid-w { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px clamp(20px, 2.6vw, 44px); }
   .note { margin-top: 48px; opacity: .7; }
   .inner { display: grid; gap: 28px; padding: clamp(24px, 3vw, 40px) 22px; justify-items: start; }
-    @media (max-width: 760px) { .grid-w { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1000px) { .grid-w { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

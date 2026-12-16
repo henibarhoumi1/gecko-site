@@ -1,5 +1,5 @@
 ---
-// The last word on a page: a cobalt field with the two ways to start, and a strip running under it.
+// The last word on a page: a black field with the two ways to start, and a paper strip running under it.
 import { em, plain } from '../data/text';
 import Strip from './Strip.astro';
 import { site } from '../data/site';
@@ -7,7 +7,7 @@ import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale; title?: string; line?: string }
 const { lang, title = 'Got a brand worth *watching?*', line = 'Tell us the goal. We reply by email or WhatsApp.' } = Astro.props;
 ---
-<section class="section f-cobalt close" aria-labelledby="close-title">
+<section class="section f-ink close" aria-labelledby="close-title">
   <div class="wrap inner">
     <h2 class="title" id="close-title" aria-label={plain(title)} data-split data-glitch-in><span set:html={em(title)} /><span class="stars" aria-hidden="true">***</span></h2>
     <p class="lead measure rv" style="--d:300ms">{line}</p>
@@ -16,7 +16,7 @@ const { lang, title = 'Got a brand worth *watching?*', line = 'Tell us the goal
       <a class="btn ghost" href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a>
     </div>
   </div>
-  <div class="tail"><Strip items={['Start a project', 'Tunis', 'Worldwide']} tone="sky" speed={36} rev /></div>
+  <div class="tail"><Strip items={['Start a project', 'Tunis', 'Worldwide']} tone="paper" speed={36} rev /></div>
 </section>
 <style>
   .inner { display: grid; gap: clamp(24px, 3vw, 40px); justify-items: start; }

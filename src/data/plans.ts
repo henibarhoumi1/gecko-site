@@ -1,21 +1,24 @@
 // The monthly plans, shown on the home page and the Offer page, and offered to search engines (layouts/Base).
 // Prices in DT per month. What each plan holds comes from the approved proposal template (16 Dec 2026).
-export type Plan = { id: string; name: string; price: string; amount?: number; per?: string; tag?: string; size: string; items: string[]; pick: string; featured?: boolean };
+export type Plan = { id: string; name: string; price: string; amount?: number; per?: string; tag?: string; for: string; stats: [string, string][]; size: string; items: string[]; pick: string; featured?: boolean };
 
 export const plans: Plan[] = [
   {
-    id: 'presence', name: 'Presence', price: '2,999', amount: 2999, per: 'DT a month', size: '10 reels a month',
-    items: ['2 hooks for every reel', 'Carousels and photographs', 'One shoot day, planning and editing', 'Your own workspace', 'Organic and paid use, no extra fee'],
+    id: 'presence', name: 'Presence', price: '2,999', amount: 2999, per: 'DT / month', for: 'A steady month of reels for one brand.', size: '10 reels a month',
+    stats: [['10', 'reels a month'], ['2', 'hooks a reel'], ['300', 'DT a reel']],
+    items: ['One shoot day, planning and editing', 'Carousels and photographs', 'Your own workspace', 'Organic and paid use, no extra fee'],
     pick: 'Presence plan',
   },
   {
-    id: 'growth', name: 'Growth', price: '3,699', amount: 3699, per: 'DT a month', tag: 'Recommended', size: '16 reels a month', featured: true,
-    items: ['2 hooks for every reel', 'Carousels and photographs', 'Shoot days, planning and editing', 'Your own workspace', 'Organic and paid use, no extra fee'],
+    id: 'growth', name: 'Growth', price: '3,699', amount: 3699, per: 'DT / month', tag: 'Recommended', for: 'More reels, so more hooks to test each month.', size: '16 reels a month', featured: true,
+    stats: [['16', 'reels a month'], ['2', 'hooks a reel'], ['231', 'DT a reel']],
+    items: ['Shoot days, planning and editing', 'Carousels and photographs', 'Your own workspace', 'Organic and paid use, no extra fee'],
     pick: 'Growth plan',
   },
   {
-    id: 'custom', name: 'Custom', price: 'Quoted', tag: 'On request', size: 'More reels, more shoot days',
-    items: ['For brands with several locations, launches or campaigns', 'Built around your month', 'Everything in Growth'],
+    id: 'custom', name: 'Custom', price: 'Quoted', for: 'For brands with several locations, launches or campaigns.', size: 'More reels, more shoot days',
+    stats: [['16+', 'reels a month'], ['2', 'hooks a reel'], ['2+', 'locations']],
+    items: ['Everything in Growth', 'Built around your month', 'Shoot days where you need them'],
     pick: 'Custom plan',
   },
 ];
