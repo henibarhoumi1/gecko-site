@@ -188,19 +188,11 @@ const make = [
   .slide.on { opacity: 1; }
   .hud { position: absolute; z-index: 5; padding: 6px 9px; border-radius: 999px; background: rgba(10, 10, 10, .62); color: var(--white); font: 600 10px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; overflow: hidden; max-width: calc(100% - 12cqw); }
   .tl { left: 7cqw; top: 7.4cqw; animation: rec 1.6s steps(2) infinite; }
-  .br { bottom: 6cqw; left: 50%; translate: -50% 0; }
+  .br { bottom: 6cqw; left: 50%; translate: -50% 0; transition: opacity .22s ease; }
   @keyframes rec { 50% { color: rgba(255, 255, 255, .5); } }
-  /* The cut between films, the Gecko cut: a cobalt scan line runs down the screen at film speed, the next film is
-     revealed above it, and the band just behind it tears sideways in palette colours. */
-  .slide.in { z-index: 2; animation: reveal 440ms steps(11, end) both; }
-  .reel::before, .reel::after { content: ''; position: absolute; left: 0; right: 0; z-index: 4; pointer-events: none; opacity: 0; }
-  .reel::before { top: 0; height: 3PX; background: var(--cobalt); box-shadow: 0 0 0 1PX rgba(185, 211, 236, .9), 0 0 26px 6px rgba(185, 211, 236, .65); }
-  .reel::after { top: 0; height: 9%; background: repeating-linear-gradient(90deg, rgba(174, 177, 227, .75) 0 18%, transparent 18% 26%, rgba(31, 63, 196, .55) 26% 31%, transparent 31% 58%, rgba(185, 211, 236, .8) 58% 74%, transparent 74%); mix-blend-mode: screen; }
-  .reel:global(.cut)::before { animation: scan 440ms steps(11, end) both; }
-  .reel:global(.cut)::after { animation: tear 440ms steps(11, end) both; }
-  @keyframes reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes scan { 0% { opacity: 1; top: 0; } 99% { opacity: 1; top: calc(100% - 3PX); } 100% { opacity: 0; top: 100%; } }
-  @keyframes tear { 0% { opacity: 1; top: -9%; transform: translateX(-6px); } 30% { transform: translateX(12px); } 60% { transform: translateX(-12px); } 99% { opacity: 1; top: 91%; transform: translateX(6px); } 100% { opacity: 0; } }
+  /* The cut between films: the next film fades in over the last one with a faint cobalt edge that clears. */
+  .slide.in { z-index: 2; animation: soft 420ms cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes soft { from { opacity: 0; transform: scale(1.03); filter: saturate(1.4) hue-rotate(-12deg); } to { opacity: 1; transform: none; filter: none; } }
   @media (max-width: 1080px) {
     .copy, .stage { grid-column: 1 / -1; }
     .main { width: clamp(220px, 46vw, 290px); }

@@ -62,49 +62,33 @@ const splitNode = (node: Node) => {
 };
 document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => { wi = 0; [...el.childNodes].forEach(splitNode); });
 
-// ---- Glitch: the Gecko cut ------------------------------------------------------------------------------
-// Our own signal cut, run at film speed (24 frames a second). A cobalt scan line sweeps down the title; the band it
-// has just passed tears sideways in two palette channels, in whole 6px steps like a pixel grid; a few sky and lilac
-// blocks flicker where the signal drops; then the title locks back, clean. Short on purpose.
+// ---- Glitch: the Gecko slip ----------------------------------------------------------------------------
+// A quiet signal slip, at film speed (24 frames a second): for a few frames the title shows a faint cobalt and
+// lilac edge, and one thin slice of it slides a few pixels, then it settles. No scan line, no blocks.
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const FRAME = 1000 / 24;
-const px = (n: number) => `${Math.round(n) * 6}px`;
-const glitch = (el: HTMLElement, frames = 9) => {
+const glitch = (el: HTMLElement, frames = 5) => {
   if (still || el.dataset.glitching) return;
   el.dataset.glitching = '1';
-  const add = (cls: string, html = '') => {
+  const add = (cls: string) => {
     const d = document.createElement('span');
-    d.className = cls; d.setAttribute('aria-hidden', 'true'); d.innerHTML = html;
-    d.querySelectorAll('.gl, .gscan, .gblk, [id]').forEach((x) => (x.id ? x.removeAttribute('id') : x.remove()));
+    d.className = cls; d.setAttribute('aria-hidden', 'true'); d.innerHTML = el.innerHTML;
+    d.querySelectorAll('.gl, [id]').forEach((x) => (x.id ? x.removeAttribute('id') : x.remove()));
     el.appendChild(d); return d;
   };
-  const layers = ['ga', 'gb'].map((c) => add(`gl ${c}`, el.innerHTML));
-  const scan = add('gscan');
-  const blocks = [0, 1, 2].map((k) => add(`gblk b${k}`));
+  const [ga, gb] = ['gl ga', 'gl gb'].map(add);
+  const top = rnd(15, 70); const h = rnd(7, 14);
   let f = 0;
   const step = () => {
-    if (f >= frames) {
-      [...layers, scan, ...blocks].forEach((l) => l.remove());
-      el.style.transform = '';
-      delete el.dataset.glitching; return;
-    }
-    const p = f / (frames - 1);
-    const y = -6 + p * 112;                                        // where the scan line is, in % of the title
-    scan.style.top = `${y.toFixed(1)}%`;
-    const band = rnd(10, 26);
-    layers[0].style.clipPath = `inset(${Math.max(0, y - band).toFixed(1)}% 0 ${Math.max(0, 100 - y).toFixed(1)}% 0)`;
-    layers[0].style.transform = `translate3d(${px(rnd(-3, 3))},0,0)`;
-    const top = rnd(0, 80); const h = rnd(5, 16);
-    layers[1].style.clipPath = f % 3 === 2 ? 'inset(0 0 100% 0)' : `inset(${top.toFixed(1)}% 0 ${(100 - top - h).toFixed(1)}% 0)`;
-    layers[1].style.transform = `translate3d(${px(rnd(-2, 2))},0,0)`;
-    blocks.forEach((b, k) => {
-      const show = Math.random() < (k ? .45 : .7) && f < frames - 1;
-      b.style.opacity = show ? '1' : '0';
-      if (!show) return;
-      b.style.left = `${rnd(0, 88).toFixed(1)}%`; b.style.top = `${Math.min(92, Math.max(0, y + rnd(-18, 6))).toFixed(1)}%`;
-      b.style.width = `${rnd(.4, 2.2).toFixed(2)}em`; b.style.height = `${rnd(.05, .16).toFixed(2)}em`;
-    });
-    el.style.transform = f === 1 || f === frames - 3 ? `translate3d(${px(rnd(-1, 1) || 1)},0,0)` : '';
+    if (f >= frames) { ga.remove(); gb.remove(); delete el.dataset.glitching; return; }
+    const fade = 1 - f / frames;
+    ga.style.opacity = gb.style.opacity = (0.55 * fade).toFixed(2);
+    ga.style.transform = `translate3d(${(2 * fade).toFixed(1)}px,0,0)`;
+    gb.style.transform = `translate3d(${(-2 * fade).toFixed(1)}px,0,0)`;
+    // the slice: one thin band of the title, shifted on the middle frames only
+    const slip = f > 0 && f < frames - 1;
+    gb.style.clipPath = slip ? `inset(${top.toFixed(1)}% 0 ${(100 - top - h).toFixed(1)}% 0)` : 'none';
+    if (slip) gb.style.transform = `translate3d(${f % 2 ? 5 : -4}px,0,0)`;
     f++;
     setTimeout(step, FRAME);
   };
@@ -112,14 +96,14 @@ const glitch = (el: HTMLElement, frames = 9) => {
 };
 document.querySelectorAll<HTMLElement>('[data-glitch]').forEach((el) => {
   const host = (el.closest('[data-glitch-host]') as HTMLElement) ?? el;
-  host.addEventListener('pointerenter', () => glitch(el, 7));
+  host.addEventListener('pointerenter', () => glitch(el, 4));
 });
 document.querySelectorAll<HTMLElement>('[data-glitch-loop]').forEach((el) => {
   if (still) return;
   let on = false;
   new IntersectionObserver(([e]) => (on = e.isIntersecting)).observe(el);
-  const tick = () => { if (on && !document.hidden) glitch(el, 10); setTimeout(tick, rnd(5200, 8400)); };
-  setTimeout(tick, 2600);
+  const tick = () => { if (on && !document.hidden) glitch(el, 5); setTimeout(tick, rnd(11000, 16000)); };
+  setTimeout(tick, 4200);
 });
 
 // ---- Scramble: labels decode from noise ----------------------------------------------------------------
@@ -151,7 +135,7 @@ document.querySelectorAll<HTMLElement>('[data-scramble-hover]').forEach((el) => 
 const seen = (el: HTMLElement) => {
   el.classList.add('in');
   if (el.dataset.scramble !== undefined) scramble(el);
-  if (el.dataset.glitchIn !== undefined) setTimeout(() => glitch(el, 9), 650);
+  if (el.dataset.glitchIn !== undefined) setTimeout(() => glitch(el, 5), 700);
 };
 // A picture that opens like a curtain is fully clipped at first, and a clipped element never counts as on screen,
 // so its parent is watched in its place.
@@ -183,20 +167,23 @@ if (canPlay) {
   document.querySelectorAll<HTMLVideoElement>('video[data-auto]').forEach((v) => vio.observe(v));
 }
 
-// ---- The hero reel: cuts to the next film every few seconds, with a glitch -----------------------------
+// ---- The hero reel: moves to the next film every few seconds, with a soft cut -----------------------------
 document.querySelectorAll<HTMLElement>('[data-cycle]').forEach((box) => {
   const slides = [...box.querySelectorAll<HTMLElement>('[data-slide]')];
   const label = document.querySelector<HTMLElement>(box.dataset.cycle || '');
   if (slides.length < 2) return;
   let i = 0; let on = true;
   const vids = slides.map((s) => s.querySelector('video'));
-  // The cut: the next film is revealed behind the same scan line that runs through the titles (CSS in index.astro).
+  // The cut: the next film fades in over the last one, with a short colour edge (CSS in index.astro).
   const show = (n: number) => {
     const prev = slides.find((s) => s.classList.contains('on'));
     slides[n].classList.add('on', 'in');
     box.classList.remove('cut'); void box.offsetWidth; box.classList.add('cut');
     vids.forEach((v, k) => { if (!v || !canPlay) return; if (k === n) { load(v); v.currentTime = 0; v.play().catch(() => {}); } });
-    if (label) scramble(label, slides[n].dataset.slide || '');
+    if (label) {
+      label.style.opacity = '0';
+      setTimeout(() => { label.textContent = slides[n].dataset.slide || ''; label.style.opacity = ''; }, 220);
+    }
     setTimeout(() => {
       if (prev && prev !== slides[n]) { prev.classList.remove('on'); prev.querySelector('video')?.pause(); }
       slides[n].classList.remove('in'); box.classList.remove('cut');
