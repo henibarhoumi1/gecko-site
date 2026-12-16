@@ -1,26 +1,50 @@
 ---
-// The last word on a page: a black field with the two ways to start, and a paper strip running under it.
+// The last word on the inner pages, on black: the question on the left, three ways to start on the right as large
+// rows that fill with sky blue on hover, and a paper strip running under it. The home page ends with Brief instead.
 import { em, plain } from '../data/text';
 import Strip from './Strip.astro';
 import { site } from '../data/site';
 import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale; title?: string; line?: string }
-const { lang, title = 'Got a brand worth *watching?*', line = 'Tell us the goal. We reply by email or WhatsApp.' } = Astro.props;
+const { lang, title = 'Got a brand worth *watching?*', line = 'Tell us the goal. We read every message ourselves.' } = Astro.props;
+const ways = [
+  { k: 'Brief', v: 'Start a project', to: href(lang, 'contact'), ext: false },
+  { k: 'WhatsApp', v: site.phone, to: site.whatsapp, ext: true },
+  { k: 'Email', v: site.email, to: `mailto:${site.email}`, ext: false },
+];
 ---
 <section class="section f-ink close" aria-labelledby="close-title">
-  <div class="wrap inner">
-    <h2 class="title" id="close-title" aria-label={plain(title)} data-split data-glitch-in><span set:html={em(title)} /><span class="stars" aria-hidden="true">***</span></h2>
-    <p class="lead measure rv" style="--d:300ms">{line}</p>
-    <div class="acts rv" style="--d:400ms">
-      <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
-      <a class="btn ghost" href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a>
+  <div class="wrap grid inner">
+    <div class="say">
+      <h2 class="title" id="close-title" aria-label={plain(title)} data-split data-glitch-in><span set:html={em(title)} /><span class="stars" aria-hidden="true">***</span></h2>
+      <p class="lead rv" style="--d:300ms">{line}</p>
     </div>
+    <ul class="ways">
+      {ways.map((w, i) => (
+        <li class="rv" style={`--d:${300 + i * 120}ms`}>
+          <a href={w.to} rel={w.ext ? 'noopener' : undefined}><span class="label">{w.k}</span><span class="v">{w.v}</span><span class="go" aria-hidden="true">↗</span></a>
+        </li>
+      ))}
+    </ul>
   </div>
   <div class="tail"><Strip items={['Start a project', 'Tunis', 'Worldwide']} tone="paper" speed={36} rev /></div>
 </section>
 <style>
-  .inner { display: grid; gap: clamp(24px, 3vw, 40px); justify-items: start; }
-  .title { max-width: 11em; }
+  .inner { row-gap: 48px; align-items: end; }
+  .say { grid-column: 1 / span 7; display: grid; gap: clamp(22px, 2.6vw, 34px); }
+  .say .title { max-width: 10em; }
+  .say .lead { opacity: .75; max-width: 22em; }
+  .ways { grid-column: 8 / -1; border-top: 1px solid rgba(255, 255, 255, .18); }
+  .ways a { position: relative; display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 16px; padding: 24px 12px; border-bottom: 1px solid rgba(255, 255, 255, .18); text-decoration: none; isolation: isolate; overflow: hidden; transition: color 500ms var(--ease); }
+  .ways a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--sky); transform: translateY(101%); transition: transform 700ms var(--ease-out-lux); }
+  .ways a:hover { color: var(--ink); }
+  .ways a:hover::before { transform: none; }
+  .ways .label { opacity: .6; }
+  .v { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 34px); line-height: 1.1; overflow-wrap: anywhere; }
+  .go { font-size: 22px; transition: transform 500ms var(--ease-out-lux); }
+  .ways a:hover .go { transform: rotate(45deg); }
   .close { padding-bottom: 0; overflow: hidden; }
   .tail { margin-top: var(--section); color: var(--ink); }
+  @media (max-width: 960px) { .say, .ways { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .ways a { grid-template-columns: 1fr auto; } .ways .label { grid-column: 1 / -1; } }
 </style>

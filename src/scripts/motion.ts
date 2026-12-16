@@ -6,7 +6,7 @@ import Lenis from 'lenis';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
-const headerH = () => parseFloat(getComputedStyle(root).getPropertyValue('--header')) || 72;
+const headerH = () => document.querySelector<HTMLElement>('.hd')?.offsetHeight || 72;
 const saveData = !!(navigator as any).connection?.saveData;
 
 // ---- Smooth scroll -------------------------------------------------------------------------------------
@@ -14,7 +14,7 @@ let lenis: Lenis | null = null;
 let velocity = 0;
 let dir = 1;
 if (!still) {
-  lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 0.95, touchMultiplier: 1.4 });
+  lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9, autoRaf: false });
   lenis.on('scroll', (l: Lenis) => { velocity = l.velocity; if (l.direction) dir = l.direction; });
   new MutationObserver(() => (root.classList.contains('locked') ? lenis!.stop() : lenis!.start()))
     .observe(root, { attributes: true, attributeFilter: ['class'] });
@@ -202,6 +202,11 @@ const rio = new IntersectionObserver((es) => es.forEach((e) => { const r = rows.
 rows.forEach((r) => rio.observe(r.el));
 const par = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
 const bar = document.querySelector<HTMLElement>('[data-progress]');
+// The page height is read when it changes, never inside the frame loop.
+let maxScroll = 0;
+const sizePage = () => { maxScroll = root.scrollHeight - innerHeight; };
+sizePage(); addEventListener('resize', sizePage); addEventListener('load', sizePage);
+if ('ResizeObserver' in window) new ResizeObserver(sizePage).observe(document.body);
 
 let last = performance.now();
 let boost = 0;
@@ -217,14 +222,18 @@ const frame = (t: number) => {
       if (r.x <= -r.w) r.x += r.w; else if (r.x > 0) r.x -= r.w;
       r.el.style.transform = `translate3d(${r.x.toFixed(2)}px,0,0)`;
     }
-    for (const p of par) {
-      const b = p.getBoundingClientRect();
-      if (b.bottom < -300 || b.top > innerHeight + 300) continue;
-      const k = Number(p.dataset.parallax) || 0.08;
-      p.style.translate = `0 ${((b.top + b.height / 2 - innerHeight / 2) * -k).toFixed(1)}px`;
+    // Read every box first, then write, so the page is measured once per frame, not once per element.
+    if (par.length) {
+      const vh = innerHeight;
+      const boxes = par.map((p) => p.getBoundingClientRect());
+      for (let k = 0; k < par.length; k++) {
+        const b = boxes[k]; if (b.bottom < -300 || b.top > vh + 300) continue;
+        const f = Number(par[k].dataset.parallax) || 0.08;
+        par[k].style.translate = `0 ${((b.top + b.height / 2 - vh / 2) * -f).toFixed(1)}px`;
+      }
     }
   }
-  if (bar) { const max = root.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`; }
+  if (bar) { const max = maxScroll; bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`; }
   if (!lenis) velocity *= 0.9;
   requestAnimationFrame(frame);
 };

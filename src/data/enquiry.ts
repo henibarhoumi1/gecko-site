@@ -7,4 +7,4 @@ export const projectTypes = [
   'Website',
   'Something else',
 ];
-export const budgets = ['Under 3,000 DT', '3,000 to 4,000 DT', '4,000 to 8,000 DT', '8,000 DT or more', 'Not sure yet'];
+export const budgets = ['Around 1,000 DT', '1,000 to 3,000 DT', '3,000 to 4,000 DT', '4,000 to 8,000 DT', '8,000 DT or more', 'Not sure yet'];

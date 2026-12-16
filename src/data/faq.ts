@@ -1,10 +1,10 @@
-// Questions, on the home page and the Offer page.
+// The questions on the home page. Every answer comes from the plans and terms (data/plans.ts) and how a month runs.
 export const faq: [string, string][] = [
-  ['How long do I commit for?', 'One month to start. We recommend three, because each month builds on what the last one taught us.'],
-  ['Can we run the reels as ads?', 'Yes. Everything we deliver can be posted organically or used in paid ads, at no extra fee.'],
-  ['Do you run the ads too?', 'Buying the media isn’t included. We make the ads and their variations, and we work alongside whoever runs them.'],
-  ['Where and how do you shoot?', 'Usually at your place: your studio, café, shop or kitchen, on days we plan together. We shoot on Sony FX3, and FX6 for larger productions.'],
-  ['Do I approve the reels before filming?', 'Yes. Every script is in your workspace before the shoot, and nothing is filmed until you approve it.'],
-  ['Do I get the raw footage?', 'You get every finished file. Raw footage stays with us.'],
-  ['What do you need from us?', 'A clear goal for the month, someone who can approve scripts quickly, and your place ready on shoot days.'],
+  ['What’s in a month?', 'Reels with two hooks each, carousels and photographs. We plan them, shoot them at your place and edit them, and everything lands in your workspace.'],
+  ['Can we start smaller?', 'Yes. The Test is three reels and one carousel, with one hook a reel, for 999 DT once. You see how we work before you choose a monthly plan.'],
+  ['Why two hooks on every reel?', 'The first two seconds decide whether people keep watching. Two openings let us see which one holds them, and the next month starts from the winner.'],
+  ['Can we run the reels as ads?', 'Yes. Every finished file can be posted or run as an ad, at no extra fee. Raw footage stays with us.'],
+  ['Do you buy the ads too?', 'We make the ads and their variations. Your team or agency buys the media, and we work with them on what to cut next.'],
+  ['How long do we commit for?', 'One month at a time. We recommend three, because the second and third months build on what the first one teaches us.'],
+  ['Do we approve before you film?', 'Always. Ideas and scripts go to your workspace first, and nothing is shot until you’ve said yes.'],
 ];

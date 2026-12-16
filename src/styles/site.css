@@ -54,6 +54,8 @@
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16PX; }
+@media (min-width: 1100px) { html { font-size: clamp(14PX, calc(100vw / 90), 40PX); } }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: var(--header); }
 html.locked { overflow: hidden; }
 html.lenis, html.lenis body { height: auto; }
@@ -217,7 +219,8 @@ html.js .wipe.in > :first-child { transform: none; }
    Sizes follow the phone's own width (container units), so it scales cleanly anywhere. */
 /* The phone: Heni's iPhone 18 Pro front (public/img/iphone-18-pro.png, 389 x 800) laid over the reel. The screen
    is cut to the PNG's transparent glass, tucked 2px under the bezel so no gap shows; the island is in the PNG. */
-.phone { position: relative; display: block; container-type: inline-size; aspect-ratio: 389 / 800; filter: drop-shadow(0 30px 34px rgba(10, 10, 10, .22)); }
+.phone { position: relative; display: block; container-type: inline-size; aspect-ratio: 389 / 800; }
+.phone::before { content: ''; position: absolute; z-index: -1; inset: 4% 6% 1.5%; border-radius: 16% / 8%; box-shadow: 0 34px 60px -22px rgba(10, 10, 10, .4); pointer-events: none; }
 .phone::after { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url('/img/iphone-18-pro.png') center / 100% 100% no-repeat; }
 .phone .screen { position: absolute; left: 3.86%; right: 3.6%; top: 1.5%; bottom: 1.5%; display: block; border-radius: 14.4% / 6.7%; overflow: hidden; background: #0a0a0a; isolation: isolate; }
 .phone .island { display: none; }

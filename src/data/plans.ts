@@ -4,6 +4,12 @@ export type Plan = { id: string; name: string; price: string; amount?: number; p
 
 export const plans: Plan[] = [
   {
+    id: 'test', name: 'Test', price: '999', amount: 999, per: 'DT, one time', for: 'A first look at how we work, before a monthly plan.', size: '3 reels, once',
+    stats: [['3', 'reels'], ['1', 'carousel'], ['1', 'hook a reel']],
+    items: ['Planning, one shoot and editing', 'Ready to post or run as ads', 'Organic and paid use, no extra fee'],
+    pick: 'Test (999 DT)',
+  },
+  {
     id: 'presence', name: 'Presence', price: '2,999', amount: 2999, per: 'DT / month', for: 'A steady month of reels for one brand.', size: '10 reels a month',
     stats: [['10', 'reels a month'], ['2', 'hooks a reel'], ['300', 'DT a reel']],
     items: ['One shoot day, planning and editing', 'Carousels and photographs', 'Your own workspace', 'Organic and paid use, no extra fee'],
@@ -25,7 +31,7 @@ export const plans: Plan[] = [
 
 // The lines under the plans.
 export const planTerms = [
-  ['Start with one month', 'We recommend three. The second and third months build on what the first one teaches us.'],
+  ['Start small', 'The Test is three reels, once. Then choose a monthly plan. We recommend three months: each one builds on what the last one taught us.'],
   ['Yours to use', 'Every finished file can be posted or run as an ad, at no extra fee. Raw footage stays with us.'],
   ['Ads', 'We make the ads and their variations. Buying the media isn’t included: your team or agency runs it, and we work with them.'],
 ] as const;
