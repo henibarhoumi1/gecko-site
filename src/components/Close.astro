@@ -1,0 +1,22 @@
+---
+// The last word on a page: a cobalt field with the two ways to start.
+import { em, plain } from '../data/text';
+import { site } from '../data/site';
+import { href, type Locale } from '../i18n/locales';
+interface Props { lang: Locale; title?: string; line?: string }
+const { lang, title = 'Tell us what next month should *move*', line = 'A few lines about your brand and your goal are enough to start. We reply by email or WhatsApp.' } = Astro.props;
+---
+<section class="section f-cobalt close" aria-labelledby="close-title">
+  <div class="wrap in">
+    <h2 class="title" id="close-title" aria-label={plain(title)}><span set:html={em(title)} /><span class="stars" aria-hidden="true">***</span></h2>
+    <p class="lead measure">{line}</p>
+    <div class="acts">
+      <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn ghost" href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .in { display: grid; gap: clamp(24px, 3vw, 40px); justify-items: start; }
+  .title { max-width: 11em; }
+</style>

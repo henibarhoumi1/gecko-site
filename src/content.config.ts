@@ -2,8 +2,8 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 // Selected work: one Markdown file per project in src/content/work/. The text under the front matter is the
-// project description. `status: draft` keeps a project out of the live site (it still shows, marked as a
-// placeholder, on preview builds). Only fill in what is real: empty fields are simply not shown.
+// project description. `status: draft` keeps a project out of the site entirely (_template.md shows the
+// fields). Only fill in what is real: empty fields are simply not shown.
 const work = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/work' }),
   schema: z.object({

@@ -1,28 +1,22 @@
 ---
-// One page per published project. Only what is filled in shows: brand (when allowed), category, concept,
-// description, production, deliverables, results.
+// One page per published project. Only what is filled in shows: brand (when allowed), category, format, year,
+// the idea, the description, production, deliverables, results.
 import Base from '../../../layouts/Base.astro';
 import { render } from 'astro:content';
-import Vf from '../../../components/hud/Vf.astro';
-import EndOfTake from '../../../components/hud/EndOfTake.astro';
+import Close from '../../../components/Close.astro';
 import { getWork, type Project } from '../../../data/work';
 import { locales, href, type Locale } from '../../../i18n/locales';
 import { site } from '../../../data/site';
 export async function getStaticPaths() {
   const work = await getWork();
-  return locales.flatMap((lang) => work.map((p, i) => ({
-    params: { lang, slug: p.id },
-    props: { p, i, prev: work[(i - 1 + work.length) % work.length], next: work[(i + 1) % work.length] },
-  })));
+  return locales.flatMap((lang) => work.map((p, i) => ({ params: { lang, slug: p.id }, props: { p, next: work[(i + 1) % work.length] } })));
 }
-interface Props { p: Project; i: number; prev: Project; next: Project }
-const { p, i, prev, next } = Astro.props;
+interface Props { p: Project; next: Project }
+const { p, next } = Astro.props;
 const lang = Astro.params.lang as Locale;
 const d = p.data;
 const { Content } = await render(p);
 const hasBody = !!p.body?.trim();
-const n = String(i + 1).padStart(2, '0');
-const fig = String(i + 2).padStart(2, '0'); // same figure number as on the home page
 const meta = [d.showBrand && d.brand ? ['Brand', d.brand] : null, d.category ? ['Category', d.category] : null, d.format ? ['Format', d.format] : null, d.year ? ['Year', d.year] : null].filter(Boolean) as [string, string][];
 const abs = (x: string) => new URL(x, Astro.site).href;
 const schema = d.video ? {
@@ -31,67 +25,36 @@ const schema = d.video ? {
   creator: { '@type': 'Organization', name: site.name },
 } : undefined;
 ---
-<Base lang={lang} title={`${d.title} — Selected work | GECKO Creative Studio`} description={d.concept ?? `${d.title}, a film from GECKO's selected work.`} schema={schema}>
-  <article class="project">
-    <div class="wrap grid top">
+<Base lang={lang} title={`${d.title} | Work | GECKO Creative Studio`} description={d.concept ?? `${d.title}, by Gecko Creative Studio.`} schema={schema}>
+  <article class="section first">
+    <div class="wrap grid pj">
       <div class="info">
-        <p class="label sec-label"><a href={href(lang, 'work')}>Selected work</a> · {n}</p>
-        <h1 class="display t" data-glitch data-glitch-in>{d.title}</h1>
-        {meta.length > 0 && (
-          <dl class="spec" style={`--cols: repeat(${meta.length}, minmax(0, 1fr))`}>{meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        )}
-        {d.concept && <div class="block"><h2 class="label">The idea</h2><p class="say idea">{d.concept}</p></div>}
+        <p class="label"><a href={href(lang, 'work')}>Work</a> · {d.title}</p>
+        <h1 class="title-s">{d.title}<span class="stars" aria-hidden="true">***</span></h1>
+        {meta.length > 0 && <dl class="box cells meta" style={`--n:${meta.length}`}>{meta.map(([k, v]) => <div><dt class="label">{k}</dt><dd class="name">{v}</dd></div>)}</dl>}
+        {d.concept && <div class="block"><h2 class="label">The idea</h2><p class="lead">{d.concept}</p></div>}
         {hasBody && <div class="block body"><Content /></div>}
-        {d.production?.length ? <div class="block"><h2 class="label">Production</h2><ul class="list">{d.production.map((x) => <li>{x}</li>)}</ul></div> : null}
-        {d.deliverables?.length ? <div class="block"><h2 class="label">Deliverables</h2><ul class="list">{d.deliverables.map((x) => <li>{x}</li>)}</ul></div> : null}
-        {d.results?.length ? <div class="block"><h2 class="label">Results</h2><dl class="spec">{d.results.map((r) => <div><dt class="label">{r.label}</dt><dd>{r.value}</dd></div>)}</dl></div> : null}
-        {d.credit && <EndOfTake take={fig} line={d.credit.replace(/\.$/, '')} />}
+        {d.production?.length ? <div class="block"><h2 class="label">Production</h2><ul class="list body">{d.production.map((x) => <li>{x}</li>)}</ul></div> : null}
+        {d.deliverables?.length ? <div class="block"><h2 class="label">Deliverables</h2><ul class="list body">{d.deliverables.map((x) => <li>{x}</li>)}</ul></div> : null}
+        {d.results?.length ? <div class="block"><h2 class="label">Results</h2><dl class="box rows">{d.results.map((r) => <div><dt class="label">{r.label}</dt><dd class="name">{r.value}</dd></div>)}</dl></div> : null}
+        {next.id !== p.id && <a class="link" href={href(lang, `work/${next.id}`)}>Next: {next.data.title} <span aria-hidden="true">→</span></a>}
       </div>
-      <figure class="fig film">
-        <Vf tag={`FIG ${fig}`}><div class="frame">
-          {d.video ? (
-            <video controls playsinline preload="none" poster={d.poster} width="720" height="1280" aria-label={`${d.title}, full film`}>
-              <source src={d.video} type="video/mp4" />
-            </video>
-          ) : d.poster && <img src={d.poster} alt={`Still from “${d.title}”.`} width="720" height="1280" />}
-        </div></Vf>
-        <figcaption class="caption">Fig. {fig} — {d.title}{d.format ? ` · ${d.format}` : ''}</figcaption>
+      <figure class="film">
+        {d.video ? (
+          <video controls playsinline preload="none" poster={d.poster} width="720" height="1280" aria-label={`${d.title}, full film`}><source src={d.video} type="video/mp4" /></video>
+        ) : d.poster && <img src={d.poster} alt={`Still from ${d.title}.`} width="720" height="1280" />}
       </figure>
     </div>
-    <nav class="wrap pn" aria-label="More work">
-      <a class="pn-a" href={href(lang, `work/${prev.id}`)} rel="prev"><span class="label">Previous</span><span class="name">{prev.data.title}</span></a>
-      <a class="pn-a nx" href={href(lang, `work/${next.id}`)} rel="next"><span class="label">Next</span><span class="name">{next.data.title}</span></a>
-    </nav>
-    <div class="wrap cta">
-      <p class="title">Have a project in mind?</p>
-      <a class="btn" href={href(lang, 'contact')}>Discuss a project <span class="arr" aria-hidden="true">→</span></a>
-    </div>
   </article>
+  <Close lang={lang} />
 </Base>
 <style>
-  .project { padding-top: calc(var(--header) + clamp(40px, 6vw, 88px)); }
-  .top { row-gap: 56px; align-items: start; }
-  .info { grid-column: 1 / span 6; display: grid; gap: 32px; align-content: start; }
-  .sec-label a { text-decoration: none; }
-  .sec-label a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .t { font-size: clamp(56px, 8vw, 136px); }
-  .idea { font-size: clamp(24px, 2.2vw, 36px); }
+  .pj { row-gap: 48px; align-items: start; }
+  .info { grid-column: 1 / span 6; display: grid; gap: 32px; justify-items: start; }
+  .meta { width: 100%; }
+  .meta > div { display: grid; gap: 8px; }
   .block { display: grid; gap: 12px; }
-  .block h2 { margin: 0; }
-  .body :global(p) { margin: 0 0 1em; max-width: 34rem; }
-  .list { margin: 0; padding-left: 1.1em; }
-  .film { grid-column: 8 / span 5; position: sticky; top: calc(var(--header) + 24px); }
-  .film .frame { aspect-ratio: 9 / 16; border-radius: 14px; background: var(--black); max-height: calc(100svh - var(--header) - 90px); margin-inline: auto; }
-  .film video, .film img { width: 100%; height: 100%; object-fit: contain; background: var(--black); }
-  .pn { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(80px, 10vw, 140px); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
-  .pn-a { display: grid; gap: 8px; padding: 28px 0; text-decoration: none; }
-  .pn-a.nx { text-align: right; justify-items: end; border-left: 1px solid var(--hair); }
-  .pn-a:hover .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-  .cta { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; padding-block: clamp(64px, 8vw, 120px); }
-  .cta .title { font-size: clamp(36px, 4.4vw, 68px); max-width: 12em; }
-  @media (max-width: 960px) {
-    .info, .film { grid-column: 1 / -1; }
-    .film { position: static; order: -1; max-width: 420px; width: 100%; }
-    .film .frame { max-height: none; }
-  }
+  .film { grid-column: 8 / -1; position: sticky; top: calc(var(--header) + 24px); }
+  .film video, .film img { width: 100%; max-width: 420px; aspect-ratio: 9 / 16; border-radius: var(--r); background: var(--ink); object-fit: cover; }
+  @media (max-width: 960px) { .info, .film { grid-column: 1 / -1; } .film { position: static; } }
 </style>

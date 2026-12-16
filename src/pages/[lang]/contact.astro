@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Contact from '../../components/home/Contact.astro';
+import Enquiry from '../../components/Enquiry.astro';
 import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 ---
-<Base lang={lang} title="Contact GECKO Creative Studio | Discuss a Project" description="Tell GECKO about your brand, project and creative objective. Contact our independent creative studio in Tunis by email, WhatsApp or project enquiry form.">
-  <Contact lang={lang} />
+<Base lang={lang} title="Contact | GECKO Creative Studio" description="Tell Gecko about your brand and what the next months should move. Reach the studio in Tunis by WhatsApp, email or the project enquiry form.">
+  <Enquiry lang={lang} />
 </Base>

@@ -1,39 +1,32 @@
 ---
-// One film in a list: the still in a viewfinder, its silent loop on hover, then the briefing lines under it.
-import Vf from './hud/Vf.astro';
+// One project in a list: the 9:16 still (its silent loop plays on hover), the title and the format.
 import { href, type Locale } from '../i18n/locales';
 import type { Project } from '../data/work';
-interface Props { p: Project; i: number; lang: Locale; size?: 'big' | 'small'; showDetails?: boolean }
-const { p, i, lang, size = 'small', showDetails = true } = Astro.props;
+interface Props { p: Project; lang: Locale }
+const { p, lang } = Astro.props;
 const d = p.data;
-const fig = String(i + 2).padStart(2, '0');
 ---
-<a class={`wc ${size}`} href={href(lang, `work/${p.id}`)} data-card data-format={d.format?.split('·').pop()?.trim().toLowerCase()}>
-  <Vf class="wc-vf" tag={`FIG ${fig}`}>
-    <span class="frame" data-px="6">
-      <img src={d.poster} alt={`Still from “${d.title}”, a vertical ad film.`} width="720" height="1280" loading="lazy" decoding="async" />
-      {d.clip && <video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true" data-src={d.clip}></video>}
-    </span>
-  </Vf>
-  <span class="t">{d.title}</span>
-  {showDetails && <span class="lines">
-    <span><i>Format</i> {d.format}</span>
-    <span><i>Credit</i> {d.credit?.replace(/\.$/, '')}</span>
-  </span>}
+<a class="wc rv" href={href(lang, `work/${p.id}`)}>
+  <span class="frame">
+    {d.poster && <img src={d.poster} alt="" width="720" height="1280" loading="lazy" decoding="async" />}
+    {d.clip && <video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true" data-src={d.clip}></video>}
+  </span>
+  <span class="head">{d.title}</span>
+  {(d.category || d.format) && <span class="label">{[d.category, d.format].filter(Boolean).join(' · ')}</span>}
 </a>
+<script>
+  // The silent loop starts on hover or focus.
+  document.querySelectorAll<HTMLAnchorElement>('.wc').forEach((c) => {
+    const v = c.querySelector('video'); if (!v) return;
+    const play = () => { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); };
+    const stop = () => v.pause();
+    c.addEventListener('pointerenter', play); c.addEventListener('focus', play);
+    c.addEventListener('pointerleave', stop); c.addEventListener('blur', stop);
+  });
+</script>
 <style>
-  .wc { display: grid; gap: 14px; text-decoration: none; color: inherit; min-width: 0; }
-  .big :global(.c), .big :global(.tc) { display: none; }
-  .frame { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: var(--soft); border-radius: 14px; }
-  .big .frame { width: min(100%, 360px); aspect-ratio: 9 / 16; margin-inline: auto; background: var(--black); }
-  .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1200ms var(--ease-out); }
-  .big .frame img, .big .frame video { object-fit: contain; background: var(--black); }
-  .frame video { opacity: 0; transition: opacity 500ms var(--ease), transform 1200ms var(--ease-out); }
-  :global(.live) .frame video { opacity: 1; }
-  .wc:hover .frame img, .wc:hover .frame video { transform: scale(1.04); }
-  .t { margin-top: 6px; font-size: clamp(24px, 2.4vw, 40px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
-  .wc:hover .t { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
-  .lines { display: grid; gap: 3px; font: 500 11px/1.5 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
-  .lines i { font-style: normal; opacity: .62; display: inline-block; min-width: 72px; }
-  .lines i::after { content: ' :'; }
+  .wc { display: grid; gap: 12px; text-decoration: none; min-width: 0; }
+  .frame { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: var(--r); overflow: hidden; background: var(--sky); }
+  .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .wc:hover .head { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 </style>

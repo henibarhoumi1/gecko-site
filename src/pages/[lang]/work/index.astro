@@ -1,61 +1,41 @@
 ---
+// Work: every published project. Until the first projects are published, an honest note and the way in.
 import Base from '../../../layouts/Base.astro';
-import PageHead from '../../../components/hud/PageHead.astro';
+import Sh from '../../../components/Sh.astro';
 import WorkCard from '../../../components/WorkCard.astro';
-import EndOfTake from '../../../components/hud/EndOfTake.astro';
-import Cta from '../../../components/home/Cta.astro';
+import Close from '../../../components/Close.astro';
 import { getWork } from '../../../data/work';
-import { langPaths, type Locale } from '../../../i18n/locales';
+import { site } from '../../../data/site';
+import { href, langPaths, type Locale } from '../../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 const work = await getWork();
-const formats = [...new Set(work.map((p) => p.data.format?.split('·').pop()?.trim()).filter(Boolean))] as string[];
 ---
-<Base lang={lang} title="Selected Work | GECKO Creative Studio" description="Explore advertising films and creative projects developed around different products, formats and ideas.">
-  <PageHead title="The *work.*"
-    intro="Different products, formats and audiences. <b>Each project takes its direction from the brief.</b>" />
-  <section class="list">
+<Base lang={lang} title="Work | GECKO Creative Studio" description="Reels, campaigns and photographs by Gecko, a creative studio in Tunis.">
+  <section class="section first">
     <div class="wrap">
-      <div class="bar">
-        <p class="label">Formats</p>
-        <ul class="chips" data-filters>
-          <li><button type="button" class="chip" aria-pressed="true" data-f="all">All</button></li>
-          {formats.map((f) => <li><button type="button" class="chip" aria-pressed="false" data-f={f.toLowerCase()}>{f}</button></li>)}
-        </ul>
-        <p class="label" data-shown>[{String(work.length).padStart(2, '0')}] films</p>
-      </div>
-      <div class="g" data-grid>
-        {work.map((p, i) => <div class="cell rv" style={`--d:${(i % 4) * 90}ms`}><WorkCard p={p} i={i} lang={lang} /></div>)}
-      </div>
-      <EndOfTake take={String(work.length).padStart(2, '0')} line="Directed by Heni Barhoumi before GECKO was founded" class="eot-w" />
+      <Sh as="h1" size="title" name="Work" title="The work, as it *lands*" lead={work.length ? 'Reels, campaigns and photographs, each with the goal it was made for.' : 'New work is being shot now. The first projects will be here soon.'} />
+      {work.length ? (
+        <ul class="grid-w">{work.map((p) => <li><WorkCard p={p} lang={lang} /></li>)}</ul>
+      ) : (
+        <div class="box soon rv">
+          <div class="k"><span class="label">Coming soon</span><span class="label">{site.instagramHandle}</span></div>
+          <div class="in">
+            <p class="lead measure">Until the first projects are here, the clearest way to see how we work is the plans and the way a month runs.</p>
+            <div class="acts">
+              <a class="btn" href={href(lang, 'offer')}>See the offer <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn ghost" href={site.instagram} rel="noopener">Follow on Instagram</a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   </section>
-  <Cta lang={lang} />
+  <Close lang={lang} />
 </Base>
-<script>
-  // Format filter. ?format=… in the address picks one on arrival.
-  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filters] [data-f]')];
-  const cells = [...document.querySelectorAll<HTMLElement>('[data-grid] .cell')];
-  const shown = document.querySelector<HTMLElement>('[data-shown]');
-  const pick = (f: string) => {
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === f)));
-    let n = 0;
-    cells.forEach((c) => { const ok = f === 'all' || c.querySelector<HTMLElement>('[data-format]')?.dataset.format === f; c.hidden = !ok; if (ok) n++; });
-    if (shown) shown.textContent = `[${String(n).padStart(2, '0')}] films`;
-  };
-  chips.forEach((c) => c.addEventListener('click', () => pick(c.dataset.f!)));
-  const q = new URLSearchParams(location.search).get('format');
-  if (q && chips.some((c) => c.dataset.f === q)) pick(q);
-</script>
 <style>
-  .list { padding-bottom: var(--section); }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 18px 0; margin-bottom: clamp(40px, 5vw, 72px); border-top: 1.5px solid var(--black); border-bottom: 1.5px solid var(--black); }
-  .bar [data-shown] { margin-left: auto; }
-  .g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) var(--gap); }
-  .cell:nth-child(4n + 2) { margin-top: clamp(0px, 6vw, 96px); }
-  .cell:nth-child(4n + 4) { margin-top: clamp(0px, 9vw, 140px); }
-  .cell[hidden] { display: none; }
-  :global(.eot-w) { margin-top: clamp(56px, 7vw, 104px); }
-  @media (max-width: 1000px) { .g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cell { margin-top: 0 !important; } }
-  @media (max-width: 480px) { .g { grid-template-columns: 1fr; } }
+  .grid-w { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px var(--gap); }
+  .in { display: grid; gap: 28px; padding: clamp(24px, 3vw, 40px) 22px; justify-items: start; }
+  @media (max-width: 1080px) { .grid-w { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .grid-w { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

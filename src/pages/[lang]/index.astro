@@ -1,30 +1,149 @@
 ---
+// Home: the promise, what we do, who it's for, how a month works, the workspace, the plans, the studio,
+// questions, then the way to start.
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Hero from '../../components/home/Hero.astro';
-import Bands from '../../components/Bands.astro';
-import HomeFacts from '../../components/home/HomeFacts.astro';
-import HomeWork from '../../components/home/HomeWork.astro';
-import Services from '../../components/home/Services.astro';
-import Process from '../../components/home/Process.astro';
-import About from '../../components/home/About.astro';
-import Cta from '../../components/home/Cta.astro';
-import { home } from '../../data/home';
+import Sh from '../../components/Sh.astro';
+import Month from '../../components/Month.astro';
+import Workspace from '../../components/Workspace.astro';
+import Plans from '../../components/Plans.astro';
+import Faq from '../../components/Faq.astro';
+import Close from '../../components/Close.astro';
+import heni from '../../assets/photos/heni-barhoumi.jpg';
+import { niches, around, principles } from '../../data/offer';
 import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
+// The three cards beside the headline: every reel has a goal, and comes with two openings (hooks).
+const reels = [
+  { n: '01', goal: 'Bookings', tone: 'f-sky' },
+  { n: '02', goal: 'Orders', tone: 'f-lilac' },
+  { n: '03', goal: 'Visits', tone: 'f-cobalt' },
+];
 ---
-<Base lang={lang} title={home.meta.title} description={home.meta.description} org footerFaq>
-  <div class="home-page">
-    <Hero />
-    <Bands compact />
-    <HomeFacts />
-    <HomeWork lang={lang} />
-    <Services more={href(lang, 'services')} />
-    <Process homeStyle />
-    <About homeStyle />
-    <Cta lang={lang} centered />
-  </div>
+<Base lang={lang} title="GECKO Creative Studio | Reels and campaigns for brands, Tunis" description="A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from 2,999 DT." org>
+  <section class="hero first" aria-labelledby="hero-title">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="label">Creative studio · Tunis</p>
+        <h1 class="title" id="hero-title" aria-label="Every reel has a job."><span>Every reel has a <em>job.</em></span><span class="stars" aria-hidden="true">***</span></h1>
+        <p class="lead">Gecko plans, shoots and edits reels, campaigns and photographs for brands with taste. Each one is made to move something you can name: bookings, orders, visits.</p>
+        <div class="acts">
+          <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#plans">See the plans</a>
+        </div>
+      </div>
+      <ul class="reels" aria-hidden="true">
+        {reels.map((r, i) => (
+          <li class={`reel rv ${r.tone}`} style={`--d:${120 + i * 90}ms`}>
+            <span class="label">Reel {r.n}</span>
+            <span class="goal"><span class="label">Goal</span><span class="head">{r.goal}</span></span>
+            <span class="label">2 hooks</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="what" aria-labelledby="what-title">
+    <div class="wrap">
+      <Sh n="01" name="What we do" id="what-title" title="Content that earns its place in the *feed*" lead="Every month we plan, shoot and edit the reels, carousels and photographs your brand needs. When a brand needs more, we build its identity and its website too." />
+      <div class="grid duo">
+        <ul class="box rows principles rv">
+          {principles.map((p) => <li><p class="name">{p.name}</p><p class="body">{p.line}</p></li>)}
+        </ul>
+        <div class="around rv" style="--d:100ms">
+          <p class="label">Around the month</p>
+          <ul>{around.map((a) => <li><p class="head">{a.name}</p><p class="body">{a.line}</p></li>)}</ul>
+          <a class="link" href={href(lang, 'offer')}>Everything we make <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section f-sky" id="for" aria-labelledby="for-title">
+    <div class="wrap">
+      <Sh n="02" name="Who it’s for" id="for-title" title="Brands people choose with their *eyes*" lead="We know these four worlds well, and we keep learning what makes people stop for them." />
+      <ul class="box cells niches rv" style="--n:4">
+        {niches.map((x) => <li><p class="head">{x.name}</p><p class="body">{x.line}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="month" aria-labelledby="month-title">
+    <div class="wrap">
+      <Sh n="03" name="How a month works" id="month-title" title="From the idea to the post, in four *steps*" lead="The same rhythm every month, so you always know what comes next and when you’re needed." />
+      <Month />
+    </div>
+  </section>
+
+  <section class="section f-lilac" id="workspace" aria-labelledby="ws-title">
+    <div class="wrap grid ws">
+      <div class="ws-copy">
+        <Sh n="04" name="Your workspace" id="ws-title" title="Everything about your month, in one *place*" lead="A private space in our app with your scripts, shoot plans, files, dates and invoices. You approve every script there before anything is filmed." />
+      </div>
+      <div class="ws-app"><Workspace /></div>
+    </div>
+  </section>
+
+  <section class="section" id="plans" aria-labelledby="plans-title">
+    <div class="wrap">
+      <Sh n="05" name="Plans" id="plans-title" title="(monthly)(plans)" lead="A clear standard every month, priced by the month and never by the reel." />
+      <Plans lang={lang} />
+    </div>
+  </section>
+
+  <section class="section f-sky" id="studio" aria-labelledby="studio-title">
+    <div class="wrap grid studio">
+      <figure class="ph rv"><Image src={heni} alt="Heni Barhoumi, creative director of Gecko." widths={[480, 800]} sizes="(max-width: 860px) 90vw, 36vw" /></figure>
+      <div class="st-copy">
+        <Sh n="06" name="The studio" id="studio-title" title="One team, from the idea to the final *cut*" />
+        <p class="lead"><b>Heni Barhoumi</b> leads Gecko. He started behind the camera, shooting and editing, and built the studio so brands could have one team that thinks of the idea, films it and finishes it.</p>
+        <a class="link" href={href(lang, 'studio')}>About the studio <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <Faq n="07" />
+  <Close lang={lang} />
 </Base>
+
 <style>
-  .home-page { --section: clamp(64px, 6vw, 96px); }
+  /* Hero */
+  .hero { padding-bottom: clamp(72px, 9vw, 140px); }
+  .hero .grid { align-items: end; row-gap: 56px; }
+  .copy { grid-column: 1 / span 7; display: grid; gap: clamp(24px, 2.6vw, 36px); justify-items: start; }
+  .copy .lead { max-width: 25em; }
+  .reels { grid-column: 9 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
+  .reel { aspect-ratio: 9 / 16; border-radius: var(--r); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+  .reel:nth-child(2) { margin-bottom: 28px; }
+  .goal { display: grid; gap: 6px; }
+  @media (max-width: 1080px) { .copy { grid-column: 1 / -1; } .reels { grid-column: 1 / -1; max-width: 520px; } }
+
+  /* 01 */
+  .duo { row-gap: 56px; align-items: start; }
+  .principles { grid-column: 1 / span 7; }
+  .principles > li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .around { grid-column: 9 / -1; display: grid; gap: 24px; justify-items: start; }
+  .around ul { display: grid; gap: 22px; }
+  .around li { display: grid; gap: 6px; }
+  @media (max-width: 960px) { .principles, .around { grid-column: 1 / -1; } }
+
+  /* 02 */
+  .niches li { display: grid; gap: 12px; align-content: start; }
+  @media (min-width: 861px) and (max-width: 1100px) { .niches { --n: 2 !important; } .niches li:nth-child(3) { border-left: 0; } .niches li:nth-child(n+3) { border-top: var(--line); } }
+
+  /* 04 */
+  .ws { row-gap: 48px; align-items: center; }
+  .ws-copy { grid-column: 1 / span 5; }
+  .ws-app { grid-column: 7 / -1; }
+  @media (max-width: 960px) { .ws-copy, .ws-app { grid-column: 1 / -1; } }
+
+  /* 06 */
+  .studio { row-gap: 40px; align-items: center; }
+  .ph { grid-column: 1 / span 4; border-radius: var(--r); overflow: hidden; }
+  .ph :global(img) { width: 100%; height: auto; }
+  .st-copy { grid-column: 6 / -1; display: grid; gap: clamp(24px, 3vw, 36px); justify-items: start; }
+  .st-copy :global(.sh + *) { margin-top: 0; }
+  @media (max-width: 860px) { .ph { grid-column: 1 / span 9; } .st-copy { grid-column: 1 / -1; } }
 </style>

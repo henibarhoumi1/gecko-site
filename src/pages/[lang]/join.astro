@@ -2,7 +2,7 @@
 // Hiring: talent, creators and crew. The application opens in WhatsApp (or goes by email with a Web3Forms key),
 // with everything filled in. Files travel as links, or in the WhatsApp chat.
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/hud/PageHead.astro';
+import Sh from '../../components/Sh.astro';
 import { site } from '../../data/site';
 import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
@@ -11,10 +11,12 @@ const roles = ['On-camera talent', 'UGC creator', 'DOP / camera', 'Editor', 'Mot
 const levels = ['Just starting', '1 to 3 years', '3 years or more'];
 const wa = site.whatsapp.replace('https://wa.me/', '');
 ---
-<Base lang={lang} title="Work with GECKO | Creative Studio" description="GECKO works with on-camera talent and production specialists across advertising, campaigns and visual projects.">
-  <PageHead title="Work on projects *with GECKO.*" intro="We bring together on-camera talent and production specialists for individual projects. <b>Share a link to your work,</b> and we’ll be in touch when there’s a fit." />
-  <section class="page">
-    <div class="wrap grid">
+<Base lang={lang} title="Work with us | GECKO Creative Studio" description="GECKO works with on-camera talent and production specialists across advertising, campaigns and visual projects.">
+  <section class="section first page">
+    <div class="wrap">
+      <Sh as="h1" size="title" name="Work with us" title="Make the work *with us*" lead="We bring in on-camera talent, creators and crew for each project. Share a link to your work, and we’ll be in touch when there’s a fit." />
+    </div>
+    <div class="wrap grid body-g">
       <div class="h"><p class="label">Talent · creators · crew</p></div>
       <form class="form" data-join novalidate data-wa={wa} data-key={site.formKey} action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value={site.formKey} />
@@ -69,8 +71,8 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
   }
 </script>
 <style>
-  .page { padding-bottom: var(--section); }
-  .h { grid-column: 1 / span 5; display: grid; gap: 28px; align-content: start; }
+  .body-g { margin-top: clamp(48px, 6vw, 88px); }
+  .h { grid-column: 1 / span 4; display: grid; gap: 28px; align-content: start; }
   .form { grid-column: 7 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--gap); }
   .half { grid-column: span 1; } .full { grid-column: 1 / -1; }
   fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 12px; }
@@ -79,10 +81,10 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
   .roles { display: flex; flex-wrap: wrap; gap: 8px; }
   .chk { position: relative; cursor: pointer; }
   .chk input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .chk span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--black); font-size: 15px; transition: background 200ms var(--ease), color 200ms var(--ease); }
-  .chk input:checked + span { background: var(--black); color: var(--white); }
-  .chk input:focus-visible + span { outline: 2px solid var(--black); outline-offset: 3px; }
-  .status :global(.ok) { margin: 0; padding: 18px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+  .chk span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 999px; font-size: 15px; transition: background 200ms var(--ease), color 200ms var(--ease); }
+  .chk input:checked + span { background: var(--ink); color: var(--white); }
+  .chk input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .status :global(.ok) { margin: 0; padding: 20px 22px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--sky); }
   @media (max-width: 960px) { .h, .form { grid-column: 1 / -1; } .form { margin-top: 48px; } }
   @media (max-width: 560px) { .form { grid-template-columns: 1fr; } .half { grid-column: 1 / -1; } }
 </style>
