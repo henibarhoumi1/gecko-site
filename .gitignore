@@ -1,4 +1,5 @@
 node_modules
 dist
 .astro
-undefined/
+# Local design tools (they inject localhost scripts into pages; never commit them)
+.impeccable/

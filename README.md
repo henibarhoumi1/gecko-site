@@ -23,7 +23,8 @@ npm run build    # static files in dist/
 | Selected work: one Markdown file per project | `src/content/work/*.md` (fields explained in `src/content.config.ts`) |
 | Reels and posters | `public/work/` |
 | Photographs (the site makes AVIF/WebP sizes itself) | `src/assets/photos/` |
-| Logo SVGs (lockup, short), stitched gecko | `src/assets/brand/` |
+| Header logo (one-line and short, black PNGs sized for the header) | `public/brand/` |
+| Footer logo SVGs (lockup, short), stitched gecko | `src/assets/brand/` |
 | Colours, type, buttons, shared styles | `src/styles/site.css` |
 | Home page sections | `src/components/home/` |
 | Pages: work, services, packages, studio, contact, join, privacy | `src/pages/[lang]/` |
@@ -63,6 +64,14 @@ Redirects: `public/_redirects` (`/` to `/en/`, French addresses to English for n
 the matching home section). Build variable `PUBLIC_LIVE=1` on the live build hides draft projects.
 
 The previous site (French and English, pricing, solutions, FAQ…) is kept on the branch `archive/site-v3`.
+
+## Making changes
+
+- `main` is the live site: Cloudflare Workers Builds deploys every push to `main` to gecko-creative.com within a minute or two.
+  Work on a branch and open a pull request; Cloudflare builds a preview for it and the `check` workflow must be green before merging.
+- Commit messages say what changed ("Header: short logo on scroll"), not "f" or "k", so a bad change can be found and reverted.
+- Local design tools that inject scripts into pages (impeccable live, for example) must be stopped and their changes to
+  `src/layouts/Base.astro` undone before committing. `.impeccable/` is ignored, and the check fails if a page loads anything from localhost.
 
 ## Still open
 

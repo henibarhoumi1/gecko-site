@@ -12,8 +12,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - name: Build as the live site does
@@ -26,4 +26,11 @@ jobs:
         run: |
           if grep -rl 'workers.dev' dist --include=*.html | head -1 | grep -q .; then
             echo "::error::A page still points at the workers.dev address. The site lives on gecko-creative.com."; exit 1
+          fi
+      - name: No local dev-tool scripts on live pages
+        # Design tools (e.g. impeccable live) inject <script src="http://localhost:…"> into the layout while they run.
+        # If that gets committed, every visitor's page tries to load it.
+        run: |
+          if grep -rlE '(src|href)="https?://(localhost|127\.0\.0\.1)' dist --include=*.html | head -1 | grep -q .; then
+            echo "::error::A page loads something from localhost (a dev tool's script was committed). Remove it from src/layouts/Base.astro."; exit 1
           fi
