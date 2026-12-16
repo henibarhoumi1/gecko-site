@@ -16,7 +16,7 @@ const work = await getWork();
     <div class="wrap">
       <Sh as="h1" size="title" name="Work" title="Made to be *watched*" lead={work.length ? 'Reels with one job each.' : 'New work is being shot now.'} />
       {work.length ? (
-        <><ul class="grid-w">{work.map((p, i) => <li><WorkCard p={p} lang={lang} d={i * 120} frame="phone" /></li>)}</ul><p class="note label rv">Directed by Heni Barhoumi before Gecko was founded. New work is being shot now.</p></>
+        <><ul class="grid-w">{work.map((p, i) => <li><WorkCard p={p} lang={lang} d={i * 120} /></li>)}</ul><p class="note label rv">Directed by Heni Barhoumi before Gecko was founded. New work is being shot now.</p></>
       ) : (
         <div class="box soon rv">
           <div class="k"><span class="label">Coming soon</span><span class="label">{site.instagramHandle}</span></div>
