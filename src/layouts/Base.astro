@@ -18,7 +18,7 @@ const orgData = {
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.country }, sameAs: [site.instagram],
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Plans and projects', itemListElement: [
     ...plans.filter((p) => p.amount).map((p) => ({ '@type': 'Offer', name: `${p.name} plan`, description: `${p.size}. ${p.items.join(', ')}.`,
-      priceSpecification: { '@type': 'UnitPriceSpecification', price: p.amount, priceCurrency: 'TND', unitText: 'MONTH' } })),
+      priceSpecification: p.id === 'test' ? { '@type': 'PriceSpecification', price: p.amount, priceCurrency: 'TND' } : { '@type': 'UnitPriceSpecification', price: p.amount, priceCurrency: 'TND', unitText: 'MONTH' } })),
     ...around.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.line } })),
   ] },
 };
