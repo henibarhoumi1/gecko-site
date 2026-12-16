@@ -1,146 +1,215 @@
 ---
-// Home: the promise, what we do, who it's for, how a month works, the workspace, the plans, the studio,
-// questions, then the way to start.
+// Home: the promise beside the reels themselves, a running strip, the work, what we make, how a month runs, the
+// workspace, the plans, the studio, then the way to start. Short lines; the films do the talking.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
+import Strip from '../../components/Strip.astro';
+import WorkCard from '../../components/WorkCard.astro';
 import Month from '../../components/Month.astro';
 import Workspace from '../../components/Workspace.astro';
 import Plans from '../../components/Plans.astro';
-import Faq from '../../components/Faq.astro';
 import Close from '../../components/Close.astro';
 import heni from '../../assets/photos/heni-barhoumi.jpg';
-import { niches, around, principles } from '../../data/offer';
+import { niches, around } from '../../data/offer';
+import { getWork } from '../../data/work';
 import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
-// The three cards beside the headline: every reel has a goal, and comes with two openings (hooks).
-const reels = [
-  { n: '01', goal: 'Bookings', tone: 'f-sky' },
-  { n: '02', goal: 'Orders', tone: 'f-lilac' },
-  { n: '03', goal: 'Visits', tone: 'f-cobalt' },
+const work = await getWork();
+const make = [
+  { name: 'Monthly content', line: 'Reels, carousels and photographs, every month.', to: 'offer' },
+  ...around.map((a) => ({ name: a.name, line: a.line, to: 'offer' })),
 ];
 ---
 <Base lang={lang} title="GECKO Creative Studio | Reels and campaigns for brands, Tunis" description="A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from 2,999 DT." org>
-  <section class="hero first" aria-labelledby="hero-title">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="wrap grid">
       <div class="copy">
-        <p class="label">Creative studio · Tunis</p>
-        <h1 class="title" id="hero-title" aria-label="Every reel has a job."><span>Every reel<br /> has a <em>job.</em></span><span class="stars" aria-hidden="true">***</span></h1>
-        <p class="lead">Gecko plans, shoots and edits reels, campaigns and photographs for brands with taste. Each one is made to move something you can name: bookings, orders, visits.</p>
-        <div class="acts">
+        <p class="tag soft rv">Creative studio · Tunis</p>
+        <h1 class="title" id="hero-title" aria-label="Every reel has a job." data-split data-glitch-loop>Every reel <br />has a <em>job.</em><span class="stars" aria-hidden="true">***</span></h1>
+        <p class="lead rv" style="--d:450ms">We plan, shoot and edit reels for brands with taste.</p>
+        <div class="acts rv" style="--d:550ms">
           <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn ghost" href="#plans">See the plans</a>
+          <a class="btn ghost" href="#work">See the work</a>
         </div>
       </div>
-      <ul class="reels" aria-hidden="true">
-        {reels.map((r, i) => (
-          <li class={`reel rv ${r.tone}`} style={`--d:${120 + i * 90}ms`}>
-            <span class="label">Reel {r.n}</span>
-            <span class="goal"><span class="label">Goal</span><span class="head">{r.goal}</span></span>
-            <span class="label">2 hooks</span>
+      {work.length > 0 && (
+        <div class="stage" aria-hidden="true">
+          <div class="back b1 rv" style="--d:300ms" data-parallax="0.12"><img src={work[1 % work.length].data.poster} alt="" width="720" height="1280" /></div>
+          <div class="back b2 rv" style="--d:380ms" data-parallax="0.2"><img src={work[2 % work.length].data.poster} alt="" width="720" height="1280" /></div>
+          <div class="reel rv" style="--d:200ms" data-cycle="#now">
+            {work.map((p, i) => (
+              <div class:list={['slide', { on: i === 0 }]} data-slide={p.data.title}>
+                <img src={p.data.poster} alt="" width="720" height="1280" loading={i === 0 ? 'eager' : 'lazy'} />
+                {p.data.clip && <video muted playsinline loop preload="none" tabindex="-1" data-src={p.data.clip}></video>}
+              </div>
+            ))}
+            <span class="hud tl">● Rec</span>
+            <span class="hud br" id="now">{work[0].data.title}</span>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <Strip items={['Reels', 'Campaigns', 'Photographs', 'Brand identity', 'Websites']} tilt={-2} />
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="row-head">
+        <Sh n="01" name="Work" id="work-title" title="Made to be *watched*" />
+        <a class="link" href={href(lang, 'work')}>All work <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="grid-w">
+        {work.map((p, i) => <li data-parallax={i % 2 ? '0.06' : undefined}><WorkCard p={p} lang={lang} d={i * 120} /></li>)}
+      </ul>
+      <p class="note label rv">Directed by Heni Barhoumi before Gecko was founded.</p>
+    </div>
+  </section>
+
+  <section class="section tight" id="make" aria-labelledby="make-title">
+    <div class="wrap">
+      <Sh n="02" name="What we make" id="make-title" title="One team, idea to final *cut*" />
+      <ul class="make">
+        {make.map((m, i) => (
+          <li class="rv" style={`--d:${i * 90}ms`}>
+            <a href={href(lang, m.to)} data-glitch-host>
+              <span class="label">0{i + 1}</span>
+              <span class="head" data-glitch>{m.name}</span>
+              <span class="body">{m.line}</span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="section" id="what" aria-labelledby="what-title">
+  <section class="section f-sky" id="month" aria-labelledby="month-title">
     <div class="wrap">
-      <Sh n="01" name="What we do" id="what-title" title="Content that earns its place in the *feed*" lead="Every month we plan, shoot and edit the reels, carousels and photographs your brand needs. When a brand needs more, we build its identity and its website too." />
-      <div class="grid duo">
-        <ul class="box rows principles rv">
-          {principles.map((p) => <li><p class="name">{p.name}</p><p class="body">{p.line}</p></li>)}
-        </ul>
-        <div class="around rv" style="--d:100ms">
-          <p class="label">Around the month</p>
-          <ul>{around.map((a) => <li><p class="head">{a.name}</p><p class="body">{a.line}</p></li>)}</ul>
-          <a class="link" href={href(lang, 'offer')}>Everything we make <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section f-sky" id="for" aria-labelledby="for-title">
-    <div class="wrap">
-      <Sh n="02" name="Who it’s for" id="for-title" title="Brands people choose with their *eyes*" lead="We know these four worlds well, and we keep learning what makes people stop for them." />
-      <ul class="box cells niches rv" style="--n:4">
-        {niches.map((x) => <li><p class="head">{x.name}</p><p class="body">{x.line}</p></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="month" aria-labelledby="month-title">
-    <div class="wrap">
-      <Sh n="03" name="How a month works" id="month-title" title="From the idea to the post, in four *steps*" lead="The same rhythm every month, so you always know what comes next and when you’re needed." />
+      <Sh n="03" name="How a month runs" id="month-title" title="Four steps. Every *month*." />
       <Month />
     </div>
+  </section>
+
+  <section class="section" id="for" aria-labelledby="for-title">
+    <div class="wrap">
+      <Sh n="04" name="Who it’s for" id="for-title" title="Brands people choose with their *eyes*" />
+    </div>
+    <ul class="worlds">
+      {niches.map((x, i) => (
+        <li class="rv" style={`--d:${i * 80}ms`} data-glitch-host>
+          <div class="wrap w-row"><span class="label">0{i + 1}</span><span class="title" data-glitch>{x.name}</span><span class="body">{x.line}</span></div>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section class="section f-lilac" id="workspace" aria-labelledby="ws-title">
     <div class="wrap grid ws">
       <div class="ws-copy">
-        <Sh n="04" name="Your workspace" id="ws-title" title="Everything about your month, in one *place*" lead="A private space in our app with your scripts, shoot plans, files, dates and invoices. You approve every script there before anything is filmed." />
+        <Sh n="05" name="Your workspace" id="ws-title" title="Your whole month, in one *place*" lead="Scripts, shoot plans, files, dates and invoices. Private to you." />
       </div>
-      <div class="ws-app"><Workspace /></div>
+      <div class="ws-app" data-parallax="0.05"><Workspace /></div>
     </div>
   </section>
 
   <section class="section" id="plans" aria-labelledby="plans-title">
     <div class="wrap">
-      <Sh n="05" name="Plans" id="plans-title" title="(monthly)(plans)" lead="A clear standard every month, priced by the month and never by the reel." />
-      <Plans lang={lang} />
+      <Sh n="06" name="Plans" id="plans-title" title="(monthly)(plans)" lead="Priced by the month, never by the reel." />
+      <Plans lang={lang} terms={false} />
+      <p class="more rv"><a class="link" href={href(lang, 'offer')}>Everything in the offer <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
   <section class="section tight" id="studio" aria-labelledby="studio-title">
     <div class="wrap grid studio">
-      <figure class="ph rv"><Image src={heni} alt="Heni Barhoumi, creative director of Gecko." widths={[480, 800]} sizes="(max-width: 860px) 90vw, 36vw" /></figure>
+      <figure class="ph wipe"><Image src={heni} alt="Heni Barhoumi, creative director of Gecko." widths={[480, 800]} sizes="(max-width: 860px) 90vw, 36vw" /></figure>
       <div class="st-copy">
-        <Sh n="06" name="The studio" id="studio-title" title="One team, from the idea to the final *cut*" />
-        <p class="lead"><b>Heni Barhoumi</b> leads Gecko. Heni started behind the camera, shooting and editing, and built the studio so brands could have one team that thinks of the idea, films it and finishes it.</p>
-        <a class="link" href={href(lang, 'studio')}>About the studio <span aria-hidden="true">→</span></a>
+        <Sh n="07" name="The studio" id="studio-title" title="Led by Heni *Barhoumi*" />
+        <p class="lead rv">Filmmaker first. Now one studio that writes, shoots and finishes the work.</p>
+        <a class="link rv" href={href(lang, 'studio')}>About the studio <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
-  <Faq n="07" tight />
   <Close lang={lang} />
 </Base>
 
 <style>
   /* Hero */
-  .hero { padding-bottom: clamp(24px, 3vw, 48px); }
-  .reel .head { font-size: clamp(22px, 1.9vw, 30px); }
-  .hero .grid { align-items: end; row-gap: 56px; }
-  .copy { grid-column: 1 / span 7; display: grid; gap: clamp(24px, 2.6vw, 36px); justify-items: start; }
-  .copy .lead { max-width: 25em; }
-  .reels { grid-column: 9 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
-  .reel { aspect-ratio: 9 / 16; border-radius: var(--r); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
-  .reel:nth-child(2) { margin-bottom: 28px; }
-  .goal { display: grid; gap: 6px; }
-  @media (max-width: 1080px) { .copy { grid-column: 1 / -1; } .reels { grid-column: 1 / -1; max-width: 520px; } }
+  .hero { padding-top: calc(var(--header) + clamp(40px, 6vw, 88px)); padding-bottom: clamp(64px, 7vw, 112px); overflow: hidden; }
+  .hero .grid { align-items: center; row-gap: 56px; }
+  .copy { grid-column: 1 / span 7; display: grid; gap: clamp(22px, 2.4vw, 32px); justify-items: start; }
+  .copy .title { font-size: clamp(64px, 10vw, 168px); }
+  .stage { grid-column: 8 / -1; position: relative; height: clamp(460px, 44vw, 640px); }
+  .reel, .back { position: absolute; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; }
+  .reel { z-index: 3; height: 100%; left: 50%; translate: -50% 0; background: var(--sky); box-shadow: 0 40px 80px -40px rgba(10, 10, 10, .5); }
+  .back img, .slide img, .slide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .back { height: 70%; opacity: .95; }
+  .b1 { left: 0; top: 4%; rotate: -8deg; z-index: 1; }
+  .b2 { right: 0; bottom: 2%; rotate: 7deg; z-index: 2; }
+  .slide { position: absolute; inset: 0; opacity: 0; }
+  .slide.on { opacity: 1; }
+  .hud { position: absolute; z-index: 5; padding: 7px 10px; border-radius: 999px; background: rgba(10, 10, 10, .55); color: var(--white); font: 600 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .tl { left: 14px; top: 14px; } .tl { animation: rec 1.6s steps(2) infinite; }
+  .br { right: 14px; bottom: 14px; left: 14px; text-align: center; }
+  @keyframes rec { 50% { color: rgba(255, 255, 255, .5); } }
+  /* The cut between films: the frame splits into channels for a moment. */
+  .reel::before, .reel::after { content: ''; position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; }
+  .reel::before { background: repeating-linear-gradient(0deg, rgba(31, 63, 196, .85) 0 7px, transparent 7px 19px, rgba(185, 211, 236, .9) 19px 23px, transparent 23px 41px); mix-blend-mode: screen; }
+  .reel::after { background: linear-gradient(90deg, rgba(31, 63, 196, .5), transparent 30%, transparent 70%, rgba(174, 177, 227, .6)); }
+  .reel:global(.cut) { animation: cut 420ms steps(1) both; }
+  .reel:global(.cut)::before { animation: bars 420ms steps(1) both; }
+  .reel:global(.cut)::after { animation: flash 420ms steps(1) both; }
+  .reel:global(.cut) .slide { animation: shift 420ms steps(1) both; }
+  @keyframes cut { 0% { transform: translate(0); } 15% { transform: translate(-6px, 2px) skewX(-4deg); } 30% { transform: translate(5px, -1px); } 45% { transform: translate(-3px, 0) skewX(3deg); } 60% { transform: translate(4px, 1px); } 80% { transform: none; } }
+  @keyframes bars { 0% { opacity: 1; transform: translateY(0); } 20% { opacity: 1; transform: translateY(-14px) scaleY(1.4); } 40% { opacity: .8; transform: translateY(22px); } 60% { opacity: .9; transform: translateY(-6px) scaleY(.6); } 80% { opacity: 0; } }
+  @keyframes flash { 0% { opacity: .9; } 25% { opacity: 0; } 45% { opacity: .7; } 65% { opacity: 0; } }
+  @keyframes shift { 0% { clip-path: inset(20% 0 55% 0); transform: translateX(-12px); } 20% { clip-path: inset(60% 0 10% 0); transform: translateX(14px); } 40% { clip-path: inset(0 0 70% 0); transform: translateX(-8px); } 60% { clip-path: inset(40% 0 30% 0); transform: translateX(6px); } 80% { clip-path: none; transform: none; } }
+  @media (max-width: 1080px) {
+    .copy { grid-column: 1 / -1; }
+    .stage { grid-column: 1 / -1; height: clamp(420px, 90vw, 560px); }
+  }
 
-  /* 01 */
-  .duo { row-gap: 56px; align-items: start; }
-  .principles { grid-column: 1 / span 7; }
-  @media (min-width: 861px) { .principles > li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
-  .around { grid-column: 9 / -1; display: grid; gap: 24px; justify-items: start; }
-  .around ul { display: grid; gap: 22px; }
-  .around li { display: grid; gap: 6px; }
-  @media (max-width: 960px) { .principles, .around { grid-column: 1 / -1; } }
+  /* 01 Work */
+  .row-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
+  .row-head :global(.sh) { flex: 1 1 520px; }
+  .grid-w { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px var(--gap); margin-top: clamp(40px, 5vw, 72px); }
+  .grid-w li:nth-child(even) { margin-top: 64px; }
+  .note { margin-top: 40px; opacity: .7; }
+  @media (max-width: 1000px) { .grid-w { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-  /* 02 */
-  .niches li { display: grid; gap: 12px; align-content: start; }
-  @media (min-width: 861px) and (max-width: 1100px) { .niches { --n: 2 !important; } .niches li:nth-child(3) { border-left: 0; } .niches li:nth-child(n+3) { border-top: var(--line); } }
+  /* 02 What we make */
+  .make { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 5vw, 72px); }
+  .make a { position: relative; display: flex; flex-direction: column; gap: 14px; min-height: 260px; height: 100%; padding: 24px; border-radius: 24px; border: 1px solid var(--hair); text-decoration: none; overflow: hidden; isolation: isolate; transition: color 400ms var(--ease), border-color 400ms var(--ease); }
+  .make a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--cobalt); transform: translateY(101%); transition: transform 600ms var(--ease); }
+  .make a:hover { color: var(--white); border-color: var(--cobalt); }
+  .make a:hover::before { transform: none; }
+  .make .head { margin-top: auto; padding-top: 48px; }
+  .make .go { position: absolute; right: 20px; top: 20px; font-size: 22px; transition: transform 400ms var(--ease); }
+  .make a:hover .go { transform: rotate(45deg); }
+  @media (max-width: 1000px) { .make { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .make { grid-template-columns: 1fr; } .make a { min-height: 180px; } }
 
-  /* 04 */
+  /* 04 Who it's for */
+  .worlds { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--hair); }
+  .worlds li { border-bottom: 1px solid var(--hair); transition: background 400ms var(--ease); }
+  .worlds li:hover { background: var(--sky); }
+  .w-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; align-items: baseline; gap: 16px var(--gap); padding-block: clamp(14px, 1.6vw, 24px); }
+  .w-row .title { font-size: clamp(48px, 7vw, 120px); }
+  @media (max-width: 760px) { .w-row { grid-template-columns: 40px minmax(0, 1fr); } .w-row .body { grid-column: 2; } }
+
+  /* 05 Workspace */
   .ws { row-gap: 48px; align-items: center; }
   .ws-copy { grid-column: 1 / span 5; }
   .ws-app { grid-column: 7 / -1; }
   @media (max-width: 960px) { .ws-copy, .ws-app { grid-column: 1 / -1; } }
 
-  /* 06 */
+  .more { margin-top: 32px; }
+
+  /* 07 Studio */
   .studio { row-gap: 40px; align-items: center; }
   .ph { grid-column: 1 / span 4; border-radius: var(--r); overflow: hidden; }
   .ph :global(img) { width: 100%; height: auto; }

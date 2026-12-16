@@ -7,7 +7,8 @@ import Plans from '../../components/Plans.astro';
 import Month from '../../components/Month.astro';
 import Faq from '../../components/Faq.astro';
 import Close from '../../components/Close.astro';
-import { around, principles } from '../../data/offer';
+import { around } from '../../data/offer';
+import Strip from '../../components/Strip.astro';
 import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
@@ -15,7 +16,7 @@ const lang = Astro.params.lang as Locale;
 <Base lang={lang} title="Offer and plans | GECKO Creative Studio" description="Monthly content plans from 2,999 DT: reels with two hooks each, carousels and photographs, shoot days, editing and your own workspace. Campaigns, brand identity and websites on request.">
   <section class="section first">
     <div class="wrap">
-      <Sh as="h1" size="title" name="Offer" title="A month of content, held to one *standard*" lead="Our plans cover the reels, carousels and photographs a brand needs every month. Campaigns, identity and websites are quoted on their own." />
+      <Sh as="h1" size="title" name="Offer" title="A month of content, one *standard*" lead="Reels, carousels and photographs every month. Campaigns, identity and websites, quoted apart." />
     </div>
   </section>
 
@@ -26,41 +27,34 @@ const lang = Astro.params.lang as Locale;
     </div>
   </section>
 
+  <Strip items={['10 reels', '16 reels', '2 hooks each', 'Organic or ads', 'No extra fee']} speed={44} tilt={-1.5} />
+
   <section class="section f-sky" aria-labelledby="month-title">
     <div class="wrap">
-      <Sh n="02" name="How a month works" id="month-title" title="Four steps, every *month*" lead="You approve every script before the shoot, and every reel arrives with two openings to choose from." />
+      <Sh n="02" name="How a month works" id="month-title" title="Four steps. Every *month*." />
       <Month />
     </div>
   </section>
 
-  <section class="section" aria-labelledby="how-title">
-    <div class="wrap grid how">
-      <div class="side"><Sh n="03" name="How we work" id="how-title" title="Three things that don’t *change*" /></div>
-      <ul class="box rows main rv">
-        {principles.map((p) => <li><p class="name">{p.name}</p><p class="body">{p.line}</p></li>)}
-      </ul>
-    </div>
-  </section>
 
   <section class="section f-lilac" aria-labelledby="around-title">
     <div class="wrap">
-      <Sh n="04" name="Around the month" id="around-title" title="When a brand needs *more*" lead="Quoted per project, by the same team that makes your monthly content." />
-      <ul class="box cells rv" style="--n:3">
-        {around.map((a) => <li><p class="head">{a.name}</p><p class="body">{a.line}</p></li>)}
+      <Sh n="03" name="Around the month" id="around-title" title="When a brand needs *more*" lead="Quoted per project. Same team." />
+      <ul class="tiles">
+        {around.map((a, i) => <li class="rv" style={`--d:${i * 100}ms`}><span class="num" aria-hidden="true">0{i + 1}</span><p class="head">{a.name}</p><p class="body">{a.line}</p></li>)}
       </ul>
       <p class="more rv"><a class="btn" href={href(lang, 'contact')}>Ask for a quote <span class="arr" aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
-  <Faq n="05" />
+  <Faq n="04" />
   <Close lang={lang} />
 </Base>
 <style>
-  .how { row-gap: 40px; align-items: start; }
-  .side { grid-column: 1 / span 5; }
-  .main { grid-column: 6 / -1; }
-  .side :global(.sh + *) { margin-top: 0; }
-  .cells li { display: grid; gap: 12px; align-content: start; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .tiles li { display: grid; gap: 12px; align-content: start; padding: 26px; border-radius: 24px; background: var(--white); transition: transform 500ms var(--ease); }
+  .tiles li:hover { transform: translateY(-6px) rotate(-1deg); }
+  .num { font: 400 72px/.85 var(--serif); letter-spacing: -.04em; color: var(--cobalt); margin-bottom: 24px; }
   .more { margin-top: clamp(28px, 3vw, 44px); }
-  @media (max-width: 960px) { .side, .main { grid-column: 1 / -1; } }
+  @media (max-width: 960px) { .tiles { grid-template-columns: 1fr; } }
 </style>

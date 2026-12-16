@@ -13,17 +13,17 @@ const lang = Astro.params.lang as Locale;
 <Base lang={lang} title="The studio | GECKO Creative Studio" description="Gecko is a creative studio in Tunis led by Heni Barhoumi. One team plans, shoots and edits reels, campaigns and photographs for brands.">
   <section class="section first">
     <div class="wrap">
-      <Sh as="h1" size="title" name="The studio" title="A creative studio in Tunis, for brands with *taste*" lead="Gecko plans, shoots and edits reels, campaigns and photographs. When a brand needs more, we build its identity and its website too." />
+      <Sh as="h1" size="title" name="The studio" title="A studio in Tunis, for brands with *taste*" lead="Reels, campaigns, photographs. Identity and websites when a brand needs more." />
     </div>
   </section>
 
   <section class="section tight">
     <div class="wrap grid who">
-      <figure class="ph rv"><Image src={heni} alt="Heni Barhoumi, creative director of Gecko." widths={[480, 800, 1000]} sizes="(max-width: 860px) 90vw, 40vw" /></figure>
-      <div class="bio">
+      <figure class="ph wipe"><Image src={heni} alt="Heni Barhoumi, creative director of Gecko." widths={[480, 800, 1000]} sizes="(max-width: 860px) 90vw, 40vw" /></figure>
+      <div class="bio rv">
         <p class="label">01 · Who leads it</p>
         <p class="lead"><b>Heni Barhoumi</b> is a creative director and filmmaker in Tunis.</p>
-        <p class="body">Heni started behind the camera, shooting and editing, then started Gecko to do the same for brands: one team that owns the work from the first idea to the final cut, with a standard that holds every month.</p>
+        <p class="body">Heni started behind the camera, shooting and editing. Gecko does the same for brands: one team, from the first idea to the final cut.</p>
         <p class="body">Heni’s photography is at <a href="https://henibarhoumi.com" rel="noopener">henibarhoumi.com</a>.</p>
       </div>
     </div>
@@ -32,8 +32,8 @@ const lang = Astro.params.lang as Locale;
   <section class="section f-sky" aria-labelledby="how-title">
     <div class="wrap">
       <Sh n="02" name="How we work" id="how-title" title="The idea comes before the *camera*" />
-      <ul class="box cells rv" style="--n:3">
-        {principles.map((p) => <li><p class="head">{p.name}</p><p class="body">{p.line}</p></li>)}
+      <ul class="tiles">
+        {principles.map((p, i) => <li class="rv" style={`--d:${i * 100}ms`}><span class="num" aria-hidden="true">0{i + 1}</span><p class="head">{p.name}</p><p class="body">{p.line}</p></li>)}
       </ul>
     </div>
   </section>
@@ -54,10 +54,15 @@ const lang = Astro.params.lang as Locale;
   .ph { grid-column: 1 / span 5; border-radius: var(--r); overflow: hidden; }
   .ph :global(img) { width: 100%; height: auto; }
   .bio { grid-column: 7 / -1; display: grid; gap: 22px; max-width: 36em; }
-  .cells li { display: grid; gap: 12px; align-content: start; }
-  .fit { row-gap: 40px; align-items: start; }
-  .side { grid-column: 1 / span 5; }
-  .main { grid-column: 6 / -1; }
-  .side :global(.sh + *) { margin-top: 0; }
-  @media (max-width: 960px) { .side, .main, .bio { grid-column: 1 / -1; } .ph { grid-column: 1 / span 10; } }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .tiles li { display: grid; gap: 12px; align-content: start; padding: 26px; border-radius: 24px; background: var(--white); transition: transform 500ms var(--ease); }
+  .tiles li:hover { transform: translateY(-6px) rotate(-1deg); }
+  .num { font: 400 72px/.85 var(--serif); letter-spacing: -.04em; color: var(--cobalt); margin-bottom: 24px; }
+  .worlds { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--hair); }
+  .worlds li { border-bottom: 1px solid var(--hair); transition: background 400ms var(--ease); }
+  .worlds li:hover { background: var(--sky); }
+  .w-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; align-items: baseline; gap: 16px var(--gap); padding-block: clamp(14px, 1.6vw, 24px); }
+  .w-row .title { font-size: clamp(48px, 7vw, 120px); }
+  @media (max-width: 960px) { .bio { grid-column: 1 / -1; } .ph { grid-column: 1 / span 10; } .tiles { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .w-row { grid-template-columns: 40px minmax(0, 1fr); } .w-row .body { grid-column: 2; } }
 </style>

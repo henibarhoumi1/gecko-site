@@ -1,21 +1,19 @@
 ---
-// The monthly plans in one rounded box, then the terms under it. Each plan's button opens the enquiry with that
-// plan already chosen.
+// The monthly plans as three cards; the recommended one in cobalt. Each button opens the enquiry with that plan
+// already chosen. The terms sit under them on the Offer page.
 import { plans, planTerms } from '../data/plans';
 import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale; terms?: boolean }
 const { lang, terms = true } = Astro.props;
 ---
-<div class="box plans rv">
-  {plans.map((p) => (
-    <div class:list={['plan', { featured: p.featured }]}>
-      <p class="k"><span class="label">{p.name}</span>{p.tag && <span class="label">{p.tag}</span>}</p>
-      <div class="inner">
-        <p class="price">{p.amount ? <><span class="title-s">{p.price}</span> <span class="per">{p.per}</span></> : <span class="title-s">{p.price}</span>}</p>
-        <p class="name">{p.size}</p>
-        <ul class="list body">{p.items.map((i) => <li>{i}</li>)}</ul>
-        <a class:list={['btn', { ghost: !p.featured }]} href={`${href(lang, 'contact')}?type=${encodeURIComponent(p.pick)}`}>Choose {p.name} <span class="arr" aria-hidden="true">→</span></a>
-      </div>
+<div class="plans">
+  {plans.map((p, i) => (
+    <div class:list={['plan rv', { 'f-cobalt': p.featured }]} style={`--d:${i * 110}ms`}>
+      <p class="k"><span class="label">{p.name}</span>{p.tag && <span class="tag">{p.tag}</span>}</p>
+      <p class="price">{p.amount ? <><span class="title-s">{p.price}</span> <span class="per">{p.per}</span></> : <span class="title-s">{p.price}</span>}</p>
+      <p class="name">{p.size}</p>
+      <ul class="list body">{p.items.map((it) => <li>{it}</li>)}</ul>
+      <a class:list={['btn', { ghost: !p.featured }]} href={`${href(lang, 'contact')}?type=${encodeURIComponent(p.pick)}`}>Choose {p.name} <span class="arr" aria-hidden="true">→</span></a>
     </div>
   ))}
 </div>
@@ -25,23 +23,17 @@ const { lang, terms = true } = Astro.props;
   </ul>
 )}
 <style>
-  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .plan { display: flex; flex-direction: column; }
-  .plan + .plan { border-left: var(--line); }
-  .k { display: flex; justify-content: space-between; gap: 12px; padding: 14px 22px 13px; border-bottom: var(--line); }
-  .featured .k { background: var(--ink); color: var(--white); }
-  .inner { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 28px 22px 26px; }
-  .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
+  .plan { display: flex; flex-direction: column; gap: 18px; padding: 26px 26px 26px; border-radius: 24px; border: 1px solid var(--hair); background: var(--white); transition: transform 500ms var(--ease), box-shadow 500ms var(--ease); }
+  .plan:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(31, 63, 196, .45); }
+  .plan.f-cobalt { border-color: var(--cobalt); }
+  .k { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 30px; }
+  .f-cobalt .tag { background: var(--sky); }
+  .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 18px; }
   .per { font-size: 15px; }
-  .list { display: grid; gap: 6px; }
-  .inner .btn { margin-top: auto; align-self: flex-start; }
-  .inner ul + .btn { margin-top: auto; }
-  .inner .list { margin-bottom: 12px; }
-  .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px var(--gap); margin-top: clamp(32px, 4vw, 56px); }
+  .list { display: grid; gap: 6px; margin-bottom: 14px; }
+  .plan .btn { margin-top: auto; align-self: flex-start; }
+  .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px var(--gap); margin-top: clamp(40px, 4vw, 64px); }
   .terms li { display: grid; gap: 8px; align-content: start; }
-  @media (max-width: 960px) {
-    .plans { grid-template-columns: 1fr; }
-    .plan + .plan { border-left: 0; border-top: var(--line); }
-    .terms { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 960px) { .plans, .terms { grid-template-columns: 1fr; } }
 </style>

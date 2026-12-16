@@ -30,16 +30,17 @@ const schema = d.video ? {
     <div class="wrap grid pj">
       <div class="info">
         <p class="label"><a href={href(lang, 'work')}>Work</a> · {d.title}</p>
-        <h1 class="title-s">{d.title}<span class="stars" aria-hidden="true">***</span></h1>
+        <h1 class="title-s" aria-label={d.title} data-split data-glitch-in>{d.title}<span class="stars" aria-hidden="true">***</span></h1>
         {meta.length > 0 && <dl class="box cells meta" style={`--n:${meta.length}`}>{meta.map(([k, v]) => <div><dt class="label">{k}</dt><dd class="name">{v}</dd></div>)}</dl>}
-        {d.concept && <div class="block"><h2 class="label">The idea</h2><p class="lead">{d.concept}</p></div>}
+        {d.concept && <div class="block rv"><h2 class="label">The idea</h2><p class="lead">{d.concept}</p></div>}
+        {d.credit && <p class="label credit rv">{d.credit.replace('GECKO', 'Gecko')}</p>}
         {hasBody && <div class="block body"><Content /></div>}
         {d.production?.length ? <div class="block"><h2 class="label">Production</h2><ul class="list body">{d.production.map((x) => <li>{x}</li>)}</ul></div> : null}
         {d.deliverables?.length ? <div class="block"><h2 class="label">Deliverables</h2><ul class="list body">{d.deliverables.map((x) => <li>{x}</li>)}</ul></div> : null}
         {d.results?.length ? <div class="block"><h2 class="label">Results</h2><dl class="box rows">{d.results.map((r) => <div><dt class="label">{r.label}</dt><dd class="name">{r.value}</dd></div>)}</dl></div> : null}
         {next.id !== p.id && <a class="link" href={href(lang, `work/${next.id}`)}>Next: {next.data.title} <span aria-hidden="true">→</span></a>}
       </div>
-      <figure class="film">
+      <figure class="film wipe">
         {d.video ? (
           <video controls playsinline preload="none" poster={d.poster} width="720" height="1280" aria-label={`${d.title}, full film`}><source src={d.video} type="video/mp4" /></video>
         ) : d.poster && <img src={d.poster} alt={`Still from ${d.title}.`} width="720" height="1280" />}
@@ -52,6 +53,7 @@ const schema = d.video ? {
   .pj { row-gap: 48px; align-items: start; }
   .info { grid-column: 1 / span 6; display: grid; gap: 32px; justify-items: start; }
   .meta { width: 100%; }
+  .credit { opacity: .7; }
   .meta > div { display: grid; gap: 8px; }
   .block { display: grid; gap: 12px; }
   .film { grid-column: 8 / -1; position: sticky; top: calc(var(--header) + 24px); }
