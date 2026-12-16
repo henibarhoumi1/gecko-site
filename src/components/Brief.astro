@@ -14,7 +14,7 @@ const title = 'Got a brand worth *watching?*';
 const wa = site.whatsapp.replace(/\D/g, '');
 const steps = [
   { key: 'need', q: 'What do you *need?*', hint: 'Pick as many as you like.', multi: true, opts: ['Reels every month', 'A first test', 'A campaign or film', 'Brand identity', 'A website', 'Not sure yet'] },
-  { key: 'brand', q: 'What kind of *brand?*', hint: 'The closest one is fine.', opts: [...niches.map((n) => n.name), 'Something else'] },
+  { key: 'kind', q: 'What kind of *brand?*', hint: 'The closest one is fine.', opts: [...niches.map((n) => n.name), 'Something else'] },
   { key: 'goal', q: 'What should it *move?*', hint: 'The one thing that matters most next month.', opts: ['More sales', 'More bookings', 'More followers', 'A launch', 'A new look'] },
   { key: 'budget', q: 'Roughly, the *budget?*', hint: 'In DT. It helps us suggest the right plan.', opts: budgets },
 ];
@@ -109,7 +109,7 @@ const steps = [
 
     const paint = () => {
       const put = (k: string, v: string) => { const d = document.querySelector<HTMLElement>(`[data-sum="${k}"]`); if (d && d.textContent !== (v || '…')) { d.textContent = v || '…'; d.classList.remove('pop'); void d.offsetWidth; if (v) d.classList.add('pop'); } };
-      put('need', picked('need').join(', ')); put('brand', picked('brand')[0] ?? ''); put('goal', picked('goal')[0] ?? ''); put('budget', picked('budget')[0] ?? '');
+      put('need', picked('need').join(', ')); put('brand', picked('kind')[0] ?? ''); put('goal', picked('goal')[0] ?? ''); put('budget', picked('budget')[0] ?? '');
       put('you', [val('name'), val('brand')].filter(Boolean).join(', '));
     };
     const show = (n: number) => {
@@ -150,9 +150,9 @@ const steps = [
     form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && at < total - 1) { e.preventDefault(); go(); } });
 
     const summary = () => [
-      `Brief from the home page — ${val('brand')}`,
+      `Brief from the home page: ${val('brand')}`,
       `Name: ${val('name')}`, val('email') && `Email: ${val('email')}`, val('phone') && `WhatsApp: ${val('phone')}`, val('link') && `Instagram / website: ${val('link')}`,
-      `Needs: ${picked('need').join(', ')}`, `Brand: ${picked('brand')[0]}`, `Goal: ${picked('goal')[0]}`, `Budget: ${picked('budget')[0]}`,
+      `Needs: ${picked('need').join(', ')}`, `Brand: ${picked('kind')[0]}`, `Goal: ${picked('goal')[0]}`, `Budget: ${picked('budget')[0]}`,
     ].filter(Boolean).join('\n');
     const finish = (html: string) => {
       steps.forEach((s) => s.classList.remove('on')); nav.hidden = true; count.textContent = 'Sent'; meter.style.transform = 'scaleX(1)';
@@ -165,7 +165,7 @@ const steps = [
       const saved = await saveLead({
         kind: 'brief', name: val('name'), brand: val('brand'), email: val('email'), phone: val('phone'),
         plan: picked('need').includes('A first test') ? 'test' : '', message: summary(),
-        answers: { need: picked('need').join(', '), brand_type: picked('brand')[0] ?? '', goal: picked('goal')[0] ?? '', budget: picked('budget')[0] ?? '', link: val('link'), source: 'home brief' },
+        answers: { need: picked('need').join(', '), brand_type: picked('kind')[0] ?? '', goal: picked('goal')[0] ?? '', budget: picked('budget')[0] ?? '', link: val('link'), source: 'home brief' },
         website: val('botcheck'),
       });
       send.disabled = false; delete send.dataset.busy;
