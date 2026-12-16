@@ -11,7 +11,7 @@ import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 ---
-<Base lang={lang} title="The studio | GECKO Creative Studio" description="Gecko is a creative studio in Tunis led by Heni Barhoumi. One team plans, shoots and edits reels, campaigns and photographs for brands.">
+<Base lang={lang} title="The studio | GECKO Creative Studio" description="Gecko is a creative studio in Tunis led by Heni Barhoumi. It plans, shoots and edits reels, campaigns and photographs for brands.">
   <section class="section first">
     <div class="wrap">
       <Sh as="h1" size="title" name="The studio" title="A studio in Tunis, for brands with *taste*" lead="Reels, campaigns, photographs. Identity and websites when a brand needs more." />
@@ -24,7 +24,7 @@ const lang = Astro.params.lang as Locale;
       <div class="bio rv">
         <p class="label">01 · Who leads it</p>
         <p class="lead"><b>Heni Barhoumi</b> is a creative director and filmmaker in Tunis.</p>
-        <p class="body">Heni started behind the camera, shooting and editing. Gecko does the same for brands: one team, from the first idea to the final cut.</p>
+        <p class="body">Heni started behind the camera, shooting and editing. Gecko grew out of that: a small studio that plans, shoots and edits under one roof.</p>
         <p class="body">Heni’s photography is at <a href="https://henibarhoumi.com" rel="noopener">henibarhoumi.com</a>.</p>
       </div>
     </div>
