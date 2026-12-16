@@ -21,6 +21,10 @@ import { month } from '../data/offer';
   :global(.f-sand) li::before { box-shadow: 0 0 0 5px var(--sand); }
   :global(.f-lilac) li::before { box-shadow: 0 0 0 5px var(--lilac); }
   :global(.f-paper) li::before { box-shadow: 0 0 0 5px var(--paper); }
+  :global(.f-ink) li::before { background: var(--white); box-shadow: 0 0 0 5px var(--ink); }
+  :global(.f-ink) li:nth-child(odd) .num { color: var(--sky); }
+  :global(.f-ink) li:nth-child(even) .num { color: var(--lilac); }
+  :global(.f-ink) .body { color: rgba(255, 255, 255, .78); }
   .num { font: 400 clamp(64px, 7vw, 120px)/.85 var(--serif); letter-spacing: -.04em; margin-bottom: 6px; }
   .body { max-width: 18em; }
   @media (max-width: 860px) {
