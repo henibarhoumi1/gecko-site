@@ -108,7 +108,7 @@ document.querySelectorAll<HTMLElement>('[data-glitch-loop]').forEach((el) => {
 // ---- Scramble: labels decode from noise ----------------------------------------------------------------
 const noise = '▓▒░█<>/\\_#%01';
 const scramble = (el: HTMLElement, text?: string) => {
-  const final = text ?? el.dataset.final ?? el.textContent ?? '';
+  const final = (text ?? el.dataset.final ?? el.textContent ?? '').replace(/\s+/g, ' ').trim();
   el.dataset.final = final;
   if (still || !final.trim()) { el.textContent = final; return; }
   if (!el.hasAttribute('aria-label') && !el.closest('[aria-hidden="true"]')) el.setAttribute('aria-label', final);
@@ -117,7 +117,7 @@ const scramble = (el: HTMLElement, text?: string) => {
     const p = Math.min(1, (t - start) / dur);
     const n = Math.floor(p * len);
     let out = final.slice(0, n);
-    for (let i = n; i < len; i++) out += final[i] === ' ' ? ' ' : noise[(Math.random() * noise.length) | 0];
+    for (let i = n; i < len; i++) out += /\s/.test(final[i]) ? final[i] : noise[(Math.random() * noise.length) | 0];
     el.textContent = out;
     if (p < 1) requestAnimationFrame(tick); else el.textContent = final;
   };

@@ -68,8 +68,10 @@ const path = Astro.url.pathname;
 </script>
 
 <style>
-  .hd { position: fixed; inset: 0 0 auto 0; z-index: 50; background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--hair); transition: background 260ms var(--ease); }
-  .hd:global(.open) { background: var(--white); }
+  /* The blur sits on a layer behind the bar: a blur on the header itself would trap the phone menu inside the bar. */
+  .hd { position: fixed; inset: 0 0 auto 0; z-index: 50; border-bottom: 1px solid var(--hair); }
+  .hd::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); transition: background 260ms var(--ease); }
+  .hd:global(.open)::before { background: var(--white); }
   .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--cobalt); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
   .bar { height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .brand { display: flex; align-items: center; min-height: 44px; color: var(--ink); }
