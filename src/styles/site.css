@@ -235,8 +235,22 @@ html.js .wipe.in > :first-child { transform: none; }
 .phone .screen img, .phone .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- outlined boxes ---------- */
-/* One thin ink outline with lines between the cells, like a spec table. Works at any column count:
-   each cell draws a line on its top and left, and the outer ones are clipped by the frame. */
-.ol { display: grid; gap: 0; border: 1px solid var(--ol, var(--ink)); border-radius: var(--r); overflow: hidden; overflow: clip; }
-.ol > * { box-shadow: -1px -1px 0 0 var(--ol, var(--ink)); min-width: 0; }
-.f-ink .ol, .ol.on-ink { --ol: rgba(255, 255, 255, .55); }
+/* One thin ink outline with lines between the cells, like a spec sheet: an optional header row (.k) of two labels,
+   then the cells. Each cell draws a line on its top and left and the frame clips the outer ones, so it works at any
+   column count. A cell fills from the bottom on hover; a linked cell carries an arrow in a ring. */
+.ol { display: grid; gap: 0; border: 1px solid var(--ol, var(--ink)); border-radius: 20px; overflow: hidden; overflow: clip; --fill: var(--sky); }
+.ol > * { position: relative; box-shadow: -1px -1px 0 0 var(--ol, var(--ink)); min-width: 0; isolation: isolate; }
+.ol > .k { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; padding: 15px clamp(20px, 2vw, 28px); }
+.ol > .k span:last-child { opacity: .6; }
+.f-sky .ol, .f-lilac .ol, .f-paper .ol { --fill: rgba(255, 255, 255, .5); }
+.f-ink .ol, .ol.on-ink { --ol: rgba(255, 255, 255, .55); --fill: rgba(255, 255, 255, .08); }
+.cell { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: clamp(230px, 19vw, 300px); padding: clamp(20px, 2vw, 28px); text-decoration: none; }
+.cell::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--fill); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 700ms var(--ease-out-lux); }
+.cell:hover::before, a:hover > .cell::before, .cell:is(a):hover::before { transform: none; }
+.cell .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cell .top .label { opacity: .6; }
+.cell .head { margin-top: auto; padding-top: 32px; }
+.cell .body { opacity: .78; max-width: 22em; }
+.ring { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor; font-size: 17px; line-height: 1; transition: background 500ms var(--ease), color 500ms var(--ease), transform 600ms var(--ease-out-lux); }
+a.cell:hover .ring { background: var(--ink); color: var(--white); border-color: var(--ink); transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .cell::before, .ring { transition: none; } }

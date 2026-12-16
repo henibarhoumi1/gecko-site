@@ -4,10 +4,10 @@ export type Plan = { id: string; name: string; price: string; amount?: number; p
 
 export const plans: Plan[] = [
   {
-    id: 'test', name: 'Test', price: '999', amount: 999, per: 'DT, one time', for: 'A first look at how we work, before a monthly plan.', size: '3 reels, once',
+    id: 'test', name: 'Test', price: '1,290', amount: 1290, per: 'DT, one time', for: 'A first look at how we work, before a monthly plan.', size: '3 reels, once',
     stats: [['3', 'reels'], ['1', 'carousel'], ['1', 'hook a reel']],
     items: ['Planning, one shoot and editing', 'Ready to post or run as ads', 'Organic and paid use, no extra fee'],
-    pick: 'Test (999 DT)',
+    pick: 'Test (1,290 DT)',
   },
   {
     id: 'presence', name: 'Presence', price: '2,999', amount: 2999, per: 'DT / month', for: 'A steady month of reels for one brand.', size: '10 reels a month',
