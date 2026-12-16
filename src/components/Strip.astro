@@ -2,7 +2,7 @@
 // A running strip across the full width. The words move sideways and speed up with the scroll (motion.ts).
 // type="serif" sets the words in Instrument Serif, every other one in italic; type="caps" sets them in Archivo,
 // stretched and in capitals, like tape: big for the main strip of a crossing, small for the thin ones.
-interface Props { items: readonly string[]; tone?: 'lilac' | 'paper' | 'sand' | 'ink' | 'white' | 'sky'; speed?: number; rev?: boolean; tilt?: number; type?: 'serif' | 'caps'; size?: 'big' | 'small' }
+interface Props { items: readonly string[]; tone?: 'lilac' | 'paper' | 'sand' | 'ink' | 'white' | 'sky' | 'tan'; speed?: number; rev?: boolean; tilt?: number; type?: 'serif' | 'caps'; size?: 'big' | 'small' }
 const { items, tone = 'lilac', speed = 50, rev = false, tilt = 0, type = 'serif', size = 'big' } = Astro.props;
 const star = '<path d="M8 1v14M1 8h14M3 3l10 10M13 3L3 13" />';
 ---
@@ -13,7 +13,7 @@ const star = '<path d="M8 1v14M1 8h14M3 3l10 10M13 3L3 13" />';
 </div>
 <style>
   .strip { position: relative; z-index: 1; transform: rotate(var(--tilt, 0deg)); margin-inline: -2%; width: 104%; }
-  .sky { background: var(--sky); } .lilac { background: var(--lilac); } .paper { background: var(--paper); } .sand { background: var(--sand); }
+  .sky { background: var(--sky); } .lilac { background: var(--lilac); } .paper { background: var(--paper); } .sand { background: var(--sand); } .tan { background: var(--tan); }
   .ink { background: var(--ink); color: var(--white); }
   .white { background: var(--white); }
   .serif li { gap: clamp(20px, 2.4vw, 40px); padding: clamp(14px, 1.6vw, 22px) clamp(20px, 2.4vw, 40px) clamp(14px, 1.6vw, 22px) 0; font-family: var(--serif); font-size: clamp(32px, 4vw, 68px); line-height: 1; letter-spacing: -0.02em; }

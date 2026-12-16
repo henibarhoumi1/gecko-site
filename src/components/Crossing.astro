@@ -1,6 +1,6 @@
 ---
 // Where the opening meets the page: three strips crossing on the seam between two sections, so one runs into the
-// next. A bold black strip in stretched capitals sits on top; behind it, a thin lilac strip and a thin beige strip
+// next. A bold black strip in stretched capitals sits on top; behind it, a thin lilac strip and a thin tan strip
 // cross each other in an X. The lower half of the band takes the next section's colour, so the strips sit across
 // the seam. `lift` pulls the band up over the end of the section above (the hero's phones).
 import Strip from './Strip.astro';
@@ -9,15 +9,15 @@ const { from = 'transparent', to = 'var(--paper)', lift = false } = Astro.props;
 ---
 <div class:list={['cross', { lift }]} style={`--from:${from};--to:${to}`} aria-hidden="true">
   <div class="x x1"><Strip type="caps" size="small" tone="lilac" speed={30} items={['Two hooks on every reel', 'Shot at your place', 'Ready to post or run as an ad', 'Planned to the shot']} /></div>
-  <div class="x x2"><Strip type="caps" size="small" tone="sand" speed={26} rev items={['Wellness', 'Food', 'Fashion', 'Beauty', 'E-commerce', 'Consumer brands']} /></div>
+  <div class="x x2"><Strip type="caps" size="small" tone="tan" speed={26} rev items={['Wellness', 'Food', 'Fashion', 'Beauty', 'E-commerce', 'Consumer brands']} /></div>
   <div class="x main"><Strip type="caps" size="big" tone="ink" speed={34} items={['Reels', 'Campaigns', 'Photographs', 'Brand identity', 'Websites']} /></div>
 </div>
 <style>
   .cross { position: relative; z-index: 4; height: clamp(150px, 17vw, 270px); background: linear-gradient(var(--from) 50%, var(--to) 50%); overflow: hidden; overflow: clip; }
   .lift { margin-top: calc(clamp(150px, 17vw, 270px) * -.62); background: linear-gradient(transparent 50%, var(--to) 50%); }
   .x { position: absolute; left: -8%; right: -8%; top: 50%; }
-  .x1 { transform: translateY(-50%) rotate(4.2deg); }
-  .x2 { transform: translateY(-50%) rotate(-4.8deg); }
-  .main { z-index: 2; transform: translateY(-50%) rotate(-1.8deg); filter: drop-shadow(0 18px 26px rgba(10, 10, 10, .18)); }
-  @media (max-width: 700px) { .x1 { transform: translateY(-50%) rotate(7deg); } .x2 { transform: translateY(-50%) rotate(-8deg); } .main { transform: translateY(-50%) rotate(-3deg); } }
+  .x1 { transform: translateY(-50%) rotate(6deg); }
+  .x2 { transform: translateY(-50%) rotate(-6.6deg); }
+  .main { z-index: 2; transform: translateY(-50%) rotate(-.8deg); filter: drop-shadow(0 18px 26px rgba(10, 10, 10, .18)); }
+  @media (max-width: 700px) { .x1 { transform: translateY(-50%) rotate(11deg); } .x2 { transform: translateY(-50%) rotate(-12deg); } .main { transform: translateY(-50%) rotate(-2deg); } }
 </style>

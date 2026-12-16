@@ -9,6 +9,6 @@ const { items, from, to, tone = 'lilac', tilt = -1.6, speed = 40, rev = false, t
   <Strip items={items} tone={tone} tilt={tilt} speed={speed} rev={rev} type={type} size={size} />
 </div>
 <style>
-  .seam { position: relative; z-index: 2; display: grid; align-items: center; padding-block: clamp(26px, 3.4vw, 52px); background: linear-gradient(var(--from) 50%, var(--to) 50%); overflow: hidden; overflow: clip; }
+  .seam { position: relative; z-index: 2; display: block; padding-block: clamp(26px, 3.4vw, 52px); background: linear-gradient(var(--from) 50%, var(--to) 50%); overflow: hidden; overflow: clip; }
   .seam :global(.strip) { box-shadow: 0 14px 28px -22px rgba(10, 10, 10, .45); }
 </style>

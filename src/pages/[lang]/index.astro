@@ -52,7 +52,7 @@ const make = [
           <div class="unit main"><div class="float" style="--k:0">
             <span class="phone">
               <span class="screen reel" data-cycle="#now">
-                {work.map((p, i) => (
+                {(work.length >= 4 ? [work[0], ...work.slice(3)] : work).map((p, i) => (
                   <span class:list={['slide', { on: i === 0 }]} data-slide={p.data.title}>
                     <img src={p.data.poster} alt="" width="720" height="1280" loading={i === 0 ? 'eager' : 'lazy'} />
                     {p.data.clip && <video muted playsinline loop preload="none" tabindex="-1" data-src={p.data.clip}></video>}
@@ -75,7 +75,7 @@ const make = [
 
   <Crossing lift to="var(--paper)" />
 
-  <section class="section f-paper work" id="work" aria-labelledby="work-title">
+  <section class="section f-paper work melt-b" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="row-head">
         <Sh n="01" name="Work" id="work-title" title="Made to be *watched*" />
@@ -107,7 +107,7 @@ const make = [
     </div>
   </section>
 
-  <section class="section f-paper" id="month" aria-labelledby="month-title">
+  <section class="section f-paper melt-t melt-b" id="month" aria-labelledby="month-title">
     <div class="wrap">
       <Sh n="03" name="How a month runs" id="month-title" title="Four steps. Every *month.*" />
       <Month />
@@ -129,14 +129,14 @@ const make = [
 
   <Seam items={['Hooks that stop the scroll', 'Before and after', 'Tutorials', 'Skits', 'Launch films', 'Ads that convert']} from="var(--white)" to="var(--sand)" tone="lilac" speed={42} tilt={1.6} rev />
 
-  <section class="section f-sand ws" id="workspace" aria-labelledby="ws-title">
+  <section class="section f-sand ws melt-b" id="workspace" aria-labelledby="ws-title">
     <div class="wrap">
       <Sh n="05" name="Your workspace" id="ws-title" title="Your whole month, in one *place*" lead="Scripts to approve, shoot days, every file and what’s working. Private to you." center />
       <div class="ws-app rv" style="--d:150ms"><Workspace /></div>
     </div>
   </section>
 
-  <section class="section" id="plans" aria-labelledby="plans-title">
+  <section class="section melt-b" style="--next:var(--lilac)" id="plans" aria-labelledby="plans-title">
     <div class="wrap">
       <Sh n="06" name="Plans" id="plans-title" title="(plans)(and)(prices)" lead="Try us once with the Test, then choose a month that fits." center />
       <Plans lang={lang} terms={false} />
@@ -178,6 +178,7 @@ const make = [
      small tags float around like notes on a set. The crossing strips run over the bottom of the phones. */
   .hero { position: relative; padding-top: calc(var(--header) + clamp(36px, 5vw, 72px)); overflow: hidden; overflow: clip; isolation: isolate; }
   .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: -1; pointer-events: none; background: linear-gradient(rgba(247, 243, 236, 0), var(--paper)); }
   .halo i { position: absolute; border-radius: 50%; }
   .halo i:nth-child(1) { width: 62vw; height: 62vw; left: 4%; top: 30%; background: radial-gradient(closest-side, rgba(174, 177, 227, .55), rgba(174, 177, 227, 0)); animation: halo 14s var(--ease-lux) infinite alternate; }
   .halo i:nth-child(2) { width: 56vw; height: 56vw; right: 0; top: 38%; background: radial-gradient(closest-side, rgba(235, 225, 207, .9), rgba(235, 225, 207, 0)); animation: halo 17s var(--ease-lux) infinite alternate-reverse; }
