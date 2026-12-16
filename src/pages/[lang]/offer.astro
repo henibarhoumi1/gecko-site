@@ -40,7 +40,7 @@ const lang = Astro.params.lang as Locale;
   <section class="section f-lilac" aria-labelledby="around-title">
     <div class="wrap">
       <Sh n="03" name="Around the month" id="around-title" title="When a brand needs *more*" lead="Quoted per project. Same team." />
-      <ul class="tiles">
+      <ul class="tiles ol">
         {around.map((a, i) => <li class="rv" style={`--d:${i * 100}ms`}><span class="num" aria-hidden="true">0{i + 1}</span><p class="head">{a.name}</p><p class="body">{a.line}</p></li>)}
       </ul>
       <p class="more rv"><a class="btn" href={href(lang, 'contact')}>Ask for a quote <span class="arr" aria-hidden="true">→</span></a></p>
@@ -51,9 +51,9 @@ const lang = Astro.params.lang as Locale;
   <Close lang={lang} />
 </Base>
 <style>
-  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
-  .tiles li { display: grid; gap: 12px; align-content: start; padding: 26px; border-radius: 24px; background: var(--white); transition: transform 500ms var(--ease); }
-  .tiles li:hover { transform: translateY(-6px) rotate(-1deg); }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tiles li { display: grid; gap: 12px; align-content: start; padding: 24px 26px 28px; transition: background 500ms var(--ease); }
+  .tiles li:hover { background: rgba(255, 255, 255, .45); }
   .num { font: 400 72px/.85 var(--serif); letter-spacing: -.04em; color: var(--cobalt); margin-bottom: 24px; }
   .more { margin-top: clamp(28px, 3vw, 44px); }
   @media (max-width: 960px) { .tiles { grid-template-columns: 1fr; } }

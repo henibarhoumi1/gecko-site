@@ -77,7 +77,7 @@ const make = [
   <section class="section tight" id="make" aria-labelledby="make-title">
     <div class="wrap">
       <Sh n="02" name="What we make" id="make-title" title="One team, idea to final *cut*" />
-      <ul class="make">
+      <ul class="make ol">
         {make.map((m, i) => (
           <li class="rv" style={`--d:${i * 90}ms`}>
             <a href={href(lang, m.to)}>
@@ -219,16 +219,15 @@ const make = [
   @media (max-width: 1000px) { .grid-w { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 18px; } }
 
   /* 02 What we make */
-  .make { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 5vw, 72px); }
-  .make a { position: relative; display: flex; flex-direction: column; gap: 14px; min-height: 260px; height: 100%; padding: 24px; border-radius: 24px; border: 1px solid var(--hair); text-decoration: none; overflow: hidden; isolation: isolate; transition: color 400ms var(--ease), border-color 400ms var(--ease); }
-  .make a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: translateY(101%); transition: transform 700ms var(--ease-out-lux); }
-  .make a:hover { color: var(--white); border-color: var(--ink); }
+  .make { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 72px); }
+  .make a { position: relative; display: flex; flex-direction: column; gap: 12px; min-height: 280px; height: 100%; padding: 22px 24px 26px; text-decoration: none; overflow: hidden; isolation: isolate; transition: color 500ms var(--ease); }
+  .make a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--sky); transform: translateY(101%); transition: transform 700ms var(--ease-out-lux); }
   .make a:hover::before { transform: none; }
   .make .head { margin-top: auto; padding-top: 48px; }
-  .make .go { position: absolute; right: 20px; top: 20px; font-size: 22px; transition: transform 400ms var(--ease); }
+  .make .go { position: absolute; right: 20px; top: 18px; font-size: 22px; transition: transform 400ms var(--ease); }
   .make a:hover .go { transform: rotate(45deg); }
   @media (max-width: 1000px) { .make { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .make { grid-template-columns: 1fr; } .make a { min-height: 180px; } }
+  @media (max-width: 560px) { .make { grid-template-columns: 1fr; } .make a { min-height: 170px; } }
 
   /* 04 Who it's for */
   .worlds { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--hair); }

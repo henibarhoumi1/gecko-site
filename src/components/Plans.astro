@@ -19,7 +19,7 @@ const { lang, terms = true } = Astro.props;
         <span class="num">{p.price}</span>
         {p.per ? <span class="per">{p.per}</span> : <span class="per">for your month</span>}
       </p>
-      <dl class="stats">
+      <dl class="stats ol">
         {p.stats.map(([n, l]) => <div><dt>{n}</dt><dd>{l}</dd></div>)}
       </dl>
       <ul class="inc">{p.items.map((it) => <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>{it}</li>)}</ul>
@@ -34,13 +34,12 @@ const { lang, terms = true } = Astro.props;
 )}
 <style>
   .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
-  .plan { display: grid; grid-template-rows: auto auto auto auto 1fr auto; gap: 20px; padding: 26px; border-radius: 26px; border: 1px solid var(--hair); background: var(--white); color: var(--ink); transition: transform 700ms var(--ease-out-lux), box-shadow 700ms var(--ease-out-lux); }
+  .plan { display: grid; grid-template-rows: auto auto auto auto 1fr auto; gap: 20px; padding: 26px; border-radius: 22px; border: 1px solid var(--ink); background: var(--white); color: var(--ink); transition: transform 700ms var(--ease-out-lux), box-shadow 700ms var(--ease-out-lux); }
   .plan:hover { transform: translateY(-6px); box-shadow: 0 34px 70px -40px rgba(10, 10, 10, .35); }
   .plan.f-ink { background: var(--ink); border-color: var(--ink); color: var(--white); }
-  .plan.feat { background: var(--sky); border-color: var(--sky); }
+  .plan.feat { background: var(--sky); }
   .feat .flag { background: var(--white); }
   .feat .price { border-color: rgba(10, 10, 10, .14); }
-  .feat .stats div, .feat .stats div:first-child { background: rgba(255, 255, 255, .62); }
   .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 30px; }
   .pname { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 2.4vw, 38px); line-height: 1; letter-spacing: -.01em; }
   .flag { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: var(--sky); color: var(--ink); }
@@ -49,11 +48,8 @@ const { lang, terms = true } = Astro.props;
   .f-ink .price { border-color: rgba(255, 255, 255, .16); }
   .num { font-family: var(--serif); font-size: clamp(48px, 3.9vw, 60px); line-height: .95; letter-spacing: -.02em; }
   .per { font-size: 14px; opacity: .7; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .stats div { padding: 12px 10px; border-radius: 16px; background: var(--paper); }
-  .stats div:first-child { background: var(--sky); }
-  .f-ink .stats div { background: rgba(255, 255, 255, .07); }
-  .f-ink .stats div:first-child { background: var(--lilac); color: var(--ink); }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats div { padding: 12px 12px 14px; }
   .stats dt { font-family: var(--serif); font-size: 28px; line-height: 1; }
   .stats dd { margin-top: 6px; font-size: 12px; line-height: 1.3; opacity: .72; }
   .inc { display: grid; gap: 10px; align-content: start; font-size: 15px; line-height: 1.4; }

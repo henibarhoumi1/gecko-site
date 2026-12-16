@@ -32,7 +32,7 @@ const lang = Astro.params.lang as Locale;
   <section class="section f-sky" aria-labelledby="how-title">
     <div class="wrap">
       <Sh n="02" name="How we work" id="how-title" title="The idea comes before the *camera*" />
-      <ul class="tiles">
+      <ul class="tiles ol">
         {principles.map((p, i) => <li class="rv" style={`--d:${i * 100}ms`}><span class="num" aria-hidden="true">0{i + 1}</span><p class="head">{p.name}</p><p class="body">{p.line}</p></li>)}
       </ul>
     </div>
@@ -54,9 +54,9 @@ const lang = Astro.params.lang as Locale;
   .ph { grid-column: 1 / span 5; border-radius: var(--r); overflow: hidden; }
   .ph :global(img) { width: 100%; height: auto; }
   .bio { grid-column: 7 / -1; display: grid; gap: 22px; max-width: 36em; }
-  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
-  .tiles li { display: grid; gap: 12px; align-content: start; padding: 26px; border-radius: 24px; background: var(--white); transition: transform 500ms var(--ease); }
-  .tiles li:hover { transform: translateY(-6px) rotate(-1deg); }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tiles li { display: grid; gap: 12px; align-content: start; padding: 24px 26px 28px; transition: background 500ms var(--ease); }
+  .tiles li:hover { background: rgba(255, 255, 255, .45); }
   .num { font: 400 72px/.85 var(--serif); letter-spacing: -.04em; color: var(--cobalt); margin-bottom: 24px; }
   .worlds { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--hair); }
   .worlds li { border-bottom: 1px solid var(--hair); transition: background 400ms var(--ease); }
