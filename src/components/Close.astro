@@ -5,7 +5,7 @@ import Strip from './Strip.astro';
 import { site } from '../data/site';
 import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale; title?: string; line?: string }
-const { lang, title = 'Got a brand worth *watching*?', line = 'Tell us the goal. We reply by email or WhatsApp.' } = Astro.props;
+const { lang, title = 'Got a brand worth *watching?*', line = 'Tell us the goal. We reply by email or WhatsApp.' } = Astro.props;
 ---
 <section class="section f-cobalt close" aria-labelledby="close-title">
   <div class="wrap inner">

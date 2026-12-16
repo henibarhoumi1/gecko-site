@@ -15,22 +15,29 @@ const tabs = ['Scripts', 'Shoot plans', 'Files', 'Dates', 'Invoices'];
     <div class="k"><span class="label">Your workspace</span><span class="label">This month</span></div>
     <ul class="tabs">{tabs.map((t, i) => <li class:list={['label', { on: i === 0 }]}>{t}</li>)}</ul>
     <ul class="list-rows">
-      {rows.map(([a, b, c]) => <li><span class="name">{a}</span><span class="body">{b}</span><span class="st body">{c}</span></li>)}
+      {rows.map(([a, b, c], i) => <li class="rv" style={`--d:${300 + i * 110}ms`}><span class="name">{a}</span><span class="body">{b}</span><span class:list={['st', { ok: /Approved|Confirmed|Ready/.test(c), wait: /Waiting/.test(c) }]}>{c}</span></li>)}
     </ul>
   </div>
   <figcaption class="caption">An example month. Your workspace opens at client.gecko-creative.com.</figcaption>
 </figure>
 <style>
   .ws { display: grid; gap: 14px; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 16px 22px; border-bottom: var(--line); }
-  .tabs .on { text-decoration: underline; text-underline-offset: 6px; }
-  .tabs li:not(.on) { opacity: .7; }
-  .list-rows li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr); gap: 4px 16px; align-items: baseline; padding: 16px 22px; }
-  .list-rows li + li { border-top: var(--line); }
-  .st { text-align: right; font-weight: 500; }
+  .app { background: var(--white); border: 0; border-radius: 24px; box-shadow: 0 40px 80px -40px rgba(10, 10, 10, .35); }
+  .app > :global(.k) { border-bottom: 1px solid var(--hair); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 18px; border-bottom: 1px solid var(--hair); }
+  .tabs li { padding: 8px 12px; border-radius: 999px; }
+  .tabs .on { background: var(--ink); color: var(--white); }
+  .tabs li:not(.on) { opacity: .6; }
+  .list-rows li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) auto; gap: 4px 16px; align-items: center; padding: 14px 22px; }
+  .list-rows li + li { border-top: 1px solid var(--hair); }
+  .st { justify-self: end; padding: 7px 12px; border-radius: 999px; background: rgba(10, 10, 10, .06); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .st.ok { background: var(--sky); }
+  .st.wait { background: var(--cobalt); color: var(--white); animation: pulse 2s var(--ease) infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(31, 63, 196, .18); } }
   @media (max-width: 560px) {
     .list-rows li { grid-template-columns: 1fr auto; }
-    .list-rows .body:not(.st) { grid-column: 1; grid-row: 2; }
-    .st { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+    .list-rows .body { grid-column: 1; grid-row: 2; }
+    .st { grid-row: 1 / span 2; grid-column: 2; }
   }
+  @media (prefers-reduced-motion: reduce) { .st.wait { animation: none; } }
 </style>
