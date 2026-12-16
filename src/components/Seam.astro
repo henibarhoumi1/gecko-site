@@ -2,7 +2,7 @@
 // One running strip laid across the seam between two sections: the band is split in two colours, the section
 // above and the section below, and the tilted strip crosses the line, so the two read as one page.
 import Strip from './Strip.astro';
-interface Props { items: readonly string[]; from: string; to: string; tone?: 'lilac' | 'paper' | 'sand' | 'ink' | 'white'; tilt?: number; speed?: number; rev?: boolean; type?: 'serif' | 'caps'; size?: 'big' | 'small' }
+interface Props { items: readonly string[]; from: string; to: string; tone?: 'lilac' | 'paper' | 'sand' | 'tan' | 'ink' | 'white'; tilt?: number; speed?: number; rev?: boolean; type?: 'serif' | 'caps'; size?: 'big' | 'small' }
 const { items, from, to, tone = 'lilac', tilt = -1.6, speed = 40, rev = false, type = 'serif', size = 'big' } = Astro.props;
 ---
 <div class="seam" style={`--from:${from};--to:${to}`} aria-hidden="true">
