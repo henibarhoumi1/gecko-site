@@ -1,28 +1,23 @@
 ---
-// Home: the promise beside the reels, playing in phones; three crossing strips; the work; what we make; how a month runs;
+// Home: the promise beside the reels, playing in phones; three crossing strips; the work; how a month runs;
 // who it's for; a second strip; the workspace; the plans; questions; then a short brief to start, on black, with
 // the third strip. Short lines; the films do the talking.
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
 import Crossing from '../../components/Crossing.astro';
 import Seam from '../../components/Seam.astro';
-import MakeArt from '../../components/MakeArt.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import Month from '../../components/Month.astro';
 import Workspace from '../../components/Workspace.astro';
 import Plans from '../../components/Plans.astro';
 import Faq from '../../components/Faq.astro';
 import Brief from '../../components/Brief.astro';
-import { niches, around } from '../../data/offer';
+import { niches } from '../../data/offer';
 import { getWork } from '../../data/work';
 import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 const work = await getWork();
-const make = [
-  { name: 'Monthly content', line: 'Reels, carousels and photographs, every month.', to: 'offer' },
-  ...around.map((a) => ({ name: a.name, line: a.line, to: 'offer' })),
-];
 ---
 <Base lang={lang} title="GECKO Creative Studio | Reels and campaigns for brands, Tunis" description="A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from 2,999 DT." org>
   <section class="hero" aria-labelledby="hero-title">
@@ -75,7 +70,7 @@ const make = [
 
   <Crossing lift to="var(--paper)" />
 
-  <section class="section f-paper work melt-b" id="work" aria-labelledby="work-title">
+  <section class="section f-paper work" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="row-head">
         <Sh n="01" name="Work" id="work-title" title="Made to be *watched*" />
@@ -88,35 +83,16 @@ const make = [
     </div>
   </section>
 
-  <section class="section" id="make" aria-labelledby="make-title">
+  <section class="section f-paper" id="month" aria-labelledby="month-title">
     <div class="wrap">
-      <Sh n="02" name="What we make" id="make-title" title="One team, idea to final *cut*" lead="Direction, shoot, edit and design under one roof, so nothing gets lost between people." />
-      <ul class="make ol">
-        <li class="k label" aria-hidden="true"><span>Monthly and per project</span><span>Tunis · Worldwide</span></li>
-        {make.map((m, i) => (
-          <li>
-            <a class="cell rv" style={`--d:${i * 90}ms`} href={href(lang, m.to)}>
-              <MakeArt k={i} />
-              <span class="top"><span class="label">0{i + 1}</span><span class="ring" aria-hidden="true">↗</span></span>
-              <span class="head">{m.name}</span>
-              <span class="body">{m.line}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section f-paper melt-t melt-b" id="month" aria-labelledby="month-title">
-    <div class="wrap">
-      <Sh n="03" name="How a month runs" id="month-title" title="Four steps. Every *month.*" />
+      <Sh n="02" name="How a month runs" id="month-title" title="Four steps. Every *month.*" />
       <Month />
     </div>
   </section>
 
-  <section class="section" id="for" aria-labelledby="for-title">
+  <section class="section f-paper" id="for" aria-labelledby="for-title">
     <div class="wrap">
-      <Sh n="04" name="Who it’s for" id="for-title" title="Brands people choose with their *eyes*" />
+      <Sh n="03" name="Who it’s for" id="for-title" title="Brands people choose with their *eyes*" />
     </div>
     <ul class="worlds">
       {niches.map((x, i) => (
@@ -127,25 +103,25 @@ const make = [
     </ul>
   </section>
 
-  <Seam items={['Hooks that stop the scroll', 'Before and after', 'Tutorials', 'Skits', 'Launch films', 'Ads that convert']} from="var(--white)" to="var(--sand)" tone="lilac" speed={42} tilt={1.6} rev />
+  <Seam items={['Hooks that stop the scroll', 'Before and after', 'Tutorials', 'Skits', 'Launch films', 'Ads that convert']} from="var(--paper)" to="var(--sand)" tone="tan" speed={42} tilt={1.6} rev />
 
-  <section class="section f-sand ws melt-b" id="workspace" aria-labelledby="ws-title">
+  <section class="section f-sand ws" id="workspace" aria-labelledby="ws-title">
     <div class="wrap">
-      <Sh n="05" name="Your workspace" id="ws-title" title="Your whole month, in one *place*" lead="Scripts to approve, shoot days, every file and what’s working. Private to you." center />
+      <Sh n="04" name="Your workspace" id="ws-title" title="Your whole month, in one *place*" lead="Scripts to approve, shoot days, every file and what’s working. Private to you." center />
       <div class="ws-app rv" style="--d:150ms"><Workspace /></div>
     </div>
   </section>
 
-  <section class="section melt-b" style="--next:var(--lilac)" id="plans" aria-labelledby="plans-title">
+  <section class="section" id="plans" aria-labelledby="plans-title">
     <div class="wrap">
-      <Sh n="06" name="Plans" id="plans-title" title="(plans)(and)(prices)" lead="Try us once with the Test, then choose a month that fits." center />
+      <Sh n="05" name="Plans" id="plans-title" title="(plans)(and)(prices)" lead="Try us once with the Test, then choose a month that fits." center />
       <Plans lang={lang} terms={false} />
       <p class="more rv"><a class="link" href={href(lang, 'offer')}>Everything in the offer <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
-  <Faq />
-  <Seam items={['Start a project', 'Tell us the brand', 'Pick what you need', 'We read every brief']} from="var(--lilac)" to="var(--ink)" tone="sand" speed={40} tilt={-1.4} />
+  <Faq n="06" />
+  <Seam items={['Start a project', 'Tell us the brand', 'Pick what you need', 'We read every brief']} from="var(--white)" to="var(--ink)" tone="sand" speed={40} tilt={-1.4} />
 
   <Brief lang={lang} />
 </Base>
@@ -175,13 +151,13 @@ const make = [
 </script>
 
 <style>
-  /* Hero: the promise, centred, over three phones playing the work. A soft lilac and beige light sits behind them;
+  /* Hero: the promise, centred, over three phones playing the work. A soft beige light sits behind them;
      small tags float around like notes on a set. The crossing strips run over the bottom of the phones. */
   .hero { position: relative; padding-top: calc(var(--header) + clamp(36px, 5vw, 72px)); overflow: hidden; overflow: clip; isolation: isolate; }
   .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: -1; pointer-events: none; background: linear-gradient(rgba(247, 243, 236, 0), var(--paper)); }
   .halo i { position: absolute; border-radius: 50%; }
-  .halo i:nth-child(1) { width: 62vw; height: 62vw; left: 4%; top: 30%; background: radial-gradient(closest-side, rgba(174, 177, 227, .55), rgba(174, 177, 227, 0)); animation: halo 14s var(--ease-lux) infinite alternate; }
+  .halo i:nth-child(1) { width: 62vw; height: 62vw; left: 4%; top: 30%; background: radial-gradient(closest-side, rgba(235, 225, 207, .7), rgba(235, 225, 207, 0)); animation: halo 14s var(--ease-lux) infinite alternate; }
   .halo i:nth-child(2) { width: 56vw; height: 56vw; right: 0; top: 38%; background: radial-gradient(closest-side, rgba(235, 225, 207, .9), rgba(235, 225, 207, 0)); animation: halo 17s var(--ease-lux) infinite alternate-reverse; }
   .halo i:nth-child(3) { width: 40vw; height: 40vw; left: 30%; top: 62%; background: radial-gradient(closest-side, rgba(247, 243, 236, 1), rgba(247, 243, 236, 0)); }
   @keyframes halo { to { transform: translate3d(4vw, -3vw, 0) scale(1.08); } }
@@ -221,9 +197,9 @@ const make = [
   /* Notes on set: small glass tags that float near the phones. */
   .tag-f { position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: rgba(255, 255, 255, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(10, 10, 10, .08), 0 18px 30px -18px rgba(10, 10, 10, .35); font: 500 14px/1 var(--sans); white-space: nowrap; transform: translateZ(140px); animation: bob 7s var(--ease-lux) infinite alternate; opacity: 0; transition: opacity 900ms var(--ease) 1400ms; }
   .stage:global(.in) .tag-f { opacity: 1; }
-  .tag-f i { width: 8px; height: 8px; border-radius: 50%; background: var(--lilac); }
+  .tag-f i { width: 8px; height: 8px; border-radius: 50%; background: var(--tan); }
   .t1 { left: 24%; top: 10%; } .t1 i { background: var(--ink); }
-  .t2 { right: 21%; top: 30%; animation-delay: -2s; } .t2 i { background: var(--lilac); }
+  .t2 { right: 21%; top: 30%; animation-delay: -2s; } .t2 i { background: var(--ink); }
   .t3 { left: 18%; top: 58%; animation-delay: -4s; } .t3 i { background: #d6c4a3; }
   .t4 { right: 25%; top: 64%; animation-delay: -1s; } .t4 i { background: var(--ink); }
   @keyframes bob { to { translate: 0 -12px; } }
@@ -241,13 +217,6 @@ const make = [
   .note { margin-top: 40px; opacity: .7; }
   @media (max-width: 1000px) { .grid-w { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 18px; } }
 
-  /* 02 What we make */
-  .make { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 72px); }
-  @media (max-width: 1000px) { .make { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .make { grid-template-columns: 1fr; } }
-  .make .cell { min-height: 0; }
-  .make .cell .head { padding-top: 8px; margin-top: 0; }
-  .make .cell .top { margin-top: 6px; }
 
   /* 04 Who it's for */
   .worlds { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--hair); }

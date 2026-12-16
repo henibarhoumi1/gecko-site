@@ -91,11 +91,6 @@ main:focus { outline: none; }
 .f-sand { background: var(--sand); }
 .f-lilac { background: var(--lilac); }
 .f-paper { background: var(--paper); }
-/* Melt: a section's edge fades into the colour of its neighbour, so fields run into each other instead of meeting
-   on a hard line. Set --prev / --next when the neighbour isn't white. */
-.melt-t { background-image: linear-gradient(var(--prev, var(--white)) 24px, transparent clamp(160px, 18vw, 300px)); }
-.melt-b { background-image: linear-gradient(to top, var(--next, var(--white)) 24px, transparent clamp(160px, 18vw, 300px)); }
-.melt-t.melt-b { background-image: linear-gradient(var(--prev, var(--white)) 24px, transparent clamp(160px, 18vw, 300px)), linear-gradient(to top, var(--next, var(--white)) 24px, transparent clamp(160px, 18vw, 300px)); }
 .f-cobalt { background: var(--cobalt); color: var(--white); }
 .f-ink { background: var(--ink); color: var(--white); }
 .f-ink a:focus-visible, .f-cobalt a:focus-visible { outline-color: var(--white); }

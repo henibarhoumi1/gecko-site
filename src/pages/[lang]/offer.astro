@@ -9,7 +9,6 @@ import Faq from '../../components/Faq.astro';
 import Close from '../../components/Close.astro';
 import { around } from '../../data/offer';
 import Seam from '../../components/Seam.astro';
-import MakeArt from '../../components/MakeArt.astro';
 import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
@@ -28,9 +27,9 @@ const lang = Astro.params.lang as Locale;
     </div>
   </section>
 
-  <Seam items={['A 3-reel test', '10 reels', '16 reels', '2 hooks each', 'Organic or ads']} from="var(--white)" to="var(--paper)" tone="lilac" speed={44} tilt={-1.6} />
+  <Seam items={['A 3-reel test', '10 reels', '16 reels', '2 hooks each', 'Organic or ads']} from="var(--white)" to="var(--paper)" tone="tan" speed={44} tilt={-1.6} />
 
-  <section class="section f-paper melt-b" style="--next:var(--sand)" aria-labelledby="month-title">
+  <section class="section f-paper" aria-labelledby="month-title">
     <div class="wrap">
       <Sh n="02" name="How a month works" id="month-title" title="Four steps. Every *month.*" />
       <Month />
@@ -43,21 +42,19 @@ const lang = Astro.params.lang as Locale;
       <Sh n="03" name="Around the month" id="around-title" title="When a brand needs *more*" lead="Quoted per project. Same team." />
       <ul class="tiles ol">
         <li class="k label" aria-hidden="true"><span>Per project</span><span>Quoted apart</span></li>
-        {around.map((a, i) => <li><div class="cell rv" style={`--d:${i * 100}ms`}><MakeArt k={i + 1} /><span class="top"><span class="label">0{i + 1}</span></span><p class="head">{a.name}</p><p class="body">{a.line}</p></div></li>)}
+        {around.map((a, i) => <li><div class="cell rv" style={`--d:${i * 100}ms`}><span class="top"><span class="label">0{i + 1}</span></span><p class="head">{a.name}</p><p class="body">{a.line}</p></div></li>)}
       </ul>
       <p class="more rv"><a class="btn" href={href(lang, 'contact')}>Ask for a quote <span class="arr" aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
   <Faq n="04" />
-  <Seam items={['Reels', 'Carousels', 'Photographs', 'Shoot days', 'Your own workspace']} from="var(--sand)" to="var(--ink)" tone="lilac" tilt={1.6} speed={40} rev />
+  <Seam items={['Reels', 'Carousels', 'Photographs', 'Shoot days', 'Your own workspace']} from="var(--sand)" to="var(--ink)" tone="sand" tilt={1.6} speed={40} rev />
 
   <Close lang={lang} />
 </Base>
 <style>
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tiles .cell { min-height: 0; }
-  .tiles .cell .head { margin-top: 6px; padding-top: 0; }
   .more { margin-top: clamp(28px, 3vw, 44px); }
   @media (max-width: 960px) { .tiles { grid-template-columns: 1fr; } }
 </style>
