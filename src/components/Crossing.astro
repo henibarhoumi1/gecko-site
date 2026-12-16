@@ -1,16 +1,17 @@
 ---
-// The divider between the opening and the rest of the page: one bold cobalt strip runs flat across, and two thin
-// strips cross behind it at a slight angle, each running its own way at its own speed.
+// The divider between the opening and the rest of the page: one bold cobalt strip runs flat across, with a thin
+// beige strip tucked above it and a thin lilac one below, each at a slight angle and running its own way.
 import Strip from './Strip.astro';
 ---
 <div class="cross" aria-hidden="true">
-  <div class="lane a"><Strip items={['Reels', 'Campaigns', 'Photographs', 'Brand identity', 'Websites']} tone="sand" tilt={-3.2} speed={40} /></div>
-  <div class="lane b"><Strip items={['Wellness', 'Food', 'Fashion', 'Beauty', 'E-commerce', 'Consumer brands']} tone="lilac" tilt={3.2} speed={34} rev /></div>
+  <div class="lane a"><Strip items={['Reels', 'Campaigns', 'Photographs', 'Brand identity', 'Websites']} tone="sand" tilt={-1.3} speed={40} /></div>
+  <div class="lane b"><Strip items={['Wellness', 'Food', 'Fashion', 'Beauty', 'E-commerce', 'Consumer brands']} tone="lilac" tilt={1.3} speed={34} rev /></div>
   <div class="lane c"><Strip items={['Two hooks on every reel', 'Shot at your place', 'Ready to post or run as an ad']} tone="cobalt" speed={28} /></div>
 </div>
 <style>
-  .cross { position: relative; height: clamp(150px, 13.5vw, 230px); overflow-x: clip; isolation: isolate; }
+  .cross { position: relative; height: clamp(150px, 12.5vw, 210px); --dy: clamp(40px, 3.3vw, 56px); overflow-x: clip; isolation: isolate; }
   .lane { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; }
+  .a { translate: 0 calc(-50% - var(--dy)); } .b { translate: 0 calc(-50% + var(--dy)); }
   .lane :global(.strip) { width: 112%; margin-inline: -6%; }
   .a { z-index: 1; } .b { z-index: 2; } .c { z-index: 3; }
   .a :global(li), .b :global(li) { font-size: clamp(15px, 1.25vw, 21px); padding-block: clamp(7px, .6vw, 10px); gap: clamp(14px, 1.4vw, 22px); padding-right: clamp(14px, 1.4vw, 22px); }
