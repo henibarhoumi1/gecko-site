@@ -104,7 +104,8 @@ main:focus { outline: none; }
 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; padding-right: .04em; }
 .body em, .lead em, .name em { font-size: 1.15em; line-height: 1; }
 .title em, .title-s em, .head em { font-size: 1em; letter-spacing: -.02em; }
-.stars { display: inline-block; font-family: var(--sans); font-stretch: 125%; font-weight: 900; font-style: normal; letter-spacing: .02em; font-size: .2em; vertical-align: .95em; margin-left: .45em; line-height: 0; }
+.stars { display: inline-block; font-family: var(--sans); font-stretch: 125%; font-weight: 900; font-style: normal; letter-spacing: .02em; font-size: .2em; vertical-align: .95em; margin-left: 0; text-indent: .45em; width: 0; white-space: nowrap; line-height: 0; }
+/* The stars take no width, so they never drop to a line of their own; they hang just after the last word. */
 .title-s .stars { font-size: .28em; vertical-align: .8em; }
 .head .stars { font-size: .4em; vertical-align: .5em; }
 .measure { max-width: 34em; }
