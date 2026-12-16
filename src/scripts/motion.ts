@@ -136,14 +136,21 @@ const seen = (el: HTMLElement) => {
   if (el.dataset.scramble !== undefined) scramble(el);
   if (el.dataset.glitchIn !== undefined) setTimeout(() => glitch(el, 7), 650);
 };
+// A picture that opens like a curtain is fully clipped at first, and a clipped element never counts as on screen,
+// so its parent is watched in its place.
 const items = [...document.querySelectorAll<HTMLElement>('.rv, .wipe, [data-split], [data-in], [data-scramble], [data-glitch-in]')];
 if (still || !('IntersectionObserver' in window)) items.forEach((el) => el.classList.add('in'));
 else {
+  const watch = new Map<Element, HTMLElement[]>();
+  items.forEach((el) => {
+    const t = el.classList.contains('wipe') ? el.parentElement ?? el : el;
+    watch.set(t, [...(watch.get(t) ?? []), el]);
+  });
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
-    seen(e.target as HTMLElement); io.unobserve(e.target);
-  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-  items.forEach((el) => io.observe(el));
+    (watch.get(e.target) ?? []).forEach(seen); io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  watch.forEach((_, t) => io.observe(t));
 }
 
 // ---- Films play while they are on screen ---------------------------------------------------------------

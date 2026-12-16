@@ -54,7 +54,7 @@ html.locked { overflow: hidden; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
-body { margin: 0; background: var(--white); color: var(--ink); font: 400 var(--t-body)/1.55 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-kerning: normal; }
+body { overflow-x: clip; margin: 0; background: var(--white); color: var(--ink); font: 400 var(--t-body)/1.55 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-kerning: normal; }
 img, svg, video { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 p, h1, h2, h3, h4, ul, ol, dl, dd, figure { margin: 0; }
