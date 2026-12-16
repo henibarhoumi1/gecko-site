@@ -1,11 +1,12 @@
 /* GECKO — the website's design system ("paper and ink", December 2026).
    Same rules as Gecko's documents (gecko-documents kit, approved 16 Dec 2026), set for screens:
-   - White first. Black for the calls to action and for sub pages that suit it. Beige (paper, sand) and lilac as the
-     soft fields; strips cross the seams so one section runs into the next. Iris, a deeper lilac, for small marks.
+   - White first. Black for the calls to action and for sub pages that suit it. Beige (paper, sand, tan) is the accent and the
+     soft fields; strips cross the seams so one section runs into the next. Pastel blue and lilac in small doses; no colour
+     runs a page on its own.
    - Two fonts: Instrument Serif for titles, names and emphasis (italic <em>); Archivo for everything you read, at
      normal width. Only the *** stars use Archivo stretched and black.
    - Seven type sizes, set by class: .label .body .name .lead .head .title-s .title.
-   - Fine hairlines (--hair) separate the header and list rows. Buttons are lilac pills, never black or blue.
+   - Fine hairlines (--hair) separate the header and list rows. Buttons are tan pills, never black, blue or purple.
    - Bold only for a person's name. The (bracket)(device) from the logo, at most twice a page.
    - Motion (scripts/motion.ts), kept light: headlines rise and cut in with a short glitch; the hero reel cuts between
      films; three running strips move with the scroll; films play while on screen. Nothing else glitches. */
@@ -19,12 +20,15 @@
 :root {
   --white: #FFFFFF;
   --ink: #0A0A0A;
-  /* Iris: a deeper lilac for small marks (dots, badges, bars). Pale lilac for soft fills. The old blue is gone. */
+  /* Gecko's colours: white and ink first, then three pastels used sparingly: beige (paper, sand, tan) for the buttons and
+     warm fields, pastel blue (sky, blue) for a cool field or strip, lilac for one thin strip. --cobalt is a legacy name. */
   --cobalt: #5B5FC7;
-  --sky: #DFE0F5;
+  --sky: #DDE8F3;
+  --blue: #B9D3EC;
   --paper: #F7F3EC;
   --sand: #EBE1CF;
   --tan: #DCCAA6;
+  --tan-d: #CDB68A;
   --lilac: #AEB1E3;
   --lilac-d: #9A9EDC;
   --hair: rgba(10, 10, 10, .12);
@@ -72,7 +76,7 @@ ul, ol { padding: 0; list-style: none; }
 b, strong { font-weight: 600; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
-::selection { background: var(--lilac); color: var(--ink); }
+::selection { background: var(--tan); color: var(--ink); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 main:focus { outline: none; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 12px 18px; background: var(--ink); color: var(--white); text-decoration: none; }
@@ -123,17 +127,19 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .sh + * { margin-top: clamp(48px, 6vw, 88px); }
 
 /* ---------- actions ---------- */
-/* Pills. The main action is lilac with ink type and an ink circle for the arrow; on hover it deepens and lifts.
+/* Pills. The main action is tan with ink type and an ink circle for the arrow; on hover it deepens and lifts.
    The second action is an ink outline that fills with beige. On black, the outline turns white. */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 7px 0 24px; border: 0; border-radius: 999px; background: var(--lilac); color: var(--ink); font: 500 16px/1.2 var(--sans); letter-spacing: -.005em; text-decoration: none; cursor: pointer; isolation: isolate; overflow: hidden; transition: transform 400ms var(--ease-out-lux), box-shadow 400ms var(--ease-out-lux), color 300ms var(--ease); }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 7px 0 24px; border: 0; border-radius: 999px; background: var(--tan); color: var(--ink); font: 500 16px/1.2 var(--sans); letter-spacing: -.005em; text-decoration: none; cursor: pointer; isolation: isolate; overflow: hidden; transition: transform 400ms var(--ease-out-lux), box-shadow 400ms var(--ease-out-lux), color 300ms var(--ease); }
 .btn:not(:has(.arr)) { padding-right: 24px; }
-.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--lilac-d); transform: translateY(101%); transition: transform 520ms var(--ease-out-lux); }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--tan-d); transform: translateY(101%); transition: transform 520ms var(--ease-out-lux); }
 .btn:hover::before { transform: none; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(60, 64, 150, .55); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(120, 96, 50, .5); }
 .btn .arr { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--white); font-size: 17px; transition: transform 400ms var(--ease-out-lux); }
 .btn:hover .arr { transform: translateX(3px) rotate(-45deg); }
 .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .btn.ghost::before { background: var(--sand); }
+.f-sand .btn:not(.ghost) { background: var(--white); }
+.f-sand .btn:not(.ghost)::before { background: var(--tan); }
 .btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .f-ink .btn:hover { box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .6); }
 .f-ink .btn.ghost { color: var(--white); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); }
@@ -212,9 +218,9 @@ html.js .wipe.in > :first-child { transform: none; }
 }
 
 /* ---------- glitch: the Gecko slip ---------- */
-/* A faint cobalt and lilac edge and one sliding slice, for a few frames (motion.ts). */
-[data-glitch], [data-glitch-loop], [data-glitch-in] { position: relative; --g1: var(--cobalt); --g2: var(--sand); }
-.f-cobalt [data-glitch], .f-cobalt [data-glitch-loop], .f-cobalt [data-glitch-in], .f-ink [data-glitch-in] { --g1: var(--lilac); --g2: var(--sand); }
+/* A faint tan and sand edge and one sliding slice, for a few frames (motion.ts). */
+[data-glitch], [data-glitch-loop], [data-glitch-in] { position: relative; --g1: var(--tan-d); --g2: var(--sand); }
+.f-cobalt [data-glitch], .f-cobalt [data-glitch-loop], .f-cobalt [data-glitch-in], .f-ink [data-glitch-in] { --g1: var(--tan); --g2: var(--sand); }
 .gl { position: absolute; inset: 0; pointer-events: none; white-space: inherit; opacity: 0; }
 .gl.ga { color: var(--g1); mix-blend-mode: multiply; }
 .gl.gb { color: var(--g2); }

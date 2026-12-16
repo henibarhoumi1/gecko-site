@@ -68,9 +68,9 @@ const work = await getWork();
     )}
   </section>
 
-  <Crossing lift to="var(--paper)" />
+  <Crossing lift to="var(--white)" />
 
-  <section class="section f-paper work" id="work" aria-labelledby="work-title">
+  <section class="section work" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="row-head">
         <Sh n="01" name="Work" id="work-title" title="Made to be *watched*" />
@@ -83,14 +83,14 @@ const work = await getWork();
     </div>
   </section>
 
-  <section class="section f-paper" id="month" aria-labelledby="month-title">
+  <section class="section f-sky" id="month" aria-labelledby="month-title">
     <div class="wrap">
       <Sh n="02" name="How a month runs" id="month-title" title="Four steps. Every *month.*" />
       <Month />
     </div>
   </section>
 
-  <section class="section f-paper" id="for" aria-labelledby="for-title">
+  <section class="section" id="for" aria-labelledby="for-title">
     <div class="wrap">
       <Sh n="03" name="Who it’s for" id="for-title" title="Brands people choose with their *eyes*" />
     </div>
@@ -103,7 +103,7 @@ const work = await getWork();
     </ul>
   </section>
 
-  <Seam items={['Hooks that stop the scroll', 'Before and after', 'Tutorials', 'Skits', 'Launch films', 'Ads that convert']} from="var(--paper)" to="var(--sand)" tone="tan" speed={42} tilt={1.6} rev />
+  <Seam items={['Hooks that stop the scroll', 'Before and after', 'Tutorials', 'Skits', 'Launch films', 'Ads that convert']} from="var(--white)" to="var(--sand)" tone="tan" speed={42} tilt={1.6} rev />
 
   <section class="section f-sand ws" id="workspace" aria-labelledby="ws-title">
     <div class="wrap">
@@ -155,7 +155,7 @@ const work = await getWork();
      small tags float around like notes on a set. The crossing strips run over the bottom of the phones. */
   .hero { position: relative; padding-top: calc(var(--header) + clamp(36px, 5vw, 72px)); overflow: hidden; overflow: clip; isolation: isolate; }
   .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: -1; pointer-events: none; background: linear-gradient(rgba(247, 243, 236, 0), var(--paper)); }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: -1; pointer-events: none; background: linear-gradient(rgba(255, 255, 255, 0), var(--white)); }
   .halo i { position: absolute; border-radius: 50%; }
   .halo i:nth-child(1) { width: 62vw; height: 62vw; left: 4%; top: 30%; background: radial-gradient(closest-side, rgba(235, 225, 207, .7), rgba(235, 225, 207, 0)); animation: halo 14s var(--ease-lux) infinite alternate; }
   .halo i:nth-child(2) { width: 56vw; height: 56vw; right: 0; top: 38%; background: radial-gradient(closest-side, rgba(235, 225, 207, .9), rgba(235, 225, 207, 0)); animation: halo 17s var(--ease-lux) infinite alternate-reverse; }
