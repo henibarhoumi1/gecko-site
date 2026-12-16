@@ -1,7 +1,9 @@
 ---
 // The client workspace, drawn in HTML (no screenshot): what a client sees in Gecko's app during a month. It is an
-// example, labelled as one, with made-up content; the films are Gecko's own reels.
+// example, labelled as one, with made-up content; the films are Gecko's own reels. Every tab in the sidebar opens
+// its own view, the scripts can be approved and the files filtered, so a visitor can click around it like the real one.
 // Motion follows video-shotcraft's rules: the cards are dealt in faster and faster, then everything holds still.
+// All six views share one grid cell, so switching never changes the window's height or moves the page.
 import { getWork } from '../data/work';
 import Logo from './Logo.astro';
 const work = await getWork();
@@ -12,72 +14,232 @@ const reels = [
   { t: 'Fad Meni', f: 'Skit', s: 'Your approval', k: 'wait', hook: '' },
   { t: 'Atef the chef', f: 'Tutorial', s: 'Ready to post', k: 'ok', hook: 'A' },
 ];
-const nav = ['Overview', 'Content plan', 'Shoot days', 'Files', 'Results', 'Invoices'];
+const nav = [
+  { id: 'overview', n: 'Overview' },
+  { id: 'plan', n: 'Content plan' },
+  { id: 'shoots', n: 'Shoot days' },
+  { id: 'files', n: 'Files' },
+  { id: 'results', n: 'Results' },
+  { id: 'invoices', n: 'Invoices' },
+];
 const work_ = [
   ['Before and after', 82],
   ['Tutorial', 64],
   ['Skit', 47],
 ] as const;
+// Content plan: the month's reels by week. "wait" rows carry an Approve button.
+const plan = [
+  { w: 'Week 1', d: 'Tue 1 Dec', t: 'Sad vs happy', f: 'Before and after', p: 'Reel + ad cut', h: 'A / B', k: 'ok', s: 'Posted' },
+  { w: 'Week 1', d: 'Fri 4 Dec', t: 'Atef the chef', f: 'Tutorial', p: 'Reel', h: 'A / B', k: 'ok', s: 'Posted' },
+  { w: 'Week 2', d: 'Tue 8 Dec', t: 'Us vs the world', f: 'Comparison', p: 'Reel + ad cut', h: 'A / B', k: 'edit', s: 'In edit' },
+  { w: 'Week 3', d: 'Tue 15 Dec', t: 'Fad Meni', f: 'Skit', p: 'Reel', h: 'A / B', k: 'wait', s: 'Script' },
+  { w: 'Week 3', d: 'Fri 18 Dec', t: 'Three ways to wear it', f: 'Carousel', p: 'Carousel', h: '—', k: 'wait', s: 'Script' },
+  { w: 'Week 4', d: 'Tue 22 Dec', t: 'A day at the studio', f: 'Behind the scenes', p: 'Reel', h: 'A / B', k: 'plan', s: 'Planned' },
+];
+const shoots = [
+  { d: 'Thu 7 Jan', where: 'At your place', call: '9:00', wrap: '15:00', reels: 8, crew: 'Director, camera, light, styling',
+    run: [['9:00', 'Set up and light'], ['9:45', 'All the hooks, A and B'], ['11:00', 'Reels 1 to 4'], ['13:00', 'Lunch'], ['13:45', 'Reels 5 to 8 and the carousel'], ['15:00', 'Wrap']] },
+  { d: 'Thu 21 Jan', where: 'Studio, Les Berges du Lac', call: '10:00', wrap: '14:00', reels: 8, crew: 'Director, camera, light', run: [] },
+];
+const files = [
+  { n: 'Sad-vs-happy_HookB_9x16.mp4', k: 'reel', tag: 'Reel', sz: '84 MB', i: 0 },
+  { n: 'Sad-vs-happy_Ad_4x5.mp4', k: 'ad', tag: 'Ad cut', sz: '61 MB', i: 0 },
+  { n: 'Atef-the-chef_HookA_9x16.mp4', k: 'reel', tag: 'Reel', sz: '92 MB', i: 3 },
+  { n: 'Us-vs-the-world_HookA_9x16.mp4', k: 'reel', tag: 'Reel', sz: '77 MB', i: 1 },
+  { n: 'Us-vs-the-world_Ad_1x1.mp4', k: 'ad', tag: 'Ad cut', sz: '48 MB', i: 1 },
+  { n: 'Cover_Fad-Meni_4x5.jpg', k: 'photo', tag: 'Photo', sz: '6 MB', i: 2 },
+];
+const weeks = [38, 52, 47, 71, 66, 88];
+const invoices = [
+  { m: 'December 2026', p: 'Growth plan', a: '3,699 DT', s: 'Due 5 Jan', k: 'due' },
+  { m: 'November 2026', p: 'Growth plan', a: '3,699 DT', s: 'Paid', k: 'paid' },
+  { m: 'October 2026', p: 'Growth plan', a: '3,699 DT', s: 'Paid', k: 'paid' },
+  { m: 'September 2026', p: 'Test', a: '999 DT', s: 'Paid', k: 'paid' },
+];
 ---
-<figure class="ws" aria-label="An example of a client workspace in Gecko's app" data-deal>
+<figure class="ws" aria-label="An example of a client workspace in Gecko's app" data-deal data-ws>
   <div class="win">
     <div class="chrome" aria-hidden="true">
       <span class="dots"><i></i><i></i><i></i></span>
-      <span class="url">client.gecko-creative.com</span>
+      <span class="url">client.gecko-creative.com/<span data-path>overview</span></span>
       <span class="ex label">Example</span>
     </div>
     <div class="app">
-      <aside class="side" aria-hidden="true">
-        <span class="lg"><Logo variant="short" /></span>
-        <ul>{nav.map((n, i) => <li class:list={{ on: i === 0 }}>{n}</li>)}</ul>
-        <span class="me"><i>B</i><span>Your brand<small>Growth plan</small></span></span>
+      <aside class="side">
+        <span class="lg" aria-hidden="true"><Logo variant="short" /></span>
+        <div class="tabs" role="tablist" aria-label="Workspace sections">
+          {nav.map((t, i) => (
+            <button type="button" role="tab" id={`wst-${t.id}`} aria-controls={`wsp-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={t.id}>
+              {t.n}{t.id === 'plan' && <b class="badge" data-wait-badge>2</b>}
+            </button>
+          ))}
+        </div>
+        <span class="me" aria-hidden="true"><i>B</i><span>Your brand<small>Growth plan</small></span></span>
       </aside>
       <div class="main">
-        <div class="top">
-          <div><p class="label dim">December</p><p class="hd">Your month, <em>so far</em></p></div>
-          <div class="prog"><span class="label dim">Reels delivered</span><span class="num">11<small> / 16</small></span><span class="bar"><i style="--v:.69"></i></span></div>
-        </div>
+        <div class="panes">
 
-        <div class="kpis">
-          <div class="card c" style="--k:0"><span class="label dim">Next shoot</span><span class="big">Thu 8 Jan</span><span class="sm">At your place · call time 9:00</span></div>
-          <div class="card c" style="--k:1"><span class="label dim">Waiting for you</span><span class="big">2 scripts</span><span class="sm"><b class="pulse"></b>Approve before Friday</span></div>
-          <div class="card c" style="--k:2"><span class="label dim">Hooks tested</span><span class="big">22</span><span class="sm">Two openings on every reel</span></div>
-        </div>
+          <section class="pane on" id="wsp-overview" role="tabpanel" aria-labelledby="wst-overview">
+            <div class="top">
+              <div><p class="label dim">December</p><p class="hd">Your month, <em>so far</em></p></div>
+              <div class="prog"><span class="label dim">Reels delivered</span><span class="num">11<small> / 16</small></span><span class="bar"><i style="--v:.69"></i></span></div>
+            </div>
+            <div class="kpis">
+              <div class="card c" style="--k:0"><span class="label dim">Next shoot</span><span class="big">Thu 7 Jan</span><span class="sm">At your place · call time 9:00</span></div>
+              <button type="button" class="card c go" style="--k:1" data-open="plan"><span class="label dim">Waiting for you</span><span class="big" data-wait-text>2 scripts</span><span class="sm"><b class="pulse" data-wait-dot></b><span data-wait-sub>Approve before Friday</span></span></button>
+              <div class="card c" style="--k:2"><span class="label dim">Hooks tested</span><span class="big">22</span><span class="sm">Two openings on every reel</span></div>
+            </div>
+            <div class="cols">
+              <div class="card c" style="--k:3">
+                <p class="ct"><span class="label">Content plan</span><button type="button" class="lnk label" data-open="plan">See the month →</button></p>
+                <ul class="reels">
+                  {reels.map((r, i) => (
+                    <li class="c" style={`--k:${4 + i}`}>
+                      <span class="th">{pic(i) && <img src={pic(i)} alt="" width="720" height="1280" loading="lazy" />}{r.hook && <b>Hook {r.hook}</b>}</span>
+                      <span class="rt">{r.t}</span>
+                      <span class="rf">{r.f}</span>
+                      <span class={`st ${r.k}`}>{r.s}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="card insight c" style="--k:8">
+                <p class="ct"><span class="label">What’s working</span><button type="button" class="lnk label" data-open="results">Results →</button></p>
+                <ul class="bars">
+                  {work_.map(([n, v]) => <li><span class="sm row"><span>{n}</span><b>{v}%</b></span><span class="track"><i style={`--v:${v / 100}`}></i></span></li>)}
+                </ul>
+                <dl class="hooks">
+                  <div><dt class="label dim">Hook B wins</dt><dd>3 of 4</dd></div>
+                  <div><dt class="label dim">Saves</dt><dd>+18%</dd></div>
+                  <div><dt class="label dim">Ad cuts</dt><dd>4</dd></div>
+                </dl>
+                <div class="note">
+                  <p class="label dim">Next month</p>
+                  <p class="sm">Open on the product, not the face. Hook B kept more viewers on three reels out of four. More before and after, and one ad cut for each.</p>
+                </div>
+              </div>
+            </div>
+          </section>
 
-        <div class="cols">
-          <div class="card plan c" style="--k:3">
-            <p class="ct"><span class="label">Content plan</span><span class="label dim">9:16 · 4 of 16</span></p>
-            <ul class="reels">
-              {reels.map((r, i) => (
-                <li class="c" style={`--k:${4 + i}`}>
-                  <span class="th">{pic(i) && <img src={pic(i)} alt="" width="720" height="1280" loading="lazy" />}{r.hook && <b>Hook {r.hook}</b>}</span>
-                  <span class="rt">{r.t}</span>
-                  <span class="rf">{r.f}</span>
-                  <span class={`st ${r.k}`}>{r.s}</span>
+          <section class="pane" id="wsp-plan" role="tabpanel" aria-labelledby="wst-plan" hidden>
+            <div class="top">
+              <div><p class="label dim">December</p><p class="hd">The month, <em>reel by reel</em></p></div>
+              <p class="sm">Every reel has two hooks. We post the one that holds people longer.</p>
+            </div>
+            <div class="card flush">
+              <div class="tr th-row label dim"><span>Post</span><span>Reel</span><span class="hide-s">Format</span><span class="hide-s">Goes out as</span><span>Status</span></div>
+              {plan.map((r, i) => (
+                <div class="tr" data-row>
+                  <span class="when"><b>{r.d}</b><small>{r.w}</small></span>
+                  <span class="what"><span class="mini">{pic(i) && <img src={pic(i)} alt="" width="720" height="1280" loading="lazy" />}</span><span><b>{r.t}</b><small>Hooks {r.h}</small></span></span>
+                  <span class="hide-s sm">{r.f}</span>
+                  <span class="hide-s sm">{r.p}</span>
+                  <span class="state">
+                    {r.k === 'wait'
+                      ? <button type="button" class="approve" data-approve>Approve the script</button>
+                      : <span class={`st ${r.k}`}>{r.s}</span>}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section class="pane" id="wsp-shoots" role="tabpanel" aria-labelledby="wst-shoots" hidden>
+            <div class="top">
+              <div><p class="label dim">January</p><p class="hd">Two shoot <em>days</em></p></div>
+              <p class="sm">Sixteen reels and a carousel, filmed in two days.</p>
+            </div>
+            <div class="shoots">
+              {shoots.map((s, i) => (
+                <article class:list={['card', 'shoot', { lead: i === 0 }]}>
+                  <p class="label dim">{i === 0 ? 'Next shoot' : 'After that'}</p>
+                  <p class="big">{s.d}</p>
+                  <dl class="facts">
+                    <div><dt class="label dim">Where</dt><dd>{s.where}</dd></div>
+                    <div><dt class="label dim">Call time</dt><dd>{s.call} to {s.wrap}</dd></div>
+                    <div><dt class="label dim">Reels</dt><dd>{s.reels}</dd></div>
+                    <div><dt class="label dim">Crew</dt><dd>{s.crew}</dd></div>
+                  </dl>
+                  {s.run.length > 0 && (
+                    <ol class="run">{s.run.map(([t, x]) => <li><span>{t}</span><span>{x}</span></li>)}</ol>
+                  )}
+                  {s.run.length === 0 && <p class="sm soon">The run of the day lands here a week before.</p>}
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section class="pane" id="wsp-files" role="tabpanel" aria-labelledby="wst-files" hidden>
+            <div class="top">
+              <div><p class="label dim">Delivered</p><p class="hd">Ready to <em>post</em></p></div>
+              <div class="chips" role="group" aria-label="Show">
+                <button type="button" class="chip on" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="chip" data-filter="reel" aria-pressed="false">Reels</button>
+                <button type="button" class="chip" data-filter="ad" aria-pressed="false">Ad cuts</button>
+                <button type="button" class="chip" data-filter="photo" aria-pressed="false">Photos</button>
+              </div>
+            </div>
+            <ul class="files">
+              {files.map((f) => (
+                <li class="file" data-kind={f.k}>
+                  <span class:list={['fth', { sq: f.n.includes('1x1'), fr: f.n.includes('4x5') }]}>{pic(f.i) && <img src={pic(f.i)} alt="" width="720" height="1280" loading="lazy" />}<b>{f.tag}</b></span>
+                  <span class="fn">{f.n}</span>
+                  <span class="sm">{f.sz}</span>
                 </li>
               ))}
             </ul>
-          </div>
-          <div class="card insight c" style="--k:8">
-            <p class="ct"><span class="label">What’s working</span><span class="label dim">Watch time</span></p>
-            <ul class="bars">
-              {work_.map(([n, v]) => <li><span class="sm row"><span>{n}</span><b>{v}%</b></span><span class="track"><i style={`--v:${v / 100}`}></i></span></li>)}
-            </ul>
-            <dl class="hooks">
-              <div><dt class="label dim">Hook B wins</dt><dd>3 of 4</dd></div>
-              <div><dt class="label dim">Saves</dt><dd>+18%</dd></div>
-              <div><dt class="label dim">Ad cuts</dt><dd>4</dd></div>
-            </dl>
-            <div class="note">
-              <p class="label dim">Next month</p>
-              <p class="sm">Open on the product, not the face. Hook B kept more viewers on three reels out of four. More before and after, and one ad cut for each.</p>
+          </section>
+
+          <section class="pane" id="wsp-results" role="tabpanel" aria-labelledby="wst-results" hidden>
+            <div class="top">
+              <div><p class="label dim">Last six weeks</p><p class="hd">What the reels <em>did</em></p></div>
+              <div class="chips" role="group" aria-label="Show">
+                <button type="button" class="chip on" data-mode="organic" aria-pressed="true">Organic</button>
+                <button type="button" class="chip" data-mode="ads" aria-pressed="false">As ads</button>
+              </div>
             </div>
-          </div>
+            <div class="kpis four">
+              <div class="card"><span class="label dim" data-m-l="Views|Reach">Views</span><span class="big" data-m="412k|186k">412k</span><span class="sm" data-m="+31% on last month|+22% on last month">+31% on last month</span></div>
+              <div class="card"><span class="label dim">Watched to the end</span><span class="big" data-m="38%|29%">38%</span><span class="sm" data-m="Reels under 20 seconds|Ad cuts under 15 seconds">Reels under 20 seconds</span></div>
+              <div class="card"><span class="label dim" data-m-l="Saves and shares|Clicks">Saves and shares</span><span class="big" data-m="9.6k|3.1k">9.6k</span><span class="sm" data-m="Before and after leads|Click rate 1.7%">Before and after leads</span></div>
+              <div class="card"><span class="label dim" data-m-l="Profile visits|Cost per click">Profile visits</span><span class="big" data-m="14.2k|0.41 DT">14.2k</span><span class="sm" data-m="Up from 9.8k|Down from 0.66 DT">Up from 9.8k</span></div>
+            </div>
+            <div class="cols">
+              <div class="card">
+                <p class="ct"><span class="label">Views a week</span><span class="label dim">Thousands</span></p>
+                <div class="chart" aria-hidden="true">
+                  {weeks.map((v, i) => <span class="col"><i style={`--h:${v / 100}`}></i><small>W{i + 1}</small></span>)}
+                </div>
+              </div>
+              <div class="card">
+                <p class="ct"><span class="label">Hook A or hook B</span><span class="label dim">Still watching at 3s</span></p>
+                <ul class="ab">
+                  {[['Sad vs happy', 61, 78], ['Atef the chef', 66, 59], ['Us vs the world', 54, 71], ['Before the class', 58, 74]].map(([n, a, b]) => (
+                    <li><span class="sm">{n}</span><span class="pair"><i class="a" style={`--v:${(a as number) / 100}`}><em>A {a}%</em></i><i class="b" style={`--v:${(b as number) / 100}`}><em>B {b}%</em></i></span></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="pane" id="wsp-invoices" role="tabpanel" aria-labelledby="wst-invoices" hidden>
+            <div class="top">
+              <div><p class="label dim">Billing</p><p class="hd">One price, <em>every month</em></p></div>
+              <p class="sm">No extra fee to run your reels as ads.</p>
+            </div>
+            <div class="card flush">
+              <div class="tr inv th-row label dim"><span>Month</span><span class="hide-s">Plan</span><span>Amount</span><span>Status</span></div>
+              {invoices.map((v) => (
+                <div class="tr inv"><span><b>{v.m}</b></span><span class="hide-s sm">{v.p}</span><span class="amt">{v.a}</span><span><span class={`st ${v.k === 'due' ? 'wait' : 'ok'}`}>{v.s}</span></span></div>
+              ))}
+            </div>
+          </section>
+
         </div>
       </div>
     </div>
   </div>
-  <figcaption class="caption">An example month, with made-up figures. Your own workspace opens at client.gecko-creative.com.</figcaption>
+  <figcaption class="caption">An example month, with made-up figures. Click around it. Your own workspace opens at client.gecko-creative.com.</figcaption>
 </figure>
 
 <script>
@@ -89,6 +251,67 @@ const work_ = [
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { ws.classList.add('in'); return; }
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ws.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
     io.observe(ws);
+  });
+
+  // Make it clickable: tabs, the approve buttons, the file filter and the results switch.
+  document.querySelectorAll<HTMLElement>('[data-ws]').forEach((ws) => {
+    const tabs = [...ws.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const path = ws.querySelector<HTMLElement>('[data-path]');
+    const show = (id: string, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === id;
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        const pane = ws.querySelector<HTMLElement>(`#${t.getAttribute('aria-controls')}`);
+        if (!pane) return;
+        if (on) { pane.hidden = false; requestAnimationFrame(() => pane.classList.add('on')); } else { pane.classList.remove('on'); pane.hidden = true; }
+        if (on && focus) t.focus();
+      });
+      if (path) path.textContent = id === 'overview' ? 'overview' : id;
+      ws.classList.add('in');
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t.dataset.tab!));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key; let n = -1;
+        if (k === 'ArrowDown' || k === 'ArrowRight') n = (i + 1) % tabs.length;
+        if (k === 'ArrowUp' || k === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+        if (k === 'Home') n = 0; if (k === 'End') n = tabs.length - 1;
+        if (n >= 0) { e.preventDefault(); show(tabs[n].dataset.tab!, true); }
+      });
+    });
+    ws.querySelectorAll<HTMLElement>('[data-open]').forEach((b) => b.addEventListener('click', () => show(b.dataset.open!)));
+
+    // Approving a script updates the count on the overview and the badge in the sidebar.
+    let wait = ws.querySelectorAll('[data-approve]').length;
+    const badge = ws.querySelector<HTMLElement>('[data-wait-badge]');
+    const text = ws.querySelector<HTMLElement>('[data-wait-text]');
+    const sub = ws.querySelector<HTMLElement>('[data-wait-sub]');
+    const dot = ws.querySelector<HTMLElement>('[data-wait-dot]');
+    ws.querySelectorAll<HTMLButtonElement>('[data-approve]').forEach((b) => b.addEventListener('click', () => {
+      if (b.classList.contains('done')) return;
+      b.classList.add('done'); b.textContent = 'Approved'; b.disabled = true;
+      wait -= 1;
+      if (badge) { badge.textContent = String(wait); badge.hidden = wait === 0; }
+      if (text) text.textContent = wait === 0 ? 'Nothing' : `${wait} script${wait === 1 ? '' : 's'}`;
+      if (sub) sub.textContent = wait === 0 ? 'All approved. We film on Thursday.' : 'Approve before Friday';
+      if (dot) dot.hidden = wait === 0;
+    }));
+
+    // Files: filter by kind.
+    const chipsF = [...ws.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    chipsF.forEach((c) => c.addEventListener('click', () => {
+      chipsF.forEach((x) => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+      ws.querySelectorAll<HTMLElement>('[data-kind]').forEach((f) => { f.hidden = c.dataset.filter !== 'all' && f.dataset.kind !== c.dataset.filter; });
+    }));
+
+    // Results: organic or as ads. Each figure holds both values, split by "|".
+    const chipsM = [...ws.querySelectorAll<HTMLButtonElement>('[data-mode]')];
+    chipsM.forEach((c) => c.addEventListener('click', () => {
+      const j = c.dataset.mode === 'ads' ? 1 : 0;
+      chipsM.forEach((x) => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+      ws.querySelectorAll<HTMLElement>('[data-m]').forEach((el) => { el.textContent = el.dataset.m!.split('|')[j]; });
+      ws.querySelectorAll<HTMLElement>('[data-m-l]').forEach((el) => { el.textContent = el.dataset.mL!.split('|')[j]; });
+    }));
   });
 </script>
 
@@ -102,9 +325,6 @@ const work_ = [
   .app { display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: 520px; }
   .side { display: flex; flex-direction: column; gap: 22px; padding: 20px 14px; border-right: 1px solid var(--hair); background: #FBFBFC; }
   .lg { width: 58px; padding-left: 8px; }
-  .side ul { display: grid; gap: 2px; font-size: 14px; }
-  .side li { padding: 8px 10px; border-radius: 9px; opacity: .6; }
-  .side li.on { opacity: 1; background: var(--white); box-shadow: 0 1px 2px rgba(10, 10, 10, .08); font-weight: 500; }
   .me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px; font-size: 13px; font-weight: 500; }
   .me i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--lilac); font-style: normal; font-family: var(--serif); font-size: 16px; }
   .me small { display: block; font-weight: 400; opacity: .6; font-size: 12px; }
@@ -145,20 +365,101 @@ const work_ = [
   .hooks dd { font-family: var(--serif); font-size: 22px; line-height: 1; }
   .note { margin-top: auto; padding-top: 16px; display: grid; gap: 6px; border-top: 1px solid var(--hair); }
   .note .sm { display: block; }
+
+  /* Tabs */
+  .tabs { display: grid; gap: 2px; }
+  .tabs button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 9px 10px; border-radius: 9px; font: inherit; font-size: 14px; text-align: left; opacity: .6; transition: opacity 300ms var(--ease), background-color 300ms var(--ease), box-shadow 300ms var(--ease); }
+  .tabs button:hover { opacity: .9; background: rgba(10, 10, 10, .03); }
+  .tabs button[aria-selected='true'] { opacity: 1; background: var(--white); box-shadow: 0 1px 2px rgba(10, 10, 10, .08); font-weight: 500; }
+  .badge { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--cobalt); color: var(--white); font-size: 11px; font-weight: 600; }
+  .badge[hidden] { display: none; }
+  .panes { display: grid; }
+  .pane { grid-area: 1 / 1; display: grid; gap: 16px; align-content: start; min-width: 0; }
+  html:global(.js) .pane:not(#wsp-overview) { opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity 450ms var(--ease-lux), transform 600ms var(--ease-out-lux); }
+  html:global(.js) .pane.on { opacity: 1; transform: none; }
+  /* Hidden panes keep their place in the grid, so the window keeps the height of the tallest view. */
+  .pane[hidden] { display: grid; visibility: hidden; pointer-events: none; }
+  .go { text-align: left; font: inherit; color: inherit; cursor: pointer; transition: box-shadow 300ms var(--ease), transform 300ms var(--ease); }
+  .go:hover { box-shadow: 0 0 0 2px var(--cobalt); }
+  .lnk { opacity: .7; font-size: 10px; transition: opacity 200ms; } .lnk:hover { opacity: 1; }
+  .top > .sm { max-width: 22em; display: block; }
+  /* Rows (plan and invoices) */
+  .flush { padding: 4px 0; }
+  .tr { display: grid; grid-template-columns: 110px minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) 150px; align-items: center; gap: 14px; padding: 11px 16px; border-top: 1px solid var(--hair); font-size: 13px; }
+  .tr.th-row { border-top: 0; padding-top: 8px; padding-bottom: 8px; }
+  .tr.inv { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 120px; padding-top: 16px; padding-bottom: 16px; }
+  .tr b { font-weight: 500; } .tr small { display: block; font-size: 11px; opacity: .55; }
+  .when b { display: block; }
+  .what { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .mini { position: relative; flex-shrink: 0; width: 26px; aspect-ratio: 9 / 16; border-radius: 5px; overflow: hidden; background: var(--sky); }
+  .mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .state { justify-self: start; }
+  .st.plan { background: rgba(10, 10, 10, .06); }
+  .approve { padding: 6px 12px; border-radius: 99px; background: var(--cobalt); color: var(--white); font: 500 12px/1 var(--sans); cursor: pointer; transition: background-color 400ms var(--ease), color 400ms var(--ease), transform 200ms var(--ease); }
+  .approve:hover { transform: translateY(-1px); }
+  .approve.done { background: #E6F0FA; color: var(--ink); cursor: default; transform: none; }
+  .amt { font-family: var(--serif); font-size: 20px; }
+  /* Shoot days */
+  .shoots { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+  .shoot { display: grid; gap: 10px; }
+  .shoot.lead { background: var(--white); box-shadow: 0 0 0 2px var(--lilac); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin-top: 4px; }
+  .facts dd { font-size: 13px; margin-top: 3px; }
+  .run { display: grid; margin-top: 6px; border-top: 1px solid var(--hair); }
+  .run li { display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 13px; }
+  .run li span:first-child { font-variant-numeric: tabular-nums; opacity: .55; }
+  .soon { display: block; padding: 12px; border-radius: 10px; background: var(--paper); }
+  /* Files */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { padding: 6px 12px; border-radius: 99px; background: var(--white); font-family: inherit; font-weight: 500; font-size: 12px; line-height: 1; box-shadow: inset 0 0 0 1px var(--hair); cursor: pointer; transition: background-color 300ms var(--ease), color 300ms var(--ease); }
+  .chip.on { background: var(--ink); color: var(--white); box-shadow: none; }
+  .files { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: end; }
+  .file { display: grid; gap: 5px; min-width: 0; }
+  .file[hidden] { display: none; }
+  .fth { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 9px; overflow: hidden; background: var(--sky); }
+  .fth.fr { aspect-ratio: 4 / 5; } .fth.sq { aspect-ratio: 1; }
+  .fth img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fth b { position: absolute; left: 6px; bottom: 6px; padding: 3px 7px; border-radius: 99px; background: rgba(255, 255, 255, .9); font-size: 10px; font-weight: 600; }
+  .fn { font-size: 11px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Results */
+  .kpis.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kpis.four .card { display: grid; gap: 6px; }
+  .chart { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: end; height: 150px; }
+  .col { display: grid; grid-template-rows: 1fr auto; gap: 6px; height: 100%; text-align: center; }
+  .col i { align-self: end; height: calc(var(--h) * 100%); border-radius: 6px 6px 3px 3px; background: var(--sky); transform-origin: 50% 100%; transition: transform 900ms var(--ease-out-lux); }
+  .col:last-child i { background: var(--cobalt); }
+  .col small { font-size: 10px; opacity: .5; }
+  html:global(.js) .pane:not(.on) .col i { transform: scaleY(.2); }
+  .ab { display: grid; gap: 12px; }
+  .ab li { display: grid; gap: 5px; }
+  .pair { display: grid; gap: 3px; }
+  .pair i { position: relative; display: block; height: 16px; width: calc(var(--v) * 100%); border-radius: 4px; font-style: normal; }
+  .pair .a { background: rgba(10, 10, 10, .08); } .pair .b { background: var(--lilac); }
+  .pair em { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); font-family: inherit; font-weight: 600; font-size: 10px; line-height: 1; font-style: normal; }
   /* The deal */
   html:global(.js) .c { opacity: 0; transform: translate3d(0, 18px, 0) scale(.985); transition: opacity 700ms var(--ease-lux), transform 900ms var(--ease-out-lux); transition-delay: calc(var(--t, 0ms) + 250ms); }
   .ws:global(.in) .c { opacity: 1; transform: none; }
   .caption { opacity: .7; }
   @media (max-width: 960px) {
     .app { grid-template-columns: 1fr; }
-    .side { display: none; }
-    .cols { grid-template-columns: 1fr; }
+    .side { padding: 10px; gap: 0; border-right: 0; border-bottom: 1px solid var(--hair); overflow-x: auto; scrollbar-width: none; }
+    .side .lg, .side .me { display: none; }
+    .tabs { display: flex; gap: 4px; }
+    .tabs button { width: auto; white-space: nowrap; }
+    .cols, .shoots { grid-template-columns: 1fr; }
+    .files { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kpis.four { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 620px) {
     .main { padding: 14px; }
     .kpis { grid-template-columns: 1fr 1fr; }
     .kpis .card:last-child { display: none; }
     .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tr { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 10px; padding: 10px 12px; }
+    .tr.inv { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .hide-s { display: none; }
+    .files { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts { grid-template-columns: 1fr; }
     .chrome { grid-template-columns: auto 1fr; } .ex { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { html:global(.js) .c { opacity: 1; transform: none; transition: none; } .pulse { animation: none; } .bar i, .track i { transition: none; } }
