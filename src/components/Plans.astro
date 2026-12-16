@@ -10,7 +10,7 @@ const { lang, terms = true } = Astro.props;
   {plans.map((p) => (
     <div class:list={['plan', { featured: p.featured }]}>
       <p class="k"><span class="label">{p.name}</span>{p.tag && <span class="label">{p.tag}</span>}</p>
-      <div class="in">
+      <div class="inner">
         <p class="price">{p.amount ? <><span class="title-s">{p.price}</span> <span class="per">{p.per}</span></> : <span class="title-s">{p.price}</span>}</p>
         <p class="name">{p.size}</p>
         <ul class="list body">{p.items.map((i) => <li>{i}</li>)}</ul>
@@ -30,13 +30,13 @@ const { lang, terms = true } = Astro.props;
   .plan + .plan { border-left: var(--line); }
   .k { display: flex; justify-content: space-between; gap: 12px; padding: 14px 22px 13px; border-bottom: var(--line); }
   .featured .k { background: var(--ink); color: var(--white); }
-  .in { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 28px 22px 26px; }
+  .inner { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 28px 22px 26px; }
   .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
   .per { font-size: 15px; }
   .list { display: grid; gap: 6px; }
-  .in .btn { margin-top: auto; align-self: flex-start; }
-  .in ul + .btn { margin-top: auto; }
-  .in .list { margin-bottom: 12px; }
+  .inner .btn { margin-top: auto; align-self: flex-start; }
+  .inner ul + .btn { margin-top: auto; }
+  .inner .list { margin-bottom: 12px; }
   .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px var(--gap); margin-top: clamp(32px, 4vw, 56px); }
   .terms li { display: grid; gap: 8px; align-content: start; }
   @media (max-width: 960px) {

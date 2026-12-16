@@ -6,7 +6,7 @@ import { month } from '../data/offer';
   {month.map((s) => (
     <li>
       <p class="k label">{s.n}</p>
-      <div class="in"><p class="head"><em>{s.name}</em></p><p class="body">{s.line}</p></div>
+      <div class="inner"><p class="head"><em>{s.name}</em></p><p class="body">{s.line}</p></div>
     </li>
   ))}
 </ol>
@@ -14,7 +14,7 @@ import { month } from '../data/offer';
   .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   li + li { border-left: var(--line); }
   .k { padding: 14px 22px 13px; border-bottom: var(--line); }
-  .in { display: grid; gap: 14px; padding: 24px 22px 30px; align-content: start; }
+  .inner { display: grid; gap: 14px; padding: 24px 22px 30px; align-content: start; }
   @media (max-width: 960px) { .stages { grid-template-columns: 1fr 1fr; } li:nth-child(3) { border-left: 0; } li:nth-child(n+3) { border-top: var(--line); } }
   @media (max-width: 560px) { .stages { grid-template-columns: 1fr; } li + li { border-left: 0; border-top: var(--line); } }
 </style>

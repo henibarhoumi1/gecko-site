@@ -20,7 +20,7 @@ const work = await getWork();
       ) : (
         <div class="box soon rv">
           <div class="k"><span class="label">Coming soon</span><span class="label">{site.instagramHandle}</span></div>
-          <div class="in">
+          <div class="inner">
             <p class="lead measure">Until the first projects are here, the clearest way to see how we work is the plans and the way a month runs.</p>
             <div class="acts">
               <a class="btn" href={href(lang, 'offer')}>See the offer <span class="arr" aria-hidden="true">→</span></a>
@@ -35,7 +35,7 @@ const work = await getWork();
 </Base>
 <style>
   .grid-w { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px var(--gap); }
-  .in { display: grid; gap: 28px; padding: clamp(24px, 3vw, 40px) 22px; justify-items: start; }
+  .inner { display: grid; gap: 28px; padding: clamp(24px, 3vw, 40px) 22px; justify-items: start; }
   @media (max-width: 1080px) { .grid-w { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .grid-w { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
