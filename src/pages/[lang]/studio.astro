@@ -23,8 +23,8 @@ const lang = Astro.params.lang as Locale;
       <div class="bio">
         <p class="label">01 · Who leads it</p>
         <p class="lead"><b>Heni Barhoumi</b> is a creative director and filmmaker in Tunis.</p>
-        <p class="body">Heni started behind the camera, shooting and editing. He started Gecko to do the same for brands, with one team that owns the work from the first idea to the final cut, and a standard that holds every month.</p>
-        <p class="body">His photography is at <a href="https://henibarhoumi.com" rel="noopener">henibarhoumi.com</a>.</p>
+        <p class="body">Heni started behind the camera, shooting and editing, then started Gecko to do the same for brands: one team that owns the work from the first idea to the final cut, with a standard that holds every month.</p>
+        <p class="body">Heni’s photography is at <a href="https://henibarhoumi.com" rel="noopener">henibarhoumi.com</a>.</p>
       </div>
     </div>
   </section>
@@ -40,7 +40,7 @@ const lang = Astro.params.lang as Locale;
 
   <section class="section" aria-labelledby="for-title">
     <div class="wrap grid fit">
-      <div class="side"><Sh n="03" name="Who we work with" id="for-title" title="Four worlds we know *well*" /></div>
+      <div class="side"><Sh n="03" name="Who we work with" id="for-title" title="Four worlds we know *well*" /></div>
       <ul class="box rows main rv">
         {niches.map((x) => <li><p class="name">{x.name}</p><p class="body">{x.line}</p></li>)}
       </ul>
