@@ -2,7 +2,6 @@
 // The top bar: the logo on the left, the five sections on the right. It sits clear at the top of the page and
 // turns white with a fine line once you scroll. The section you are reading is underlined.
 // Phones: the short logo and a Menu button that opens a white sheet with large links.
-import Logo from './Logo.astro';
 import { href, type Locale } from '../i18n/locales';
 import { site } from '../data/site';
 interface Props { lang: Locale }
@@ -14,7 +13,10 @@ const path = Astro.url.pathname;
 <header class="hd" data-header>
   <div class="wrap bar">
     <a class="brand" href={home} aria-label="GECKO Creative Studio, home">
-      <Logo class="full" /><Logo variant="short" class="mini" />
+      <span class="logo-lock" aria-hidden="true">
+        <img class="logo-full" src="/brand/gecko-logo-one-line-black.png" alt="" width="3000" height="530" />
+        <img class="logo-short" src="/brand/gecko-logo-short-black.png" alt="" width="3000" height="1728" />
+      </span>
     </a>
     <nav class="nav" aria-label="Main">
       <ul>
