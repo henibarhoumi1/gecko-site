@@ -1,7 +1,7 @@
 ---
 // The top bar, always on screen. The logo on the left; the four pages in the middle, in a soft track where a white
-// pill slides to the page under the pointer and rests on the current one; the time in Tunis and the main action on
-// the right. A fine line separates it from the page, and a cobalt line along that edge fills as you scroll. It gets
+// pill slides to the page under the pointer and rests on the current one; the main action on the right.
+// A fine line separates it from the page. It gets
 // a little shorter once you scroll. On phones: the short logo and a Menu pill that opens a black sheet.
 import Logo from './Logo.astro';
 import { href, type Locale } from '../i18n/locales';
@@ -23,7 +23,6 @@ const path = Astro.url.pathname;
       </ul>
     </nav>
     <div class="side">
-      <p class="label clock" aria-hidden="true"><span class="dot"></span>Tunis <span data-clock>--:--</span></p>
       <a class="btn cta" href={href(lang, 'contact')}>Start a project</a>
       <button type="button" class="menu-b" aria-expanded="false" aria-controls="menu" data-menu-b>
         <span class="mb-open">Menu</span><span class="mb-close">Close</span>
@@ -55,7 +54,7 @@ const path = Astro.url.pathname;
   const current = track.querySelector<HTMLElement>('a[aria-current]');
   const moveTo = (a: HTMLElement | null) => {
     if (!a) { track.style.setProperty('--o', '0'); return; }
-    track.style.setProperty('--x', `${a.offsetLeft}px`);
+    track.style.setProperty('--x', `${a.parentElement!.offsetLeft}px`);
     track.style.setProperty('--w', `${a.offsetWidth}px`);
     track.style.setProperty('--o', '1');
   };
@@ -66,11 +65,6 @@ const path = Astro.url.pathname;
   track.addEventListener('pointerleave', () => moveTo(current));
   document.fonts?.ready.then(() => { track.classList.add('still'); moveTo(current); requestAnimationFrame(() => track.classList.remove('still')); });
   moveTo(current);
-  // The time in Tunis.
-  const clock = hd.querySelector<HTMLElement>('[data-clock]')!;
-  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Tunis' });
-  const tick = () => { clock.textContent = fmt.format(new Date()); };
-  tick(); setInterval(tick, 20000);
   // Menu sheet (phones): Escape closes it, focus stays inside while it is open.
   const setOpen = (open: boolean) => {
     btn.setAttribute('aria-expanded', String(open));
@@ -108,9 +102,6 @@ const path = Astro.url.pathname;
   .nav li { position: relative; }
   .nav a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; }
   .side { justify-self: end; display: flex; align-items: center; gap: 22px; }
-  .clock { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: .75; }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cobalt); animation: beat 2.4s var(--ease) infinite; }
-  @keyframes beat { 50% { opacity: .25; } }
   .cta { min-height: 44px; padding: 0 22px !important; font-size: 15px; }
   .menu-b { display: none; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--sky); color: var(--ink); font-size: 15px; font-weight: 500; cursor: pointer; }
   .mb-close { display: none; }
@@ -128,7 +119,6 @@ const path = Astro.url.pathname;
   .sheet-foot .btn { margin-bottom: 12px; background: var(--white); color: var(--ink); }
   .sheet-foot .btn :global(.arr), .sheet-foot .btn .arr { background: var(--ink); color: var(--white); }
   @keyframes sheet-in { from { opacity: 0; transform: translateY(12px); } }
-  @media (max-width: 1180px) { .clock { display: none; } }
   @media (max-width: 960px) { .cta { display: none; } .bar { grid-template-columns: auto 1fr auto; } .nav { justify-self: center; } }
   @media (max-width: 860px) {
     .nav { display: none; }
@@ -137,5 +127,5 @@ const path = Astro.url.pathname;
     .brand :global(.full) { display: none; }
     .brand :global(.short) { display: inline-block; }
   }
-  @media (prefers-reduced-motion: reduce) { .sheet ol a, .dot { animation: none; } .slide, .bar { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .sheet ol a { animation: none; } .slide, .bar { transition: none; } }
 </style>
