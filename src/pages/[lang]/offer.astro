@@ -30,7 +30,7 @@ const lang = Astro.params.lang as Locale;
 
   <Seam items={['A 3-reel test', '10 reels', '16 reels', '2 hooks each', 'Organic or ads']} from="var(--white)" to="var(--paper)" tone="lilac" speed={44} tilt={-1.6} />
 
-  <section class="section f-paper" aria-labelledby="month-title">
+  <section class="section f-paper melt-b" style="--next:var(--sand)" aria-labelledby="month-title">
     <div class="wrap">
       <Sh n="02" name="How a month works" id="month-title" title="Four steps. Every *month.*" />
       <Month />
@@ -50,6 +50,8 @@ const lang = Astro.params.lang as Locale;
   </section>
 
   <Faq n="04" />
+  <Seam items={['Reels', 'Carousels', 'Photographs', 'Shoot days', 'Your own workspace']} from="var(--sand)" to="var(--ink)" tone="lilac" tilt={1.6} speed={40} rev />
+
   <Close lang={lang} />
 </Base>
 <style>
