@@ -7,7 +7,7 @@ import { site } from '../data/site';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const home = href(lang);
-const links = [['work', 'Work'], ['services', 'Services'], ['packages', 'Packages'], ['studio', 'Studio'], ['contact', 'Contact']] as const;
+const links = [['work', 'Work'], ['services', 'Services'], ['packages', 'Offer'], ['studio', 'Studio'], ['contact', 'Contact']] as const;
 const path = Astro.url.pathname;
 ---
 <header class="hd" data-header>
@@ -46,7 +46,10 @@ const path = Astro.url.pathname;
   const btn = hd.querySelector<HTMLButtonElement>('[data-menu-b]')!;
   const sheet = hd.querySelector<HTMLElement>('[data-menu]')!;
   // White bar once the page has scrolled.
-  const onScroll = () => hd.classList.toggle('scrolled', scrollY > 8);
+  const onScroll = () => {
+    hd.classList.toggle('scrolled', scrollY > 8);
+    hd.classList.toggle('logo-compact', scrollY > 96);
+  };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   // Menu sheet (phones): Escape closes it, focus stays inside while it is open.
   const setOpen = (open: boolean) => {
@@ -75,8 +78,12 @@ const path = Astro.url.pathname;
   .hd.scrolled, .hd.open { background: var(--white); box-shadow: 0 1px 0 var(--hair); }
   .bar { height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .brand { display: block; color: var(--black); }
-  .brand :global(.full) { width: 268px; }
-  .brand :global(.mini) { width: 86px; display: none; }
+  .logo-lock { position: relative; display: block; width: 268px; height: 48px; }
+  .logo-lock img { position: absolute; top: 50%; left: 0; display: block; height: auto; max-width: none; transform-origin: left center; transition: opacity 180ms var(--ease), transform 220ms var(--ease-out); }
+  .logo-full { width: 100%; opacity: 1; transform: translateY(-50%) scale(1); }
+  .logo-short { width: 58px; opacity: 0; transform: translateY(-50%) scale(.96); }
+  .logo-compact .logo-full { opacity: 0; transform: translateY(-50%) scale(.97); }
+  .logo-compact .logo-short { opacity: 1; transform: translateY(-50%) scale(1); }
   .nav ul { display: flex; gap: clamp(20px, 2.4vw, 36px); margin: 0; padding: 0; list-style: none; }
   .nav a { position: relative; display: inline-block; padding: 12px 0; font-size: 15px; font-weight: 500; text-decoration: none; }
   .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 320ms var(--ease-in-out); }
@@ -94,11 +101,13 @@ const path = Astro.url.pathname;
   .sheet-foot { display: grid; gap: 6px; font-size: 16px; }
   .sheet-foot a { text-decoration: none; padding: 6px 0; }
   @keyframes sheet-in { from { opacity: 0; transform: translateY(10px); } }
-  @media (max-width: 1080px) { .brand :global(.full) { width: 220px; } }
+  @media (max-width: 1080px) { .logo-lock { width: 220px; } }
   @media (max-width: 860px) {
     .nav { display: none; }
     .menu-b { display: block; }
-    .brand :global(.full) { display: none; }
-    .brand :global(.mini) { display: block; }
+    .logo-lock { width: 66px; height: 44px; }
+    .logo-full { opacity: 0; transform: translateY(-50%) scale(.97); }
+    .logo-short { width: 58px; opacity: 1; transform: translateY(-50%) scale(1); }
   }
+  @media (prefers-reduced-motion: reduce) { .logo-lock img { transition: none; } }
 </style>
