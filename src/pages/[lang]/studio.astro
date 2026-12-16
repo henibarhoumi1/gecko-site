@@ -4,6 +4,8 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
 import Close from '../../components/Close.astro';
+import Seam from '../../components/Seam.astro';
+import MakeArt from '../../components/MakeArt.astro';
 import heni from '../../assets/photos/heni-barhoumi.jpg';
 import { principles, niches } from '../../data/offer';
 import { langPaths, type Locale } from '../../i18n/locales';
@@ -29,24 +31,34 @@ const lang = Astro.params.lang as Locale;
     </div>
   </section>
 
+  <section class="section f-lilac belief" aria-labelledby="belief-title">
+    <div class="wrap">
+      <p class="label rv">02 · What we believe</p>
+      <h2 class="say" id="belief-title" data-split>A reel without a job is just <em>noise.</em> So every one we make has one: a booking, a sale, a launch, a <em>follow.</em> If we can’t name it, we don’t film it.</h2>
+    </div>
+  </section>
+
   <section class="section f-sand" aria-labelledby="how-title">
     <div class="wrap">
-      <Sh n="02" name="How we work" id="how-title" title="The idea comes before the *camera*" />
+      <Sh n="03" name="How we work" id="how-title" title="The idea comes before the *camera*" />
       <ul class="tiles ol">
         <li class="k label" aria-hidden="true"><span>On every project</span><span>Three rules</span></li>
-        {principles.map((p, i) => <li><div class="cell rv" style={`--d:${i * 100}ms`}><span class="top"><span class="label">0{i + 1}</span></span><p class="head">{p.name}</p><p class="body">{p.line}</p></div></li>)}
+        {principles.map((p, i) => <li><div class="cell rv" style={`--d:${i * 100}ms`}><MakeArt k={[1, 0, 3][i]} /><span class="top"><span class="label">0{i + 1}</span></span><p class="head">{p.name}</p><p class="body">{p.line}</p></div></li>)}
       </ul>
     </div>
   </section>
 
   <section class="section" aria-labelledby="for-title">
     <div class="wrap grid fit">
-      <div class="side"><Sh n="03" name="Who we work with" id="for-title" title="Four worlds we know *well*" /></div>
-      <ul class="box rows main rv">
-        {niches.map((x) => <li><p class="name">{x.name}</p><p class="body">{x.line}</p></li>)}
+      <div class="side"><Sh n="04" name="Who we work with" id="for-title" title="The worlds we know *well*" lead="Brands people choose with their eyes, where a good reel shows up in the bookings." /></div>
+      <ul class="wl ol rv">
+        <li class="k label" aria-hidden="true"><span>Sectors</span><span>0{niches.length}</span></li>
+        {niches.map((x, i) => <li class="wr"><span class="label">0{i + 1}</span><span class="wn">{x.name}</span><span class="body">{x.line}</span></li>)}
       </ul>
     </div>
   </section>
+
+  <Seam items={niches.map((n) => n.name)} from="var(--white)" to="var(--ink)" tone="lilac" tilt={-1.6} speed={38} />
 
   <Close lang={lang} />
 </Base>
@@ -55,12 +67,18 @@ const lang = Astro.params.lang as Locale;
   .ph { grid-column: 1 / span 5; border-radius: var(--r); overflow: hidden; }
   .ph :global(img) { width: 100%; height: auto; }
   .bio { grid-column: 7 / -1; display: grid; gap: 22px; max-width: 36em; }
+  .say { max-width: 22em; margin-top: clamp(24px, 3vw, 44px); font: 400 clamp(36px, 4.6vw, 76px)/1.02 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .worlds { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--hair); }
-  .worlds li { border-bottom: 1px solid var(--hair); transition: background 400ms var(--ease); }
-  .worlds li:hover { background: var(--sky); }
-  .w-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; align-items: baseline; gap: 16px var(--gap); padding-block: clamp(14px, 1.6vw, 24px); }
-  .w-row .title { font-size: clamp(48px, 7vw, 120px); }
-  @media (max-width: 960px) { .bio { grid-column: 1 / -1; } .ph { grid-column: 1 / span 10; } .tiles { grid-template-columns: 1fr; } }
-  @media (max-width: 760px) { .w-row { grid-template-columns: 40px minmax(0, 1fr); } .w-row .body { grid-column: 2; } }
+  .tiles .cell { min-height: 0; }
+  .tiles .cell .head { margin-top: 6px; padding-top: 0; }
+  .fit { row-gap: 40px; align-items: start; }
+  .side { grid-column: 1 / span 5; position: sticky; top: calc(var(--header) + 32px); }
+  .wl { grid-column: 6 / -1; }
+  .wr { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: baseline; gap: 12px 20px; padding: clamp(18px, 1.8vw, 26px) clamp(20px, 2.2vw, 30px); transition: background 500ms var(--ease); }
+  .wr:hover { background: var(--paper); }
+  .wr .label { opacity: .5; }
+  .wn { font: 400 clamp(30px, 3vw, 48px)/1 var(--serif); letter-spacing: -.02em; }
+  .wr .body { opacity: .7; text-align: right; }
+  @media (max-width: 960px) { .bio, .side, .wl { grid-column: 1 / -1; } .side { position: static; } .ph { grid-column: 1 / span 10; } .tiles { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .wr { grid-template-columns: 32px minmax(0, 1fr); } .wr .body { grid-column: 2; text-align: left; } }
 </style>

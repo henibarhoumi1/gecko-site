@@ -103,7 +103,7 @@ const path = Astro.url.pathname;
   .nav a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; }
   .side { justify-self: end; display: flex; align-items: center; gap: 22px; }
   .cta { min-height: 44px; padding: 0 22px !important; font-size: 15px; }
-  .menu-b { display: none; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--sky); color: var(--ink); font-size: 15px; font-weight: 500; cursor: pointer; }
+  .menu-b { display: none; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--lilac); color: var(--ink); font-size: 15px; font-weight: 500; cursor: pointer; }
   .mb-close { display: none; }
   .hd:global(.open) .mb-open { display: none; } .hd:global(.open) .mb-close { display: inline; }
   /* The phone menu: black, large serif links. */
@@ -116,8 +116,7 @@ const path = Astro.url.pathname;
   .sheet ol a .label { opacity: .5; }
   .sheet ol a[aria-current] { font-style: italic; }
   .sheet-foot { display: grid; gap: 4px; justify-items: start; }
-  .sheet-foot .btn { margin-bottom: 12px; background: var(--white); color: var(--ink); }
-  .sheet-foot .btn :global(.arr), .sheet-foot .btn .arr { background: var(--ink); color: var(--white); }
+  .sheet-foot .btn { margin-bottom: 12px; }
   @keyframes sheet-in { from { opacity: 0; transform: translateY(12px); } }
   @media (max-width: 960px) { .cta { display: none; } .bar { grid-template-columns: auto 1fr auto; } .nav { justify-self: center; } }
   @media (max-width: 860px) {

@@ -16,7 +16,7 @@ import { month } from '../data/offer';
   .steps::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1600ms var(--ease); }
   .steps:global(.in)::before { transform: none; }
   li { position: relative; display: grid; gap: 10px; align-content: start; }
-  li::before { content: ''; position: absolute; top: -42px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--cobalt); box-shadow: 0 0 0 5px var(--white); }
+  li::before { content: ''; position: absolute; top: -42px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 5px var(--white); }
   :global(.f-sky) li::before { box-shadow: 0 0 0 5px var(--sky); }
   :global(.f-sand) li::before { box-shadow: 0 0 0 5px var(--sand); }
   :global(.f-lilac) li::before { box-shadow: 0 0 0 5px var(--lilac); }

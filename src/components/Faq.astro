@@ -1,17 +1,21 @@
 ---
-// Questions people ask before they start. Each one opens smoothly; only one is open at a time.
+// Questions people ask before they start, on lilac: the title on the left, the questions inside one outlined box
+// on the right. Each one opens smoothly; only one is open at a time.
 import Sh from './Sh.astro';
 import { faq } from '../data/faq';
 interface Props { n?: string }
 const { n = '07' } = Astro.props;
 ---
-<section class="section" id="faq" aria-labelledby="faq-title">
+<section class="section f-lilac" id="faq" aria-labelledby="faq-title">
   <div class="wrap grid fq">
-    <div class="side"><Sh n={n} name="Questions" id="faq-title" title="Before you *ask*" /></div>
-    <div class="list rv" data-faq>
+    <div class="side">
+      <Sh n={n} name="Questions" id="faq-title" title="Before you *ask*" lead="The short answers. Anything else, ask us on WhatsApp." />
+    </div>
+    <div class="qbox rv" data-faq>
+      <p class="k label" aria-hidden="true"><span>Questions</span><span>0{faq.length}</span></p>
       {faq.map(([q, a], i) => (
         <details name="faq" open={i === 0}>
-          <summary><span class="q">{q}</span><span class="pm" aria-hidden="true"></span></summary>
+          <summary><span class="no label" aria-hidden="true">0{i + 1}</span><span class="q">{q}</span><span class="pm" aria-hidden="true"></span></summary>
           <div class="a"><p class="body">{a}</p></div>
         </details>
       ))}
@@ -21,20 +25,27 @@ const { n = '07' } = Astro.props;
 <style>
   .fq { row-gap: 40px; align-items: start; }
   .side { grid-column: 1 / span 5; position: sticky; top: calc(var(--header) + 32px); }
-  .list { grid-column: 7 / -1; border-top: 1px solid var(--hair); }
-  details { border-bottom: 1px solid var(--hair); interpolate-size: allow-keywords; }
+  .qbox { grid-column: 6 / -1; border: 1px solid var(--ink); border-radius: 24px; overflow: hidden; overflow: clip; }
+  .k { display: flex; justify-content: space-between; padding: 16px clamp(20px, 2.2vw, 30px); border-bottom: 1px solid var(--ink); }
+  .k span:last-child { opacity: .55; }
+  details { border-bottom: 1px solid rgba(10, 10, 10, .22); interpolate-size: allow-keywords; transition: background 500ms var(--ease); }
+  details:last-child { border-bottom: 0; }
+  details[open] { background: rgba(255, 255, 255, .32); }
   details::details-content { height: 0; overflow: hidden; transition: height 600ms var(--ease-out-lux), content-visibility 600ms allow-discrete; }
   details[open]::details-content { height: auto; }
-  summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 26px; cursor: pointer; list-style: none; }
+  summary { display: grid; grid-template-columns: 34px minmax(0, 1fr) 40px; align-items: center; gap: 16px; padding: 22px clamp(20px, 2.2vw, 30px); cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  .q { font-family: var(--serif); font-size: clamp(24px, 2.1vw, 32px); line-height: 1.1; letter-spacing: -.01em; transition: transform 500ms var(--ease-out-lux); }
+  .no { opacity: .5; }
+  .q { font-family: var(--serif); font-size: clamp(22px, 1.9vw, 30px); line-height: 1.1; letter-spacing: -.01em; transition: transform 500ms var(--ease-out-lux); }
   summary:hover .q { transform: translateX(6px); }
-  .pm { position: relative; flex: 0 0 40px; height: 40px; border-radius: 50%; background: var(--sky); transition: background 400ms var(--ease), transform 600ms var(--ease-out-lux); }
-  .pm::before, .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: var(--ink); translate: -50% -50%; }
-  .pm::after { rotate: 90deg; transition: rotate 500ms var(--ease-out-lux); }
-  details[open] .pm { background: var(--lilac); transform: rotate(180deg); }
+  .pm { position: relative; width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--ink); transition: background 400ms var(--ease), transform 600ms var(--ease-out-lux); }
+  .pm::before, .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: var(--ink); translate: -50% -50%; transition: background 400ms var(--ease); }
+  .pm::after { rotate: 90deg; transition: rotate 500ms var(--ease-out-lux), background 400ms var(--ease); }
+  details[open] .pm { background: var(--ink); transform: rotate(180deg); }
+  details[open] .pm::before, details[open] .pm::after { background: var(--white); }
   details[open] .pm::after { rotate: 0deg; }
-  .a { padding: 0 64px 28px 0; max-width: 40em; }
-  .a .body { opacity: .8; }
-  @media (max-width: 960px) { .side, .list { grid-column: 1 / -1; } .side { position: static; } .a { padding-right: 0; } }
+  .a { padding: 0 clamp(20px, 2.2vw, 30px) 26px calc(clamp(20px, 2.2vw, 30px) + 50px); max-width: 44em; }
+  .a .body { opacity: .82; }
+  @media (max-width: 960px) { .side, .qbox { grid-column: 1 / -1; } .side { position: static; } }
+  @media (max-width: 560px) { summary { grid-template-columns: minmax(0, 1fr) 36px; } summary .no { display: none; } .a { padding-left: clamp(20px, 2.2vw, 30px); } .pm { width: 36px; height: 36px; } }
 </style>

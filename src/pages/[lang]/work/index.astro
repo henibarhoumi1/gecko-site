@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import Sh from '../../../components/Sh.astro';
 import WorkCard from '../../../components/WorkCard.astro';
 import Close from '../../../components/Close.astro';
+import Seam from '../../../components/Seam.astro';
 import { getWork } from '../../../data/work';
 import { site } from '../../../data/site';
 import { href, langPaths, type Locale } from '../../../i18n/locales';
@@ -31,6 +32,7 @@ const work = await getWork();
       )}
     </div>
   </section>
+  <Seam items={['Before and after', 'Comparison', 'Skit', 'Tutorial', 'Launch film']} from="var(--white)" to="var(--ink)" tone="lilac" tilt={-1.6} speed={40} />
   <Close lang={lang} />
 </Base>
 <style>

@@ -4,8 +4,9 @@
 // the third strip. Short lines; the films do the talking.
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
-import Strip from '../../components/Strip.astro';
 import Crossing from '../../components/Crossing.astro';
+import Seam from '../../components/Seam.astro';
+import MakeArt from '../../components/MakeArt.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import Month from '../../components/Month.astro';
 import Workspace from '../../components/Workspace.astro';
@@ -25,44 +26,56 @@ const make = [
 ---
 <Base lang={lang} title="GECKO Creative Studio | Reels and campaigns for brands, Tunis" description="A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from 2,999 DT." org>
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap grid">
-      <div class="copy">
-        <h1 class="title" id="hero-title" aria-label="Every reel has a job." data-split data-glitch-loop>Every reel <br />has a <em>job.</em><span class="stars" aria-hidden="true">***</span></h1>
-        <p class="lead rv" style="--d:450ms">We plan, shoot and edit reels for brands with taste.</p>
-        <div class="acts rv" style="--d:550ms">
-          <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn ghost" href="#work">See the work</a>
+    <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap copy">
+      <h1 class="title" id="hero-title" aria-label="Every reel has a job." data-split data-glitch-loop>Every reel has a <em>job.</em><span class="stars" aria-hidden="true">***</span></h1>
+      <p class="lead rv" style="--d:450ms">We plan, shoot and edit reels for brands with taste.</p>
+      <div class="acts rv" style="--d:550ms">
+        <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+    </div>
+    {work.length > 0 && (
+      <div class="stage" aria-hidden="true" data-in data-stage>
+        <div class="rig">
+          {[1, 2].map((n, k) => {
+            const w = work[n % work.length].data;
+            return (
+              <div class={`unit side s${k + 1}`}><div class="float" style={`--k:${k + 1}`} data-film>
+                <span class="phone"><span class="screen">
+                  <img src={w.poster} alt="" width="720" height="1280" loading="lazy" />
+                  {w.clip && <video muted playsinline loop preload="none" tabindex="-1" data-auto data-src={w.clip}></video>}
+                </span><span class="glare"></span></span>
+              </div></div>
+            );
+          })}
+          <div class="unit main"><div class="float" style="--k:0">
+            <span class="phone">
+              <span class="screen reel" data-cycle="#now">
+                {work.map((p, i) => (
+                  <span class:list={['slide', { on: i === 0 }]} data-slide={p.data.title}>
+                    <img src={p.data.poster} alt="" width="720" height="1280" loading={i === 0 ? 'eager' : 'lazy'} />
+                    {p.data.clip && <video muted playsinline loop preload="none" tabindex="-1" data-src={p.data.clip}></video>}
+                  </span>
+                ))}
+                <span class="hud tl">● Rec</span>
+                <span class="hud br" id="now">{work[0].data.title}</span>
+              </span>
+              <span class="glare"></span>
+            </span>
+          </div></div>
+          <span class="tag-f t1"><i></i>Hook A</span>
+          <span class="tag-f t2"><i></i>Script approved</span>
+          <span class="tag-f t3"><i></i>Shoot day, 9:00</span>
+          <span class="tag-f t4"><i></i>Ready to post</span>
         </div>
       </div>
-      {work.length > 0 && (
-        <div class="stage" aria-hidden="true" data-in data-stage>
-          <div class="rig">
-            <div class="unit b1"><div class="float" style="--k:1"><span class="phone"><span class="screen"><img src={work[1 % work.length].data.poster} alt="" width="720" height="1280" /></span><span class="glare"></span></span></div></div>
-            <div class="unit b2"><div class="float" style="--k:2"><span class="phone"><span class="screen"><img src={work[2 % work.length].data.poster} alt="" width="720" height="1280" /></span><span class="glare"></span></span></div></div>
-            <div class="unit main"><div class="float" style="--k:0">
-              <span class="phone">
-                <span class="screen reel" data-cycle="#now">
-                  {work.map((p, i) => (
-                    <span class:list={['slide', { on: i === 0 }]} data-slide={p.data.title}>
-                      <img src={p.data.poster} alt="" width="720" height="1280" loading={i === 0 ? 'eager' : 'lazy'} />
-                      {p.data.clip && <video muted playsinline loop preload="none" tabindex="-1" data-src={p.data.clip}></video>}
-                    </span>
-                  ))}
-                  <span class="hud tl">● Rec</span>
-                  <span class="hud br" id="now">{work[0].data.title}</span>
-                </span>
-                <span class="glare"></span>
-              </span>
-            </div></div>
-          </div>
-        </div>
-      )}
-    </div>
+    )}
   </section>
 
-  <Crossing />
+  <Crossing lift to="var(--paper)" />
 
-  <section class="section" id="work" aria-labelledby="work-title">
+  <section class="section f-paper work" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="row-head">
         <Sh n="01" name="Work" id="work-title" title="Made to be *watched*" />
@@ -75,14 +88,15 @@ const make = [
     </div>
   </section>
 
-  <section class="section tight" id="make" aria-labelledby="make-title">
+  <section class="section" id="make" aria-labelledby="make-title">
     <div class="wrap">
-      <Sh n="02" name="What we make" id="make-title" title="One team, idea to final *cut*" />
+      <Sh n="02" name="What we make" id="make-title" title="One team, idea to final *cut*" lead="Direction, shoot, edit and design under one roof, so nothing gets lost between people." />
       <ul class="make ol">
         <li class="k label" aria-hidden="true"><span>Monthly and per project</span><span>Tunis · Worldwide</span></li>
         {make.map((m, i) => (
           <li>
             <a class="cell rv" style={`--d:${i * 90}ms`} href={href(lang, m.to)}>
+              <MakeArt k={i} />
               <span class="top"><span class="label">0{i + 1}</span><span class="ring" aria-hidden="true">↗</span></span>
               <span class="head">{m.name}</span>
               <span class="body">{m.line}</span>
@@ -113,9 +127,9 @@ const make = [
     </ul>
   </section>
 
-  <div class="strip-gap"><Strip items={['Hooks that stop the scroll', 'Before and after', 'Tutorials', 'Skits', 'Launch films', 'Ads that convert']} tone="lilac" speed={42} tilt={1.5} rev /></div>
+  <Seam items={['Hooks that stop the scroll', 'Before and after', 'Tutorials', 'Skits', 'Launch films', 'Ads that convert']} from="var(--white)" to="var(--sand)" tone="lilac" speed={42} tilt={1.6} rev />
 
-  <section class="section f-sand" id="workspace" aria-labelledby="ws-title">
+  <section class="section f-sand ws" id="workspace" aria-labelledby="ws-title">
     <div class="wrap">
       <Sh n="05" name="Your workspace" id="ws-title" title="Your whole month, in one *place*" lead="Scripts to approve, shoot days, every file and what’s working. Private to you." center />
       <div class="ws-app rv" style="--d:150ms"><Workspace /></div>
@@ -143,7 +157,7 @@ const make = [
     const hero = stage.closest('section')!;
     const fine = matchMedia('(pointer: fine)').matches;
     let tx = 0, ty = 0, rx = 0, ry = 0, on = true, gx = 50;
-    if (fine) addEventListener('pointermove', (e) => { tx = (e.clientY / innerHeight - .5) * -9; ty = (e.clientX / innerWidth - .5) * 16; }, { passive: true });
+    if (fine) addEventListener('pointermove', (e) => { tx = (e.clientY / innerHeight - .5) * -6; ty = (e.clientX / innerWidth - .5) * 12; }, { passive: true });
     new IntersectionObserver(([e]) => (on = e.isIntersecting)).observe(hero);
     const tick = (t: number) => {
       if (on) {
@@ -160,29 +174,39 @@ const make = [
 </script>
 
 <style>
-  /* Hero */
-  .hero { padding-top: calc(var(--header) + clamp(40px, 6vw, 88px)); padding-bottom: clamp(32px, 4vw, 64px); overflow: hidden; overflow: clip; }
-  .hero .grid { align-items: center; row-gap: 56px; }
-  .copy { grid-column: 1 / span 7; display: grid; gap: clamp(22px, 2.4vw, 32px); justify-items: start; }
-  .copy .title { font-size: clamp(64px, 10vw, 168px); }
-  /* The phones in 3D. Three levels per phone: .unit places it in depth and spreads it as the hero scrolls away
-     (--p, 0 to 1); .float deals it in, one after another, faster each time; .phone drifts slowly. The whole rig
-     turns a few degrees toward the cursor (--rx, --ry), and a soft light slides across the glass (--gx). */
-  .stage { grid-column: 8 / -1; position: relative; display: grid; place-items: center; padding-block: 12px; perspective: 1500px; --p: 0; --rx: 0deg; --ry: 0deg; --gx: 50%; }
-  .rig { position: relative; display: grid; place-items: center; width: 100%; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); }
+  /* Hero: the promise, centred, over three phones playing the work. A soft lilac and beige light sits behind them;
+     small tags float around like notes on a set. The crossing strips run over the bottom of the phones. */
+  .hero { position: relative; padding-top: calc(var(--header) + clamp(36px, 5vw, 72px)); overflow: hidden; overflow: clip; isolation: isolate; }
+  .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .halo i { position: absolute; border-radius: 50%; }
+  .halo i:nth-child(1) { width: 62vw; height: 62vw; left: 4%; top: 30%; background: radial-gradient(closest-side, rgba(174, 177, 227, .55), rgba(174, 177, 227, 0)); animation: halo 14s var(--ease-lux) infinite alternate; }
+  .halo i:nth-child(2) { width: 56vw; height: 56vw; right: 0; top: 38%; background: radial-gradient(closest-side, rgba(235, 225, 207, .9), rgba(235, 225, 207, 0)); animation: halo 17s var(--ease-lux) infinite alternate-reverse; }
+  .halo i:nth-child(3) { width: 40vw; height: 40vw; left: 30%; top: 62%; background: radial-gradient(closest-side, rgba(247, 243, 236, 1), rgba(247, 243, 236, 0)); }
+  @keyframes halo { to { transform: translate3d(4vw, -3vw, 0) scale(1.08); } }
+  .copy { display: grid; justify-items: center; gap: clamp(20px, 2.2vw, 30px); text-align: center; }
+  .copy .title { font-size: clamp(60px, 8.6vw, 150px); text-wrap: balance; max-width: 9.5em; }
+  .copy .lead { max-width: 24em; }
+  .copy .acts { justify-content: center; }
+  /* The phones in 3D: .unit places each phone and spreads the side ones as the hero scrolls away (--p, 0 to 1);
+     .float deals it in; .phone drifts. The rig turns a little toward the cursor (--rx, --ry); a light slides on the
+     glass (--gx). */
+  .stage { position: relative; display: grid; place-items: center; margin-top: clamp(40px, 5vw, 72px); perspective: 1600px; --p: 0; --rx: 0deg; --ry: 0deg; --gx: 50%; }
+  .rig { position: relative; display: grid; place-items: center; width: min(100%, 980px); transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); }
   .unit, .float { transform-style: preserve-3d; }
-  .main { position: relative; z-index: 3; width: clamp(230px, 20vw, 300px); transform: translate3d(0, calc(var(--p) * -40px), 90px) rotateY(calc(var(--p) * -10deg)); }
-  .b1, .b2 { position: absolute; width: clamp(170px, 14.5vw, 220px); }
-  .b1 { left: 0; top: 9%; z-index: 1; transform: translate3d(calc(var(--p) * -110px), calc(var(--p) * 50px), -150px) rotateY(calc(26deg + var(--p) * 16deg)) rotateZ(-7deg); }
-  .b2 { right: 0; bottom: 5%; z-index: 2; transform: translate3d(calc(var(--p) * 110px), calc(var(--p) * -40px), -70px) rotateY(calc(-24deg - var(--p) * 16deg)) rotateZ(6deg); }
-  html:global(.js) .float { opacity: 0; transform: translate3d(0, 90px, -420px) rotateY(-38deg) rotateX(10deg); }
+  .main { position: relative; z-index: 3; width: clamp(210px, 19vw, 290px); transform: translate3d(0, calc(var(--p) * -30px), 80px); }
+  .side { position: absolute; top: 14%; width: clamp(160px, 15vw, 232px); }
+  .s1 { left: 9%; z-index: 1; transform: translate3d(calc(var(--p) * -90px), calc(var(--p) * 40px), -110px) rotateY(calc(18deg + var(--p) * 12deg)) rotateZ(-6deg); }
+  .s2 { right: 9%; z-index: 2; transform: translate3d(calc(var(--p) * 90px), calc(var(--p) * 40px), -110px) rotateY(calc(-18deg - var(--p) * 12deg)) rotateZ(6deg); }
+  html:global(.js) .float { opacity: 0; transform: translate3d(0, 110px, -380px) rotateX(14deg); }
   .stage:global(.in) .float { opacity: 1; transform: none; transition: opacity 900ms var(--ease-lux), transform 1800ms var(--ease-out-lux); }
   .stage:global(.in) .float[style*="--k:0"] { transition-delay: 150ms; }
-  .stage:global(.in) .float[style*="--k:1"] { transition-delay: 480ms; }
-  .stage:global(.in) .float[style*="--k:2"] { transition-delay: 700ms; }
+  .stage:global(.in) .float[style*="--k:1"] { transition-delay: 420ms; }
+  .stage:global(.in) .float[style*="--k:2"] { transition-delay: 560ms; }
   .stage .phone { animation: drift 9s var(--ease-lux) infinite alternate; }
-  .b1 .phone { animation-duration: 11s; animation-delay: -4s; } .b2 .phone { animation-duration: 10s; animation-delay: -7s; }
-  @keyframes drift { 0% { transform: translate3d(0, 6px, 0) rotateY(-2deg); } 100% { transform: translate3d(0, -8px, 0) rotateY(3deg); } }
+  .s1 .phone { animation-duration: 11s; animation-delay: -4s; } .s2 .phone { animation-duration: 10s; animation-delay: -7s; }
+  @keyframes drift { 0% { transform: translate3d(0, 6px, 0); } 100% { transform: translate3d(0, -10px, 0); } }
+  .side .screen video { opacity: 0; transition: opacity 600ms var(--ease); }
+  .side :global(.live) .screen video, .side .float:global(.live) video { opacity: 1; }
   .glare { position: absolute; z-index: 4; left: 3.86%; right: 3.6%; top: 1.5%; bottom: 1.5%; border-radius: 14.4% / 6.7%; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .2) 48%, rgba(255, 255, 255, .05) 56%, transparent 70%) var(--gx) 0 / 260% 100% no-repeat; mix-blend-mode: screen; }
   .slide { position: absolute; inset: 0; opacity: 0; }
   .slide.on { opacity: 1; }
@@ -190,14 +214,22 @@ const make = [
   .tl { left: 7cqw; top: 7.4cqw; animation: rec 1.6s steps(2) infinite; }
   .br { bottom: 6cqw; left: 50%; translate: -50% 0; transition: opacity .22s ease; }
   @keyframes rec { 50% { color: rgba(255, 255, 255, .5); } }
-  /* The cut between films: the next film fades in over the last one with a faint cobalt edge that clears. */
   .slide.in { z-index: 2; animation: soft 420ms cubic-bezier(.2, .7, .2, 1) both; }
-  @keyframes soft { from { opacity: 0; transform: scale(1.03); filter: saturate(1.4) hue-rotate(-12deg); } to { opacity: 1; transform: none; filter: none; } }
-  @media (max-width: 1080px) {
-    .copy, .stage { grid-column: 1 / -1; }
-    .main { width: clamp(220px, 46vw, 290px); }
-    .b1, .b2 { width: clamp(160px, 34vw, 220px); }
-    .b1 { left: 2%; } .b2 { right: 2%; }
+  @keyframes soft { from { opacity: 0; transform: scale(1.03); filter: saturate(1.3); } to { opacity: 1; transform: none; filter: none; } }
+  /* Notes on set: small glass tags that float near the phones. */
+  .tag-f { position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: rgba(255, 255, 255, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(10, 10, 10, .08), 0 18px 30px -18px rgba(10, 10, 10, .35); font: 500 14px/1 var(--sans); white-space: nowrap; transform: translateZ(140px); animation: bob 7s var(--ease-lux) infinite alternate; opacity: 0; transition: opacity 900ms var(--ease) 1400ms; }
+  .stage:global(.in) .tag-f { opacity: 1; }
+  .tag-f i { width: 8px; height: 8px; border-radius: 50%; background: var(--lilac); }
+  .t1 { left: 24%; top: 10%; } .t1 i { background: var(--ink); }
+  .t2 { right: 21%; top: 30%; animation-delay: -2s; } .t2 i { background: var(--lilac); }
+  .t3 { left: 18%; top: 58%; animation-delay: -4s; } .t3 i { background: #d6c4a3; }
+  .t4 { right: 25%; top: 64%; animation-delay: -1s; } .t4 i { background: var(--ink); }
+  @keyframes bob { to { translate: 0 -12px; } }
+  @media (max-width: 900px) {
+    .main { width: clamp(190px, 46vw, 270px); }
+    .side { width: clamp(140px, 34vw, 210px); top: 16%; }
+    .s1 { left: -4%; } .s2 { right: -4%; }
+    .t1 { left: 4%; top: 4%; } .t2 { right: 2%; top: 26%; } .t3, .t4 { display: none; }
   }
 
   /* 01 Work */
@@ -210,7 +242,10 @@ const make = [
   /* 02 What we make */
   .make { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 72px); }
   @media (max-width: 1000px) { .make { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .make { grid-template-columns: 1fr; } .make .cell { min-height: 180px; } }
+  @media (max-width: 560px) { .make { grid-template-columns: 1fr; } }
+  .make .cell { min-height: 0; }
+  .make .cell .head { padding-top: 8px; margin-top: 0; }
+  .make .cell .top { margin-top: 6px; }
 
   /* 04 Who it's for */
   .worlds { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--hair); }
@@ -220,8 +255,6 @@ const make = [
   .w-row .title { font-size: clamp(38px, 4.6vw, 76px); }
   @media (max-width: 760px) { .w-row { grid-template-columns: 40px minmax(0, 1fr); } .w-row .body { grid-column: 2; } }
 
-  /* 05 Workspace */
-  .strip-gap { padding-bottom: clamp(56px, 7vw, 112px); }
 
   .more { margin-top: 32px; text-align: center; }
 

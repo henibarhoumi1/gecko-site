@@ -1,11 +1,11 @@
 /* GECKO — the website's design system ("paper and ink", December 2026).
    Same rules as Gecko's documents (gecko-documents kit, approved 16 Dec 2026), set for screens:
-   - White first. Black for the calls to action and for sub pages that suit it. Pastel blue, lilac and the paper
-     beige from the documents as soft accent fields. Cobalt only for buttons and small marks, never a whole section.
+   - White first. Black for the calls to action and for sub pages that suit it. Beige (paper, sand) and lilac as the
+     soft fields; strips cross the seams so one section runs into the next. Iris, a deeper lilac, for small marks.
    - Two fonts: Instrument Serif for titles, names and emphasis (italic <em>); Archivo for everything you read, at
      normal width. Only the *** stars use Archivo stretched and black.
    - Seven type sizes, set by class: .label .body .name .lead .head .title-s .title.
-   - Fine hairlines (--hair) separate the header and list rows. Buttons are pills, never black.
+   - Fine hairlines (--hair) separate the header and list rows. Buttons are lilac pills, never black or blue.
    - Bold only for a person's name. The (bracket)(device) from the logo, at most twice a page.
    - Motion (scripts/motion.ts), kept light: headlines rise and cut in with a short glitch; the hero reel cuts between
      films; three running strips move with the scroll; films play while on screen. Nothing else glitches. */
@@ -19,12 +19,13 @@
 :root {
   --white: #FFFFFF;
   --ink: #0A0A0A;
-  --cobalt: #1F3FC4;
-  --sky: #C8DCF1;
+  /* Iris: a deeper lilac for small marks (dots, badges, bars). Pale lilac for soft fills. The old blue is gone. */
+  --cobalt: #5B5FC7;
+  --sky: #DFE0F5;
   --paper: #F7F3EC;
   --sand: #EBE1CF;
   --lilac: #AEB1E3;
-  --ink-blue: #14298A;
+  --lilac-d: #9A9EDC;
   --hair: rgba(10, 10, 10, .12);
 
   --serif: 'Instrument Serif', 'Serif Fallback', Georgia, serif;
@@ -70,7 +71,7 @@ ul, ol { padding: 0; list-style: none; }
 b, strong { font-weight: 600; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
-::selection { background: var(--sky); color: var(--ink); }
+::selection { background: var(--lilac); color: var(--ink); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 main:focus { outline: none; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 12px 18px; background: var(--ink); color: var(--white); text-decoration: none; }
@@ -121,25 +122,22 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .sh + * { margin-top: clamp(48px, 6vw, 88px); }
 
 /* ---------- actions ---------- */
-/* Pills, never black: cobalt for the main action, a soft sky pill beside it. The arrow sits in its own circle. */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 8px 0 24px; border: 0; border-radius: 999px; background: var(--cobalt); color: var(--white); font: 500 16px/1.2 var(--sans); text-decoration: none; cursor: pointer; isolation: isolate; overflow: hidden; transition: transform 300ms var(--ease), box-shadow 300ms var(--ease); }
+/* Pills. The main action is lilac with ink type and an ink circle for the arrow; on hover it deepens and lifts.
+   The second action is an ink outline that fills with beige. On black, the outline turns white. */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 7px 0 24px; border: 0; border-radius: 999px; background: var(--lilac); color: var(--ink); font: 500 16px/1.2 var(--sans); letter-spacing: -.005em; text-decoration: none; cursor: pointer; isolation: isolate; overflow: hidden; transition: transform 400ms var(--ease-out-lux), box-shadow 400ms var(--ease-out-lux), color 300ms var(--ease); }
 .btn:not(:has(.arr)) { padding-right: 24px; }
-.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--ink-blue); transform: translateY(101%); transition: transform 420ms var(--ease); }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--lilac-d); transform: translateY(101%); transition: transform 520ms var(--ease-out-lux); }
 .btn:hover::before { transform: none; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px rgba(31, 63, 196, .7); }
-.btn .arr { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--white); color: var(--cobalt); font-size: 17px; transition: transform 300ms var(--ease); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(60, 64, 150, .55); }
+.btn .arr { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--white); font-size: 17px; transition: transform 400ms var(--ease-out-lux); }
 .btn:hover .arr { transform: translateX(3px) rotate(-45deg); }
-.btn.ghost { background: var(--sky); color: var(--ink); }
-.btn.ghost::before { background: var(--lilac); }
-.btn.ghost:hover { box-shadow: none; }
-.btn.ghost .arr { background: var(--ink); color: var(--white); }
-.f-cobalt .btn { background: var(--white); color: var(--cobalt); }
-.f-cobalt .btn::before { background: var(--sky); }
-.f-cobalt .btn .arr { background: var(--cobalt); color: var(--white); }
-.f-cobalt .btn:hover, .f-ink .btn:hover { box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .5); }
-.f-ink .btn::before { background: #2f52e0; }
-.f-cobalt .btn.ghost, .f-ink .btn.ghost { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6); }
-.f-cobalt .btn.ghost::before, .f-ink .btn.ghost::before { background: rgba(255, 255, 255, .14); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn.ghost::before { background: var(--sand); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.f-ink .btn:hover { box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .6); }
+.f-ink .btn.ghost { color: var(--white); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); }
+.f-ink .btn.ghost::before { background: rgba(255, 255, 255, .12); }
+.f-ink .btn.ghost .arr { background: var(--white); color: var(--ink); }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; }
 .link { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-weight: 500; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 100% 1px no-repeat; transition: background-size 400ms var(--ease); }
 .link:hover { background-size: 0 1px; background-position: 100% calc(100% - 8px); }
@@ -187,6 +185,8 @@ html.js .rv.in { opacity: 1; transform: none; }
 /* Titles rise word by word from under a line (motion.ts wraps the words). */
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
 .w > span { display: inline-block; }
+/* Italic words lean past their box; give them room so the last letter (a question mark, a j) is never cut. */
+em .w, em.w { padding-right: .16em; margin-right: -.16em; }
 html.js [data-split] .w > span { transform: translate3d(0, 102%, 0); transition: transform 1300ms var(--ease-out-lux); transition-delay: calc(var(--wi, 0) * 35ms + var(--d, 0ms)); }
 html.js [data-split].in .w > span { transform: none; }
 html.js [data-split] .stars { opacity: 0; transition: opacity 600ms var(--ease) 500ms; }
@@ -212,8 +212,8 @@ html.js .wipe.in > :first-child { transform: none; }
 
 /* ---------- glitch: the Gecko slip ---------- */
 /* A faint cobalt and lilac edge and one sliding slice, for a few frames (motion.ts). */
-[data-glitch], [data-glitch-loop], [data-glitch-in] { position: relative; --g1: var(--cobalt); --g2: var(--lilac); }
-.f-cobalt [data-glitch], .f-cobalt [data-glitch-loop], .f-cobalt [data-glitch-in], .f-ink [data-glitch-in] { --g1: var(--sky); --g2: var(--lilac); }
+[data-glitch], [data-glitch-loop], [data-glitch-in] { position: relative; --g1: var(--cobalt); --g2: var(--sand); }
+.f-cobalt [data-glitch], .f-cobalt [data-glitch-loop], .f-cobalt [data-glitch-in], .f-ink [data-glitch-in] { --g1: var(--lilac); --g2: var(--sand); }
 .gl { position: absolute; inset: 0; pointer-events: none; white-space: inherit; opacity: 0; }
 .gl.ga { color: var(--g1); mix-blend-mode: multiply; }
 .gl.gb { color: var(--g2); }
@@ -237,7 +237,7 @@ html.js .wipe.in > :first-child { transform: none; }
 /* One thin ink outline with lines between the cells, like a spec sheet: an optional header row (.k) of two labels,
    then the cells. Each cell draws a line on its top and left and the frame clips the outer ones, so it works at any
    column count. A cell fills from the bottom on hover; a linked cell carries an arrow in a ring. */
-.ol { display: grid; gap: 0; border: 1px solid var(--ol, var(--ink)); border-radius: 20px; overflow: hidden; overflow: clip; --fill: var(--sky); }
+.ol { display: grid; gap: 0; border: 1px solid var(--ol, var(--ink)); border-radius: 20px; overflow: hidden; overflow: clip; --fill: var(--paper); }
 .ol > * { position: relative; box-shadow: -1px -1px 0 0 var(--ol, var(--ink)); min-width: 0; isolation: isolate; }
 .ol > .k { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; padding: 15px clamp(20px, 2vw, 28px); }
 .ol > .k span:last-child { opacity: .6; }
