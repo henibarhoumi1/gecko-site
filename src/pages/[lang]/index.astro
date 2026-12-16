@@ -93,7 +93,7 @@ const reels = [
     </div>
   </section>
 
-  <section class="section" id="studio" aria-labelledby="studio-title">
+  <section class="section tight" id="studio" aria-labelledby="studio-title">
     <div class="wrap grid studio">
       <figure class="ph rv"><Image src={heni} alt="Heni Barhoumi, creative director of Gecko." widths={[480, 800]} sizes="(max-width: 860px) 90vw, 36vw" /></figure>
       <div class="st-copy">
@@ -104,7 +104,7 @@ const reels = [
     </div>
   </section>
 
-  <Faq n="07" />
+  <Faq n="07" tight />
   <Close lang={lang} />
 </Base>
 
@@ -124,7 +124,7 @@ const reels = [
   /* 01 */
   .duo { row-gap: 56px; align-items: start; }
   .principles { grid-column: 1 / span 7; }
-  .principles > li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  @media (min-width: 861px) { .principles > li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
   .around { grid-column: 9 / -1; display: grid; gap: 24px; justify-items: start; }
   .around ul { display: grid; gap: 22px; }
   .around li { display: grid; gap: 6px; }
