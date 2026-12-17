@@ -1,6 +1,6 @@
 ---
 // The plans as four cards that read row for row: the name, the price, what you get in one line, three short
-// points, the button. White cards with an ink outline; the recommended plan is lilac; only Custom, the quoted one,
+// points, the button. White cards with an ink outline; the recommended plan is beige; only Custom, the quoted one,
 // is black. Each button opens the enquiry with that plan already chosen. The terms sit under them on the Offer page.
 import { plans, planTerms } from '../data/plans';
 import { href, type Locale } from '../i18n/locales';
@@ -31,7 +31,7 @@ const cta = (id: string, name: string) => (id === 'test' ? 'Start with a test' :
   .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
   .plan { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 18px; padding: clamp(22px, 2vw, 30px); border-radius: 24px; box-shadow: inset 0 0 0 1px var(--ink); background: var(--white); color: var(--ink); transition: transform 700ms var(--ease-out-lux), box-shadow 700ms var(--ease-out-lux); }
   .plan:hover { transform: translateY(-6px); }
-  .plan.feat { background: var(--lilac); box-shadow: none; }
+  .plan.feat { background: var(--sky); box-shadow: none; }
   .plan.f-ink { background: var(--ink); color: var(--white); box-shadow: none; }
   .hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 30px; }
   .pname { font: 400 clamp(28px, 2.3vw, 36px)/1 var(--serif); letter-spacing: -.01em; }
@@ -48,7 +48,7 @@ const cta = (id: string, name: string) => (id === 'test' ? 'Start with a test' :
   .inc li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55; translate: 0 -2px; }
   .plan .btn { width: 100%; justify-content: space-between; margin-top: 8px; }
   .btn.light { background: var(--white); }
-  .btn.light::before { background: var(--paper); }
+  .btn.light::before { background: var(--blue); }
   .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px var(--gap); margin-top: clamp(40px, 4vw, 64px); }
   .terms li { display: grid; gap: 8px; align-content: start; }
   @media (max-width: 1180px) { .plans { grid-template-columns: 1fr 1fr; } }

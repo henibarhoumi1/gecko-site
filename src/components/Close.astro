@@ -1,6 +1,6 @@
 ---
 // The last word on the inner pages, on black: the question on the left, three ways to start on the right as large
-// rows that fill with lilac on hover, and a beige strip running across the seam into the footer. The home page ends with Brief instead.
+// rows that fill with tan on hover, and a pastel blue strip running across the seam into the footer. The home page ends with Brief instead.
 import { em, plain } from '../data/text';
 import Strip from './Strip.astro';
 import { site } from '../data/site';
@@ -27,7 +27,7 @@ const ways = [
       ))}
     </ul>
   </div>
-  <div class="tail"><Strip items={['Start a project', 'Tunis', 'Worldwide', 'Reels with a job']} tone="sand" speed={36} tilt={-1.6} rev /></div>
+  <div class="tail"><Strip items={['Start a project', 'Tunis', 'Worldwide', 'Reels with a job']} tone="blue" speed={36} tilt={-1.6} rev /></div>
 </section>
 <style>
   .inner { row-gap: 48px; align-items: end; }
@@ -36,7 +36,7 @@ const ways = [
   .say .lead { opacity: .75; max-width: 22em; }
   .ways { grid-column: 8 / -1; border-top: 1px solid rgba(255, 255, 255, .18); }
   .ways a { position: relative; display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 16px; padding: 24px 12px; border-bottom: 1px solid rgba(255, 255, 255, .18); text-decoration: none; isolation: isolate; overflow: hidden; transition: color 500ms var(--ease); }
-  .ways a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--lilac); transform: translateY(101%); transition: transform 700ms var(--ease-out-lux); }
+  .ways a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tan); transform: translateY(101%); transition: transform 700ms var(--ease-out-lux); }
   .ways a:hover { color: var(--ink); }
   .ways a:hover::before { transform: none; }
   .ways .label { opacity: .6; }

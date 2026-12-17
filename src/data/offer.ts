@@ -14,7 +14,7 @@ export const around = [
 
 export const principles = [
   { name: 'Idea first', line: 'Nothing is filmed without an approved script.' },
-  { name: 'One team', line: 'Direction, shoot, edit and design, under one roof.' },
+  { name: 'Same hands', line: 'The people who plan your reel shoot and cut it too.' },
   { name: 'One place', line: 'Scripts, files and dates in your own workspace.' },
 ];
 

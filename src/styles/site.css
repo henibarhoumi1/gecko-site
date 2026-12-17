@@ -1,11 +1,12 @@
 /* GECKO — the website's design system ("paper and ink", December 2026).
    Same rules as Gecko's documents (gecko-documents kit, approved 16 Dec 2026), set for screens:
-   - White first. Black for the calls to action and for sub pages that suit it. Beige (paper, sand) and lilac as the
-     soft fields; strips cross the seams so one section runs into the next. Iris, a deeper lilac, for small marks.
+ - White first, about seven parts in ten; black for the month section, the calls to action and sub pages that suit it.
+     Off-white (paper), beige (tan, the buttons), pastel blue (sky, blue) and lilac are accents, none used a lot:
+     lilac only for small marks (the *** stars, the hero asterisk, one thin crossing strip, month numbers).
    - Two fonts: Instrument Serif for titles, names and emphasis (italic <em>); Instrument Sans for everything you read.
      The *** stars are Instrument Serif in lilac (ink on lilac or blue fields).
    - Seven type sizes, set by class: .label .body .name .lead .head .title-s .title.
-   - Fine hairlines (--hair) separate the header and list rows. Buttons are lilac pills, never black or blue.
+   - Fine hairlines (--hair) separate the header and list rows. Buttons are tan pills, never black, blue or purple.
    - Bold only for a person's name. The (bracket)(device) from the logo, at most twice a page.
    - Motion (scripts/motion.ts), kept light: headlines rise and cut in with a short glitch; the hero reel cuts between
      films; three running strips move with the scroll; films play while on screen. Nothing else glitches. */
@@ -20,12 +21,15 @@
 :root {
   --white: #FFFFFF;
   --ink: #0A0A0A;
-  /* Iris: a deeper lilac for small marks (dots, badges, bars). Pale lilac for soft fills. The old blue is gone. */
+  /* Gecko's colours: white and ink first, then four accents used sparingly: off-white paper, beige tan for the buttons,
+     pastel blue (sky for a cool field, blue for a strip), lilac for small marks. --cobalt is a legacy name for ink. */
   --cobalt: #0A0A0A;
-  --sky: #B9D3EC;
+  --sky: #DDE8F3;
+  --blue: #B9D3EC;
   --paper: #F6F3ED;
   --sand: #F6F3ED;
-  --tan: #AEB1E3;
+  --tan: #DCCAA6;
+  --tan-d: #CDB68A;
   --lilac: #AEB1E3;
   --lilac-d: #9A9EDC;
   --hair: rgba(10, 10, 10, .12);
@@ -73,7 +77,7 @@ ul, ol { padding: 0; list-style: none; }
 b, strong { font-weight: 600; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
-::selection { background: var(--lilac); color: var(--ink); }
+::selection { background: var(--tan); color: var(--ink); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 main:focus { outline: none; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 12px 18px; background: var(--ink); color: var(--white); text-decoration: none; }
@@ -92,11 +96,6 @@ main:focus { outline: none; }
 .f-sand { background: var(--sand); }
 .f-lilac { background: var(--lilac); }
 .f-paper { background: var(--paper); }
-/* Melt: a section's edge fades into the colour of its neighbour, so fields run into each other instead of meeting
-   on a hard line. Set --prev / --next when the neighbour isn't white. */
-.melt-t { background-image: linear-gradient(var(--prev, var(--white)) 24px, transparent clamp(160px, 18vw, 300px)); }
-.melt-b { background-image: linear-gradient(to top, var(--next, var(--white)) 24px, transparent clamp(160px, 18vw, 300px)); }
-.melt-t.melt-b { background-image: linear-gradient(var(--prev, var(--white)) 24px, transparent clamp(160px, 18vw, 300px)), linear-gradient(to top, var(--next, var(--white)) 24px, transparent clamp(160px, 18vw, 300px)); }
 .f-cobalt { background: var(--cobalt); color: var(--white); }
 .f-ink { background: var(--ink); color: var(--white); }
 .f-ink a:focus-visible, .f-cobalt a:focus-visible { outline-color: var(--white); }
@@ -131,17 +130,19 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .sh + * { margin-top: clamp(48px, 6vw, 88px); }
 
 /* ---------- actions ---------- */
-/* Pills. The main action is lilac with ink type and an ink circle for the arrow; on hover it deepens and lifts.
+/* Pills. The main action is tan with ink type and an ink circle for the arrow; on hover it deepens and lifts.
    The second action is an ink outline that fills with beige. On black, the outline turns white. */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 7px 0 24px; border: 0; border-radius: 999px; background: var(--lilac); color: var(--ink); font: 500 16px/1.2 var(--sans); letter-spacing: -.005em; text-decoration: none; cursor: pointer; isolation: isolate; overflow: hidden; transition: transform 400ms var(--ease-out-lux), box-shadow 400ms var(--ease-out-lux), color 300ms var(--ease); }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 7px 0 24px; border: 0; border-radius: 999px; background: var(--tan); color: var(--ink); font: 500 16px/1.2 var(--sans); letter-spacing: -.005em; text-decoration: none; cursor: pointer; isolation: isolate; overflow: hidden; transition: transform 400ms var(--ease-out-lux), box-shadow 400ms var(--ease-out-lux), color 300ms var(--ease); }
 .btn:not(:has(.arr)) { padding-right: 24px; }
-.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--lilac-d); transform: translateY(101%); transition: transform 520ms var(--ease-out-lux); }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--tan-d); transform: translateY(101%); transition: transform 520ms var(--ease-out-lux); }
 .btn:hover::before { transform: none; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(60, 64, 150, .55); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(120, 96, 50, .5); }
 .btn .arr { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--white); font-size: 17px; transition: transform 400ms var(--ease-out-lux); }
 .btn:hover .arr { transform: translateX(3px) rotate(-45deg); }
 .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .btn.ghost::before { background: var(--sand); }
+.f-sand .btn:not(.ghost) { background: var(--white); }
+.f-sand .btn:not(.ghost)::before { background: var(--tan); }
 .btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .f-ink .btn:hover { box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .6); }
 .f-ink .btn.ghost { color: var(--white); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); }
@@ -220,7 +221,7 @@ html.js .wipe.in > :first-child { transform: none; }
 }
 
 /* ---------- glitch: the Gecko slip ---------- */
-/* A faint cobalt and lilac edge and one sliding slice, for a few frames (motion.ts). */
+/* A faint pastel blue and lilac edge and one sliding slice, for a few frames (motion.ts). */
 [data-glitch], [data-glitch-loop], [data-glitch-in] { position: relative; --g1: var(--sky); --g2: var(--lilac); }
 .f-cobalt [data-glitch], .f-cobalt [data-glitch-loop], .f-cobalt [data-glitch-in], .f-ink [data-glitch-in] { --g1: var(--lilac); --g2: var(--sky); }
 .gl { position: absolute; inset: 0; pointer-events: none; white-space: inherit; opacity: 0; }
@@ -255,6 +256,7 @@ html.js .wipe.in > :first-child { transform: none; }
 .cell { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: clamp(230px, 19vw, 300px); padding: clamp(20px, 2vw, 28px); text-decoration: none; }
 .cell::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--fill); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 700ms var(--ease-out-lux); }
 .cell:hover::before, a:hover > .cell::before, .cell:is(a):hover::before { transform: none; }
+.tiles .cell { min-height: clamp(190px, 15vw, 230px); }
 .cell .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .cell .top .label { opacity: .6; }
 .cell .head { margin-top: auto; padding-top: 32px; }
@@ -266,7 +268,7 @@ a.cell:hover .ring { background: var(--ink); color: var(--white); border-color: 
 
 /* ---------- Working notes (Dec 2026): grid paper, the marker pen, the asterisk sticker ---------- */
 .gp { background-image: linear-gradient(rgba(10, 10, 10, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(10, 10, 10, .055) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; }
-mark, .mk { background: linear-gradient(transparent 42%, var(--sky) 42%, var(--sky) 90%, transparent 90%); color: inherit; padding: 0 .08em; }
+mark, .mk { background: linear-gradient(transparent 42%, var(--blue) 42%, var(--blue) 90%, transparent 90%); color: inherit; padding: 0 .08em; }
 .ast { display: block; width: var(--s, 72px); height: var(--s, 72px); color: var(--lilac); pointer-events: none; }
 .ast svg { width: 100%; height: 100%; }
 @media (prefers-reduced-motion: no-preference) { .ast.spin svg { animation: astspin 18s linear infinite; } }

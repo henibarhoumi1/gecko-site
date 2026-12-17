@@ -1,6 +1,6 @@
 ---
 // Where the opening meets the page: three strips crossing on the seam between two sections, so one runs into the
-// next. A bold black strip in stretched capitals sits on top; behind it, a thin lilac strip and a thin tan strip
+// next. A bold black strip in stretched capitals sits on top; behind it, a thin lilac strip and a thin pastel blue strip
 // cross each other in an X. The lower half of the band takes the next section's colour, so the strips sit across
 // the seam. `lift` pulls the band up over the end of the section above (the hero's phones).
 import Strip from './Strip.astro';
@@ -9,7 +9,7 @@ const { from = 'transparent', to = 'var(--paper)', lift = false } = Astro.props;
 ---
 <div class:list={['cross', { lift }]} style={`--from:${from};--to:${to}`} aria-hidden="true">
   <div class="x x1"><Strip type="caps" size="small" tone="lilac" speed={30} items={['Two hooks on every reel', 'Shot at your place', 'Ready to post or run as an ad', 'Planned to the shot']} /></div>
-  <div class="x x2"><Strip type="caps" size="small" tone="tan" speed={26} rev items={['Wellness', 'Food', 'Fashion', 'Beauty', 'E-commerce', 'Consumer brands']} /></div>
+  <div class="x x2"><Strip type="caps" size="small" tone="blue" speed={26} rev items={['Wellness', 'Food', 'Fashion', 'Beauty', 'E-commerce', 'Consumer brands']} /></div>
   <div class="x main"><Strip type="caps" size="big" tone="ink" speed={34} items={['Reels', 'Campaigns', 'Photographs', 'Brand identity', 'Websites']} /></div>
 </div>
 <style>
