@@ -1,10 +1,10 @@
 /* GECKO — the website's design system ("paper and ink", December 2026).
    Same rules as Gecko's documents (gecko-documents kit, approved 16 Dec 2026), set for screens:
-   - White first. Black for the calls to action and for sub pages that suit it. Beige (paper, sand, tan) is the accent and the
-     soft fields; strips cross the seams so one section runs into the next. Pastel blue and lilac in small doses; no colour
-     runs a page on its own.
-   - Two fonts: Instrument Serif for titles, names and emphasis (italic <em>); Archivo for everything you read, at
-     normal width. Only the *** stars use Archivo stretched and black.
+ - White first, about seven parts in ten; black for the month section, the calls to action and sub pages that suit it.
+     Off-white (paper), beige (tan, the buttons), pastel blue (sky, blue) and lilac are accents, none used a lot:
+     lilac only for small marks (the *** stars, the hero asterisk, one thin crossing strip, month numbers).
+   - Two fonts: Instrument Serif for titles, names and emphasis (italic <em>); Instrument Sans for everything you read.
+     The *** stars are Instrument Serif in lilac (ink on lilac or blue fields).
    - Seven type sizes, set by class: .label .body .name .lead .head .title-s .title.
    - Fine hairlines (--hair) separate the header and list rows. Buttons are tan pills, never black, blue or purple.
    - Bold only for a person's name. The (bracket)(device) from the logo, at most twice a page.
@@ -13,20 +13,21 @@
 
 @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: 'Archivo'; src: url('/fonts/archivo.woff2') format('woff2'); font-weight: 300 900; font-stretch: 100% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('/fonts/instrument-sans.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('/fonts/instrument-sans-italic.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Serif Fallback'; src: local('Times New Roman'), local('Times'), local('Georgia'); size-adjust: 88%; ascent-override: 102%; descent-override: 26%; }
 @font-face { font-family: 'Sans Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'); size-adjust: 104%; ascent-override: 90%; descent-override: 22%; }
 
 :root {
   --white: #FFFFFF;
   --ink: #0A0A0A;
-  /* Gecko's colours: white and ink first, then three pastels used sparingly: beige (paper, sand, tan) for the buttons and
-     warm fields, pastel blue (sky, blue) for a cool field or strip, lilac for one thin strip. --cobalt is a legacy name. */
-  --cobalt: #5B5FC7;
+  /* Gecko's colours: white and ink first, then four accents used sparingly: off-white paper, beige tan for the buttons,
+     pastel blue (sky for a cool field, blue for a strip), lilac for small marks. --cobalt is a legacy name for ink. */
+  --cobalt: #0A0A0A;
   --sky: #DDE8F3;
   --blue: #B9D3EC;
-  --paper: #F7F3EC;
-  --sand: #EBE1CF;
+  --paper: #F6F3ED;
+  --sand: #F6F3ED;
   --tan: #DCCAA6;
   --tan-d: #CDB68A;
   --lilac: #AEB1E3;
@@ -34,7 +35,7 @@
   --hair: rgba(10, 10, 10, .12);
 
   --serif: 'Instrument Serif', 'Serif Fallback', Georgia, serif;
-  --sans: 'Archivo', 'Sans Fallback', Arial, sans-serif;
+  --sans: 'Instrument Sans', 'Sans Fallback', Arial, sans-serif;
 
   /* The seven sizes */
   --t-label: 12px;
@@ -101,7 +102,7 @@ main:focus { outline: none; }
 .f-cobalt ::selection, .f-ink ::selection { background: var(--white); color: var(--ink); }
 
 /* ---------- the seven sizes ---------- */
-.label { font: 600 var(--t-label)/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.label { font: 500 14px/1.3 var(--sans); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .body { font-size: var(--t-body); line-height: 1.55; }
 .name { font-size: var(--t-name); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
 .lead { font-size: var(--t-lead); font-weight: 300; line-height: 1.3; letter-spacing: -.015em; }
@@ -111,9 +112,11 @@ main:focus { outline: none; }
 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; padding-right: .04em; }
 .body em, .lead em, .name em { font-size: 1.15em; line-height: 1; }
 .title em, .title-s em, .head em { font-size: 1em; letter-spacing: -.02em; }
-.stars { display: inline-block; font-family: var(--sans); font-stretch: 125%; font-weight: 900; font-style: normal; letter-spacing: .02em; font-size: .2em; vertical-align: .95em; margin-left: 0; text-indent: .45em; width: 0; white-space: nowrap; line-height: 0; }
+.stars { display: inline-block; font-family: var(--serif); font-weight: 400; font-style: normal; letter-spacing: .04em; color: var(--lilac); font-size: .42em; vertical-align: .55em; margin-left: 0; text-indent: .45em; width: 0; white-space: nowrap; line-height: 0; }
 /* The stars take no width, so they never drop to a line of their own; they hang just after the last word. */
-.title-s .stars { font-size: .28em; vertical-align: .8em; }
+.title-s .stars { font-size: .44em; vertical-align: .5em; }
+.f-lilac .stars, .f-sky .stars { color: var(--ink); }
+.f-ink .stars { color: var(--lilac); }
 .head .stars { font-size: .4em; vertical-align: .5em; }
 .measure { max-width: 34em; }
 .measure-l { max-width: 24em; }
@@ -152,7 +155,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .link:hover span[aria-hidden] { transform: translateX(4px); }
 
 /* A small caption for a category, set like a label. */
-.tag { font: 600 11px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.tag { font: 500 13px/1.2 var(--sans); letter-spacing: 0; }
 
 /* ---------- boxes: the only place lines live ---------- */
 .box { border: var(--line); border-radius: var(--r); overflow: hidden; }
@@ -218,9 +221,9 @@ html.js .wipe.in > :first-child { transform: none; }
 }
 
 /* ---------- glitch: the Gecko slip ---------- */
-/* A faint tan and sand edge and one sliding slice, for a few frames (motion.ts). */
-[data-glitch], [data-glitch-loop], [data-glitch-in] { position: relative; --g1: var(--tan-d); --g2: var(--sand); }
-.f-cobalt [data-glitch], .f-cobalt [data-glitch-loop], .f-cobalt [data-glitch-in], .f-ink [data-glitch-in] { --g1: var(--tan); --g2: var(--sand); }
+/* A faint pastel blue and lilac edge and one sliding slice, for a few frames (motion.ts). */
+[data-glitch], [data-glitch-loop], [data-glitch-in] { position: relative; --g1: var(--sky); --g2: var(--lilac); }
+.f-cobalt [data-glitch], .f-cobalt [data-glitch-loop], .f-cobalt [data-glitch-in], .f-ink [data-glitch-in] { --g1: var(--lilac); --g2: var(--sky); }
 .gl { position: absolute; inset: 0; pointer-events: none; white-space: inherit; opacity: 0; }
 .gl.ga { color: var(--g1); mix-blend-mode: multiply; }
 .gl.gb { color: var(--g2); }
@@ -262,3 +265,11 @@ html.js .wipe.in > :first-child { transform: none; }
 a.cell:hover .ring { background: var(--ink); color: var(--white); border-color: var(--ink); transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) { .cell::before, .ring { transition: none; } }
 @media (max-width: 700px) { .cell { min-height: 0; } .cell .head { padding-top: 20px; } .cell .body { min-height: 0; } }
+
+/* ---------- Working notes (Dec 2026): grid paper, the marker pen, the asterisk sticker ---------- */
+.gp { background-image: linear-gradient(rgba(10, 10, 10, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(10, 10, 10, .055) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; }
+mark, .mk { background: linear-gradient(transparent 42%, var(--blue) 42%, var(--blue) 90%, transparent 90%); color: inherit; padding: 0 .08em; }
+.ast { display: block; width: var(--s, 72px); height: var(--s, 72px); color: var(--lilac); pointer-events: none; }
+.ast svg { width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) { .ast.spin svg { animation: astspin 18s linear infinite; } }
+@keyframes astspin { to { transform: rotate(360deg); } }

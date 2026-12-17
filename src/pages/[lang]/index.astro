@@ -20,9 +20,10 @@ const lang = Astro.params.lang as Locale;
 const work = await getWork();
 ---
 <Base lang={lang} title="GECKO Creative Studio | Reels and campaigns for brands, Tunis" description="A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from 2,999 DT." org>
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero gp" aria-labelledby="hero-title">
     <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap copy">
+      <span class="ast spin hero-ast" aria-hidden="true" style="--s:clamp(48px,5vw,84px)"><svg viewBox="0 0 100 100"><g fill="currentColor"><rect x="46" y="4" width="8" height="92" rx="4"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(45 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(90 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(135 50 50)"/></g></svg></span>
       <h1 class="title" id="hero-title" aria-label="Every reel has a job." data-split data-glitch-loop>Every reel has a <em>job.</em><span class="stars" aria-hidden="true">***</span></h1>
       <p class="lead rv" style="--d:450ms">We plan, shoot and edit reels for brands with taste.</p>
       <div class="acts rv" style="--d:550ms">
@@ -83,7 +84,7 @@ const work = await getWork();
     </div>
   </section>
 
-  <section class="section f-sky" id="month" aria-labelledby="month-title">
+  <section class="section f-ink" id="month" aria-labelledby="month-title">
     <div class="wrap">
       <Sh n="02" name="How a month runs" id="month-title" title="Four steps. Every *month.*" />
       <Month />
@@ -153,6 +154,9 @@ const work = await getWork();
 <style>
   /* Hero: the promise, centred, over three phones playing the work. A soft beige light sits behind them;
      small tags float around like notes on a set. The crossing strips run over the bottom of the phones. */
+  .hero-ast { position: absolute; left: clamp(16px, 9vw, 160px); top: clamp(-10px, 1vw, 20px); }
+  .copy { position: relative; }
+  @media (max-width: 860px) { .hero-ast { left: auto; right: 12px; top: -30px; --s: 40px !important; } }
   .hero { position: relative; padding-top: calc(var(--header) + clamp(36px, 5vw, 72px)); overflow: hidden; overflow: clip; isolation: isolate; }
   .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: -1; pointer-events: none; background: linear-gradient(rgba(255, 255, 255, 0), var(--white)); }
