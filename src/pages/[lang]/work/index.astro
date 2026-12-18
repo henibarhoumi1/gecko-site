@@ -15,7 +15,7 @@ const work = await getWork();
 <Base lang={lang} title="Work | GECKO Creative Studio" description="Reels, campaigns and photographs by Gecko, a creative studio in Tunis.">
   <section class="section first">
     <div class="wrap">
-      <Sh as="h1" size="title" title="Made to be *watched*" lead={work.length ? 'Every reel here was built around one job. The idea comes first, then the shot.' : 'New work is being shot now.'} />
+      <Sh as="h1" size="title" title="Every reel has a *job*" lead={work.length ? 'Every reel here was built around one job. The idea comes first, then the shot.' : 'New work is being shot now.'} />
       {work.length ? (
         <ol class="wk-rows">
           {work.map((p, i) => {

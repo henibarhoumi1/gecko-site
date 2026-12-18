@@ -1,12 +1,12 @@
 ---
-// The last word on the inner pages, on black: the question on the left, three ways to start on the right as large
-// rows that fill with lilac on hover, and a beige strip running across the seam into the footer. The home page ends with Brief instead.
+// The last word on each page, on black: the question on the left, three ways to start on the right as large
+// rows that fill with lilac on hover, and a beige strip running across the seam into the footer. Each page passes its own title and line.
 import { em, plain } from '../data/text';
 import Strip from './Strip.astro';
 import { site } from '../data/site';
 import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale; title?: string; line?: string }
-const { lang, title = 'Got a brand worth *watching?*', line = 'Tell us the goal. We read every message ourselves.' } = Astro.props;
+const { lang, title = 'Want one like *this?*', line = 'Tell us the goal. We read every message ourselves.' } = Astro.props;
 const ways = [
   { k: 'Brief', v: 'Start a project', to: href(lang, 'contact'), ext: false },
   { k: 'WhatsApp', v: site.phone, to: site.whatsapp, ext: true },
