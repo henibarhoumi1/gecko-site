@@ -10,6 +10,7 @@ import { plans } from '../data/plans';
 const work = await getWork();
 const amount = (id: string) => `${plans.find((p) => p.id === id)!.price} DT`;
 const pic = (i: number) => work[i % work.length]?.data.poster;
+// Until the first Gecko films are published there are no stills: the thumbnails fall back to soft Powder room washes.
 const reels = [
   { t: 'Sad vs happy', f: 'Before and after', s: 'Ready to post', k: 'ok', hook: 'B' },
   { t: 'Us vs the world', f: 'Comparison', s: 'In edit', k: 'edit', hook: 'A' },
@@ -351,7 +352,9 @@ const invoices = [
   .ct { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   .reels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .reels li { display: grid; gap: 5px; align-content: start; }
-  .th { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 9px; overflow: hidden; background: var(--sky); }
+  .th { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 9px; overflow: hidden; background: linear-gradient(170deg, #DCE8F5, var(--powder)); }
+  li:nth-child(3n + 2) > * > .th, li:nth-child(3n + 2) .fth, li:nth-child(3n + 2) .mini { background: linear-gradient(190deg, #E6E1F7, var(--mist)); }
+  li:nth-child(3n) > * > .th, li:nth-child(3n) .fth, li:nth-child(3n) .mini { background: linear-gradient(165deg, var(--linen), #E9E4F4); }
   .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .th b { position: absolute; left: 6px; top: 6px; padding: 3px 7px; border-radius: 99px; background: rgba(255, 255, 255, .9); font-size: 10px; font-weight: 600; }
   .rt { font-size: 13px; font-weight: 500; line-height: 1.2; margin-top: 3px; }
@@ -393,7 +396,7 @@ const invoices = [
   .tr b { font-weight: 500; } .tr small { display: block; font-size: 11px; opacity: .55; }
   .when b { display: block; }
   .what { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .mini { position: relative; flex-shrink: 0; width: 26px; aspect-ratio: 9 / 16; border-radius: 5px; overflow: hidden; background: var(--sky); }
+  .mini { position: relative; flex-shrink: 0; width: 26px; aspect-ratio: 9 / 16; border-radius: 5px; overflow: hidden; background: linear-gradient(170deg, #DCE8F5, var(--powder)); }
   .mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .state { justify-self: start; }
   .st.plan { background: rgba(10, 10, 10, .06); }
@@ -418,7 +421,7 @@ const invoices = [
   .files { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: end; }
   .file { display: grid; gap: 5px; min-width: 0; }
   .file[hidden] { display: none; }
-  .fth { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 9px; overflow: hidden; background: var(--sky); }
+  .fth { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 9px; overflow: hidden; background: linear-gradient(170deg, #DCE8F5, var(--powder)); }
   .fth.fr { aspect-ratio: 4 / 5; } .fth.sq { aspect-ratio: 1; }
   .fth img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .fth b { position: absolute; left: 6px; bottom: 6px; padding: 3px 7px; border-radius: 99px; background: rgba(255, 255, 255, .9); font-size: 10px; font-weight: 600; }
