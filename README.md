@@ -28,7 +28,7 @@ npm run build    # static files in dist/
 | Pages: home, offer, work, studio, contact, join, privacy | `src/pages/[lang]/` |
 | Shared blocks: section head, plans, month, workspace, questions, closing field | `src/components/` |
 | Where enquiries go | `src/scripts/intake.ts` |
-| Motion: smooth scroll, section links, settle-in | `src/scripts/motion.ts` |
+| Motion: section links, reveals, films on screen (no scroll library, no frame loop) | `src/scripts/motion.ts` |
 | Share image (1200×630) | `public/og.png` |
 
 ### Add or publish a project

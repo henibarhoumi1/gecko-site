@@ -1,42 +1,25 @@
-// GECKO motion. Smooth scrolling; titles that rise word by word; a short, sharp glitch (a signal cutting in, in
-// cobalt and sky channels) on titles and between films; labels that decode from noise; running strips that speed
-// up with the scroll; parallax; films that play when they are on screen. All of it is off with reduced motion,
-// and every page reads fine without it.
-import Lenis from 'lenis';
-
+// GECKO motion. Native scrolling, always: the browser owns the wheel, so the page moves exactly as far as you
+// scroll, even on a slow PC. Nothing runs in a frame loop. Titles rise word by word once, sections reveal once,
+// films play only while on screen, and the running strips are pure CSS (site.css). Endless CSS animations pause
+// while their section is off screen. Everything is off with reduced motion, and every page reads fine without it.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
-const headerH = () => document.querySelector<HTMLElement>('.hd')?.offsetHeight || 72;
-const saveData = !!(navigator as any).connection?.saveData;
+const conn = (navigator as any).connection;
+const saveData = !!conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? '');
+// A light device: few cores or little memory. It gets stills in place of the extra loops.
+const light = (navigator.hardwareConcurrency || 8) <= 4 || ((navigator as any).deviceMemory ?? 8) <= 4;
+if (light) root.classList.add('light');
 
-// ---- Smooth scroll -------------------------------------------------------------------------------------
-let lenis: Lenis | null = null;
-let velocity = 0;
-let dir = 1;
-if (!still) {
-  lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9, autoRaf: false });
-  lenis.on('scroll', (l: Lenis) => { velocity = l.velocity; if (l.direction) dir = l.direction; });
-  new MutationObserver(() => (root.classList.contains('locked') ? lenis!.stop() : lenis!.start()))
-    .observe(root, { attributes: true, attributeFilter: ['class'] });
-}
-
-// Links to a section of this page glide there, clear of the header.
+// ---- Section links ---------------------------------------------------------------------------------------
+// Links to a section of this page move there natively (CSS scroll-behavior and scroll-margin in site.css), and
+// the section's heading takes focus for keyboard and screen-reader users.
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest?.('a[href*="#"]') as HTMLAnchorElement | null;
   if (!a || a.origin !== location.origin || a.pathname !== location.pathname || a.hash.length < 2) return;
   const el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
-  if (!el) return;
-  e.preventDefault();
-  if (lenis) lenis.scrollTo(el, { offset: -headerH() + 1, duration: 1.3 });
-  else el.scrollIntoView({ block: 'start' });
-  history.pushState(null, '', a.hash);
-  const h = el.querySelector<HTMLElement>('[tabindex="-1"]');
-  if (h) setTimeout(() => h.focus({ preventScroll: true }), still ? 0 : 900);
+  const h = el?.querySelector<HTMLElement>('[tabindex="-1"]');
+  if (h) setTimeout(() => h.focus({ preventScroll: true }), still ? 0 : 700);
 });
-if (location.hash.length > 1) {
-  const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (el) addEventListener('load', () => (lenis ? lenis.scrollTo(el, { offset: -headerH() + 1, immediate: true }) : el.scrollIntoView()), { once: true });
-}
 
 // ---- Titles rise word by word --------------------------------------------------------------------------
 // Each word is wrapped twice (.w > span) so it can rise from under its own line. Italic words and the stars
@@ -60,86 +43,12 @@ const splitNode = (node: Node) => {
     [...el.childNodes].forEach(splitNode);
   }
 };
-document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => { wi = 0; [...el.childNodes].forEach(splitNode); });
-
-// ---- Glitch: the Gecko slip ----------------------------------------------------------------------------
-// A quiet signal slip, at film speed (24 frames a second): for a few frames the title shows a faint cobalt and
-// lilac edge, and one thin slice of it slides a few pixels, then it settles. No scan line, no blocks.
-const rnd = (a: number, b: number) => a + Math.random() * (b - a);
-const FRAME = 1000 / 24;
-const glitch = (el: HTMLElement, frames = 5) => {
-  if (still || el.dataset.glitching) return;
-  el.dataset.glitching = '1';
-  const add = (cls: string) => {
-    const d = document.createElement('span');
-    d.className = cls; d.setAttribute('aria-hidden', 'true'); d.innerHTML = el.innerHTML;
-    d.querySelectorAll('.gl, [id]').forEach((x) => (x.id ? x.removeAttribute('id') : x.remove()));
-    el.appendChild(d); return d;
-  };
-  const [ga, gb] = ['gl ga', 'gl gb'].map(add);
-  const top = rnd(15, 70); const h = rnd(7, 14);
-  let f = 0;
-  const step = () => {
-    if (f >= frames) { ga.remove(); gb.remove(); delete el.dataset.glitching; return; }
-    const fade = 1 - f / frames;
-    ga.style.opacity = gb.style.opacity = (0.55 * fade).toFixed(2);
-    ga.style.transform = `translate3d(${(2 * fade).toFixed(1)}px,0,0)`;
-    gb.style.transform = `translate3d(${(-2 * fade).toFixed(1)}px,0,0)`;
-    // the slice: one thin band of the title, shifted on the middle frames only
-    const slip = f > 0 && f < frames - 1;
-    gb.style.clipPath = slip ? `inset(${top.toFixed(1)}% 0 ${(100 - top - h).toFixed(1)}% 0)` : 'none';
-    if (slip) gb.style.transform = `translate3d(${f % 2 ? 5 : -4}px,0,0)`;
-    f++;
-    setTimeout(step, FRAME);
-  };
-  step();
-};
-document.querySelectorAll<HTMLElement>('[data-glitch]').forEach((el) => {
-  const host = (el.closest('[data-glitch-host]') as HTMLElement) ?? el;
-  host.addEventListener('pointerenter', () => glitch(el, 4));
-});
-document.querySelectorAll<HTMLElement>('[data-glitch-loop]').forEach((el) => {
-  if (still) return;
-  let on = false;
-  new IntersectionObserver(([e]) => (on = e.isIntersecting)).observe(el);
-  const tick = () => { if (on && !document.hidden) glitch(el, 5); setTimeout(tick, rnd(11000, 16000)); };
-  setTimeout(tick, 4200);
-});
-
-// ---- Scramble: labels decode from noise ----------------------------------------------------------------
-const noise = '▓▒░█<>/\\_#%01';
-const scramble = (el: HTMLElement, text?: string) => {
-  const final = (text ?? el.dataset.final ?? el.textContent ?? '').replace(/\s+/g, ' ').trim();
-  el.dataset.final = final;
-  if (still || !final.trim()) { el.textContent = final; return; }
-  if (!el.hasAttribute('aria-label') && !el.closest('[aria-hidden="true"]')) el.setAttribute('aria-label', final);
-  const len = final.length; const start = performance.now(); const dur = 380 + len * 18;
-  const tick = (t: number) => {
-    const p = Math.min(1, (t - start) / dur);
-    const n = Math.floor(p * len);
-    let out = final.slice(0, n);
-    for (let i = n; i < len; i++) out += /\s/.test(final[i]) ? final[i] : noise[(Math.random() * noise.length) | 0];
-    el.textContent = out;
-    if (p < 1) requestAnimationFrame(tick); else el.textContent = final;
-  };
-  requestAnimationFrame(tick);
-};
-(window as any).__scramble = scramble;
-document.querySelectorAll<HTMLElement>('[data-scramble-hover]').forEach((el) => {
-  const t = el.querySelector<HTMLElement>('[data-scramble-text]') ?? el;
-  t.dataset.final = t.textContent ?? '';
-  el.addEventListener('pointerenter', () => scramble(t));
-});
+if (!still) document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => { wi = 0; [...el.childNodes].forEach(splitNode); });
 
 // ---- Reveal on first sight -----------------------------------------------------------------------------
-const seen = (el: HTMLElement) => {
-  el.classList.add('in');
-  if (el.dataset.scramble !== undefined) scramble(el);
-  if (el.dataset.glitchIn !== undefined) setTimeout(() => glitch(el, 5), 700);
-};
 // A picture that opens like a curtain is fully clipped at first, and a clipped element never counts as on screen,
 // so its parent is watched in its place.
-const items = [...document.querySelectorAll<HTMLElement>('.rv, .wipe, [data-split], [data-in], [data-scramble], [data-glitch-in]')];
+const items = [...document.querySelectorAll<HTMLElement>('.rv, .wipe, [data-split], [data-in]')];
 if (still || !('IntersectionObserver' in window)) items.forEach((el) => el.classList.add('in'));
 else {
   const watch = new Map<Element, HTMLElement[]>();
@@ -149,13 +58,22 @@ else {
   });
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
-    (watch.get(e.target) ?? []).forEach(seen); io.unobserve(e.target);
+    (watch.get(e.target) ?? []).forEach((el) => el.classList.add('in')); io.unobserve(e.target);
   }), { rootMargin: '0px 0px -8% 0px', threshold: 0 });
   watch.forEach((_, t) => io.observe(t));
 }
 
+// ---- Pause what's off screen -----------------------------------------------------------------------------
+// Sections, strips and the hero get .off while they're out of view; site.css pauses every animation inside them.
+if ('IntersectionObserver' in window) {
+  const zones = document.querySelectorAll<HTMLElement>('main > section, .seam, .cross, .strip, .hero, footer');
+  const zio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '100px 0px' });
+  zones.forEach((z) => zio.observe(z));
+}
+
 // ---- Films play while they are on screen ---------------------------------------------------------------
-// Muted loops only. With reduced motion or data saving, the still stays.
+// Muted loops only. With reduced motion or data saving, the still stays. On a light device only the hero film
+// plays (data-auto="lead"); the rest keep their stills.
 const canPlay = !still && !saveData;
 const load = (v: HTMLVideoElement) => { if (!v.src && v.dataset.src) v.src = v.dataset.src; };
 if (canPlay) {
@@ -163,8 +81,11 @@ if (canPlay) {
     const v = e.target as HTMLVideoElement;
     if (e.isIntersecting) { load(v); v.play().then(() => v.closest('[data-film]')?.classList.add('live')).catch(() => {}); }
     else v.pause();
-  }), { rootMargin: '120px 0px', threshold: 0.2 });
-  document.querySelectorAll<HTMLVideoElement>('video[data-auto]').forEach((v) => vio.observe(v));
+  }), { rootMargin: '80px 0px', threshold: 0.25 });
+  document.querySelectorAll<HTMLVideoElement>('video[data-auto]').forEach((v) => {
+    if (light && v.dataset.auto !== 'lead') return;
+    vio.observe(v);
+  });
 }
 
 // ---- The hero reel: moves to the next film every few seconds, with a soft cut -----------------------------
@@ -174,11 +95,9 @@ document.querySelectorAll<HTMLElement>('[data-cycle]').forEach((box) => {
   if (slides.length < 2) return;
   let i = 0; let on = true;
   const vids = slides.map((s) => s.querySelector('video'));
-  // The cut: the next film fades in over the last one, with a short colour edge (CSS in index.astro).
   const show = (n: number) => {
     const prev = slides.find((s) => s.classList.contains('on'));
     slides[n].classList.add('on', 'in');
-    box.classList.remove('cut'); void box.offsetWidth; box.classList.add('cut');
     vids.forEach((v, k) => { if (!v || !canPlay) return; if (k === n) { load(v); v.currentTime = 0; v.play().catch(() => {}); } });
     if (label) {
       label.style.opacity = '0';
@@ -186,7 +105,7 @@ document.querySelectorAll<HTMLElement>('[data-cycle]').forEach((box) => {
     }
     setTimeout(() => {
       if (prev && prev !== slides[n]) { prev.classList.remove('on'); prev.querySelector('video')?.pause(); }
-      slides[n].classList.remove('in'); box.classList.remove('cut');
+      slides[n].classList.remove('in');
     }, 480);
   };
   new IntersectionObserver(([e]) => {
@@ -195,54 +114,5 @@ document.querySelectorAll<HTMLElement>('[data-cycle]').forEach((box) => {
     if (on) { load(v); v.play().catch(() => {}); } else v.pause();
   }).observe(box);
   if (still) return;
-  setInterval(() => { if (!on || document.hidden) return; i = (i + 1) % slides.length; show(i); }, 4200);
+  setInterval(() => { if (!on || document.hidden) return; i = (i + 1) % slides.length; show(i); }, 5200);
 });
-
-// ---- Running strips, parallax, progress ----------------------------------------------------------------
-type Row = { el: HTMLElement; x: number; w: number; speed: number; sign: number; on: boolean };
-const rows: Row[] = [...document.querySelectorAll<HTMLElement>('[data-run]')].map((el) => ({
-  el, x: 0, w: 0, speed: Number(el.dataset.run) || 40, sign: el.dataset.rev !== undefined ? 1 : -1, on: true,
-}));
-const measure = () => rows.forEach((r) => { r.w = (r.el.firstElementChild as HTMLElement)?.offsetWidth || 0; });
-measure(); addEventListener('resize', measure); document.fonts?.ready.then(measure);
-const rio = new IntersectionObserver((es) => es.forEach((e) => { const r = rows.find((x) => x.el === e.target); if (r) r.on = e.isIntersecting; }), { rootMargin: '200px 0px' });
-rows.forEach((r) => rio.observe(r.el));
-const par = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
-const bar = document.querySelector<HTMLElement>('[data-progress]');
-// The page height is read when it changes, never inside the frame loop.
-let maxScroll = 0;
-const sizePage = () => { maxScroll = root.scrollHeight - innerHeight; };
-sizePage(); addEventListener('resize', sizePage); addEventListener('load', sizePage);
-if ('ResizeObserver' in window) new ResizeObserver(sizePage).observe(document.body);
-
-let last = performance.now();
-let boost = 0;
-const frame = (t: number) => {
-  const dt = Math.min(64, t - last) / 1000; last = t;
-  lenis?.raf(t);
-  const y = lenis ? lenis.scroll : scrollY;
-  if (!still) {
-    boost += (Math.min(6, Math.abs(velocity) * 0.22) - boost) * 0.08;
-    for (const r of rows) {
-      if (!r.on || !r.w) continue;
-      r.x += r.sign * dir * r.speed * dt * (1 + boost);
-      if (r.x <= -r.w) r.x += r.w; else if (r.x > 0) r.x -= r.w;
-      r.el.style.transform = `translate3d(${r.x.toFixed(2)}px,0,0)`;
-    }
-    // Read every box first, then write, so the page is measured once per frame, not once per element.
-    if (par.length) {
-      const vh = innerHeight;
-      const boxes = par.map((p) => p.getBoundingClientRect());
-      for (let k = 0; k < par.length; k++) {
-        const b = boxes[k]; if (b.bottom < -300 || b.top > vh + 300) continue;
-        const f = Number(par[k].dataset.parallax) || 0.08;
-        par[k].style.translate = `0 ${((b.top + b.height / 2 - vh / 2) * -f).toFixed(1)}px`;
-      }
-    }
-  }
-  if (bar) { const max = maxScroll; bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`; }
-  if (!lenis) velocity *= 0.9;
-  requestAnimationFrame(frame);
-};
-requestAnimationFrame(frame);
-if (!lenis) { let py = scrollY; addEventListener('scroll', () => { velocity = scrollY - py; dir = velocity >= 0 ? 1 : -1; py = scrollY; }, { passive: true }); }
