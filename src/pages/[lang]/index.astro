@@ -1,19 +1,19 @@
 ---
-// Home answers one question: should I talk to them? The promise and the reels in phones; one crossing strip; the four
-// films; what a month is, said once in one sentence; the workspace (only here); the prices at a glance; the way in.
+// Home answers one question: should I talk to them? The promise and the reels in phones; one crossing strip; what a month is, said once in one sentence; the workspace (only here); the prices at a glance; the way in.
 // The steps, the questions, the sectors and the brief each live on their own page (Offer, Studio, Contact).
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
 import Crossing from '../../components/Crossing.astro';
-import WorkCard from '../../components/WorkCard.astro';
 import Workspace from '../../components/Workspace.astro';
 import Close from '../../components/Close.astro';
 import { plans } from '../../data/plans';
-import { getWork } from '../../data/work';
+import { getCollection } from 'astro:content';
 import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
-const work = await getWork();
+// The hero phones keep playing the films Heni directed before Gecko (Heni's call, Dec 2026), whatever their status:
+// they are drafts, so they have no page, card or sitemap entry; the Work page shows the first-films slate instead.
+const work = (await getCollection('work', (p) => !!p.data.poster && !p.filePath?.split('/').pop()?.startsWith('_'))).sort((a, b) => a.data.order - b.data.order);
 const plan = (id: string) => plans.find((p) => p.id === id)!;
 const reels = (id: string) => plan(id).key.replace(' a month', '');
 ---
@@ -26,7 +26,7 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
       <p class="lead rv" style="--d:450ms">We plan, shoot and edit your brand’s reels, every month.</p>
       <div class="acts rv" style="--d:550ms">
         <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#work">See the work</a>
+        <a class="btn ghost" href="#plans">See the prices</a>
       </div>
     </div>
     {work.length > 0 && (
@@ -68,19 +68,6 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
   </section>
 
   <Crossing lift to="var(--white)" />
-
-  <section class="section work-h" id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <div class="row-head">
-        <Sh id="work-title" title="Four reels, four different *jobs*" lead="A before and after, a comparison, a skit and a tutorial. Each one was cut to make one thing happen." />
-        <a class="link" href={href(lang, 'work')}>See each film <span aria-hidden="true">→</span></a>
-      </div>
-      <ul class="grid-w">
-        {work.map((p, i) => <li><WorkCard p={p} lang={lang} d={i * 110} /></li>)}
-      </ul>
-      <p class="note label rv">Directed by Heni Barhoumi before Gecko was founded.</p>
-    </div>
-  </section>
 
   <section class="section month-h" aria-labelledby="month-h-title">
     <div class="wrap">
@@ -139,7 +126,7 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
   .halo i:nth-child(3) { width: 40vw; height: 40vw; left: 30%; top: 62%; background: radial-gradient(closest-side, rgba(244, 238, 228, 1), rgba(244, 238, 228, 0)); }
   .copy { display: grid; justify-items: center; gap: clamp(20px, 2.2vw, 30px); text-align: center; }
   .copy .title { font-size: clamp(60px, 8.6vw, 150px); text-wrap: balance; max-width: 9.5em; }
-  .copy .lead { max-width: 24em; }
+  .copy .lead { max-width: 24em; text-wrap: balance; }
   .copy .acts { justify-content: center; }
   /* The phones in 3D: .unit places each phone and spreads the side ones as the hero scrolls away (--p, 0 to 1);
      .float deals it in. The rig holds still (the cursor tilt and the drift were retired for speed); a light sits on the
@@ -189,12 +176,9 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
     .t1 { left: 4%; top: 4%; } .t2 { right: 2%; top: 26%; } .t3, .t4 { display: none; }
   }
 
-  /* 01 Work */
+  /* Section heads with a link on the right. */
   .row-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
   .row-head :global(.sh) { flex: 1 1 520px; }
-  .grid-w { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px clamp(20px, 2.6vw, 44px); margin-top: clamp(40px, 5vw, 72px); }
-  .note { margin-top: 40px; opacity: .7; }
-  @media (max-width: 1000px) { .grid-w { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 18px; } }
 
   /* What a month is: one sentence, given the room of a headline. */
   .month-h { padding-block: calc(var(--section) * 1.25); }

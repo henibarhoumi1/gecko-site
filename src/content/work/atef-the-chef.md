@@ -1,6 +1,6 @@
 ---
 title: Atef the chef
-status: published
+status: draft
 order: 4
 showBrand: false
 format: Reel · Tutorial

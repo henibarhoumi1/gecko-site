@@ -1,6 +1,6 @@
 ---
 title: ChatGPT, Fad Meni!
-status: published
+status: draft
 order: 3
 showBrand: false
 format: Reel · Skit

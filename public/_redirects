@@ -23,3 +23,8 @@
 # Services and Packages became one page, Offer (Dec 2026).
 /en/packages/ /en/offer/ 301
 /en/services/ /en/offer/ 301
+# The four films directed before Gecko are off the site until the first Gecko films (Jan 2027).
+/en/work/atef-the-chef/ /en/work/ 302
+/en/work/chatgpt-fad-meni/ /en/work/ 302
+/en/work/sad-vs-happy/ /en/work/ 302
+/en/work/us-vs-the-world/ /en/work/ 302
