@@ -1,13 +1,15 @@
 ---
-// A running strip across the full width. The words move sideways and speed up with the scroll (motion.ts).
+// A running strip across the full width. The words move sideways in pure CSS (site.css .run), no script.
 // type="serif" sets the words in Instrument Serif, every other one in italic; type="caps" sets them in Instrument Sans,
 // stretched and in capitals, like tape: big for the main strip of a crossing, small for the thin ones.
 interface Props { items: readonly string[]; tone?: 'lilac' | 'paper' | 'sand' | 'ink' | 'white' | 'sky' | 'tan'; speed?: number; rev?: boolean; tilt?: number; type?: 'serif' | 'caps'; size?: 'big' | 'small' }
 const { items, tone = 'lilac', speed = 50, rev = false, tilt = 0, type = 'serif', size = 'big' } = Astro.props;
+const chars = items.join('').length + items.length * 3;
+const dur = Math.round((chars * (size === 'small' ? 9 : 30)) / speed);
 const star = '<path d="M8 1v14M1 8h14M3 3l10 10M13 3L3 13" />';
 ---
 <div class={`strip ${tone} ${type} ${size}`} style={tilt ? `--tilt:${tilt}deg` : undefined} aria-hidden="true">
-  <div class="run" data-run={speed} data-rev={rev ? '' : undefined}>
+  <div class="run" style={`--dur:${dur}s`} data-run={speed} data-rev={rev ? '' : undefined}>
     {[0, 1, 2, 3].map(() => <ul>{items.map((x) => <li>{x}<svg class="st" viewBox="0 0 16 16" set:html={star} /></li>)}</ul>)}
   </div>
 </div>

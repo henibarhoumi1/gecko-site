@@ -62,9 +62,9 @@ html { font-size: 16PX; }
 @media (min-width: 1100px) { html { font-size: clamp(14PX, calc(100vw / 90), 40PX); } }
 html { overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: var(--header); }
 html.locked { overflow: hidden; }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Anything off screen holds still (motion.ts adds .off), so endless animations cost nothing out of view. */
+.off, .off * { animation-play-state: paused !important; }
 body { overflow-x: clip; margin: 0; background: var(--white); color: var(--ink); font: 400 var(--t-body)/1.55 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-kerning: normal; }
 img, svg, video { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -208,7 +208,10 @@ html.js .wipe.in > :first-child { transform: none; }
 
 /* Running strips: the words move sideways and speed up with the scroll (motion.ts). */
 .strip { overflow: hidden; overflow: clip; }
-.run { display: flex; width: max-content; will-change: transform; }
+.run { display: flex; width: max-content; animation: run-x var(--dur, 60s) linear infinite; }
+.run[data-rev] { animation-direction: reverse; }
+@keyframes run-x { to { transform: translate3d(-25%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .run { animation: none; } }
 .run ul { display: flex; flex-shrink: 0; }
 .run li { display: flex; align-items: center; white-space: nowrap; }
 .run .st { width: .5em; height: .5em; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
@@ -218,17 +221,6 @@ html.js .wipe.in > :first-child { transform: none; }
   html.js [data-split] .stars { opacity: 1; }
   * { scroll-behavior: auto !important; }
 }
-
-/* ---------- glitch: the Gecko slip ---------- */
-/* A faint cobalt and lilac edge and one sliding slice, for a few frames (motion.ts). */
-[data-glitch], [data-glitch-loop], [data-glitch-in] { position: relative; --g1: var(--sky); --g2: var(--lilac); }
-.f-cobalt [data-glitch], .f-cobalt [data-glitch-loop], .f-cobalt [data-glitch-in], .f-ink [data-glitch-in] { --g1: var(--lilac); --g2: var(--sky); }
-.gl { position: absolute; inset: 0; pointer-events: none; white-space: inherit; opacity: 0; }
-.gl.ga { color: var(--g1); mix-blend-mode: multiply; }
-.gl.gb { color: var(--g2); }
-.f-cobalt .gl.ga, .f-ink .gl.ga { mix-blend-mode: normal; }
-.gl .w > span { transform: none !important; transition: none !important; }
-.gl .stars { opacity: 1 !important; }
 
 /* ---------- phone ---------- */
 /* Reels are shown inside a modern phone: a titanium rim, a black bezel, the island at the top and the side keys.
