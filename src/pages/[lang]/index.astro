@@ -146,7 +146,7 @@ const make = [
   </section>
 
   <Faq />
-  <Seam items={['Start a project', 'Tell us the brand', 'Pick what you need', 'We read every brief']} from="var(--lilac)" to="var(--ink)" tone="sand" speed={40} tilt={-1.4} />
+  <Seam items={['Start a project', 'Tell us the brand', 'Pick what you need', 'We read every brief']} from="var(--lilac)" to="var(--ink)" tone="white" speed={40} tilt={-1.4} />
 
   <Brief lang={lang} />
 </Base>
@@ -160,11 +160,11 @@ const make = [
   @media (max-width: 860px) { .hero-ast { left: auto; right: 12px; top: -30px; --s: 40px !important; } }
   .hero { position: relative; padding-top: calc(var(--header) + clamp(36px, 5vw, 72px)); overflow: hidden; overflow: clip; isolation: isolate; }
   .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: -1; pointer-events: none; background: linear-gradient(rgba(247, 243, 236, 0), var(--paper)); }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: -1; pointer-events: none; background: linear-gradient(rgba(244, 238, 228, 0), var(--paper)); }
   .halo i { position: absolute; border-radius: 50%; }
-  .halo i:nth-child(1) { width: 62vw; height: 62vw; left: 4%; top: 30%; background: radial-gradient(closest-side, rgba(174, 177, 227, .55), rgba(174, 177, 227, 0)); }
-  .halo i:nth-child(2) { width: 56vw; height: 56vw; right: 0; top: 38%; background: radial-gradient(closest-side, rgba(235, 225, 207, .9), rgba(235, 225, 207, 0)); }
-  .halo i:nth-child(3) { width: 40vw; height: 40vw; left: 30%; top: 62%; background: radial-gradient(closest-side, rgba(247, 243, 236, 1), rgba(247, 243, 236, 0)); }
+  .halo i:nth-child(1) { width: 62vw; height: 62vw; left: 4%; top: 30%; background: radial-gradient(closest-side, rgba(218, 212, 243, .8), rgba(218, 212, 243, 0)); }
+  .halo i:nth-child(2) { width: 56vw; height: 56vw; right: 0; top: 38%; background: radial-gradient(closest-side, rgba(207, 224, 242, .85), rgba(207, 224, 242, 0)); }
+  .halo i:nth-child(3) { width: 40vw; height: 40vw; left: 30%; top: 62%; background: radial-gradient(closest-side, rgba(244, 238, 228, 1), rgba(244, 238, 228, 0)); }
   .copy { display: grid; justify-items: center; gap: clamp(20px, 2.2vw, 30px); text-align: center; }
   .copy .title { font-size: clamp(60px, 8.6vw, 150px); text-wrap: balance; max-width: 9.5em; }
   .copy .lead { max-width: 24em; }
@@ -206,8 +206,8 @@ const make = [
   .stage:global(.in) .tag-f { opacity: 1; }
   .tag-f i { width: 8px; height: 8px; border-radius: 50%; background: var(--lilac); }
   .t1 { left: 24%; top: 10%; } .t1 i { background: var(--ink); }
-  .t2 { right: 21%; top: 30%; animation-delay: -2s; } .t2 i { background: var(--lilac); }
-  .t3 { left: 18%; top: 58%; animation-delay: -4s; } .t3 i { background: #d6c4a3; }
+  .t2 { right: 21%; top: 30%; animation-delay: -2s; } .t2 i { background: var(--mist); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .15); }
+  .t3 { left: 18%; top: 58%; animation-delay: -4s; } .t3 i { background: var(--powder); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .15); }
   .t4 { right: 25%; top: 64%; animation-delay: -1s; } .t4 i { background: var(--ink); }
   @keyframes bob { to { translate: 0 -12px; } }
   @media (max-width: 900px) {
@@ -243,5 +243,5 @@ const make = [
 
   .more { margin-top: 32px; text-align: center; }
 
-  @media (prefers-reduced-motion: reduce) { .stage .phone { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .tag-f, .tl { animation: none; } }
 </style>

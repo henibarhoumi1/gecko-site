@@ -6,7 +6,9 @@
 // All six views share one grid cell, so switching never changes the window's height or moves the page.
 import { getWork } from '../data/work';
 import Logo from './Logo.astro';
+import { plans } from '../data/plans';
 const work = await getWork();
+const amount = (id: string) => `${plans.find((p) => p.id === id)!.price} DT`;
 const pic = (i: number) => work[i % work.length]?.data.poster;
 const reels = [
   { t: 'Sad vs happy', f: 'Before and after', s: 'Ready to post', k: 'ok', hook: 'B' },
@@ -51,10 +53,10 @@ const files = [
 ];
 const weeks = [38, 52, 47, 71, 66, 88];
 const invoices = [
-  { m: 'December 2026', p: 'Growth plan', a: '3,699 DT', s: 'Due 5 Jan', k: 'due' },
-  { m: 'November 2026', p: 'Growth plan', a: '3,699 DT', s: 'Paid', k: 'paid' },
-  { m: 'October 2026', p: 'Growth plan', a: '3,699 DT', s: 'Paid', k: 'paid' },
-  { m: 'September 2026', p: 'Test', a: '1,290 DT', s: 'Paid', k: 'paid' },
+  { m: 'December 2026', p: 'Growth plan', a: amount('growth'), s: 'Due 5 Jan', k: 'due' },
+  { m: 'November 2026', p: 'Growth plan', a: amount('growth'), s: 'Paid', k: 'paid' },
+  { m: 'October 2026', p: 'Growth plan', a: amount('growth'), s: 'Paid', k: 'paid' },
+  { m: 'September 2026', p: 'Test', a: amount('test'), s: 'Paid', k: 'paid' },
 ];
 ---
 <figure class="ws" aria-label="An example of a client workspace in Gecko's app" data-deal data-ws>
@@ -344,7 +346,7 @@ const invoices = [
   .big { font: 400 24px/1.1 var(--serif); letter-spacing: -.01em; }
   .sm { font-size: 13px; line-height: 1.4; opacity: .75; display: flex; align-items: center; gap: 8px; }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--cobalt); animation: pulse 1.8s ease-in-out infinite; flex-shrink: 0; }
-  @keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(31, 63, 196, .15); } }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(10, 10, 10, .12); } }
   .cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 12px; }
   .ct { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   .reels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
