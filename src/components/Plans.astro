@@ -47,8 +47,6 @@ const cta = (id: string, name: string) => (id === 'test' ? 'Start with a test' :
   .inc li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: baseline; }
   .inc li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55; translate: 0 -2px; }
   .plan .btn { width: 100%; justify-content: space-between; margin-top: 8px; }
-  .btn.light { background: var(--white); }
-  .btn.light::before { background: var(--paper); }
   .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px var(--gap); margin-top: clamp(40px, 4vw, 64px); }
   .terms li { display: grid; gap: 8px; align-content: start; }
   @media (max-width: 1180px) { .plans { grid-template-columns: 1fr 1fr; } }

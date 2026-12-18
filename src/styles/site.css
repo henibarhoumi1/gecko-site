@@ -20,14 +20,21 @@
 :root {
   --white: #FFFFFF;
   --ink: #0A0A0A;
-  /* Iris: a deeper lilac for small marks (dots, badges, bars). Pale lilac for soft fills. The old blue is gone. */
+  /* Powder room (DECISIONS 17 Dec evening). White leads, then black; black carries white only. The three pastels
+     are soft fields and washes behind ink type: never type, never a logo colour, never on black.
+     The older names (sky, lilac, paper, sand, tan) point at the new colours so every component follows. */
+  --powder: #CFE0F2;
+  --mist: #DAD4F3;
+  --linen: #F4EEE4;
+  --wash: linear-gradient(155deg, #D3E3F4 0%, #DDD7F4 100%);
+  --grid: #EEF1F5;
   --cobalt: #0A0A0A;
-  --sky: #B9D3EC;
-  --paper: #F6F3ED;
-  --sand: #F6F3ED;
-  --tan: #AEB1E3;
-  --lilac: #AEB1E3;
-  --lilac-d: #9A9EDC;
+  --sky: var(--powder);
+  --paper: var(--linen);
+  --sand: var(--linen);
+  --tan: var(--mist);
+  --lilac: var(--mist);
+  --lilac-d: #CBC3EE;
   --hair: rgba(10, 10, 10, .12);
 
   --serif: 'Instrument Serif', 'Serif Fallback', Georgia, serif;
@@ -73,7 +80,7 @@ ul, ol { padding: 0; list-style: none; }
 b, strong { font-weight: 600; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
-::selection { background: var(--lilac); color: var(--ink); }
+::selection { background: var(--powder); color: var(--ink); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 main:focus { outline: none; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 12px 18px; background: var(--ink); color: var(--white); text-decoration: none; }
@@ -113,11 +120,11 @@ main:focus { outline: none; }
 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; padding-right: .04em; }
 .body em, .lead em, .name em { font-size: 1.15em; line-height: 1; }
 .title em, .title-s em, .head em { font-size: 1em; letter-spacing: -.02em; }
-.stars { display: inline-block; font-family: var(--serif); font-weight: 400; font-style: normal; letter-spacing: .04em; color: var(--lilac); font-size: .42em; vertical-align: .55em; margin-left: 0; text-indent: .45em; width: 0; white-space: nowrap; line-height: 0; }
+.stars { display: inline-block; font-family: var(--serif); font-weight: 400; font-style: normal; letter-spacing: .04em; color: var(--ink); font-size: .42em; vertical-align: .55em; margin-left: 0; text-indent: .45em; width: 0; white-space: nowrap; line-height: 0; }
 /* The stars take no width, so they never drop to a line of their own; they hang just after the last word. */
 .title-s .stars { font-size: .44em; vertical-align: .5em; }
 .f-lilac .stars, .f-sky .stars { color: var(--ink); }
-.f-ink .stars { color: var(--lilac); }
+.f-ink .stars { color: var(--white); }
 .head .stars { font-size: .4em; vertical-align: .5em; }
 .measure { max-width: 34em; }
 .measure-l { max-width: 24em; }
@@ -131,18 +138,21 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .sh + * { margin-top: clamp(48px, 6vw, 88px); }
 
 /* ---------- actions ---------- */
-/* Pills. The main action is lilac with ink type and an ink circle for the arrow; on hover it deepens and lifts.
-   The second action is an ink outline that fills with beige. On black, the outline turns white. */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 7px 0 24px; border: 0; border-radius: 999px; background: var(--lilac); color: var(--ink); font: 500 16px/1.2 var(--sans); letter-spacing: -.005em; text-decoration: none; cursor: pointer; isolation: isolate; overflow: hidden; transition: transform 400ms var(--ease-out-lux), box-shadow 400ms var(--ease-out-lux), color 300ms var(--ease); }
+/* Pills. The main action is ink with white type and a white circle for the arrow; on hover it lifts. On black it
+   turns white with ink type (black carries white only). The second action is an ink outline that fills with linen. */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 7px 0 24px; border: 0; border-radius: 999px; background: var(--ink); color: var(--white); font: 500 16px/1.2 var(--sans); letter-spacing: -.005em; text-decoration: none; cursor: pointer; isolation: isolate; overflow: hidden; transition: transform 400ms var(--ease-out-lux), box-shadow 400ms var(--ease-out-lux), color 300ms var(--ease); }
 .btn:not(:has(.arr)) { padding-right: 24px; }
-.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--lilac-d); transform: translateY(101%); transition: transform 520ms var(--ease-out-lux); }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #2A2A2A; transform: translateY(101%); transition: transform 520ms var(--ease-out-lux); }
 .btn:hover::before { transform: none; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(60, 64, 150, .55); }
-.btn .arr { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--white); font-size: 17px; transition: transform 400ms var(--ease-out-lux); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(10, 10, 10, .45); }
+.btn .arr { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--white); color: var(--ink); font-size: 17px; transition: transform 400ms var(--ease-out-lux); }
 .btn:hover .arr { transform: translateX(3px) rotate(-45deg); }
 .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .btn.ghost::before { background: var(--sand); }
 .btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.f-ink .btn:not(.ghost) { background: var(--white); color: var(--ink); }
+.f-ink .btn:not(.ghost)::before { background: var(--linen); }
+.f-ink .btn .arr { background: var(--ink); color: var(--white); }
 .f-ink .btn:hover { box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .6); }
 .f-ink .btn.ghost { color: var(--white); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); }
 .f-ink .btn.ghost::before { background: rgba(255, 255, 255, .12); }
@@ -259,7 +269,7 @@ a.cell:hover .ring { background: var(--ink); color: var(--white); border-color: 
 /* ---------- Working notes (Dec 2026): grid paper, the marker pen, the asterisk sticker ---------- */
 .gp { background-image: linear-gradient(rgba(10, 10, 10, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(10, 10, 10, .055) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; }
 mark, .mk { background: linear-gradient(transparent 42%, var(--sky) 42%, var(--sky) 90%, transparent 90%); color: inherit; padding: 0 .08em; }
-.ast { display: block; width: var(--s, 72px); height: var(--s, 72px); color: var(--lilac); pointer-events: none; }
+.ast { display: block; width: var(--s, 72px); height: var(--s, 72px); color: var(--powder); pointer-events: none; }
 .ast svg { width: 100%; height: 100%; }
 @media (prefers-reduced-motion: no-preference) { .ast.spin svg { animation: astspin 18s linear infinite; } }
 @keyframes astspin { to { transform: rotate(360deg); } }

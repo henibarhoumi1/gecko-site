@@ -8,13 +8,15 @@ import Month from '../../components/Month.astro';
 import Faq from '../../components/Faq.astro';
 import Close from '../../components/Close.astro';
 import { around } from '../../data/offer';
+import { plans } from '../../data/plans';
+const from = plans.find((p) => p.id === 'presence')!.price;
 import Seam from '../../components/Seam.astro';
 import MakeArt from '../../components/MakeArt.astro';
 import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 ---
-<Base lang={lang} title="Offer and plans | GECKO Creative Studio" description="Monthly content plans from 2,999 DT: reels with two hooks each, carousels and photographs, shoot days, editing and your own workspace. Campaigns, brand identity and websites on request.">
+<Base lang={lang} title="Offer and plans | GECKO Creative Studio" description={`Monthly content plans from ${from} DT: reels with two hooks each, carousels and photographs, shoot days, editing and your own workspace. Campaigns, brand identity and websites on request.`}>
   <section class="section first">
     <div class="wrap">
       <Sh as="h1" size="title" name="Offer" title="A month of content, one *standard*" lead="Reels, carousels and photographs every month. Campaigns, identity and websites, quoted apart." />
@@ -50,7 +52,7 @@ const lang = Astro.params.lang as Locale;
   </section>
 
   <Faq n="04" />
-  <Seam items={['Reels', 'Carousels', 'Photographs', 'Shoot days', 'Your own workspace']} from="var(--sand)" to="var(--ink)" tone="lilac" tilt={1.6} speed={40} rev />
+  <Seam items={['Reels', 'Carousels', 'Photographs', 'Shoot days', 'Your own workspace']} from="var(--sand)" to="var(--ink)" tone="white" tilt={1.6} speed={40} rev />
 
   <Close lang={lang} />
 </Base>

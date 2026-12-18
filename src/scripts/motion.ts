@@ -72,8 +72,8 @@ if ('IntersectionObserver' in window) {
 }
 
 // ---- Films play while they are on screen ---------------------------------------------------------------
-// Muted loops only. With reduced motion or data saving, the still stays. On a light device only the hero film
-// plays (data-auto="lead"); the rest keep their stills.
+// Muted loops only. With reduced motion or data saving, the still stays. On a light device the loops keep their
+// stills and only the hero reel (data-cycle, below) plays.
 const canPlay = !still && !saveData;
 const load = (v: HTMLVideoElement) => { if (!v.src && v.dataset.src) v.src = v.dataset.src; };
 if (canPlay) {
@@ -83,8 +83,7 @@ if (canPlay) {
     else v.pause();
   }), { rootMargin: '80px 0px', threshold: 0.25 });
   document.querySelectorAll<HTMLVideoElement>('video[data-auto]').forEach((v) => {
-    if (light && v.dataset.auto !== 'lead') return;
-    vio.observe(v);
+    if (!light) vio.observe(v);
   });
 }
 
