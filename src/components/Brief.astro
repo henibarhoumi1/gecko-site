@@ -1,6 +1,6 @@
 ---
-// The home page's last word: a brief in five quick steps, on black. One question at a time, answered with a tap;
-// the brief builds itself on the right as they go. It is saved to the Gecko app like the Contact form
+// The Contact page: a brief in five quick steps, on black. One question at a time, answered with a tap; the brief
+// builds itself on the right as they go. A plan chosen on Offer (?type=…) is carried in and preselects the need. It is saved to the Gecko app like the Contact form
 // (scripts/intake.ts); if saving fails it is handed to WhatsApp instead, and the visitor is told so.
 import { em, plain } from '../data/text';
 import Strip from './Strip.astro';
@@ -8,9 +8,8 @@ import { site } from '../data/site';
 import { niches } from '../data/offer';
 import { budgets } from '../data/enquiry';
 import { href, type Locale } from '../i18n/locales';
-interface Props { lang: Locale }
-const { lang } = Astro.props;
-const title = 'Got a brand worth *watching?*';
+interface Props { lang: Locale; title?: string; lead?: string }
+const { lang, title = 'Tell us about your *brand*', lead = 'Five taps and your name. We read every brief ourselves and reply by email or WhatsApp.' } = Astro.props;
 const wa = site.whatsapp.replace(/\D/g, '');
 const steps = [
   { key: 'need', q: 'What do you *need?*', hint: 'Pick as many as you like.', multi: true, opts: ['Reels every month', 'A first test', 'A campaign or film', 'Brand identity', 'A website', 'Not sure yet'] },
@@ -19,12 +18,11 @@ const steps = [
   { key: 'budget', q: 'Roughly, the *budget?*', hint: 'In DT. It helps us suggest the right plan.', opts: budgets },
 ];
 ---
-<section class="section f-ink brief" id="start" aria-labelledby="brief-title">
+<section class="section first f-ink brief" id="start" aria-labelledby="brief-title">
   <div class="wrap">
     <div class="top">
-      <p class="label rv">08 · Start a project</p>
-      <h2 class="title" id="brief-title" aria-label={plain(title)} data-split><span set:html={em(title)} /><span class="stars" aria-hidden="true">***</span></h2>
-      <p class="lead rv" style="--d:250ms">Five taps and your name. We read every brief ourselves and reply by email or WhatsApp.</p>
+      <h1 class="title" id="brief-title" tabindex="-1" aria-label={plain(title)} data-split><span set:html={em(title)} /><span class="stars" aria-hidden="true">***</span></h1>
+      <p class="lead rv" style="--d:250ms">{lead}</p>
     </div>
 
     <div class="deck rv" style="--d:300ms">
@@ -75,7 +73,7 @@ const steps = [
           <button type="button" class="btn" data-next>Next <span class="arr" aria-hidden="true">→</span></button>
           <button type="submit" class="btn" data-send hidden>Send the brief <span class="arr" aria-hidden="true">→</span></button>
         </div>
-        <p class="caption small">What you send goes to the Gecko team only. <a href={href(lang, 'privacy')}>Privacy</a>. Prefer a longer form? <a href={href(lang, 'contact')}>Contact page</a>.</p>
+        <p class="caption small">What you send goes to the Gecko team only. <a href={href(lang, 'privacy')}>Privacy</a>. Rather write it out? <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
       </form>
 
       <aside class="card" aria-label="Your brief so far">
@@ -99,6 +97,14 @@ const steps = [
   import { saveLead, track } from '../scripts/intake';
   const form = document.querySelector<HTMLFormElement>('[data-brief]');
   if (form) {
+    // A plan chosen on the Offer page arrives as ?type=…: the matching need is ticked and the plan goes with the lead.
+    const chosenLabel = new URLSearchParams(location.search).get('type') ?? '';
+    const chosen = (['test', 'presence', 'growth', 'custom'].find((id) => chosenLabel.toLowerCase().startsWith(id))) ?? '';
+    if (chosen) {
+      const want = chosen === 'test' ? 'A first test' : 'Reels every month';
+      const box = form.querySelector<HTMLInputElement>(`input[name="need"][value="${want}"]`);
+      if (box) { box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
+    }
     const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
     const total = steps.length;
     const rail = [...form.querySelectorAll<HTMLElement>('[data-rail]')];
@@ -174,8 +180,8 @@ const steps = [
       send.disabled = true; send.dataset.busy = '';
       const saved = await saveLead({
         kind: 'brief', name: val('name'), brand: val('brand'), email: val('email'), phone: val('phone'),
-        plan: picked('need').includes('A first test') ? 'test' : '', message: summary(),
-        answers: { need: picked('need').join(', '), brand_type: picked('kind')[0] ?? '', goal: picked('goal')[0] ?? '', budget: picked('budget')[0] ?? '', link: val('link'), source: 'home brief' },
+        plan: chosen || (picked('need').includes('A first test') ? 'test' : ''), message: summary(),
+        answers: { need: picked('need').join(', '), brand_type: picked('kind')[0] ?? '', goal: picked('goal')[0] ?? '', budget: picked('budget')[0] ?? '', link: val('link'), source: 'contact brief', chosen_plan: chosenLabel },
         website: val('botcheck'),
       });
       send.disabled = false; delete send.dataset.busy;

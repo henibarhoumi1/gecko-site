@@ -1,21 +1,20 @@
 ---
-// The studio: who leads it, how the team works, and the way in.
+// Studio answers: who are they? Who leads it, what we believe (said once, large), the three rules, the sectors we
+// know (only here), the crew we bring in (links to Join), and the way in.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
 import Close from '../../components/Close.astro';
-import Seam from '../../components/Seam.astro';
-import MakeArt from '../../components/MakeArt.astro';
 import heni from '../../assets/photos/heni-barhoumi.jpg';
 import { principles, niches } from '../../data/offer';
-import { langPaths, type Locale } from '../../i18n/locales';
+import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 ---
 <Base lang={lang} title="The studio | GECKO Creative Studio" description="Gecko is a creative studio in Tunis led by Heni Barhoumi. One team plans, shoots and edits reels, campaigns and photographs for brands.">
   <section class="section first">
     <div class="wrap">
-      <Sh as="h1" size="title" name="The studio" title="A studio in Tunis, for brands with *taste*" lead="Reels, campaigns, photographs. Identity and websites when a brand needs more." />
+      <Sh as="h1" size="title" title="A studio in Tunis, for brands with *taste*" lead="Reels, campaigns, photographs. Identity and websites when a brand needs more." />
     </div>
   </section>
 
@@ -23,7 +22,7 @@ const lang = Astro.params.lang as Locale;
     <div class="wrap grid who">
       <figure class="ph wipe"><Image src={heni} alt="Heni Barhoumi, creative director of Gecko." widths={[480, 800, 1000]} sizes="(max-width: 860px) 90vw, 40vw" /></figure>
       <div class="bio rv">
-        <p class="label">01 · Who leads it</p>
+        <p class="label">Who leads it</p>
         <p class="lead"><b>Heni Barhoumi</b> is a creative director and filmmaker in Tunis.</p>
         <p class="body">Heni started behind the camera, shooting and editing. Gecko does the same for brands: one team, from the first idea to the final cut.</p>
         <p class="body">Heni’s photography is at <a href="https://henibarhoumi.com" rel="noopener">henibarhoumi.com</a>.</p>
@@ -31,54 +30,60 @@ const lang = Astro.params.lang as Locale;
     </div>
   </section>
 
-  <section class="section f-lilac belief melt-b" style="--next:var(--sand)" aria-labelledby="belief-title">
+  <section class="section belief" aria-labelledby="belief-title">
     <div class="wrap">
-      <p class="label rv">02 · What we believe</p>
       <h2 class="say" id="belief-title" data-split>A reel without a job is just <em>noise.</em> So every one we make has one: a booking, a sale, a launch, a <em>follow.</em> If we can’t name it, we don’t film it.</h2>
     </div>
   </section>
 
-  <section class="section f-sand melt-b" aria-labelledby="how-title">
-    <div class="wrap">
-      <Sh n="03" name="How we work" id="how-title" title="The idea comes before the *camera*" />
-      <ul class="tiles ol">
-        <li class="k label" aria-hidden="true"><span>On every project</span><span>Three rules</span></li>
-        {principles.map((p, i) => <li><div class="cell rv" style={`--d:${i * 100}ms`}><MakeArt k={[1, 0, 3][i]} /><span class="top"><span class="label">0{i + 1}</span></span><p class="head">{p.name}</p><p class="body">{p.line}</p></div></li>)}
-      </ul>
+  <section class="section f-paper" aria-labelledby="how-title">
+    <div class="wrap grid how">
+      <div class="side"><Sh id="how-title" title="The idea comes before the *camera*" lead="Three rules on every project, whatever its size." /></div>
+      <ol class="rules">
+        {principles.map((p, i) => <li class="rv" style={`--d:${i * 100}ms`}><span class="n">{i + 1}</span><p class="head">{p.name}</p><p class="body">{p.line}</p></li>)}
+      </ol>
     </div>
   </section>
 
   <section class="section" aria-labelledby="for-title">
     <div class="wrap grid fit">
-      <div class="side"><Sh n="04" name="Who we work with" id="for-title" title="The worlds we know *well*" lead="Brands people choose with their eyes, where a good reel shows up in the bookings." /></div>
-      <ul class="wl ol rv">
-        <li class="k label" aria-hidden="true"><span>Sectors</span><span>0{niches.length}</span></li>
-        {niches.map((x, i) => <li class="wr"><span class="label">0{i + 1}</span><span class="wn">{x.name}</span><span class="body">{x.line}</span></li>)}
+      <div class="side"><Sh id="for-title" title="The worlds we know *well*" lead="Brands people choose with their eyes, where a good reel shows up in the bookings." /></div>
+      <ul class="wl rv">
+        {niches.map((x) => <li class="wr"><span class="wn">{x.name}</span><span class="body">{x.line}</span></li>)}
       </ul>
     </div>
   </section>
 
-  <Seam items={niches.map((n) => n.name)} from="var(--white)" to="var(--ink)" tone="white" tilt={-1.6} speed={38} />
+  <section class="section f-paper crew" aria-labelledby="crew-title">
+    <div class="wrap crew-in">
+      <Sh id="crew-title" title="On set, we bring the *right* people" lead="On-camera talent, creators and crew, chosen for each project. If that’s you, we’d like to see your work." />
+      <a class="btn ghost rv" href={href(lang, 'join')}>Work with us <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </section>
 
-  <Close lang={lang} />
+  <Close lang={lang} title="Got a brand worth *watching?*" />
 </Base>
 <style>
   .who { row-gap: 40px; align-items: end; }
   .ph { grid-column: 1 / span 5; border-radius: var(--r); overflow: hidden; }
   .ph :global(img) { width: 100%; height: auto; }
   .bio { grid-column: 7 / -1; display: grid; gap: 22px; max-width: 36em; }
-  .say { max-width: 22em; margin-top: clamp(24px, 3vw, 44px); font: 400 clamp(36px, 4.6vw, 76px)/1.02 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
-  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tiles .cell { min-height: 0; }
-  .tiles .cell .head { margin-top: 6px; padding-top: 0; }
+  .belief { padding-block: calc(var(--section) * 1.2); }
+  .say { max-width: 22em; font: 400 clamp(36px, 4.6vw, 76px)/1.02 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
+  .how { row-gap: 40px; align-items: start; }
+  .rules { grid-column: 7 / -1; border-top: 1px solid var(--ink); }
+  .rules li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px 16px; padding-block: clamp(22px, 2.4vw, 34px); border-bottom: 1px solid var(--hair); }
+  .rules .n { grid-row: span 2; font: 400 clamp(36px, 3.4vw, 56px)/.9 var(--serif); }
+  .rules .body { opacity: .75; }
+  .crew-in { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; }
+  .crew-in :global(.sh) { flex: 1 1 560px; }
   .fit { row-gap: 40px; align-items: start; }
   .side { grid-column: 1 / span 5; position: sticky; top: calc(var(--header) + 32px); }
-  .wl { grid-column: 6 / -1; }
-  .wr { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: baseline; gap: 12px 20px; padding: clamp(18px, 1.8vw, 26px) clamp(20px, 2.2vw, 30px); transition: background 500ms var(--ease); }
+  .wl { grid-column: 7 / -1; border-top: 1px solid var(--ink); }
+  .wr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 12px 20px; padding: clamp(18px, 1.8vw, 26px) 4px; border-bottom: 1px solid var(--hair); transition: background 500ms var(--ease); }
   .wr:hover { background: var(--paper); }
-  .wr .label { opacity: .5; }
   .wn { font: 400 clamp(30px, 3vw, 48px)/1 var(--serif); letter-spacing: -.02em; }
   .wr .body { opacity: .7; text-align: right; }
-  @media (max-width: 960px) { .bio, .side, .wl { grid-column: 1 / -1; } .side { position: static; } .ph { grid-column: 1 / span 10; } .tiles { grid-template-columns: 1fr; } }
-  @media (max-width: 760px) { .wr { grid-template-columns: 32px minmax(0, 1fr); } .wr .body { grid-column: 2; text-align: left; } }
+  @media (max-width: 960px) { .bio, .side, .wl, .rules { grid-column: 1 / -1; } .side { position: static; } .ph { grid-column: 1 / span 10; } }
+  @media (max-width: 760px) { .wr { grid-template-columns: 1fr; } .wr .body { text-align: left; } }
 </style>
