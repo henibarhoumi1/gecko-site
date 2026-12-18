@@ -1,36 +1,29 @@
 ---
-// Home: the promise beside the reels, playing in phones; three crossing strips; the work; what we make; how a month runs;
-// who it's for; a second strip; the workspace; the plans; questions; then a short brief to start, on black, with
-// the third strip. Short lines; the films do the talking.
+// Home answers one question: should I talk to them? The promise and the reels in phones; one crossing strip; the four
+// films; what a month is, said once in one sentence; the workspace (only here); the prices at a glance; the way in.
+// The steps, the questions, the sectors and the brief each live on their own page (Offer, Studio, Contact).
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
 import Crossing from '../../components/Crossing.astro';
-import Seam from '../../components/Seam.astro';
-import MakeArt from '../../components/MakeArt.astro';
 import WorkCard from '../../components/WorkCard.astro';
-import Month from '../../components/Month.astro';
 import Workspace from '../../components/Workspace.astro';
-import Plans from '../../components/Plans.astro';
-import Faq from '../../components/Faq.astro';
-import Brief from '../../components/Brief.astro';
-import { niches, around } from '../../data/offer';
+import Close from '../../components/Close.astro';
+import { plans } from '../../data/plans';
 import { getWork } from '../../data/work';
 import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 const work = await getWork();
-const make = [
-  { name: 'Monthly content', line: 'Reels, carousels and photographs, every month.', to: 'offer' },
-  ...around.map((a) => ({ name: a.name, line: a.line, to: 'offer' })),
-];
+const plan = (id: string) => plans.find((p) => p.id === id)!;
+const reels = (id: string) => plan(id).key.replace(' a month', '');
 ---
-<Base lang={lang} title="GECKO Creative Studio | Reels and campaigns for brands, Tunis" description="A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from 2,999 DT." org>
+<Base lang={lang} title="GECKO Creative Studio | Reels and campaigns for brands, Tunis" description={`A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from ${plan('presence').price} DT.`} org>
   <section class="hero gp" aria-labelledby="hero-title">
     <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap copy">
       <span class="ast spin hero-ast" aria-hidden="true" style="--s:clamp(48px,5vw,84px)"><svg viewBox="0 0 100 100"><g fill="currentColor"><rect x="46" y="4" width="8" height="92" rx="4"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(45 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(90 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(135 50 50)"/></g></svg></span>
       <h1 class="title" id="hero-title" aria-label="Every reel has a job." data-split>Every reel has a <em>job.</em><span class="stars" aria-hidden="true">***</span></h1>
-      <p class="lead rv" style="--d:450ms">We plan, shoot and edit reels for brands with taste.</p>
+      <p class="lead rv" style="--d:450ms">We plan, shoot and edit your brand’s reels, every month.</p>
       <div class="acts rv" style="--d:550ms">
         <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#work">See the work</a>
@@ -74,13 +67,13 @@ const make = [
     )}
   </section>
 
-  <Crossing lift to="var(--paper)" />
+  <Crossing lift to="var(--white)" />
 
-  <section class="section f-paper work melt-b" id="work" aria-labelledby="work-title">
+  <section class="section work-h" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="row-head">
-        <Sh n="01" name="Work" id="work-title" title="Made to be *watched*" />
-        <a class="link" href={href(lang, 'work')}>All work <span aria-hidden="true">→</span></a>
+        <Sh id="work-title" title="Four reels, four different *jobs*" lead="A before and after, a comparison, a skit and a tutorial. Each one was cut to make one thing happen." />
+        <a class="link" href={href(lang, 'work')}>See each film <span aria-hidden="true">→</span></a>
       </div>
       <ul class="grid-w">
         {work.map((p, i) => <li><WorkCard p={p} lang={lang} d={i * 110} /></li>)}
@@ -89,18 +82,37 @@ const make = [
     </div>
   </section>
 
-  <section class="section" id="make" aria-labelledby="make-title">
+  <section class="section month-h" aria-labelledby="month-h-title">
     <div class="wrap">
-      <Sh n="02" name="What we make" id="make-title" title="One team, idea to final *cut*" lead="Direction, shoot, edit and design under one roof, so nothing gets lost between people." />
-      <ul class="make ol">
-        <li class="k label" aria-hidden="true"><span>Monthly and per project</span><span>Tunis · Worldwide</span></li>
-        {make.map((m, i) => (
-          <li>
-            <a class="cell rv" style={`--d:${i * 90}ms`} href={href(lang, m.to)}>
-              <MakeArt k={i} />
-              <span class="top"><span class="label">0{i + 1}</span><span class="ring" aria-hidden="true">↗</span></span>
-              <span class="head">{m.name}</span>
-              <span class="body">{m.line}</span>
+      <h2 class="state" id="month-h-title" data-split>Every month, <em>{reels('presence')}</em> or <em>{reels('growth')}</em>, two openings on each, shot at your place and delivered to one workspace.</h2>
+      <div class="state-foot rv" style="--d:300ms">
+        <p class="body measure">You approve every script before we film. The opening that holds people longer decides what we make next month.</p>
+        <a class="link" href={`${href(lang, 'offer')}#month`}>How a month runs <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ws f-wash" id="workspace" aria-labelledby="ws-title">
+    <div class="wrap">
+      <Sh id="ws-title" title="Your whole month, in one *place*" lead="Scripts to approve, shoot days, every file and what’s working. Private to you." center />
+      <div class="ws-app rv" style="--d:150ms"><Workspace /></div>
+    </div>
+  </section>
+
+  <section class="section prices-h" id="plans" aria-labelledby="plans-title">
+    <div class="wrap">
+      <div class="row-head">
+        <Sh id="plans-title" title="Prices, out in the *open*" lead="Start with a test, then choose a month. Every plan is shaped to the brand in a short proposal." />
+        <a class="link" href={href(lang, 'offer')}>What each plan holds <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="pr">
+        {plans.map((p, i) => (
+          <li class:list={['pr-row rv', { feat: p.featured }]} style={`--d:${i * 90}ms`}>
+            <a href={`${href(lang, 'offer')}#plans`}>
+              <span class="pr-name">{p.name}{p.tag && <span class="pr-tag">{p.tag}</span>}</span>
+              <span class="pr-key">{p.key}</span>
+              <span class="pr-price"><span class="num">{p.price}</span>{p.amount && <span class="per">{p.per}</span>}</span>
+              <span class="go" aria-hidden="true">→</span>
             </a>
           </li>
         ))}
@@ -108,47 +120,7 @@ const make = [
     </div>
   </section>
 
-  <section class="section f-ink" id="month" aria-labelledby="month-title">
-    <div class="wrap">
-      <Sh n="03" name="How a month runs" id="month-title" title="Four steps. Every *month.*" />
-      <Month />
-    </div>
-  </section>
-
-  <section class="section" id="for" aria-labelledby="for-title">
-    <div class="wrap">
-      <Sh n="04" name="Who it’s for" id="for-title" title="Brands people choose with their *eyes*" />
-    </div>
-    <ul class="worlds">
-      {niches.map((x, i) => (
-        <li class="rv" style={`--d:${i * 80}ms`}>
-          <div class="wrap w-row"><span class="label">0{i + 1}</span><span class="title">{x.name}</span><span class="body">{x.line}</span></div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <Seam items={['Hooks that stop the scroll', 'Before and after', 'Tutorials', 'Skits', 'Launch films', 'Ads that convert']} from="var(--white)" to="var(--sand)" tone="lilac" speed={42} tilt={1.6} rev />
-
-  <section class="section f-sand ws melt-b" id="workspace" aria-labelledby="ws-title">
-    <div class="wrap">
-      <Sh n="05" name="Your workspace" id="ws-title" title="Your whole month, in one *place*" lead="Scripts to approve, shoot days, every file and what’s working. Private to you." center />
-      <div class="ws-app rv" style="--d:150ms"><Workspace /></div>
-    </div>
-  </section>
-
-  <section class="section melt-b" style="--next:var(--lilac)" id="plans" aria-labelledby="plans-title">
-    <div class="wrap">
-      <Sh n="06" name="Plans" id="plans-title" title="(plans)(and)(prices)" lead="Try us once with the Test, then choose a month that fits." center />
-      <Plans lang={lang} terms={false} />
-      <p class="more rv"><a class="link" href={href(lang, 'offer')}>Everything in the offer <span aria-hidden="true">→</span></a></p>
-    </div>
-  </section>
-
-  <Faq />
-  <Seam items={['Start a project', 'Tell us the brand', 'Pick what you need', 'We read every brief']} from="var(--lilac)" to="var(--ink)" tone="white" speed={40} tilt={-1.4} />
-
-  <Brief lang={lang} />
+  <Close lang={lang} title="Your next month starts with a *message*" line="A few questions, two minutes, and we’ll take it from there." />
 </Base>
 
 
@@ -224,24 +196,35 @@ const make = [
   .note { margin-top: 40px; opacity: .7; }
   @media (max-width: 1000px) { .grid-w { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 18px; } }
 
-  /* 02 What we make */
-  .make { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 72px); }
-  @media (max-width: 1000px) { .make { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .make { grid-template-columns: 1fr; } }
-  .make .cell { min-height: 0; }
-  .make .cell .head { padding-top: 8px; margin-top: 0; }
-  .make .cell .top { margin-top: 6px; }
+  /* What a month is: one sentence, given the room of a headline. */
+  .month-h { padding-block: calc(var(--section) * 1.25); }
+  .state { max-width: 19em; font: 400 clamp(36px, 4.4vw, 80px)/1.04 var(--serif); letter-spacing: -.028em; text-wrap: balance; }
+  .state-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; margin-top: clamp(36px, 4vw, 64px); padding-top: 24px; border-top: 1px solid var(--hair); }
+  .state-foot .body { max-width: 34em; opacity: .78; }
 
-  /* 04 Who it's for */
-  .worlds { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--hair); }
-  .worlds li { border-bottom: 1px solid var(--hair); transition: background 400ms var(--ease); }
-  .worlds li:hover { background: var(--paper); }
-  .w-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; align-items: baseline; gap: 16px var(--gap); padding-block: clamp(14px, 1.6vw, 24px); }
-  .w-row .title { font-size: clamp(38px, 4.6vw, 76px); }
-  @media (max-width: 760px) { .w-row { grid-template-columns: 40px minmax(0, 1fr); } .w-row .body { grid-column: 2; } }
+  /* The workspace sits on the soft wash, the one pastel field on the page. */
+  .f-wash { background: var(--wash); }
 
-
-  .more { margin-top: 32px; text-align: center; }
+  /* Prices at a glance: one row per plan, the figure set large on the right. The details live on Offer. */
+  .pr { margin-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--ink); }
+  .pr-row a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1fr) 40px; align-items: baseline; gap: 12px var(--gap); padding: clamp(20px, 2.2vw, 34px) clamp(4px, .8vw, 12px); border-bottom: 1px solid var(--hair); text-decoration: none; transition: background 500ms var(--ease); }
+  .pr-row a:hover { background: var(--linen); }
+  .pr-row.feat a { background: var(--mist); }
+  .pr-row.feat a:hover { background: var(--lilac-d); }
+  .pr-name { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font: 400 var(--t-head)/1 var(--serif); letter-spacing: -.02em; }
+  .pr-tag { padding: 5px 10px; border-radius: 999px; background: var(--white); font: 500 12px/1 var(--sans); letter-spacing: 0; }
+  .pr-key { opacity: .75; }
+  .pr-price { display: flex; align-items: baseline; gap: 10px; justify-content: flex-end; }
+  .pr-price .num { font: 400 clamp(34px, 3.4vw, 58px)/1 var(--serif); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .pr-price .per { font-size: 14px; opacity: .65; white-space: nowrap; }
+  .go { justify-self: end; transition: transform 400ms var(--ease-out-lux); }
+  .pr-row a:hover .go { transform: translateX(4px); }
+  @media (max-width: 760px) {
+    .pr-row a { grid-template-columns: minmax(0, 1fr) auto; }
+    .pr-key { grid-column: 1; grid-row: 2; }
+    .pr-price { grid-column: 2; grid-row: 1 / span 2; align-self: center; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .go { display: none; }
+  }
 
   @media (prefers-reduced-motion: reduce) { .tag-f, .tl { animation: none; } }
 </style>
