@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
     <div class="base">
-      <a class="brand" href={href(lang)} aria-label="GECKO Creative Studio, home"><Logo /></a>
+      <a class="brand" href={href(lang)} aria-label="GECKO Creative Studio, home"><Logo variant="mark" /></a>
       <p class="label">© {year} {site.name}</p>
     </div>
   </div>
@@ -56,7 +56,10 @@ const year = new Date().getFullYear();
   .col a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; }
   .col a:hover { text-decoration: underline; }
   .base { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-top: clamp(56px, 7vw, 104px); }
-  .brand { display: block; width: clamp(200px, 28vw, 420px); }
+  /* The (g) mark: the name is already written above, so the sign-off only needs the mark, at the height of two lines. */
+  .brand { display: block; width: clamp(44px, 3.6vw, 60px); transition: opacity 200ms var(--ease); }
+  .brand:hover { opacity: .7; }
+  .base { align-items: center; }
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } .col a { min-height: 44px; } }
   @media (max-width: 460px) { .cols { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .draw { stroke-dashoffset: 0; transition: none; } }
