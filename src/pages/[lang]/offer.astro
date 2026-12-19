@@ -29,7 +29,34 @@ const lang = Astro.params.lang as Locale;
     </div>
   </section>
 
+  <section class="section shoot" aria-label="Shoot day">
+    <div class="wrap">
+      <ul class="strip4">
+        <li></li>
+        <li>
+          <picture>
+            <source type="image/avif" srcset="/img/site/shot-at-the-counter-640.avif 640w, /img/site/shot-at-the-counter-960.avif 960w, /img/site/shot-at-the-counter-1280.avif 1280w, /img/site/shot-at-the-counter-1600.avif 1600w" sizes="(min-width: 1024px) 30vw, 90vw" />
+            <img src="/img/site/shot-at-the-counter-960.webp" srcset="/img/site/shot-at-the-counter-640.webp 640w, /img/site/shot-at-the-counter-960.webp 960w, /img/site/shot-at-the-counter-1280.webp 1280w, /img/site/shot-at-the-counter-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, 90vw" width="1600" height="1986" loading="lazy" decoding="async" alt="A phone on a small tripod filming a plate of pastries on a marble counter in a Tunis pastry shop." />
+          </picture>
+        </li>
+        <li></li>
+        <li></li>
+      </ul>
+    </div>
+  </section>
+
   <Faq />
 
   <Close lang={lang} title="Pick a plan, or ask *first*" line="Tell us the brand and the goal. We’ll say which plan fits, or whether a test comes first." />
 </Base>
+<style>
+  /* One picture per step, in the same four columns as the steps above. Only Shoot has one so far; Plan, Edit and
+     Deliver fill the empty slots later. */
+  .strip4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+  .strip4 img { display: block; width: 100%; height: auto; }
+  @media (max-width: 860px) {
+    .strip4 { grid-template-columns: 1fr; }
+    .strip4 li:empty { display: none; }
+    .strip4 li { max-width: 520px; }
+  }
+</style>

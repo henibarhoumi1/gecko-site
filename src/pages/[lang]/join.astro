@@ -39,6 +39,10 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
         <div class="full send"><button class="btn" type="submit">{site.formKey ? 'Send my application' : 'Send on WhatsApp'} <span class="arr" aria-hidden="true">→</span></button></div>
         <div class="full status" role="status" aria-live="polite" data-status></div>
       </form>
+      <picture class="ph">
+        <source type="image/avif" srcset="/img/site/case-labels-480.avif 480w, /img/site/case-labels-800.avif 800w, /img/site/case-labels-1200.avif 1200w, /img/site/case-labels-1600.avif 1600w" sizes="(min-width: 1024px) 40vw, 100vw" />
+        <img src="/img/site/case-labels-800.webp" srcset="/img/site/case-labels-480.webp 480w, /img/site/case-labels-800.webp 800w, /img/site/case-labels-1200.webp 1200w, /img/site/case-labels-1600.webp 1600w" sizes="(min-width: 1024px) 40vw, 100vw" width="1600" height="1600" loading="lazy" decoding="async" alt="Three worn black equipment cases with tape labels, the top one marked (gecko)." />
+      </picture>
     </div>
   </section>
 </Base>
@@ -71,9 +75,13 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
   }
 </script>
 <style>
-  .body-g { margin-top: clamp(48px, 6vw, 88px); }
-  .h { grid-column: 1 / span 4; display: grid; gap: 28px; align-content: start; }
-  .form { grid-column: 7 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--gap); }
+  .body-g { margin-top: clamp(48px, 6vw, 88px); grid-template-rows: auto 1fr; }
+  .h { grid-column: 1 / span 5; grid-row: 1; display: grid; gap: 28px; align-content: start; }
+  /* The cases sit under the label, beside the form, and stay in view while the form scrolls. On phones they come
+     after the form, so the form stays first. */
+  .ph { grid-column: 1 / span 5; grid-row: 2; align-self: start; position: sticky; top: 120px; margin-top: 28px; }
+  .ph img { display: block; width: 100%; height: auto; }
+  .form { grid-column: 7 / -1; grid-row: 1 / span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--gap); }
   .half { grid-column: span 1; } .full { grid-column: 1 / -1; }
   fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 12px; }
   .lab { font-size: 13px; font-weight: 600; padding: 0; }
@@ -85,6 +93,10 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
   .chk input:checked + span { background: var(--ink); color: var(--white); }
   .chk input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
   .status :global(.ok) { margin: 0; padding: 20px 22px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--lilac); }
-  @media (max-width: 960px) { .h, .form { grid-column: 1 / -1; } .form { margin-top: 48px; } }
+  @media (max-width: 960px) {
+    .h, .form, .ph { grid-column: 1 / -1; grid-row: auto; }
+    .form { margin-top: 48px; }
+    .ph { position: static; margin-top: clamp(56px, 12vw, 88px); }
+  }
   @media (max-width: 560px) { .form { grid-template-columns: 1fr; } .half { grid-column: 1 / -1; } }
 </style>
