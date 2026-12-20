@@ -117,18 +117,18 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
      small tags float around like notes on a set. The crossing strips run over the bottom of the phones. */
   .hero-ast { position: absolute; left: clamp(16px, 9vw, 160px); top: clamp(-10px, 1vw, 20px); }
   .copy { position: relative; }
-  .credit { margin-top: 14px; opacity: .65; text-align: center; }
+  .credit { margin-top: 2px; opacity: .6; text-align: center; font-size: 13px; }
   .credit a { color: inherit; }
   @media (max-width: 860px) { .hero-ast { left: auto; right: 12px; top: -30px; --s: 40px !important; } }
-  .hero { position: relative; padding-top: calc(var(--header) + clamp(36px, 5vw, 72px)); overflow: hidden; overflow: clip; isolation: isolate; }
+  .hero { position: relative; padding-top: calc(var(--header) + clamp(24px, 3.2vw, 52px)); overflow: hidden; overflow: clip; isolation: isolate; }
   .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: -1; pointer-events: none; background: linear-gradient(rgba(244, 238, 228, 0), var(--paper)); }
   .halo i { position: absolute; border-radius: 50%; }
   .halo i:nth-child(1) { width: 62vw; height: 62vw; left: 4%; top: 30%; background: radial-gradient(closest-side, rgba(218, 212, 243, .8), rgba(218, 212, 243, 0)); }
   .halo i:nth-child(2) { width: 56vw; height: 56vw; right: 0; top: 38%; background: radial-gradient(closest-side, rgba(207, 224, 242, .85), rgba(207, 224, 242, 0)); }
   .halo i:nth-child(3) { width: 40vw; height: 40vw; left: 30%; top: 62%; background: radial-gradient(closest-side, rgba(244, 238, 228, 1), rgba(244, 238, 228, 0)); }
-  .copy { display: grid; justify-items: center; gap: clamp(20px, 2.2vw, 30px); text-align: center; }
-  .copy .title { font-size: clamp(60px, 8.6vw, 150px); text-wrap: balance; max-width: 9.5em; }
+  .copy { display: grid; justify-items: center; gap: clamp(16px, 1.8vw, 26px); text-align: center; }
+  .copy .title { font-size: clamp(54px, 7vw, 124px); text-wrap: balance; max-width: 9.5em; }
   .copy .lead { max-width: 24em; text-wrap: balance; }
   .copy .acts { justify-content: center; }
   /* The phones in 3D: .unit places each phone and spreads the side ones as the hero scrolls away (--p, 0 to 1);
@@ -140,11 +140,11 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
     @media (prefers-reduced-motion: no-preference) { .stage { animation: spread linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; } }
     @keyframes spread { to { --p: 1; } }
   }
-  .stage { position: relative; display: grid; place-items: center; margin-top: clamp(40px, 5vw, 72px); perspective: 1600px; --p: 0; --rx: 0deg; --ry: 0deg; --gx: 50%; }
+  .stage { position: relative; display: grid; place-items: center; margin-top: clamp(28px, 3vw, 48px); perspective: 1600px; --p: 0; --rx: 0deg; --ry: 0deg; --gx: 50%; }
   .rig { position: relative; display: grid; place-items: center; width: min(100%, 980px); transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); }
   .unit, .float { transform-style: preserve-3d; }
-  .main { position: relative; z-index: 3; width: clamp(210px, 19vw, 290px); transform: translate3d(0, calc(var(--p) * -30px), 80px); }
-  .side { position: absolute; top: 14%; width: clamp(160px, 15vw, 232px); }
+  .main { position: relative; z-index: 3; width: clamp(200px, 17vw, 270px); transform: translate3d(0, calc(var(--p) * -30px), 80px); }
+  .side { position: absolute; top: 14%; width: clamp(150px, 13.5vw, 214px); }
   .s1 { left: 9%; z-index: 1; transform: translate3d(calc(var(--p) * -90px), calc(var(--p) * 40px), -110px) rotateY(calc(18deg + var(--p) * 12deg)) rotateZ(-6deg); }
   .s2 { right: 9%; z-index: 2; transform: translate3d(calc(var(--p) * 90px), calc(var(--p) * 40px), -110px) rotateY(calc(-18deg - var(--p) * 12deg)) rotateZ(6deg); }
   html:global(.js) .float { opacity: 0; transform: translate3d(0, 110px, -380px) rotateX(14deg); }

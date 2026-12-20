@@ -53,7 +53,7 @@
   --m: clamp(20px, 4.2vw, 64px);
   --gap: clamp(16px, 2vw, 28px);
   --section: clamp(88px, 9.5vw, 144px);
-  --header: 80px;
+  --header: 68px;
   --r: 14px;
   --line: 1px solid currentColor;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -66,7 +66,8 @@
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 16PX; }
-@media (min-width: 1100px) { html { font-size: clamp(14PX, calc(100vw / 90), 40PX); } }
+/* Grows with the screen from 1100px, but stops at 17px (about 1530px wide) so big screens don't blow everything up. */
+@media (min-width: 1100px) { html { font-size: clamp(14PX, calc(100vw / 90), 17PX); } }
 html { overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: var(--header); }
 html.locked { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

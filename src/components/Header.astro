@@ -128,21 +128,21 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
   .hd { position: fixed; inset: 0 0 auto 0; z-index: 50; border-bottom: 1px solid var(--hair); color: var(--ink); transition: color 260ms var(--ease), border-color 260ms var(--ease); }
   .hd::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--white); transition: background 260ms var(--ease); }
   .bar { height: var(--header); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; transition: height 420ms var(--ease); }
-  .hd:global(.scrolled) .bar { height: calc(var(--header) - 14px); }
+  .hd:global(.scrolled) .bar { height: calc(var(--header) - 10px); }
   .brand { justify-self: start; display: flex; align-items: center; min-height: 44px; color: inherit; }
-  .brand :global(.full) { width: clamp(190px, 16vw, 230px); }
+  .brand :global(.full) { width: clamp(160px, 12vw, 196px); }
   .brand :global(.short) { display: none; width: 66px; }
-  .nav ul { position: relative; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(10, 10, 10, .05); }
-  .nav li.slide { position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 0)); opacity: var(--o, 0); border-radius: 999px; background: var(--white); box-shadow: 0 1px 2px rgba(10, 10, 10, .08), 0 6px 16px -8px rgba(10, 10, 10, .25); transition: transform 460ms var(--ease), width 460ms var(--ease), opacity 260ms var(--ease); pointer-events: none; }
+  .nav ul { position: relative; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(10, 10, 10, .05); }
+  .nav li.slide { position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 0)); opacity: var(--o, 0); border-radius: 999px; background: var(--white); box-shadow: 0 1px 2px rgba(10, 10, 10, .08), 0 6px 16px -8px rgba(10, 10, 10, .25); transition: transform 460ms var(--ease), width 460ms var(--ease), opacity 260ms var(--ease); pointer-events: none; }
   .still .slide { transition: none; }
   .nav li { position: relative; }
-  .nav a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; }
+  .nav a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 15px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; }
   .side { justify-self: end; display: flex; align-items: center; gap: 22px; }
   /* Language menu: a quiet pill with a globe, opening a small white list under it. */
   .lang { position: relative; }
-  .lang-b { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 14px; border: 1px solid var(--hair); border-radius: 999px; background: var(--white); color: var(--ink); font-size: 15px; font-weight: 500; cursor: pointer; transition: border-color 200ms var(--ease); }
+  .lang-b { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 13px 0 11px; border: 1px solid var(--hair); border-radius: 999px; background: var(--white); color: var(--ink); font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color 200ms var(--ease); }
   .lang-b:hover, .lang-b[aria-expanded='true'] { border-color: var(--ink); }
-  .globe { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .globe { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
   .lang-list { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; padding: 6px; border-radius: 16px; background: var(--white); box-shadow: 0 1px 2px rgba(10, 10, 10, .08), 0 16px 40px -12px rgba(10, 10, 10, .3); display: grid; gap: 2px; }
   .lang-list[hidden] { display: none; }
   .lo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 15px; text-decoration: none; color: var(--ink); }
