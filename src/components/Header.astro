@@ -52,7 +52,7 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
       </button>
     </div>
   </div>
-  <div class="sheet" id="menu" data-menu hidden>
+  <div class="sheet f-ink" id="menu" data-menu hidden>
     <nav class="wrap sheet-in" aria-label="Menu">
       <ol>
         {links.map(([id, label], i) => <li style={`--i:${i}`}><a href={href(lang, id)} aria-current={path.startsWith(href(lang, id)) ? 'page' : undefined}><span class="label">0{i + 1}</span>{label}</a></li>)}
@@ -160,7 +160,7 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
   /* The phone menu: black, large serif links. */
   .hd:global(.open) { color: var(--white); border-color: rgba(255, 255, 255, .14); }
   .hd:global(.open)::before { background: var(--ink); }
-  .hd:global(.open) .menu-b { background: var(--white); }
+  .hd:global(.open) .menu-b { background: var(--white); color: var(--ink); }
   .sheet { position: fixed; inset: calc(var(--header) - 1px) 0 0 0; background: var(--ink); color: var(--white); overflow-y: auto; }
   .sheet-in { min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-top: 24px; padding-bottom: 32px; }
   .sheet ol a { display: flex; align-items: baseline; gap: 16px; min-height: 68px; font: 400 52px/1 var(--serif); letter-spacing: -.03em; text-decoration: none; animation: sheet-in 520ms var(--ease) both; animation-delay: calc(var(--i) * 60ms); }
