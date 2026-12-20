@@ -96,7 +96,7 @@ const before = (await getCollection('work', (p) => !!p.data.poster && !p.filePat
   .say { grid-column: 1 / span 6; display: grid; gap: clamp(32px, 3.4vw, 48px); justify-items: start; }
   .say .acts { display: flex; flex-wrap: wrap; gap: 12px; }
   .frames { grid-column: 8 / span 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.1vw, 18px); padding-bottom: clamp(24px, 3vw, 48px); }
-  .before { grid-column: 7 / span 6; display: grid; gap: 18px; }
+  .before { grid-column: 8 / span 5; display: grid; gap: 18px; }
   .before .frames { grid-column: auto; padding-bottom: 0; }
   .fr-film { display: grid; gap: 6px; align-content: start; }
   .fr-film:nth-child(even) { translate: 0 clamp(24px, 3vw, 48px); }
