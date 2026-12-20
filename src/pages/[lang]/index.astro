@@ -15,26 +15,27 @@ const lang = Astro.params.lang as Locale;
 // they are drafts, so they have no page, card or sitemap entry; the Work page shows the first-films slate instead.
 const work = (await getCollection('work', (p) => !!p.data.poster && !p.filePath?.split('/').pop()?.startsWith('_'))).sort((a, b) => a.data.order - b.data.order);
 const plan = (id: string) => plans.find((p) => p.id === id)!;
-const reels = (id: string) => plan(id).key.replace(' a month', '');
+const count = (id: string) => plan(id).key.match(/\d+/)?.[0];
 ---
 <Base lang={lang} title="GECKO Creative Studio | Reels and campaigns for brands, Tunis" description={`A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from ${plan('presence').price} DT.`} org>
-  <section class="hero gp" aria-labelledby="hero-title">
-    <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="wrap copy">
-      <div class="hero-head">
-        <span class="ast spin hero-ast" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="currentColor"><rect x="46" y="4" width="8" height="92" rx="4"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(45 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(90 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(135 50 50)"/></g></svg></span>
-        <h1 class="title" id="hero-title" aria-label="Every reel has a job." data-split>Every reel has a <em>job.</em><span class="stars" aria-hidden="true">***</span></h1>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-in">
+      <p class="meta rv" aria-hidden="true"><span>(gecko) Creative studio, Tunis</span><span>Reels for brands, every month</span></p>
+      <div class="copy">
+        <h1 class="h-title" id="hero-title" aria-label="Every reel has a job." data-split>Every reel<br /> has a <em>job.</em><span class="stars" aria-hidden="true">***</span></h1>
+        <div class="sub">
+          <p class="lead rv" style="--d:200ms">We plan, shoot and edit your brand’s reels, every month. Each one made to move a goal you can name.</p>
+          <div class="acts rv" style="--d:280ms">
+            <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="#plans">See the prices</a>
+          </div>
+          {work.length > 0 && <p class="credit caption rv" style="--d:340ms">Films in the phones: directed by Heni Barhoumi before GECKO.</p>}
+        </div>
       </div>
-      <p class="lead rv" style="--d:120ms">We plan, shoot and edit your brand’s reels, every month.</p>
-      <div class="acts rv" style="--d:180ms">
-        <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#plans">See the prices</a>
-      </div>
-      {work.length > 0 && <p class="credit caption rv" style="--d:240ms">Films in the phones: directed by Heni Barhoumi before GECKO.</p>}
-    </div>
     {work.length > 0 && (
       <div class="stage" aria-hidden="true" data-in data-stage>
         <div class="rig">
+          <span class="ast spin stage-ast" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="currentColor"><rect x="46" y="4" width="8" height="92" rx="4"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(45 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(90 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(135 50 50)"/></g></svg></span>
           {[1, 2].map((n, k) => {
             const w = work[n % work.length].data;
             return (
@@ -63,22 +64,26 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
           </div></div>
           <span class="tag-f t1"><i></i>Hook A</span>
           <span class="tag-f t2"><i></i>Script approved</span>
-          <span class="tag-f t3"><i></i>Shoot day, 9:00</span>
           <span class="tag-f t4"><i></i>Ready to post</span>
         </div>
       </div>
     )}
+    </div>
   </section>
 
   <Crossing lift to="var(--white)" />
 
-  <section class="section month-h" aria-labelledby="month-h-title">
+  <section class="section nums" aria-labelledby="nums-title">
     <div class="wrap">
-      <h2 class="state" id="month-h-title" data-split>Every month, <em>{reels('presence')}</em> or <em>{reels('growth')},</em> two openings on each, shot at your place and delivered to one workspace.</h2>
-      <div class="state-foot rv" style="--d:300ms">
-        <p class="body measure">You approve every script before we film. The opening that holds people longer decides what we make next month.</p>
+      <div class="row-head">
+        <Sh id="nums-title" title="A month, in *numbers*" />
         <a class="link" href={`${href(lang, 'offer')}#month`}>How a month runs <span aria-hidden="true">→</span></a>
       </div>
+      <ol class="nl">
+        <li class="rv"><span class="n">{count('presence')}<i>–</i>{count('growth')}</span><span class="nt"><span class="name">Reels a month</span><span class="body">Planned with you, shot at your place, edited to post or run as an ad. You approve every script before we film.</span></span></li>
+        <li class="rv" style="--d:120ms"><span class="n">2</span><span class="nt"><span class="name">Openings on every reel</span><span class="body">We cut two hooks. The one that holds people longer decides what we make next month.</span></span></li>
+        <li class="rv" style="--d:240ms"><span class="n">1</span><span class="nt"><span class="name">Workspace, all yours</span><span class="body">Scripts, shoot days, files and results for the month, in one private place. Have a look below.</span></span></li>
+      </ol>
     </div>
   </section>
 
@@ -115,34 +120,39 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
 
 
 <style>
-  /* Hero: the promise, centred, over three phones playing the work. A soft lilac and beige light sits behind them;
-     small tags float around like notes on a set. The crossing strips run over the bottom of the phones. */
-  /* The asterisk sticker sits on the headline's top-left corner, so it reads as part of the title at every width. */
-  .hero-head { position: relative; }
-  .hero-ast { position: absolute; z-index: -1; --s: clamp(44px, 4.4vw, 76px); left: calc(var(--s) * -1.08); top: calc(var(--s) * -.5); }
-  .copy { position: relative; }
-  .credit { margin-top: 2px; opacity: .6; text-align: center; font-size: 13px; }
-  @media (max-width: 860px) { .hero-ast { --s: 38px; left: auto; right: calc(var(--s) * -.1); top: calc(var(--s) * -.62); } }
-  .hero { position: relative; padding-top: calc(var(--header) + clamp(24px, 3.2vw, 52px)); overflow: hidden; overflow: clip; isolation: isolate; }
-  .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: -1; pointer-events: none; background: linear-gradient(rgba(244, 238, 228, 0), var(--paper)); }
-  .halo i { position: absolute; border-radius: 50%; }
-  .halo i:nth-child(1) { width: 62vw; height: 62vw; left: 4%; top: 30%; background: radial-gradient(closest-side, rgba(218, 212, 243, .8), rgba(218, 212, 243, 0)); }
-  .halo i:nth-child(2) { width: 56vw; height: 56vw; right: 0; top: 38%; background: radial-gradient(closest-side, rgba(207, 224, 242, .85), rgba(207, 224, 242, 0)); }
-  .halo i:nth-child(3) { width: 40vw; height: 40vw; left: 30%; top: 62%; background: radial-gradient(closest-side, rgba(244, 238, 228, 1), rgba(244, 238, 228, 0)); }
-  .copy { display: grid; justify-items: center; gap: clamp(16px, 1.8vw, 26px); text-align: center; }
-  .copy .title { font-size: clamp(54px, 7vw, 124px); text-wrap: balance; max-width: 9.5em; }
-  .copy .lead { max-width: 24em; text-wrap: balance; }
-  .copy .acts { justify-content: center; }
-  /* Phones: the headline takes two lines at a larger size, so the stars stay on screen; the two buttons share one row. */
+  /* Hero: an editorial front page. A masthead line, the promise set huge on the left, the three phones playing the
+     work on the right, rising into the headline. Plain white, no washes: the type and the films carry it. The crossing
+     strips run over the foot of the phones. */
+  .hero { position: relative; padding-top: calc(var(--header) + clamp(18px, 2.2vw, 36px)); overflow: hidden; overflow: clip; isolation: isolate; --lift: calc(clamp(150px, 17vw, 270px) * .62); }
+  .hero-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
+  .meta { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); font: 500 13px/1.2 var(--sans); }
+  .meta span:last-child { opacity: .6; }
+  .copy { position: relative; z-index: 2; grid-column: 1 / span 7; grid-row: 2; padding-top: clamp(28px, 3.4vw, 56px); padding-bottom: calc(var(--lift) + clamp(28px, 3vw, 48px)); }
+  .h-title { font: 400 clamp(76px, 14.6vw, 212px)/.84 var(--serif); letter-spacing: -.045em; margin-left: -.04em; }
+  .h-title em { letter-spacing: -.03em; }
+  .h-title .stars { font-size: .3em; vertical-align: 1.15em; text-indent: .28em; }
+  .sub { display: grid; gap: clamp(18px, 1.8vw, 26px); max-width: 30rem; margin-top: clamp(28px, 3vw, 48px); }
+  .sub .lead { font-weight: 400; }
+  .credit { opacity: .55; font-size: 13px; }
+  /* The asterisk sticker sits on the main phone's corner, like a sticker on the set. */
+  .stage-ast { position: absolute; z-index: 8; --s: clamp(64px, 6.4vw, 108px); right: 14%; top: -7%; color: var(--powder); transform: translateZ(160px); }
+  /* Tablets and phones: one column, the headline across the width, the phones under the buttons. */
+  @media (max-width: 960px) {
+    .copy { grid-column: 1 / -1; padding-bottom: 0; }
+    .h-title { font-size: clamp(64px, 19.4vw, 176px); }
+    .sub { max-width: 34rem; }
+  }
   @media (max-width: 560px) {
-    .hero { padding-top: calc(var(--header) + 36px); }
-    .copy .title { font-size: clamp(50px, 16.4vw, 76px); max-width: 6.4em; }
-    .copy .acts { width: 100%; gap: 8px; }
+    .hero { padding-top: calc(var(--header) + 16px); }
+    .meta span:last-child { display: none; }
+    .copy { padding-top: 22px; }
+    .h-title { font-size: clamp(60px, 20.4vw, 96px); }
+    .sub { margin-top: 22px; }
+    .copy .acts { gap: 8px; }
     .copy .btn { flex: 1 1 auto; min-height: 50px; padding-left: 18px; gap: 10px; font-size: 15px; }
     .copy .btn.ghost { padding-right: 18px; }
     .copy .btn .arr { width: 36px; height: 36px; }
-    .credit { max-width: 30em; text-wrap: balance; }
+    .stage-ast { --s: 54px; right: 6%; top: -4%; }
   }
   /* The phones in 3D: .unit places each phone and spreads the side ones as the hero scrolls away (--p, 0 to 1);
      .float deals it in. The rig holds still (the cursor tilt and the drift were retired for speed); a light sits on the
@@ -153,13 +163,13 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
     @media (prefers-reduced-motion: no-preference) { .stage { animation: spread linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; } }
     @keyframes spread { to { --p: 1; } }
   }
-  .stage { position: relative; display: grid; place-items: center; margin-top: clamp(28px, 3vw, 48px); perspective: 1600px; --p: 0; --rx: 0deg; --ry: 0deg; --gx: 50%; }
+  .stage { position: relative; z-index: 1; grid-column: 8 / -1; grid-row: 2; align-self: start; display: grid; place-items: center; margin-top: clamp(56px, 6.4vw, 108px); perspective: 1600px; --p: 0; --rx: 0deg; --ry: 0deg; --gx: 50%; }
   .rig { position: relative; display: grid; place-items: center; width: min(100%, 980px); transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); }
   .unit, .float { transform-style: preserve-3d; }
-  .main { position: relative; z-index: 3; width: clamp(200px, 17vw, 270px); transform: translate3d(0, calc(var(--p) * -30px), 80px); }
-  .side { position: absolute; top: 14%; width: clamp(150px, 13.5vw, 214px); }
-  .s1 { left: 9%; z-index: 1; transform: translate3d(calc(var(--p) * -90px), calc(var(--p) * 40px), -110px) rotateY(calc(18deg + var(--p) * 12deg)) rotateZ(-6deg); }
-  .s2 { right: 9%; z-index: 2; transform: translate3d(calc(var(--p) * 90px), calc(var(--p) * 40px), -110px) rotateY(calc(-18deg - var(--p) * 12deg)) rotateZ(6deg); }
+  .main { position: relative; z-index: 3; width: clamp(200px, 20vw, 290px); transform: translate3d(0, calc(var(--p) * -30px), 80px); }
+  .side { position: absolute; top: 12%; width: clamp(150px, 15vw, 218px); }
+  .s1 { left: 0; z-index: 1; transform: translate3d(calc(var(--p) * -90px), calc(var(--p) * 40px), -110px) rotateY(calc(18deg + var(--p) * 12deg)) rotateZ(-6deg); }
+  .s2 { right: 0; z-index: 2; transform: translate3d(calc(var(--p) * 90px), calc(var(--p) * 40px), -110px) rotateY(calc(-18deg - var(--p) * 12deg)) rotateZ(6deg); }
   html:global(.js) .float { opacity: 0; transform: translate3d(0, 110px, -380px) rotateX(14deg); }
   .stage:global(.in) .float { opacity: 1; transform: none; transition: opacity 900ms var(--ease-lux), transform 1800ms var(--ease-out-lux); }
   .stage:global(.in) .float[style*="--k:0"] { transition-delay: 150ms; }
@@ -180,23 +190,24 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
   .tag-f { position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: var(--white); box-shadow: 0 0 0 1px rgba(10, 10, 10, .08), 0 18px 30px -18px rgba(10, 10, 10, .35); font: 500 14px/1 var(--sans); white-space: nowrap; transform: translateZ(140px); animation: bob 7s var(--ease-lux) infinite alternate; opacity: 0; transition: opacity 900ms var(--ease) 1400ms; }
   .stage:global(.in) .tag-f { opacity: 1; }
   .tag-f i { width: 8px; height: 8px; border-radius: 50%; background: var(--lilac); }
-  .t1 { left: 24%; top: 10%; } .t1 i { background: var(--ink); }
-  .t2 { right: 21%; top: 30%; animation-delay: -2s; } .t2 i { background: var(--mist); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .15); }
-  .t3 { left: 18%; top: 58%; animation-delay: -4s; } .t3 i { background: var(--powder); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .15); }
-  .t4 { right: 25%; top: 64%; animation-delay: -1s; } .t4 i { background: var(--ink); }
+  .t1 { left: -4%; top: 2%; } .t1 i { background: var(--ink); }
+  .t2 { right: 1%; top: 40%; animation-delay: -2s; } .t2 i { background: var(--mist); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .15); }
+  .t4 { left: 6%; top: 66%; animation-delay: -1s; } .t4 i { background: var(--ink); }
   @keyframes bob { to { translate: 0 -12px; } }
+  @media (min-width: 961px) { .s1 { left: -10%; } .s2 { right: -9%; } }
+  @media (max-width: 960px) { .stage { grid-column: 1 / -1; grid-row: 3; margin-top: clamp(36px, 6vw, 56px); } }
   @media (max-width: 900px) {
     .main { width: clamp(190px, 46vw, 270px); }
     .side { width: clamp(140px, 34vw, 210px); top: 16%; }
     .s1 { left: -4%; } .s2 { right: -4%; }
-    .t1 { left: 9%; top: 3%; } .t2 { right: 8%; top: 27%; } .t3, .t4 { display: none; }
+    .t1 { left: 9%; top: 3%; } .t2 { right: 8%; top: 27%; } .t4 { display: none; }
   }
   /* Tablets: three phones at a size that leaves room around them, instead of the phone layout blown up. */
   @media (min-width: 561px) and (max-width: 900px) {
     .main { width: clamp(190px, 26vw, 232px); }
     .side { width: clamp(140px, 19.5vw, 176px); top: 15%; }
-    .s1 { left: 4%; } .s2 { right: 4%; }
-    .t1 { left: 15%; top: 6%; } .t2 { right: 13%; top: 30%; }
+    .s1 { left: 10%; } .s2 { right: 10%; }
+    .t1 { left: 18%; top: 6%; } .t2 { right: 16%; top: 30%; }
   }
 
   /* Section heads with a link on the right. */
@@ -204,11 +215,22 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
   .row-head :global(.sh) { flex: 1 1 520px; }
   .row-head > .link { margin-top: 0; }
 
-  /* What a month is: one sentence, given the room of a headline. */
-  .month-h { padding-block: calc(var(--section) * .8) calc(var(--section) * 1.1); }
-  .state { max-width: 19em; font: 400 clamp(36px, 4.4vw, 80px)/1.04 var(--serif); letter-spacing: -.028em; text-wrap: balance; }
-  .state-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; margin-top: clamp(36px, 4vw, 64px); padding-top: 24px; border-top: 1px solid var(--hair); }
-  .state-foot .body { max-width: 34em; opacity: .78; }
+  /* A month, in numbers: three huge figures on an ink rule, each with its line. */
+  .nums { padding-top: calc(var(--section) * .85); }
+  .nl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--ink); }
+  .nl li { display: grid; align-content: start; gap: clamp(20px, 2.4vw, 36px); padding: clamp(24px, 2.4vw, 36px) clamp(20px, 2.2vw, 36px) clamp(8px, 1vw, 16px); }
+  .nl li:first-child { padding-left: 0; }
+  .nl li + li { border-left: 1px solid var(--hair); }
+  .n { font: 400 clamp(96px, 11.5vw, 196px)/.8 var(--serif); letter-spacing: -.05em; font-variant-numeric: lining-nums; white-space: nowrap; }
+  .n i { font-style: italic; letter-spacing: -.02em; margin-inline: .02em; }
+  .nt { display: grid; gap: 10px; max-width: 24em; }
+  .nt .body { opacity: .72; }
+  @media (max-width: 860px) {
+    .nl { grid-template-columns: 1fr; }
+    .nl li, .nl li:first-child { grid-template-columns: minmax(0, 1fr); padding: 28px 0; }
+    .nl li + li { border-left: 0; border-top: 1px solid var(--hair); }
+    .n { font-size: clamp(88px, 28vw, 150px); }
+  }
 
   /* The workspace sits on the soft wash, the one pastel field on the page. */
   .f-wash { background: var(--wash); }
