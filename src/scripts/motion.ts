@@ -59,7 +59,7 @@ else {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
     (watch.get(e.target) ?? []).forEach((el) => el.classList.add('in')); io.unobserve(e.target);
-  }), { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  }), { rootMargin: '0px 0px 15% 0px', threshold: 0 });
   watch.forEach((_, t) => io.observe(t));
 }
 

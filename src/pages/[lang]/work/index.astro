@@ -7,11 +7,15 @@ import Base from '../../../layouts/Base.astro';
 import Sh from '../../../components/Sh.astro';
 import Close from '../../../components/Close.astro';
 import { getWork } from '../../../data/work';
+import { getCollection } from 'astro:content';
 import { site } from '../../../data/site';
 import { href, langPaths, type Locale } from '../../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 const work = await getWork();
+// Until then, the slate shows the four films Heni directed before Gecko, credited as such. They stay drafts: no page,
+// card or sitemap entry of their own (Dec 2026 audit fix, proof on the page).
+const before = (await getCollection('work', (p) => !!p.data.poster && !p.filePath?.split('/').pop()?.startsWith('_'))).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base lang={lang} title="Work | GECKO Creative Studio" description="Reels, campaigns and photographs by Gecko, a creative studio in Tunis.">
   <section class="section first">
@@ -41,15 +45,33 @@ const work = await getWork();
       ) : (
         <div class="slate">
           <div class="say">
-            <Sh as="h1" size="title" title="First Gecko films, shot *January 2027.*" lead="The portfolio starts with the first shoot. Until then, this page stays quiet on purpose: everything here will be work we made." />
+            <Sh as="h1" size="title" title="First Gecko films, shot *January 2027.*" lead="The Gecko portfolio starts with the first shoot. Until then, here are four films Heni directed before Gecko." />
             <div class="acts rv" style="--d:300ms">
               <a class="btn" href={href(lang, 'offer')}>See the plans <span class="arr" aria-hidden="true">→</span></a>
               <a class="btn ghost" href={site.instagram} rel="noopener">Follow on Instagram</a>
             </div>
           </div>
-          <ul class="frames" aria-hidden="true">
-            {['a', 'b', 'c', 'a'].map((t, i) => <li class={`fr ${t} rv`} style={`--d:${200 + i * 120}ms`}><i class="sheen" style={`--o:${i * 2.2}s`}></i></li>)}
-          </ul>
+          {before.length > 0 ? (
+            <figure class="before">
+              <ul class="frames">
+                {before.slice(0, 4).map((p, i) => (
+                  <li class="fr-film rv" style={`--d:${150 + i * 90}ms`}>
+                    <span class="clip" data-film>
+                      <img src={p.data.poster} alt="" width="720" height="1280" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                      {p.data.clip && <video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true" data-auto data-src={p.data.clip}></video>}
+                    </span>
+                    <span class="nm">{p.data.title}</span>
+                    {p.data.format && <span class="fm label">{p.data.format}</span>}
+                  </li>
+                ))}
+              </ul>
+              <figcaption class="caption">Directed by Heni Barhoumi before GECKO was founded.</figcaption>
+            </figure>
+          ) : (
+            <ul class="frames" aria-hidden="true">
+              {['a', 'b', 'c', 'a'].map((t, i) => <li class={`fr ${t} rv`} style={`--d:${200 + i * 120}ms`}><i class="sheen" style={`--o:${i * 2.2}s`}></i></li>)}
+            </ul>
+          )}
         </div>
       )}
     </div>
@@ -74,6 +96,17 @@ const work = await getWork();
   .say { grid-column: 1 / span 6; display: grid; gap: clamp(32px, 3.4vw, 48px); justify-items: start; }
   .say .acts { display: flex; flex-wrap: wrap; gap: 12px; }
   .frames { grid-column: 8 / span 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.1vw, 18px); padding-bottom: clamp(24px, 3vw, 48px); }
+  .before { grid-column: 7 / span 6; display: grid; gap: 18px; }
+  .before .frames { grid-column: auto; padding-bottom: 0; }
+  .fr-film { display: grid; gap: 6px; align-content: start; }
+  .fr-film:nth-child(even) { translate: 0 clamp(24px, 3vw, 48px); }
+  .clip { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: clamp(10px, 1vw, 16px); overflow: hidden; overflow: clip; background: var(--ink); }
+  .clip img, .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .clip video { opacity: 0; transition: opacity 600ms var(--ease); }
+  .clip:global(.live) video { opacity: 1; }
+  .nm { font-size: 14px; font-weight: 600; line-height: 1.2; margin-top: 4px; }
+  .fm { opacity: .6; }
+  .before .caption { opacity: .7; margin-top: clamp(24px, 3vw, 48px); }
   .fr { position: relative; aspect-ratio: 9 / 16; border-radius: clamp(10px, 1vw, 16px); overflow: hidden; overflow: clip; box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .06); }
   .fr:nth-child(even) { translate: 0 clamp(24px, 3vw, 48px); }
   .fr.a { background: linear-gradient(170deg, #DCE8F5, var(--powder) 60%, #C3D6EC); }
@@ -83,8 +116,9 @@ const work = await getWork();
   @media (prefers-reduced-motion: no-preference) { .fr:global(.in) .sheen { animation: sheen 9s var(--ease-lux) var(--o) infinite; } }
   @keyframes sheen { 0% { transform: translateX(-60%); } 35%, 100% { transform: translateX(60%); } }
   @media (max-width: 960px) {
-    .say, .frames { grid-column: 1 / -1; }
+    .say, .frames, .before { grid-column: 1 / -1; }
     .frames { max-width: 520px; }
+    .before .frames { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
     .row { grid-template-columns: 1fr; row-gap: 28px; }

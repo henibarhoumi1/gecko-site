@@ -4,13 +4,13 @@
 // its own view, the scripts can be approved and the files filtered, so a visitor can click around it like the real one.
 // Motion follows video-shotcraft's rules: the cards are dealt in faster and faster, then everything holds still.
 // All six views share one grid cell, so switching never changes the window's height or moves the page.
-import { getWork } from '../data/work';
+import { getCollection } from 'astro:content';
 import Logo from './Logo.astro';
 import { plans } from '../data/plans';
-const work = await getWork();
+// The four films Heni directed before Gecko give the thumbnails their stills until Gecko's own films are published.
+const work = (await getCollection('work', (p) => !!p.data.poster && !p.filePath?.split('/').pop()?.startsWith('_'))).sort((a, b) => a.data.order - b.data.order);
 const amount = (id: string) => `${plans.find((p) => p.id === id)!.price} DT`;
 const pic = (i: number) => work[i % work.length]?.data.poster;
-// Until the first Gecko films are published there are no stills: the thumbnails fall back to soft Powder room washes.
 const reels = [
   { t: 'Sad vs happy', f: 'Before and after', s: 'Ready to post', k: 'ok', hook: 'B' },
   { t: 'Us vs the world', f: 'Comparison', s: 'In edit', k: 'edit', hook: 'A' },

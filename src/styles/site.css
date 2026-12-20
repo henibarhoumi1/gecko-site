@@ -199,21 +199,21 @@ select.input { appearance: none; padding-right: 44px; background-image: url("dat
 
 /* ---------- motion ---------- */
 /* Things settle in as they come into view. */
-html.js .rv { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1100ms var(--ease-lux), transform 1400ms var(--ease-out-lux); transition-delay: var(--d, 0ms); }
+html.js .rv { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 500ms var(--ease-lux), transform 650ms var(--ease-out-lux); transition-delay: var(--d, 0ms); }
 html.js .rv.in { opacity: 1; transform: none; }
 /* Titles rise word by word from under a line (motion.ts wraps the words). */
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
 .w > span { display: inline-block; }
 /* Italic words lean past their box; give them room so the last letter (a question mark, a j) is never cut. */
 em .w, em.w { padding-right: .16em; margin-right: -.16em; }
-html.js [data-split] .w > span { transform: translate3d(0, 102%, 0); transition: transform 1300ms var(--ease-out-lux); transition-delay: calc(var(--wi, 0) * 35ms + var(--d, 0ms)); }
+html.js [data-split] .w > span { transform: translate3d(0, 102%, 0); transition: transform 650ms var(--ease-out-lux); transition-delay: calc(var(--wi, 0) * 22ms + var(--d, 0ms)); }
 html.js [data-split].in .w > span { transform: none; }
-html.js [data-split] .stars { opacity: 0; transition: opacity 600ms var(--ease) 500ms; }
+html.js [data-split] .stars { opacity: 0; transition: opacity 400ms var(--ease) 250ms; }
 html.js [data-split].in .stars { opacity: 1; }
 /* Pictures and films open like a curtain. */
-html.js .wipe { clip-path: inset(100% 0 0 0 round var(--r)); transition: clip-path 1300ms var(--ease); transition-delay: var(--d, 0ms); }
+html.js .wipe { clip-path: inset(100% 0 0 0 round var(--r)); transition: clip-path 800ms var(--ease); transition-delay: var(--d, 0ms); }
 html.js .wipe.in { clip-path: inset(0 0 0 0 round var(--r)); }
-html.js .wipe > :first-child { transform: scale(1.18); transition: transform 1600ms var(--ease); transition-delay: var(--d, 0ms); }
+html.js .wipe > :first-child { transform: scale(1.18); transition: transform 1000ms var(--ease); transition-delay: var(--d, 0ms); }
 html.js .wipe.in > :first-child { transform: none; }
 
 /* Running strips: the words move sideways and speed up with the scroll (motion.ts). */
