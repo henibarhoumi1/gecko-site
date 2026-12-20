@@ -1,13 +1,16 @@
 ---
-// The GECKO logo, from the brand kit (Instrument Serif, -48 tracking), with the ® as in Heni's one-line logo (Dec 2026). 'mark' is the (g) from the Powder room pack, used where the name is already written out. When the hand-drawn version is ready, replace the two SVG files in src/assets/brand/.
-import lockup from '../assets/brand/logo-lockup.svg?raw';
+// The GECKO logo. 'lockup' is Heni's one-line logo with the ® (public/img/logo-one-line.png, Dec 2026), drawn as a mask so it
+// takes the text colour like the SVGs do. 'mark' is the (g) from the Powder room pack, used where the name is already written out. When the hand-drawn version is ready, replace the two SVG files in src/assets/brand/.
 import short from '../assets/brand/logo-short.svg?raw';
 import mark from '../assets/brand/logo-mark.svg?raw';
 interface Props { variant?: 'lockup' | 'short' | 'mark'; class?: string }
 const { variant = 'lockup', class: cls = '' } = Astro.props;
 ---
-<span class={`logo ${variant} ${cls}`} set:html={variant === 'lockup' ? lockup : variant === 'mark' ? mark : short} />
+{variant === 'lockup'
+  ? <span class={`logo lockup-img ${cls}`} aria-hidden="true"></span>
+  : <span class={`logo ${variant} ${cls}`} set:html={variant === 'mark' ? mark : short} />}
 <style>
   .logo { display: inline-block; line-height: 0; color: inherit; }
   .logo :global(svg) { width: 100%; height: auto; }
+  .lockup-img { aspect-ratio: 720 / 89; background: currentColor; -webkit-mask: url('/img/logo-one-line.png') center / contain no-repeat; mask: url('/img/logo-one-line.png') center / contain no-repeat; }
 </style>
