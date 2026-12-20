@@ -21,14 +21,16 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
   <section class="hero gp" aria-labelledby="hero-title">
     <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap copy">
-      <span class="ast spin hero-ast" aria-hidden="true" style="--s:clamp(48px,5vw,84px)"><svg viewBox="0 0 100 100"><g fill="currentColor"><rect x="46" y="4" width="8" height="92" rx="4"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(45 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(90 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(135 50 50)"/></g></svg></span>
-      <h1 class="title" id="hero-title" aria-label="Every reel has a job." data-split>Every reel has a <em>job.</em><span class="stars" aria-hidden="true">***</span></h1>
+      <div class="hero-head">
+        <span class="ast spin hero-ast" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="currentColor"><rect x="46" y="4" width="8" height="92" rx="4"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(45 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(90 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(135 50 50)"/></g></svg></span>
+        <h1 class="title" id="hero-title" aria-label="Every reel has a job." data-split>Every reel has a <em>job.</em><span class="stars" aria-hidden="true">***</span></h1>
+      </div>
       <p class="lead rv" style="--d:120ms">We plan, shoot and edit your brand’s reels, every month.</p>
       <div class="acts rv" style="--d:180ms">
         <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#plans">See the prices</a>
       </div>
-      {work.length > 0 && <p class="credit caption rv" style="--d:240ms">Films in the phones: directed by Heni Barhoumi before GECKO. <a href={href(lang, 'work')}>See them</a></p>}
+      {work.length > 0 && <p class="credit caption rv" style="--d:240ms">Films in the phones: directed by Heni Barhoumi before GECKO.</p>}
     </div>
     {work.length > 0 && (
       <div class="stage" aria-hidden="true" data-in data-stage>
@@ -115,11 +117,12 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
 <style>
   /* Hero: the promise, centred, over three phones playing the work. A soft lilac and beige light sits behind them;
      small tags float around like notes on a set. The crossing strips run over the bottom of the phones. */
-  .hero-ast { position: absolute; left: clamp(16px, 9vw, 160px); top: clamp(-10px, 1vw, 20px); }
+  /* The asterisk sticker sits on the headline's top-left corner, so it reads as part of the title at every width. */
+  .hero-head { position: relative; }
+  .hero-ast { position: absolute; z-index: -1; --s: clamp(44px, 4.4vw, 76px); left: calc(var(--s) * -1.08); top: calc(var(--s) * -.5); }
   .copy { position: relative; }
   .credit { margin-top: 2px; opacity: .6; text-align: center; font-size: 13px; }
-  .credit a { color: inherit; }
-  @media (max-width: 860px) { .hero-ast { left: auto; right: 12px; top: -30px; --s: 40px !important; } }
+  @media (max-width: 860px) { .hero-ast { --s: 38px; left: auto; right: calc(var(--s) * -.1); top: calc(var(--s) * -.62); } }
   .hero { position: relative; padding-top: calc(var(--header) + clamp(24px, 3.2vw, 52px)); overflow: hidden; overflow: clip; isolation: isolate; }
   .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: -1; pointer-events: none; background: linear-gradient(rgba(244, 238, 228, 0), var(--paper)); }
@@ -131,6 +134,16 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
   .copy .title { font-size: clamp(54px, 7vw, 124px); text-wrap: balance; max-width: 9.5em; }
   .copy .lead { max-width: 24em; text-wrap: balance; }
   .copy .acts { justify-content: center; }
+  /* Phones: the headline takes two lines at a larger size, so the stars stay on screen; the two buttons share one row. */
+  @media (max-width: 560px) {
+    .hero { padding-top: calc(var(--header) + 36px); }
+    .copy .title { font-size: clamp(50px, 16.4vw, 76px); max-width: 6.4em; }
+    .copy .acts { width: 100%; gap: 8px; }
+    .copy .btn { flex: 1 1 auto; min-height: 50px; padding-left: 18px; gap: 10px; font-size: 15px; }
+    .copy .btn.ghost { padding-right: 18px; }
+    .copy .btn .arr { width: 36px; height: 36px; }
+    .credit { max-width: 30em; text-wrap: balance; }
+  }
   /* The phones in 3D: .unit places each phone and spreads the side ones as the hero scrolls away (--p, 0 to 1);
      .float deals it in. The rig holds still (the cursor tilt and the drift were retired for speed); a light sits on the
      glass (--gx). */
@@ -176,15 +189,23 @@ const reels = (id: string) => plan(id).key.replace(' a month', '');
     .main { width: clamp(190px, 46vw, 270px); }
     .side { width: clamp(140px, 34vw, 210px); top: 16%; }
     .s1 { left: -4%; } .s2 { right: -4%; }
-    .t1 { left: 4%; top: 4%; } .t2 { right: 2%; top: 26%; } .t3, .t4 { display: none; }
+    .t1 { left: 9%; top: 3%; } .t2 { right: 8%; top: 27%; } .t3, .t4 { display: none; }
+  }
+  /* Tablets: three phones at a size that leaves room around them, instead of the phone layout blown up. */
+  @media (min-width: 561px) and (max-width: 900px) {
+    .main { width: clamp(190px, 26vw, 232px); }
+    .side { width: clamp(140px, 19.5vw, 176px); top: 15%; }
+    .s1 { left: 4%; } .s2 { right: 4%; }
+    .t1 { left: 15%; top: 6%; } .t2 { right: 13%; top: 30%; }
   }
 
   /* Section heads with a link on the right. */
   .row-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
   .row-head :global(.sh) { flex: 1 1 520px; }
+  .row-head > .link { margin-top: 0; }
 
   /* What a month is: one sentence, given the room of a headline. */
-  .month-h { padding-block: calc(var(--section) * 1.25); }
+  .month-h { padding-block: calc(var(--section) * .8) calc(var(--section) * 1.1); }
   .state { max-width: 19em; font: 400 clamp(36px, 4.4vw, 80px)/1.04 var(--serif); letter-spacing: -.028em; text-wrap: balance; }
   .state-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; margin-top: clamp(36px, 4vw, 64px); padding-top: 24px; border-top: 1px solid var(--hair); }
   .state-foot .body { max-width: 34em; opacity: .78; }
