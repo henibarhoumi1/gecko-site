@@ -5,23 +5,26 @@ import Stars from './Stars.astro';
 import { em, plain } from '../data/text';
 import Strip from './Strip.astro';
 import { site } from '../data/site';
+import { useT } from '../i18n/t';
 import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale; title?: string; line?: string }
 const { lang, title = 'Want one like *this?*', line = 'Tell us the goal. We read every message ourselves.' } = Astro.props;
+const t = useT(lang);
+const head = t(title);
 ---
 <section class="f-ink close" aria-labelledby="close-title">
   <div class="wrap inner">
-    <h2 class="title-s" id="close-title" aria-label={plain(title)}><span set:html={em(title)} /><Stars /></h2>
+    <h2 class="title-s" id="close-title" aria-label={plain(head)}><span set:html={em(head)} /><Stars /></h2>
     <div class="do">
-      <p class="lead">{line}</p>
+      <p class="lead">{t(line)}</p>
       <div class="acts">
-        <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn ghost" href={site.whatsapp} rel="noopener">WhatsApp</a>
+        <a class="btn" href={href(lang, 'contact')}>{t('Start a project')} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href={site.whatsapp} rel="noopener">{t('WhatsApp')}</a>
       </div>
-      <p class="mail body">Or write to <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p class="mail body">{t('Or write to')} <a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></p>
     </div>
   </div>
-  <div class="tail"><Strip items={['Start a project', 'Tunis', 'Worldwide', 'Reels with a job']} tone="white" speed={24} tilt={-1.6} rev /></div>
+  <div class="tail"><Strip items={['Start a project', 'Tunis', 'Worldwide', 'Reels with a job'].map((x) => t(x))} tone="white" speed={24} tilt={-1.6} rev /></div>
 </section>
 <style>
   .close { padding-top: var(--section); overflow: hidden; overflow: clip; }

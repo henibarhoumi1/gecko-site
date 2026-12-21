@@ -1,89 +1,78 @@
 ---
-// Studio answers: who are they? Who leads it, what we believe (said once, large), the three rules, the sectors we
-// know (only here), the crew we bring in (links to Join), and the way in.
+// Studio answers: who are they? Who leads it, what we believe (said once, large), the three rules, the worlds we know,
+// each with its own still life, the crew we bring in (links to Join), and the way in.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
 import Sh from '../../components/Sh.astro';
 import Close from '../../components/Close.astro';
 import heni from '../../assets/photos/heni-barhoumi.jpg';
 import { principles, niches } from '../../data/offer';
+import { em } from '../../data/text';
+import { useT } from '../../i18n/t';
 import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
+const t = useT(lang);
 ---
-<Base lang={lang} title="The studio | GECKO Creative Studio" description="Gecko is a creative studio in Tunis led by Heni Barhoumi. One team plans, shoots and edits reels, campaigns and photographs for brands.">
-  <section class="section first">
-    <div class="wrap">
-      <Sh as="h1" size="title" title="A studio in Tunis, for brands with *taste*" lead="Reels, campaigns, photographs. Identity and websites when a brand needs more." />
-    </div>
-  </section>
+<Base lang={lang} title={t('The studio | GECKO Creative Studio')} description={t('Gecko is a creative studio in Tunis led by Heni Barhoumi. One team plans, shoots and edits reels, campaigns and photographs for brands.')}>
+  <Head title={t('A studio in Tunis, for brands with *taste*')} lead={t('Reels, campaigns, photographs. Identity and websites when a brand needs more.')} />
 
-  <section class="section tight">
-    <div class="wrap grid who">
-      <figure class="ph wipe"><Image src={heni} alt="Heni Barhoumi, creative director of Gecko." widths={[480, 800, 1000]} sizes="(max-width: 860px) 90vw, 40vw" /></figure>
-      <div class="bio rv">
-        <p class="label">Who leads it</p>
-        <p class="lead"><b>Heni Barhoumi</b> is a creative director and filmmaker in Tunis.</p>
-        <p class="body">Heni started behind the camera, shooting and editing. Gecko does the same for brands: one team, from the first idea to the final cut.</p>
-        <p class="body">Heni’s photography is at <a href="https://henibarhoumi.com" rel="noopener">henibarhoumi.com</a>.</p>
+  <section class="section">
+    <div class="wrap who">
+      <figure class="pic"><Image src={heni} alt={t('Heni Barhoumi, creative director of Gecko.')} widths={[480, 800, 1000]} sizes="(max-width: 860px) 90vw, 40vw" /></figure>
+      <div class="bio">
+        <p class="head" set:html={em(t('**Heni Barhoumi** is a creative director and filmmaker in Tunis.'))} />
+        <p class="body">{t('Heni started behind the camera, shooting and editing. Gecko does the same for brands: one team, from the first idea to the final cut.')}</p>
+        <p class="body">{t('Heni’s photography is at')} <a href="https://henibarhoumi.com" rel="noopener"><bdi dir="ltr">henibarhoumi.com</bdi></a></p>
       </div>
     </div>
   </section>
 
-  <section class="section belief" aria-labelledby="belief-title">
-    <div class="wrap">
-      <h2 class="say" id="belief-title">A reel without a job is just <em>noise.</em> So every one we make has one: a booking, a sale, a launch, a <em>follow.</em> If we can’t name it, we don’t film it.</h2>
-    </div>
-  </section>
-
-  <section class="section f-paper" aria-labelledby="how-title">
-    <div class="wrap grid how">
-      <div class="side"><Sh id="how-title" title="The idea comes before the *camera*" lead="Three rules on every project, whatever its size." /></div>
-      <ol class="rules">
-        {principles.map((p, i) => <li class="rv" style={`--d:${i * 100}ms`}><span class="n">{i + 1}</span><p class="head">{p.name}</p><p class="body">{p.line}</p></li>)}
-      </ol>
-    </div>
+  <section class="section f-ink">
+    <div class="wrap"><p class="title-s say" set:html={em(t('A reel without a job is just *noise.* So every one we make has one: a booking, a sale, a launch, a *follow.* If we can’t name it, we don’t film it.'))} /></div>
   </section>
 
   <section class="section" aria-labelledby="for-title">
-    <div class="wrap grid fit">
-      <div class="side"><Sh id="for-title" title="The worlds we know *well*" lead="Brands people choose with their eyes, where a good reel shows up in the bookings." /></div>
-      <ul class="wl rv">
-        {niches.map((x) => <li class="wr"><span class="wn">{x.name}</span><span class="body">{x.line}</span></li>)}
+    <div class="wrap">
+      <Sh id="for-title" title={t('The worlds we know *well*')} lead={t('Brands people choose with their eyes, where a good reel shows up in the bookings.')} />
+      <ul class="worlds">
+        {niches.map((x) => (
+          <li><span class="im"><img src={`/work/still/${x.pic}.webp`} alt="" width="540" height="960" loading="lazy" decoding="async" /></span><p><span class="head">{t(x.name)}</span><span class="label">{t(x.line)}</span></p></li>
+        ))}
       </ul>
     </div>
   </section>
 
-  <section class="section f-paper crew" aria-labelledby="crew-title">
+  <section class="section tight" aria-labelledby="how-title">
+    <div class="wrap">
+      <Sh id="how-title" title={t('The idea comes before the *camera*')} lead={t('Three rules on every project, whatever its size.')} />
+      <ol class="rules">{principles.map((p) => <li><p class="head">{t(p.name)}</p><p class="body">{t(p.line)}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section f-mist crew" aria-labelledby="crew-title">
     <div class="wrap crew-in">
-      <Sh id="crew-title" title="On set, we bring the *right* people" lead="On-camera talent, creators and crew, chosen for each project. If that’s you, we’d like to see your work." />
-      <a class="btn ghost rv" href={href(lang, 'join')}>Work with us <span class="arr" aria-hidden="true">→</span></a>
+      <Sh id="crew-title" title={t('On set, we bring the *right* people')} lead={t('On-camera talent, creators and crew, chosen for each project. If that’s you, we’d like to see your work.')} />
+      <a class="btn" href={href(lang, 'join')}>{t('Work with us')} <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </section>
 
   <Close lang={lang} title="Work with the *studio*" line="Tell us about the brand. We read every message ourselves." />
 </Base>
 <style>
-  .who { row-gap: 40px; align-items: end; }
-  .ph { grid-column: 1 / span 5; border-radius: var(--r); overflow: hidden; }
-  .ph :global(img) { width: 100%; height: auto; }
-  .bio { grid-column: 7 / -1; display: grid; gap: 22px; max-width: 36em; }
-  .belief { padding-block: calc(var(--section) * 1.2); }
-  .say { max-width: 22em; font: 400 clamp(36px, 4.6vw, 76px)/1.02 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
-  .how { row-gap: 40px; align-items: start; }
-  .rules { grid-column: 7 / -1; border-top: 1px solid var(--ink); }
-  .rules li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px 16px; padding-block: clamp(22px, 2.4vw, 34px); border-bottom: 1px solid var(--hair); }
-  .rules .n { grid-row: span 2; font: 400 clamp(36px, 3.4vw, 56px)/.9 var(--serif); }
-  .rules .body { opacity: .75; }
-  .crew-in { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; }
-  .crew-in :global(.sh) { flex: 1 1 560px; }
-  .fit { row-gap: 40px; align-items: start; }
-  .side { grid-column: 1 / span 5; position: sticky; top: calc(var(--header) + 32px); }
-  .wl { grid-column: 7 / -1; border-top: 1px solid var(--ink); }
-  .wr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 12px 20px; padding: clamp(18px, 1.8vw, 26px) 4px; border-bottom: 1px solid var(--hair); transition: background 500ms var(--ease); }
-  .wr:hover { background: var(--paper); }
-  .wn { font: 400 clamp(30px, 3vw, 48px)/1 var(--serif); letter-spacing: -.02em; }
-  .wr .body { opacity: .7; text-align: right; }
-  @media (max-width: 960px) { .bio, .side, .wl, .rules { grid-column: 1 / -1; } .side { position: static; } .ph { grid-column: 1 / span 10; } }
-  @media (max-width: 760px) { .wr { grid-template-columns: 1fr; } .wr .body { text-align: left; } }
+  .who { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px clamp(40px, 7vw, 112px); align-items: center; }
+  .pic { border-radius: 28px; overflow: hidden; box-shadow: var(--sh-3); } .pic :global(img) { width: 100%; height: auto; }
+  .bio { display: grid; gap: 24px; } .bio .head { font-size: var(--t-title-s); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; } .bio .head :global(b) { font-weight: 400; font-style: italic; } .bio .body { max-width: 32em; }
+  :global([lang='ar']) .bio .head { line-height: 1.25; } :global([lang='ar']) .bio .head :global(b) { font-style: normal; }
+  .say { max-width: 19em; text-wrap: pretty; line-height: 1.06; } :global([lang='ar']) .say { line-height: 1.35; }
+  .worlds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--gap); }
+  .worlds li { display: grid; gap: 18px; }
+  .worlds .im { display: block; aspect-ratio: 5 / 7; border-radius: 28px; overflow: hidden; box-shadow: var(--sh-2); isolation: isolate; }
+  .worlds img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: scale 900ms var(--ease-out-lux); } .worlds li:hover img { scale: 1.04; }
+  .worlds p { display: grid; gap: 4px; padding-inline: 6px; } .worlds .label { font-weight: 400; }
+  .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .rules li { display: grid; gap: 12px; align-content: start; padding: 36px; min-height: 230px; border-radius: 28px; box-shadow: var(--sh-1); } .rules .body { align-self: end; }
+  .crew-in { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; } .crew-in :global(.sh) { flex: 1 1 560px; } .crew-in :global(.sh + *) { margin-top: 0; }
+  @media (max-width: 860px) { .who, .rules { grid-template-columns: minmax(0, 1fr); } .worlds { grid-template-columns: 1fr 1fr; gap: 28px 12px; } .worlds li { gap: 12px; } .worlds .im { border-radius: 20px; } .rules li { min-height: 0; padding: 28px; } }
 </style>

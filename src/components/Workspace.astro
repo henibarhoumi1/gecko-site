@@ -1,106 +1,100 @@
 ---
 // The client workspace, drawn in HTML (no screenshot): what a client sees in Gecko's app during a month. It is an
-// example, labelled as one, with made-up content; the films are Gecko's own reels. Every tab in the sidebar opens
-// its own view, and the scripts can be approved, so a visitor can click around it like the real one.
-// Motion follows video-shotcraft's rules: the cards are dealt in faster and faster, then everything holds still.
+// example, labelled as one, with made-up content that never dates (no month names) and Gecko's own still lifes. Every
+// tab opens its own view and the scripts can be approved, so a visitor can click around it like the real one.
 // All the views share one grid cell, so switching never changes the window's height or moves the page.
-import { getCollection } from 'astro:content';
 import Logo from './Logo.astro';
-// The four films Heni directed before Gecko give the thumbnails their stills until Gecko's own films are published.
-const work = (await getCollection('work', (p) => !!p.data.poster && !p.filePath?.split('/').pop()?.startsWith('_'))).sort((a, b) => a.data.order - b.data.order);
-const pic = (i: number) => work[i % work.length]?.data.poster;
+import { em } from '../data/text';
+import { useT } from '../i18n/t';
+import type { Locale } from '../i18n/locales';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang);
+const pic = (n: string) => `/work/still/${n}.webp`;
 const reels = [
-  { t: 'Sad vs happy', f: 'Before and after', s: 'Ready to post', k: 'ok', hook: 'B' },
-  { t: 'Us vs the world', f: 'Comparison', s: 'In edit', k: 'edit', hook: 'A' },
-  { t: 'Fad Meni', f: 'Skit', s: 'Your approval', k: 'wait', hook: '' },
-  { t: 'Atef the chef', f: 'Tutorial', s: 'Ready to post', k: 'ok', hook: 'A' },
+  { t: 'The first coffee', f: 'Before and after', s: 'Ready to post', k: 'ok', hook: 'B', p: 'coffee' },
+  { t: 'Before the class', f: 'Comparison', s: 'In edit', k: 'edit', hook: 'A', p: 'pilates' },
+  { t: 'What’s in the box', f: 'Skit', s: 'Your approval', k: 'wait', hook: '', p: 'parcel' },
+  { t: 'Made this morning', f: 'Tutorial', s: 'Ready to post', k: 'ok', hook: 'A', p: 'macaron' },
 ];
-const nav = [
-  { id: 'overview', n: 'Overview' },
-  { id: 'plan', n: 'Content plan' },
-  { id: 'shoots', n: 'Shoot days' },
-  { id: 'results', n: 'Results' },
-];
-const work_ = [
-  ['Before and after', 82],
-  ['Tutorial', 64],
-  ['Skit', 47],
-] as const;
+const nav = [{ id: 'overview', n: 'Overview' }, { id: 'plan', n: 'Content plan' }, { id: 'shoots', n: 'Shoot days' }, { id: 'results', n: 'Results (tab)' }];
+const work_ = [['Before and after', 82], ['Tutorial', 64], ['Skit', 47]] as const;
 // Content plan: the month's reels by week. "wait" rows carry an Approve button.
 const plan = [
-  { w: 'Week 1', d: 'Tue 1 Dec', i: 0, t: 'Sad vs happy', f: 'Before and after', p: 'Reel + ad cut', h: 'A / B', k: 'ok', s: 'Posted' },
-  { w: 'Week 1', d: 'Fri 4 Dec', i: 3, t: 'Atef the chef', f: 'Tutorial', p: 'Reel', h: 'A / B', k: 'ok', s: 'Posted' },
-  { w: 'Week 2', d: 'Tue 8 Dec', i: 1, t: 'Us vs the world', f: 'Comparison', p: 'Reel + ad cut', h: 'A / B', k: 'edit', s: 'In edit' },
-  { w: 'Week 3', d: 'Tue 15 Dec', i: 2, t: 'Fad Meni', f: 'Skit', p: 'Reel', h: 'A / B', k: 'wait', s: 'Script' },
-  { w: 'Week 3', d: 'Fri 18 Dec', i: 1, t: 'Three ways to wear it', f: 'Carousel', p: 'Carousel', h: '—', k: 'wait', s: 'Script' },
-  { w: 'Week 4', d: 'Tue 22 Dec', i: 3, t: 'A day at the studio', f: 'Behind the scenes', p: 'Reel', h: 'A / B', k: 'plan', s: 'Planned' },
+  { w: 1, p: 'coffee', t: 'The first coffee', f: 'Before and after', o: 'Reel + ad cut', k: 'ok', s: 'Posted' },
+  { w: 1, p: 'macaron', t: 'Made this morning', f: 'Tutorial', o: 'Reel', k: 'ok', s: 'Posted' },
+  { w: 2, p: 'pilates', t: 'Before the class', f: 'Comparison', o: 'Reel + ad cut', k: 'edit', s: 'In edit' },
+  { w: 3, p: 'parcel', t: 'What’s in the box', f: 'Skit', o: 'Reel', k: 'wait', s: '' },
+  { w: 3, p: 'bag', t: 'Three ways to wear it', f: 'Carousel', o: 'Carousel', k: 'wait', s: '' },
+  { w: 4, p: 'perfume', t: 'A day at the studio', f: 'Behind the scenes', o: 'Reel', k: 'plan', s: 'Planned' },
 ];
 const shoots = [
-  { d: 'Thu 7 Jan', where: 'At your place', call: '9:00', wrap: '15:00', reels: 8, crew: 'Director, camera, light, styling',
+  { d: 'Thursday', where: 'At your place', call: '9:00 – 15:00', reels: 8, crew: 'Director, camera, light, styling',
     run: [['9:00', 'Set up and light'], ['9:45', 'All the hooks, A and B'], ['11:00', 'Reels 1 to 4'], ['13:00', 'Lunch'], ['13:45', 'Reels 5 to 8 and the carousel'], ['15:00', 'Wrap']] },
-  { d: 'Thu 21 Jan', where: 'Studio, Les Berges du Lac', call: '10:00', wrap: '14:00', reels: 7, crew: 'Director, camera, light', run: [] },
+  { d: 'Two weeks later', where: 'A studio in Tunis', call: '10:00 – 14:00', reels: 7, crew: 'Director, camera, light, styling', run: [] },
 ];
 const weeks = [38, 52, 47, 71, 66, 88];
+const words = { w2: t('2 scripts'), w1: t('1 script'), w0: t('Nothing'), before: t('Approve before Friday'), all: t('All approved. We film on Thursday.'), ok: t('Approved') };
 ---
-<figure class="ws" aria-label="An example of a client workspace in Gecko's app" data-deal data-ws>
+<figure class="ws" aria-label={t("An example of a client workspace in Gecko’s app")} data-deal data-ws data-words={JSON.stringify(words)}>
   <div class="win">
     <div class="chrome" aria-hidden="true">
       <span class="dots"><i></i><i></i><i></i></span>
-      <span class="url">client.gecko-creative.com/<span data-path>overview</span></span>
-      <span class="ex label">Example</span>
+      <span class="url" dir="ltr">client.gecko-creative.com/<span data-path>overview</span></span>
+      <span class="ex label">{t('Example')}</span>
     </div>
     <div class="app">
       <aside class="side">
         <span class="lg" aria-hidden="true"><Logo variant="short" /></span>
-        <div class="tabs" role="tablist" aria-label="Workspace sections">
-          {nav.map((t, i) => (
-            <button type="button" role="tab" id={`wst-${t.id}`} aria-controls={`wsp-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={t.id}>
-              {t.n}{t.id === 'plan' && <b class="badge" data-wait-badge>2</b>}
+        <div class="tabs" role="tablist" aria-label={t('Workspace sections')}>
+          {nav.map((x, i) => (
+            <button type="button" role="tab" id={`wst-${x.id}`} aria-controls={`wsp-${x.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={x.id}>
+              {t(x.n)}{x.id === 'plan' && <b class="badge" data-wait-badge>2</b>}
             </button>
           ))}
         </div>
-        <span class="me" aria-hidden="true"><i>B</i><span>Your brand<small>Growth plan</small></span></span>
+        <span class="me" aria-hidden="true"><i>{t('Your brand').slice(0, 1)}</i><span>{t('Your brand')}<small>{t('Growth plan')}</small></span></span>
       </aside>
       <div class="main">
         <div class="panes">
 
           <section class="pane on" id="wsp-overview" role="tabpanel" aria-labelledby="wst-overview">
             <div class="top">
-              <div><p class="label dim">December</p><p class="hd">Your month, <em>so far</em></p></div>
-              <div class="prog"><span class="label dim">Reels delivered</span><span class="num">11<small> / 15</small></span><span class="bar"><i style="--v:.73"></i></span></div>
+              <div><p class="label dim">{t('This month')}</p><p class="hd" set:html={em(t('Your month, *so far*'))} /></div>
+              <div class="prog"><span class="label dim">{t('Reels delivered')}</span><span class="num">11<small> / 15</small></span><span class="bar"><i style="--v:.73"></i></span></div>
             </div>
             <div class="kpis">
-              <div class="card c" style="--k:0"><span class="label dim">Next shoot</span><span class="big">Thu 7 Jan</span><span class="sm">At your place · call time 9:00</span></div>
-              <button type="button" class="card c go" style="--k:1" data-open="plan"><span class="label dim">Waiting for you</span><span class="big" data-wait-text>2 scripts</span><span class="sm"><b class="pulse" data-wait-dot></b><span data-wait-sub>Approve before Friday</span></span></button>
-              <div class="card c" style="--k:2"><span class="label dim">Hooks tested</span><span class="big">22</span><span class="sm">Two openings on every reel</span></div>
+              <div class="card c" style="--k:0"><span class="label dim">{t('Next shoot')}</span><span class="big">{t('Thursday')}</span><span class="sm">{t('At your place, 9:00')}</span></div>
+              <button type="button" class="card c go" style="--k:1" data-open="plan"><span class="label dim">{t('Waiting for you')}</span><span class="big" data-wait-text>{t('2 scripts')}</span><span class="sm"><b class="pulse" data-wait-dot></b><span data-wait-sub>{t('Approve before Friday')}</span></span></button>
+              <div class="card c" style="--k:2"><span class="label dim">{t('Hooks tested')}</span><span class="big">22</span><span class="sm">{t('Two openings on every reel')}</span></div>
             </div>
             <div class="cols">
               <div class="card c" style="--k:3">
-                <p class="ct"><span class="label">Content plan</span><button type="button" class="lnk label" data-open="plan">See the month →</button></p>
+                <p class="ct"><span class="label">{t('Content plan')}</span><button type="button" class="lnk label" data-open="plan">{t('See the month')}</button></p>
                 <ul class="reels">
                   {reels.map((r, i) => (
                     <li class="c" style={`--k:${4 + i}`}>
-                      <span class="th">{pic(i) && <img src={pic(i)} alt="" width="720" height="1280" loading="lazy" />}{r.hook && <b>Hook {r.hook}</b>}</span>
-                      <span class="rt">{r.t}</span>
-                      <span class="rf">{r.f}</span>
-                      <span class={`st ${r.k}`}>{r.s}</span>
+                      <span class="th"><img src={pic(r.p)} alt="" width="540" height="960" loading="lazy" />{r.hook && <b>{t(`Hook ${r.hook}`)}</b>}</span>
+                      <span class="rt">{t(r.t)}</span>
+                      <span class="rf">{t(r.f)}</span>
+                      <span class={`st ${r.k}`}>{t(r.s)}</span>
                     </li>
                   ))}
                 </ul>
               </div>
               <div class="card insight c" style="--k:8">
-                <p class="ct"><span class="label">What’s working</span><button type="button" class="lnk label" data-open="results">Results →</button></p>
+                <p class="ct"><span class="label">{t('What’s working')}</span><button type="button" class="lnk label" data-open="results">{t('Results (tab)')}</button></p>
                 <ul class="bars">
-                  {work_.map(([n, v]) => <li><span class="sm row"><span>{n}</span><b>{v}%</b></span><span class="track"><i style={`--v:${v / 100}`}></i></span></li>)}
+                  {work_.map(([n, v]) => <li><span class="sm row"><span>{t(n)}</span><b dir="ltr">{v}%</b></span><span class="track"><i style={`--v:${v / 100}`}></i></span></li>)}
                 </ul>
                 <dl class="hooks">
-                  <div><dt class="label dim">Hook B wins</dt><dd>3 of 4</dd></div>
-                  <div><dt class="label dim">Saves</dt><dd>+18%</dd></div>
-                  <div><dt class="label dim">Ad cuts</dt><dd>4</dd></div>
+                  <div><dt class="label dim">{t('Hook B wins')}</dt><dd>{t('3 of 4')}</dd></div>
+                  <div><dt class="label dim">{t('Saves')}</dt><dd dir="ltr">+18%</dd></div>
+                  <div><dt class="label dim">{t('Ad cuts')}</dt><dd>4</dd></div>
                 </dl>
                 <div class="note">
-                  <p class="label dim">Next month</p>
-                  <p class="sm">Open on the product, not the face. Hook B kept more viewers on three reels out of four. More before and after, and one ad cut for each.</p>
+                  <p class="label dim">{t('Next month')}</p>
+                  <p class="sm">{t('Open on the product, not the face. More before and after, and one ad cut for each.')}</p>
                 </div>
               </div>
             </div>
@@ -108,21 +102,20 @@ const weeks = [38, 52, 47, 71, 66, 88];
 
           <section class="pane" id="wsp-plan" role="tabpanel" aria-labelledby="wst-plan" hidden>
             <div class="top">
-              <div><p class="label dim">December</p><p class="hd">The month, <em>reel by reel</em></p></div>
-              <p class="sm">On a monthly plan every reel has two hooks. We post the one that holds people longer.</p>
+              <div><p class="label dim">{t('This month')}</p><p class="hd" set:html={em(t('The month, *reel by reel*'))} /></div>
             </div>
             <div class="card flush">
-              <div class="tr th-row label dim"><span>Post</span><span>Reel</span><span class="hide-s">Format</span><span class="hide-s">Goes out as</span><span>Status</span></div>
+              <div class="tr th-row label dim"><span>{t('Post')}</span><span>{t('Reel')}</span><span class="hide-s">{t('Format')}</span><span class="hide-s">{t('Goes out as')}</span><span>{t('Status')}</span></div>
               {plan.map((r) => (
                 <div class="tr" data-row>
-                  <span class="when"><b>{r.d}</b><small>{r.w}</small></span>
-                  <span class="what"><span class="mini">{pic(r.i) && <img src={pic(r.i)} alt="" width="720" height="1280" loading="lazy" />}</span><span><b>{r.t}</b><small>Hooks {r.h}</small></span></span>
-                  <span class="hide-s sm">{r.f}</span>
-                  <span class="hide-s sm">{r.p}</span>
+                  <span class="when"><b>{t('Week {n}', { n: r.w })}</b></span>
+                  <span class="what"><span class="mini"><img src={pic(r.p)} alt="" width="540" height="960" loading="lazy" /></span><span><b>{t(r.t)}</b></span></span>
+                  <span class="hide-s sm">{t(r.f)}</span>
+                  <span class="hide-s sm">{t(r.o)}</span>
                   <span class="state">
                     {r.k === 'wait'
-                      ? <button type="button" class="approve" data-approve>Approve the script</button>
-                      : <span class={`st ${r.k}`}>{r.s}</span>}
+                      ? <button type="button" class="approve" data-approve>{t('Approve the script')}</button>
+                      : <span class={`st ${r.k}`}>{t(r.s)}</span>}
                   </span>
                 </div>
               ))}
@@ -131,24 +124,24 @@ const weeks = [38, 52, 47, 71, 66, 88];
 
           <section class="pane" id="wsp-shoots" role="tabpanel" aria-labelledby="wst-shoots" hidden>
             <div class="top">
-              <div><p class="label dim">January</p><p class="hd">Two shoot <em>days</em></p></div>
-              <p class="sm">Fifteen reels and a carousel, filmed in two days.</p>
+              <div><p class="label dim">{t('Next month')}</p><p class="hd" set:html={em(t('Two shoot *days*'))} /></div>
+              <p class="sm">{t('Fifteen reels and a carousel, filmed in two days.')}</p>
             </div>
             <div class="shoots">
               {shoots.map((s, i) => (
                 <article class:list={['card', 'shoot', { lead: i === 0 }]}>
-                  <p class="label dim">{i === 0 ? 'Next shoot' : 'After that'}</p>
-                  <p class="big">{s.d}</p>
+                  <p class="label dim">{t(i === 0 ? 'Next shoot' : 'After that')}</p>
+                  <p class="big">{t(s.d)}</p>
                   <dl class="facts">
-                    <div><dt class="label dim">Where</dt><dd>{s.where}</dd></div>
-                    <div><dt class="label dim">Call time</dt><dd>{s.call} to {s.wrap}</dd></div>
-                    <div><dt class="label dim">Reels</dt><dd>{s.reels}</dd></div>
-                    <div><dt class="label dim">Crew</dt><dd>{s.crew}</dd></div>
+                    <div><dt class="label dim">{t('Where')}</dt><dd>{t(s.where)}</dd></div>
+                    <div><dt class="label dim">{t('Call time')}</dt><dd dir="ltr">{s.call}</dd></div>
+                    <div><dt class="label dim">{t('Reels')}</dt><dd>{s.reels}</dd></div>
+                    <div><dt class="label dim">{t('Crew')}</dt><dd>{t(s.crew)}</dd></div>
                   </dl>
                   {s.run.length > 0 && (
-                    <ol class="rota">{s.run.map(([t, x]) => <li><span>{t}</span><span>{x}</span></li>)}</ol>
+                    <ol class="rota">{s.run.map(([h, x]) => <li><span>{h}</span><span>{t(x)}</span></li>)}</ol>
                   )}
-                  {s.run.length === 0 && <p class="sm soon">The run of the day lands here a week before.</p>}
+                  {s.run.length === 0 && <p class="sm soon">{t('The run of the day lands here a week before.')}</p>}
                 </article>
               ))}
             </div>
@@ -156,30 +149,29 @@ const weeks = [38, 52, 47, 71, 66, 88];
 
           <section class="pane" id="wsp-results" role="tabpanel" aria-labelledby="wst-results" hidden>
             <div class="top">
-              <div><p class="label dim">Last six weeks</p><p class="hd">What the reels <em>did</em></p></div>
-              <div class="chips" role="group" aria-label="Show">
-                <button type="button" class="chip on" data-mode="organic" aria-pressed="true">Organic</button>
-                <button type="button" class="chip" data-mode="ads" aria-pressed="false">As ads</button>
+              <div><p class="label dim">{t('Last six weeks')}</p><p class="hd" set:html={em(t('What the reels *did*'))} /></div>
+              <div class="chips" role="group" aria-label={t('Show')}>
+                <button type="button" class="chip on" data-mode="organic" aria-pressed="true">{t('Organic')}</button>
+                <button type="button" class="chip" data-mode="ads" aria-pressed="false">{t('As ads')}</button>
               </div>
             </div>
             <div class="kpis four">
-              <div class="card"><span class="label dim" data-m-l="Views|Reach">Views</span><span class="big" data-m="412k|186k">412k</span><span class="sm" data-m="+31% on last month|+22% on last month">+31% on last month</span></div>
-              <div class="card"><span class="label dim">Watched to the end</span><span class="big" data-m="38%|29%">38%</span><span class="sm" data-m="Reels under 20 seconds|Ad cuts under 15 seconds">Reels under 20 seconds</span></div>
-              <div class="card"><span class="label dim" data-m-l="Saves and shares|Clicks">Saves and shares</span><span class="big" data-m="9.6k|3.1k">9.6k</span><span class="sm" data-m="Before and after leads|Click rate 1.7%">Before and after leads</span></div>
-              <div class="card"><span class="label dim" data-m-l="Profile visits|Cost per click">Profile visits</span><span class="big" data-m="14.2k|0.41 DT">14.2k</span><span class="sm" data-m="Up from 9.8k|Down from 0.66 DT">Up from 9.8k</span></div>
+              {[['Views|Reach', '412k|186k', '+31% on last month|+22% on last month'], ['Watched to the end', '38%|29%', 'Reels under 20 seconds|Ad cuts under 15 seconds'], ['Saves and shares|Clicks', '9.6k|3.1k', 'Before and after leads|Click rate 1.7%'], ['Profile visits|Cost per click', '14.2k|0.41', 'Up from 9.8k|Down from 0.66 DT']].map(([l, v, d]) => (
+                <div class="card"><span class="label dim" data-m={t(l)}>{t(l).split('|')[0]}</span><span class="big"><bdi dir="ltr" data-m={v}>{v.split('|')[0]}</bdi></span><span class="sm" data-m={t(d)}>{t(d).split('|')[0]}</span></div>
+              ))}
             </div>
             <div class="cols">
               <div class="card">
-                <p class="ct"><span class="label">Views a week</span><span class="label dim">Thousands</span></p>
+                <p class="ct"><span class="label">{t('Views a week')}</span><span class="label dim">{t('Thousands')}</span></p>
                 <div class="chart" aria-hidden="true">
-                  {weeks.map((v, i) => <span class="col"><i style={`--h:${v / 100}`}></i><small>W{i + 1}</small></span>)}
+                  {weeks.map((v, i) => <span class="col"><i style={`--h:${v / 100}`}></i><small>{i + 1}</small></span>)}
                 </div>
               </div>
               <div class="card">
-                <p class="ct"><span class="label">Hook A or hook B</span><span class="label dim">Still watching at 3s</span></p>
+                <p class="ct"><span class="label">{t('Hook A or hook B')}</span><span class="label dim">{t('Still watching at 3s')}</span></p>
                 <ul class="ab">
-                  {[['Sad vs happy', 61, 78], ['Atef the chef', 66, 59], ['Us vs the world', 54, 71], ['Before the class', 58, 74]].map(([n, a, b]) => (
-                    <li><span class="sm">{n}</span><span class="pair"><i class="a" style={`--v:${(a as number) / 100}`}><em>A {a}%</em></i><i class="b" style={`--v:${(b as number) / 100}`}><em>B {b}%</em></i></span></li>
+                  {[['The first coffee', 61, 78], ['Made this morning', 66, 59], ['Before the class', 54, 71], ['What’s in the box', 58, 74]].map(([n, a, b]) => (
+                    <li><span class="sm">{t(n as string)}</span><span class="pair"><i class="a" style={`--v:${(a as number) / 100}`}><em dir="ltr">A {a}%</em></i><i class="b" style={`--v:${(b as number) / 100}`}><em dir="ltr">B {b}%</em></i></span></li>
                   ))}
                 </ul>
               </div>
@@ -190,7 +182,7 @@ const weeks = [38, 52, 47, 71, 66, 88];
       </div>
     </div>
   </div>
-  <figcaption class="caption">An example month, with made-up figures. Click around it. Your own workspace opens at client.gecko-creative.com.</figcaption>
+  <figcaption class="caption">{t('An example month, with made-up figures. Click around it.')}</figcaption>
 </figure>
 
 <script>
@@ -207,6 +199,7 @@ const weeks = [38, 52, 47, 71, 66, 88];
   // Make it clickable: tabs, the approve buttons, the file filter and the results switch.
   document.querySelectorAll<HTMLElement>('[data-ws]').forEach((ws) => {
     const tabs = [...ws.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const say = JSON.parse(ws.dataset.words!);
     const path = ws.querySelector<HTMLElement>('[data-path]');
     const show = (id: string, focus = false) => {
       tabs.forEach((t) => {
@@ -240,11 +233,11 @@ const weeks = [38, 52, 47, 71, 66, 88];
     const dot = ws.querySelector<HTMLElement>('[data-wait-dot]');
     ws.querySelectorAll<HTMLButtonElement>('[data-approve]').forEach((b) => b.addEventListener('click', () => {
       if (b.classList.contains('done')) return;
-      b.classList.add('done'); b.textContent = 'Approved'; b.disabled = true;
+      b.classList.add('done'); b.textContent = say.ok; b.disabled = true;
       wait -= 1;
       if (badge) { badge.textContent = String(wait); badge.hidden = wait === 0; }
-      if (text) text.textContent = wait === 0 ? 'Nothing' : `${wait} script${wait === 1 ? '' : 's'}`;
-      if (sub) sub.textContent = wait === 0 ? 'All approved. We film on Thursday.' : 'Approve before Friday';
+      if (text) text.textContent = wait === 0 ? say.w0 : wait === 1 ? say.w1 : say.w2;
+      if (sub) sub.textContent = wait === 0 ? say.all : say.before;
       if (dot) dot.hidden = wait === 0;
     }));
 
@@ -254,7 +247,6 @@ const weeks = [38, 52, 47, 71, 66, 88];
       const j = c.dataset.mode === 'ads' ? 1 : 0;
       chipsM.forEach((x) => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
       ws.querySelectorAll<HTMLElement>('[data-m]').forEach((el) => { el.textContent = el.dataset.m!.split('|')[j]; });
-      ws.querySelectorAll<HTMLElement>('[data-m-l]').forEach((el) => { el.textContent = el.dataset.mL!.split('|')[j]; });
     }));
   });
 </script>
@@ -267,8 +259,8 @@ const weeks = [38, 52, 47, 71, 66, 88];
   .url { padding: 5px 14px; border-radius: 999px; background: rgba(10, 10, 10, .05); font-size: 13px; opacity: .8; }
   .ex { justify-self: end; opacity: .5; font-size: 13px; }
   .app { display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: 520px; }
-  .side { display: flex; flex-direction: column; gap: 22px; padding: 20px 14px; border-right: 1px solid var(--hair); background: #FBFBFC; }
-  .lg { width: 58px; padding-left: 8px; }
+  .side { display: flex; flex-direction: column; gap: 22px; padding: 20px 14px; border-inline-end: 1px solid var(--hair); background: #FBFBFC; }
+  .lg { width: 58px; padding-inline-start: 8px; }
   .me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px; font-size: 13px; font-weight: 500; }
   .me i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--lilac); font-style: normal; font-family: var(--serif); font-size: 16px; }
   .me small { display: block; font-weight: 400; opacity: .6; font-size: 13px; }
@@ -297,7 +289,7 @@ const weeks = [38, 52, 47, 71, 66, 88];
   li:nth-child(3n + 2) > * > .th, li:nth-child(3n + 2) .fth, li:nth-child(3n + 2) .mini { background: linear-gradient(190deg, #E6E1F7, var(--mist)); }
   li:nth-child(3n) > * > .th, li:nth-child(3n) .fth, li:nth-child(3n) .mini { background: linear-gradient(165deg, var(--linen), #E9E4F4); }
   .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .th b { position: absolute; left: 6px; top: 6px; padding: 3px 7px; border-radius: 99px; background: rgba(255, 255, 255, .9); font-size: 13px; font-weight: 600; }
+  .th b { position: absolute; inset-inline-start: 6px; top: 6px; padding: 3px 7px; border-radius: 99px; background: rgba(255, 255, 255, .9); font-size: 13px; font-weight: 600; }
   .rt { font-size: 13px; font-weight: 500; line-height: 1.2; margin-top: 3px; }
   .rf { font-size: 13px; opacity: .66; }
   .st { justify-self: start; margin-top: 2px; padding: 3px 8px; border-radius: 99px; font-size: 13px; font-weight: 500; }
@@ -314,18 +306,18 @@ const weeks = [38, 52, 47, 71, 66, 88];
 
   /* Tabs */
   .tabs { display: grid; gap: 2px; }
-  .tabs button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 9px 10px; border-radius: 9px; font: inherit; font-size: 15px; text-align: left; opacity: .6; transition: opacity 300ms var(--ease), background-color 300ms var(--ease), box-shadow 300ms var(--ease); }
+  .tabs button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 9px 10px; border-radius: 9px; font: inherit; font-size: 15px; text-align: start; opacity: .6; transition: opacity 300ms var(--ease), background-color 300ms var(--ease), box-shadow 300ms var(--ease); }
   .tabs button:hover { opacity: .9; background: rgba(10, 10, 10, .03); }
   .tabs button[aria-selected='true'] { opacity: 1; background: var(--white); box-shadow: 0 1px 2px rgba(10, 10, 10, .08); font-weight: 500; }
   .badge { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--cobalt); color: var(--white); font-size: 13px; font-weight: 600; }
   .badge[hidden] { display: none; }
   .panes { display: grid; }
-  .pane { grid-area: 1 / 1; display: grid; gap: 16px; align-content: start; min-width: 0; }
+  .pane { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; min-width: 0; }
   html:global(.js) .pane { opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity 200ms ease-out, transform 260ms var(--ease-out-lux); }
   html:global(.js) .pane.on { opacity: 1; transform: none; }
   /* Hidden panes keep their place in the grid, so the window keeps the height of the tallest view. */
   .pane[hidden] { display: grid; visibility: hidden; pointer-events: none; }
-  .go { text-align: left; font: inherit; color: inherit; cursor: pointer; transition: box-shadow 300ms var(--ease), transform 300ms var(--ease); }
+  .go { text-align: start; font: inherit; color: inherit; cursor: pointer; transition: box-shadow 300ms var(--ease), transform 300ms var(--ease); }
   .go:hover { box-shadow: 0 0 0 2px var(--cobalt); }
   .lnk { opacity: .7; font-size: 13px; transition: opacity 200ms; } .lnk:hover { opacity: 1; }
   .top > .sm { max-width: 22em; display: block; }
@@ -377,24 +369,27 @@ const weeks = [38, 52, 47, 71, 66, 88];
   .ws:global(.in) .c { opacity: 1; transform: none; }
   .caption { opacity: .7; }
   @media (max-width: 960px) {
-    .app { grid-template-columns: 1fr; }
-    .side { padding: 10px; gap: 0; border-right: 0; border-bottom: 1px solid var(--hair); overflow-x: auto; scrollbar-width: none; }
+    .side { padding: 10px; gap: 0; border-inline-end: 0; border-bottom: 1px solid var(--hair); overflow-x: auto; scrollbar-width: none; }
     .side .lg, .side .me { display: none; }
     .tabs { display: flex; gap: 4px; }
     .tabs button { width: auto; white-space: nowrap; }
-    .cols, .shoots { grid-template-columns: 1fr; }
-    .kpis.four { grid-template-columns: 1fr 1fr; }
+    .app, .cols, .shoots { grid-template-columns: minmax(0, 1fr); }
+    .kpis.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 620px) {
     .main { padding: 14px; }
-    .kpis { grid-template-columns: 1fr 1fr; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pane[hidden] { display: none; }
     .kpis .card:last-child { display: none; }
     .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tr { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 10px; padding: 10px 12px; }
       .hide-s { display: none; }
     .kpis.four .card:last-child { display: grid; }
     .facts { grid-template-columns: 1fr; }
+    .hooks { gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); } .hooks div { padding: 10px 8px; } .hooks dt { font-size: 13px; letter-spacing: -.02em; }
     .chrome { grid-template-columns: auto 1fr; } .ex { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { html:global(.js) .c { opacity: 1; transform: none; transition: none; } .pulse { animation: none; } .bar i, .track i { transition: none; } }
+  :global([dir='rtl']) :is(.bar, .track) { direction: rtl; } :global([dir='rtl']) :is(.bar i, .track i) { transform-origin: 100% 50%; }
+  :global([lang='ar']) .hd, :global([lang='ar']) .big { line-height: 1.3; }
 </style>

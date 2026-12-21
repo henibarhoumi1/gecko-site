@@ -1,6 +1,6 @@
 ---
-// Home, in six moves: one reel followed from idea to ad (Reel); the crossing strips; the workspace; the prices, picked
-// by how many reels you need; five questions on linen; the way in. Pictures carry it, words stay short.
+// Home, in six moves: one reel, from the job it is given to the job done (Reel); the crossing strips; the workspace; the prices, picked
+// by how many reels you need; five questions as a conversation, on lilac; the way in. Pictures carry it, words stay short.
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
 import Reel from '../../components/Reel.astro';
@@ -10,30 +10,32 @@ import Pick from '../../components/Pick.astro';
 import Faq from '../../components/Faq.astro';
 import Close from '../../components/Close.astro';
 import { plans } from '../../data/plans';
-import { href, langPaths, type Locale } from '../../i18n/locales';
+import { useT, money } from '../../i18n/t';
+import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
+const t = useT(lang);
 const from = plans.find((p) => p.id === 'presence')!.price;
 ---
-<Base lang={lang} title="GECKO Creative Studio | Reels and campaigns for brands, Tunis" description={`A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from ${from} DT.`} org>
+<Base lang={lang} title={t('GECKO Creative Studio | Reels and campaigns for brands, Tunis')} description={t('A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from {price} DT.', { price: money(lang, from) })} org>
   <Reel lang={lang} />
-  <Crossing lift to="var(--white)" />
+  <Crossing lang={lang} lift to="var(--white)" />
 
   <section class="section ws" id="workspace" aria-labelledby="ws-title">
     <div class="wrap">
-      <Sh id="ws-title" title="Your whole month, in one *place*" center />
-      <div class="ws-app"><Workspace /></div>
+      <Sh id="ws-title" title={t('Your whole month, in one *place*')} center />
+      <div class="ws-app"><Workspace lang={lang} /></div>
     </div>
   </section>
 
   <section class="section tight" id="plans" aria-labelledby="plans-title">
     <div class="wrap">
-      <Sh id="plans-title" title="How many reels do you *need?*" />
+      <Sh id="plans-title" title={t('How many reels do you *need?*')} />
       <Pick lang={lang} />
     </div>
   </section>
 
-  <Faq pick={[0, 1, 3, 5, 6]} />
+  <Faq lang={lang} pick={[0, 1, 3, 5, 6]} />
 
   <Close lang={lang} title="Your next month starts with a *message*" line="A few questions, two minutes, and we’ll take it from there." />
 </Base>

@@ -1,0 +1,437 @@
+# Every line of the site in English, French and Arabic: English ¦ Français ¦ العربية. The English is the key.
+# *word* is the stressed word: italic in English and French, a soft marker in Arabic. **word** is bold.
+# French spaces before : ; ? ! % and inside 2 999 are made non-breaking when this file is read (src/i18n/t.ts).
+## header, footer, buttons
+Offer¦Offre¦الباقات
+Work¦Réalisations¦أعمالنا
+Studio¦Studio¦الاستوديو
+Contact¦Contact¦تواصل معنا
+Start a project¦Démarrer un projet¦ابدأ مشروعك
+Menu¦Menu¦القائمة
+Close¦Fermer¦إغلاق
+Main¦Navigation principale¦التنقّل الرئيسي
+Language¦Langue¦اللغة
+GECKO Creative Studio, home¦GECKO Creative Studio, accueil¦GECKO Creative Studio، الصفحة الرئيسية
+Skip to content¦Aller au contenu¦انتقل إلى المحتوى
+Reach us¦Nous joindre¦للتواصل
+WhatsApp¦WhatsApp¦واتساب
+Instagram¦Instagram¦إنستغرام
+Pages¦Pages¦الصفحات
+More¦Plus¦المزيد
+Client workspace¦Espace client¦مساحة العملاء
+Work with us¦Travailler avec nous¦اعمل معنا
+Privacy¦Confidentialité¦الخصوصية
+Tunis, Tunisia. Working worldwide.¦Tunis, Tunisie. Partout dans le monde.¦تونس العاصمة. نعمل حول العالم.
+Tunis¦Tunis¦تونس
+Worldwide¦Partout dans le monde¦حول العالم
+Reels with a job¦Des reels avec une mission¦ريلز لها مهمّة
+## closing
+Want one like *this?*¦Envie d’un film comme *celui-ci ?*¦تريد واحدًا *مثله؟*
+Tell us the goal. We read every message ourselves.¦Dites-nous l’objectif. Nous lisons chaque message nous-mêmes.¦أخبرنا بالهدف. نقرأ كل رسالة بأنفسنا.
+Or write to¦Ou écrivez à¦أو راسلنا على
+## home
+Every reel has a job.¦Chaque reel a une mission.¦كل ريل له مهمّة.
+Every¦Chaque¦كل
+has a¦a une¦له
+reel¦reel¦ريل
+*job.*¦*mission.*¦*مهمّة.*
+We plan, shoot and edit your brand’s reels, every month.¦Nous préparons, tournons et montons les reels de votre marque, chaque mois.¦نتولّى تخطيط ريلز علامتك وتصويرها ومونتاجها، كل شهر.
+See the prices¦Voir les tarifs¦اطّلع على الأسعار
+How a month runs¦Un mois avec nous¦كيف يسير الشهر معنا
+What’s the *job?*¦Quelle *mission ?*¦ما *المهمّة؟*
+A booking¦Une réservation¦حجز
+A sale¦Une vente¦بيع
+A follow¦Un abonné¦متابع جديد
+Friday¦Vendredi¦الجمعة
+Follow¦Suivre¦متابعة
+Hook A¦Accroche A¦افتتاحية أ
+Hook B¦Accroche B¦افتتاحية ب
+In the dark. One light comes on.¦Dans le noir. Une lumière s’allume.¦ظلام. ثم ضوء واحد.
+Straight to the shine.¦Droit sur l’éclat.¦مباشرة إلى البريق.
+Then¦Ensuite¦ثم
+Save your place.¦Réservez votre place.¦احجز مكانك.
+Approve¦Valider¦أوافق
+Approved¦Validé¦تمّت الموافقة
+One light.¦Une lumière.¦ضوء واحد.
+All eyes.¦Tous les regards.¦كل العيون.
+Running¦En ligne¦نشط
+Sponsored¦Sponsorisé¦مُموَّل
+Book now¦Réserver¦احجز الآن
+Off¦Coupée¦متوقّفة
+Stays on¦Reste en ligne¦مستمرّة
+New booking¦Nouvelle réservation¦حجز جديد
+Saturday, 10:00¦Samedi, 10 h¦السبت، 10:00
+Job done.¦Mission accomplie.¦تمّت المهمّة.
+Your whole month, in one *place*¦Tout votre mois, au même *endroit*¦شهرك كلّه في *مكان واحد*
+How many reels do you *need?*¦De combien de reels avez-vous *besoin ?*¦كم ريلًا *تحتاج؟*
+Plans¦Formules¦الباقات
+Your next month starts with a *message*¦Votre prochain mois commence par un *message*¦شهرك القادم يبدأ *برسالة*
+A few questions, two minutes, and we’ll take it from there.¦Quelques questions, deux minutes, et nous nous occupons de la suite.¦بضعة أسئلة، دقيقتان، ونحن نتولّى الباقي.
+## strips
+Every script approved by you¦Chaque script validé par vous¦كل سيناريو بموافقتك
+Shot at your place¦Tourné chez vous¦التصوير في مكانك
+Ready to post or run as an ad¦Prêt à publier ou à diffuser¦جاهز للنشر أو للإعلان
+Planned to the shot¦Préparé au plan près¦كل لقطة مخطّط لها
+Reels¦Reels¦ريلز
+Campaigns¦Campagnes¦حملات
+Photographs¦Photos¦صور
+Brand identity¦Identité de marque¦هوية بصرية
+Websites¦Sites web¦مواقع إلكترونية
+## how a month runs
+Plan¦Préparer¦التخطيط
+Shoot¦Tourner¦التصوير
+Edit¦Monter¦المونتاج
+Deliver¦Livrer¦التسليم
+You approve every script.¦Vous validez chaque script.¦توافق على كل سيناريو.
+At your place, planned to the shot.¦Chez vous, préparé au plan près.¦في مكانك، وكل لقطة مخطّط لها.
+Two hooks. The better one wins.¦Deux accroches. La meilleure gagne.¦افتتاحيتان. والأفضل تفوز.
+Ready to post, or run as an ad.¦Prêt à publier, ou à diffuser.¦جاهز للنشر أو للإعلان.
+## what we make, how we work, who for
+Campaigns and films¦Campagnes et films¦حملات وأفلام
+Launches, seasons, brand films.¦Lancements, saisons, films de marque.¦إطلاقات ومواسم وأفلام للعلامة.
+Name, logo, type, colour.¦Nom, logo, typographie, couleurs.¦الاسم والشعار والخطوط والألوان.
+Sites that look like the brand.¦Des sites qui ressemblent à la marque.¦مواقع تشبه العلامة.
+Idea first¦L’idée d’abord¦الفكرة أولًا
+Nothing is filmed without an approved script.¦Rien ne se tourne sans script validé.¦لا نصوّر شيئًا قبل اعتماد السيناريو.
+One team¦Une seule équipe¦فريق واحد
+Direction, shoot, edit and design, under one roof.¦Réalisation, tournage, montage et design, sous le même toit.¦الإخراج والتصوير والمونتاج والتصميم تحت سقف واحد.
+One place¦Un seul endroit¦مكان واحد
+Scripts, files and dates in your own workspace.¦Scripts, fichiers et dates dans votre espace client.¦السيناريوهات والملفات والمواعيد في مساحتك الخاصة.
+Wellness¦Bien-être¦العافية
+Pilates studios, coaches, wellness¦Studios de Pilates, coachs, bien-être¦استوديوهات البيلاتس والمدرّبون والعافية
+Food¦Gastronomie¦المأكولات
+Cafés, desserts, restaurants¦Cafés, desserts, restaurants¦مقاهٍ وحلويات ومطاعم
+Fashion¦Mode¦الأزياء
+Labels and concept stores¦Créateurs et concept stores¦علامات أزياء ومتاجر مختارة
+Beauty¦Beauté¦الجمال
+Salons and beauty brands¦Salons et marques de beauté¦صالونات وعلامات تجميل
+E-commerce¦E-commerce¦التجارة الإلكترونية
+Brands that sell online¦Marques qui vendent en ligne¦علامات تبيع عبر الإنترنت
+Consumer brands¦Grande consommation¦المنتجات اليومية
+Products people buy every week¦Produits qu’on achète chaque semaine¦منتجات يشتريها الناس كل أسبوع
+## plans
+Test¦Test¦التجربة
+Presence¦Présence¦الحضور
+Growth¦Croissance¦النمو
+Custom¦Sur mesure¦حسب الطلب
+Quoted¦Sur devis¦بعرض سعر
+Recommended¦Recommandée¦موصى بها
+DT, one time¦DT, une seule fois¦د.ت، مرّة واحدة
+DT / month¦DT / mois¦د.ت / شهر
+3 reels and 1 carousel¦3 reels et 1 carrousel¦3 ريلز وكاروسيل واحد
+One shoot day, planned and edited¦Un jour de tournage, préparé et monté¦يوم تصوير واحد، مع التخطيط والمونتاج
+One hook a reel¦Une accroche par reel¦افتتاحية واحدة لكل ريل
+Post it or run it as an ad¦À publier ou à diffuser en publicité¦للنشر أو للإعلان
+10 reels a month¦10 reels par mois¦10 ريلز في الشهر
+15 reels a month¦15 reels par mois¦15 ريلًا في الشهر
+One shoot day a month¦Un jour de tournage par mois¦يوم تصوير كل شهر
+Two hooks on every reel¦Deux accroches par reel¦افتتاحيتان لكل ريل
+Carousels and photographs¦Carrousels et photos¦كاروسيل وصور
+Your own workspace¦Votre espace client¦مساحة عمل خاصة بك
+Shoot days for all 15 reels¦Les jours de tournage des 15 reels¦أيام التصوير لكل الريلز الـ15
+20+ reels a month, several locations or a launch¦20 reels ou plus par mois, plusieurs adresses ou un lancement¦20 ريلًا أو أكثر في الشهر، أو عدّة فروع، أو إطلاق
+Shoot days where you need them¦Des jours de tournage là où il vous les faut¦أيام تصوير حيث تحتاجها
+Built around your launches¦Construite autour de vos lancements¦مصمّمة حول إطلاقاتك
+reels and a carousel, once¦reels et un carrousel, une seule fois¦ريلز وكاروسيل، مرّة واحدة
+reels a month¦reels par mois¦ريلًا في الشهر
+reels a month (10)¦reels par mois¦ريلز في الشهر
+A first look at how we work¦Un premier aperçu de notre façon de travailler¦نظرة أولى على طريقة عملنا
+A reel every three days¦Un reel tous les trois jours¦ريل كل ثلاثة أيام
+A reel every other day¦Un reel tous les deux jours¦ريل كل يومين
+A reel most days¦Un reel presque chaque jour¦ريل كل يوم تقريبًا
+Need something in between?¦Besoin d’un entre-deux ?¦تحتاج إلى حلّ بينهما؟
+Ask us¦Demandez-nous¦اسألنا
+, or¦, ou¦، أو
+compare the plans¦comparez les formules¦قارن بين الباقات
+Start with a test¦Commencer par un test¦ابدأ بتجربة
+Choose¦Choisir¦اختر
+Quoted for your month.¦Sur devis, selon votre mois.¦بعرض سعر حسب شهرك.
+Ask for a quote¦Demander un devis¦اطلب عرض سعر
+Start small¦Commencer petit¦ابدأ بخطوة صغيرة
+The Test is three reels, once. Monthly plans then run one month at a time. We recommend three months: each one builds on what the last one taught us.¦Le Test, c’est trois reels, une seule fois. Les formules avancent ensuite un mois à la fois. Nous en recommandons trois : chacun s’appuie sur ce que le précédent nous a appris.¦التجربة ثلاثة ريلز، مرّة واحدة. بعدها تسير الباقات شهرًا بشهر. ننصح بثلاثة أشهر، لأن كل شهر يبني على ما تعلّمناه من الذي قبله.
+Yours to use¦À vous de les utiliser¦لك أن تستعملها
+Every finished file can be posted or run as an ad, at no extra fee. Raw footage stays with us.¦Chaque fichier final peut être publié ou diffusé en publicité, sans supplément. Les rushes restent chez nous.¦يمكنك نشر كل ملف نهائي أو استعماله إعلانًا، دون رسوم إضافية. أمّا اللقطات الخام فتبقى لدينا.
+Ads¦Publicité¦الإعلانات
+We make the ads and their variations. Buying the media isn’t included: your team or agency runs it, and we work with them.¦Nous créons les publicités et leurs variantes. L’achat média n’est pas inclus : votre équipe ou votre agence s’en charge, et nous travaillons avec elle.¦نصنع الإعلانات ونسخها المختلفة. شراء المساحات الإعلانية غير مشمول: يتولّاه فريقك أو وكالتك، ونحن نعمل معهم.
+## questions
+Before you *ask*¦Avant de *demander*¦قبل أن *تسأل*
+The short answers. Anything else, ask us on WhatsApp.¦Les réponses courtes. Pour le reste, écrivez-nous sur WhatsApp.¦إجابات قصيرة. ولأي سؤال آخر، راسلنا على واتساب.
+What’s in a monthly plan?¦Que contient une formule mensuelle ?¦ماذا تشمل الباقة الشهرية؟
+Reels with two hooks each, carousels and photographs. We plan them, shoot them at your place and edit them, and everything lands in your workspace.¦Des reels à deux accroches, des carrousels et des photos. Nous les préparons, les tournons chez vous et les montons, et tout arrive dans votre espace client.¦ريلز بافتتاحيتين لكل واحد، وكاروسيل وصور. نخطّط لها ونصوّرها في مكانك وننجز مونتاجها، وتجد كل شيء في مساحتك.
+Can we start smaller?¦Peut-on commencer plus petit ?¦هل يمكن أن نبدأ بخطوة أصغر؟
+Yes. The Test is {key}, with one hook a reel, for {price} DT once. You see how we work before you choose a monthly plan.¦Oui. Le Test, c’est {key}, avec une accroche par reel, pour {price} DT, une seule fois. Vous voyez comment nous travaillons avant de choisir une formule.¦نعم. التجربة هي {key}، بافتتاحية واحدة لكل ريل، مقابل {price} د.ت مرّة واحدة. ترى كيف نعمل قبل أن تختار باقة شهرية.
+Why two hooks a reel on monthly plans?¦Pourquoi deux accroches par reel dans les formules mensuelles ?¦لماذا افتتاحيتان لكل ريل في الباقات الشهرية؟
+The first two seconds decide whether people keep watching. Two openings let us see which one holds them, and the next month starts from the winner.¦Tout se joue dans les deux premières secondes : on reste, ou on passe. Avec deux ouvertures, on voit laquelle retient, et le mois suivant repart de la gagnante.¦أوّل ثانيتين تحسمان إن كان المشاهد سيكمل. بافتتاحيتين نعرف أيّتهما تشدّه، ويبدأ الشهر التالي من الفائزة.
+Can we run the reels as ads?¦Peut-on diffuser les reels en publicité ?¦هل يمكننا استعمال الريلز كإعلانات؟
+Yes. Every finished file can be posted or run as an ad, at no extra fee. Raw footage stays with us.¦Oui. Chaque fichier final peut être publié ou diffusé en publicité, sans supplément. Les rushes restent chez nous.¦نعم. يمكنك نشر كل ملف نهائي أو استعماله إعلانًا، دون رسوم إضافية. أمّا اللقطات الخام فتبقى لدينا.
+Do you buy the ads too?¦Achetez-vous aussi l’espace publicitaire ?¦هل تتولّون شراء الإعلانات أيضًا؟
+We make the ads and their variations. Your team or agency buys the media, and we work with them on what to cut next.¦Nous créons les publicités et leurs variantes. Votre équipe ou votre agence achète l’espace, et nous décidons ensemble de ce qu’on monte ensuite.¦نصنع الإعلانات ونسخها المختلفة. فريقك أو وكالتك يشتري المساحات، ونقرّر معهم ما ننجزه بعدها.
+How long do we commit for?¦On s’engage pour combien de temps ?¦ما مدّة الالتزام؟
+One month at a time. We recommend three, because the second and third months build on what the first one teaches us.¦Un mois à la fois. Nous en recommandons trois, parce que le deuxième et le troisième s’appuient sur ce que le premier nous apprend.¦شهر واحد في كل مرّة. ننصح بثلاثة، لأن الشهرين الثاني والثالث يبنيان على ما نتعلّمه من الأول.
+Do we approve before you film?¦Valide-t-on tout avant le tournage ?¦هل نوافق قبل التصوير؟
+Always. Ideas and scripts go to your workspace first, and nothing is shot until you’ve said yes.¦Toujours. Les idées et les scripts passent d’abord par votre espace client, et rien ne se tourne avant votre oui.¦دائمًا. تصل الأفكار والسيناريوهات إلى مساحتك أولًا، ولا نصوّر شيئًا قبل موافقتك.
+## offer
+A month of content, one *standard*¦Un mois de contenu, toujours au même *niveau*¦شهر من المحتوى، بمستوى *لا يتغيّر*
+A test to start, then a monthly plan. Every plan is shaped to the brand in a short proposal; the figures below are where it starts. Prices in Tunisian dinars (DT).¦Un test pour commencer, puis une formule mensuelle. Chaque formule s’adapte à la marque dans une courte proposition ; les chiffres ci-dessous en sont le point de départ. Prix en dinars tunisiens (DT).¦تجربة للبداية، ثم باقة شهرية. نكيّف كل باقة مع العلامة في عرض قصير، والأرقام أدناه هي نقطة الانطلاق. الأسعار بالدينار التونسي (د.ت).
+Four steps. Every *month.*¦Quatre étapes. Chaque *mois.*¦أربع خطوات. كل *شهر.*
+The same rhythm each month, so you always know what comes next and when.¦Le même rythme chaque mois : vous savez toujours ce qui vient, et quand.¦الإيقاع نفسه كل شهر، فتعرف دائمًا ما التالي ومتى.
+Pick a plan, or ask *first*¦Choisissez une formule, ou *parlons-en*¦اختر باقة، أو *اسأل* أولًا
+Tell us the brand and the goal. We’ll say which plan fits, or whether a test comes first.¦Parlez-nous de la marque et de l’objectif. Nous vous dirons quelle formule convient, ou s’il vaut mieux commencer par un test.¦أخبرنا عن العلامة والهدف، ونقول لك أي باقة تناسبك، أو إن كان الأفضل أن تبدأ بتجربة.
+## studio
+A studio in Tunis, for brands with *taste*¦Un studio à Tunis, pour les marques qui ont du *goût*¦استوديو في تونس، لعلامات لها *ذوق*
+Reels, campaigns, photographs. Identity and websites when a brand needs more.¦Des reels, des campagnes, des photos. Une identité et un site quand la marque en a besoin.¦ريلز وحملات وصور. وهوية وموقع حين تحتاج العلامة إلى أكثر.
+**Heni Barhoumi** is a creative director and filmmaker in Tunis.¦**Heni Barhoumi** est directeur créatif et réalisateur à Tunis.¦**Heni Barhoumi** مدير إبداعي ومخرج في تونس.
+Heni started behind the camera, shooting and editing. Gecko does the same for brands: one team, from the first idea to the final cut.¦Heni a commencé derrière la caméra, au tournage et au montage. Gecko fait de même pour les marques : une seule équipe, de la première idée au montage final.¦بدأ Heni خلف الكاميرا، في التصوير والمونتاج. ويعمل Gecko بالطريقة نفسها مع العلامات: فريق واحد، من الفكرة الأولى إلى النسخة النهائية.
+Heni’s photography is at¦Ses photos sont sur¦صوره الفوتوغرافية على
+Heni Barhoumi, creative director of Gecko.¦Heni Barhoumi, directeur créatif de Gecko.¦Heni Barhoumi، المدير الإبداعي لاستوديو Gecko.
+A reel without a job is just *noise.* So every one we make has one: a booking, a sale, a launch, a *follow.* If we can’t name it, we don’t film it.¦Un reel sans mission, c’est du *bruit.* Alors chacun des nôtres en a une : une réservation, une vente, un lancement, un *abonné.* Si on ne peut pas la nommer, on ne tourne pas.¦ريل بلا مهمّة مجرّد *ضجيج.* لذلك لكل ريل نصنعه مهمّة: حجز، أو بيع، أو إطلاق، أو *متابع* جديد. وإن لم نستطع تسميتها، لا نصوّر.
+The idea comes before the *camera*¦L’idée passe avant la *caméra*¦الفكرة قبل *الكاميرا*
+Three rules on every project, whatever its size.¦Trois règles sur chaque projet, quelle que soit sa taille.¦ثلاث قواعد في كل مشروع، مهما كان حجمه.
+The worlds we know *well*¦Les univers que nous connaissons *bien*¦عوالم *نعرفها* جيدًا
+Brands people choose with their eyes, where a good reel shows up in the bookings.¦Des marques qu’on choisit avec les yeux, où un bon reel se voit dans les réservations.¦علامات يختارها الناس بعيونهم، ويظهر أثر الريل الجيّد في حجوزاتها.
+On set, we bring the *right* people¦Sur le plateau, les *bonnes* personnes¦في التصوير، *الأشخاص المناسبون*
+On-camera talent, creators and crew, chosen for each project. If that’s you, we’d like to see your work.¦Talents face caméra, créateurs et techniciens, choisis pour chaque projet. Si c’est vous, montrez-nous votre travail.¦وجوه أمام الكاميرا وصنّاع محتوى وتقنيون، نختارهم لكل مشروع. إن كنت منهم، أرِنا عملك.
+Work with the *studio*¦Travailler avec le *studio*¦اعمل مع *الاستوديو*
+Tell us about the brand. We read every message ourselves.¦Parlez-nous de la marque. Nous lisons chaque message nous-mêmes.¦حدّثنا عن علامتك. نقرأ كل رسالة بأنفسنا.
+## work
+Our first films arrive in *January 2027.*¦Nos premiers films arrivent en *janvier 2027.*¦أفلامنا الأولى تصل *مطلع 2027.*
+The Gecko portfolio starts with the first shoot. Until then, here are four films Heni directed before Gecko.¦Le portfolio de Gecko commence au premier tournage. En attendant, voici quatre films réalisés par Heni avant Gecko.¦يبدأ ملف أعمال Gecko مع أوّل تصوير. وحتى ذلك الحين، هذه أربعة أفلام أخرجها Heni قبل Gecko.
+See the plans¦Voir les formules¦اطّلع على الباقات
+Follow on Instagram¦Suivre sur Instagram¦تابعنا على إنستغرام
+Before *Gecko*¦Avant *Gecko*¦قبل *Gecko*
+Directed by Heni Barhoumi before GECKO was founded.¦Réalisés par Heni Barhoumi avant la création de GECKO.¦من إخراج Heni Barhoumi قبل تأسيس GECKO.
+Want yours among the *first?*¦Et si le vôtre était parmi les *premiers ?*¦هل يكون فيلمك من *الأوائل؟*
+Tell us what it should move. We’ll come back with an idea, not a template.¦Dites-nous ce qu’il doit faire bouger. Nous reviendrons avec une idée, pas un modèle.¦أخبرنا ماذا تريد أن يحقّق، ونعود إليك بفكرة، لا بقالب جاهز.
+Every reel has a *job*¦Chaque reel a une *mission*¦لكل ريل *مهمّة*
+Every reel here was built around one job. The idea comes first, then the shot.¦Chaque reel ici est né d’une seule mission. L’idée d’abord, l’image ensuite.¦كل ريل هنا بُني حول مهمّة واحدة. الفكرة أولًا، ثم اللقطة.
+Watch the film¦Voir le film¦شاهد الفيلم
+Want one made for your *brand?*¦Envie d’un film pour votre *marque ?*¦تريد واحدًا *لعلامتك؟*
+The idea¦L’idée¦الفكرة
+Production¦Production¦الإنتاج
+Deliverables¦Livrables¦ما سلّمناه
+Results¦Résultats¦النتائج
+Category¦Catégorie¦الفئة
+Format¦Format¦الصيغة
+Year¦Année¦السنة
+Next¦Suivant¦التالي
+## contact
+Tell us about your *brand*¦Parlez-nous de votre *marque*¦حدّثنا عن *علامتك*
+Five taps and your name. We read every brief ourselves and reply by email or WhatsApp.¦Cinq étapes rapides. Nous lisons chaque brief nous-mêmes et répondons par e-mail ou WhatsApp.¦خمس خطوات سريعة. نقرأ كل طلب بأنفسنا ونجيبك بالبريد الإلكتروني أو واتساب.
+What do you *need?*¦De quoi avez-vous *besoin ?*¦ماذا *تحتاج؟*
+Pick as many as you like.¦Plusieurs choix possibles.¦يمكنك اختيار أكثر من إجابة.
+Reels every month¦Des reels chaque mois¦ريلز كل شهر
+A first test¦Un premier test¦تجربة أولى
+A campaign or film¦Une campagne ou un film¦حملة أو فيلم
+A website¦Un site web¦موقع إلكتروني
+Not sure yet¦Je ne sais pas encore¦لم أقرّر بعد
+What kind of *brand?*¦Quel type de *marque ?*¦ما نوع *علامتك؟*
+The closest one is fine.¦La plus proche suffit.¦اختر الأقرب.
+Something else¦Autre chose¦شيء آخر
+What should it *move?*¦Que voulez-vous faire *bouger ?*¦ما الذي تريد *تحقيقه؟*
+The one thing that matters most next month.¦Ce qui compte le plus le mois prochain.¦الشيء الأهم في الشهر القادم.
+More sales¦Plus de ventes¦مبيعات أكثر
+More bookings¦Plus de réservations¦حجوزات أكثر
+More followers¦Plus d’abonnés¦متابعون أكثر
+A launch¦Un lancement¦إطلاق جديد
+A new look¦Une nouvelle image¦مظهر جديد
+Roughly, the *budget?*¦À peu près, quel *budget ?*¦ما *الميزانية* تقريبًا؟
+In DT. It helps us suggest the right plan.¦En DT. Cela nous aide à proposer la bonne formule.¦بالدينار التونسي. يساعدنا على اقتراح الباقة المناسبة.
+Under 2,000 DT¦Moins de 2 000 DT¦أقل من 2,000 د.ت
+2,000 to 3,000 DT¦De 2 000 à 3 000 DT¦من 2,000 إلى 3,000 د.ت
+3,000 to 4,000 DT¦De 3 000 à 4 000 DT¦من 3,000 إلى 4,000 د.ت
+4,000 to 8,000 DT¦De 4 000 à 8 000 DT¦من 4,000 إلى 8,000 د.ت
+8,000 DT or more¦8 000 DT ou plus¦8,000 د.ت أو أكثر
+And who are *you?*¦Et vous, qui *êtes-vous ?*¦ومن *أنت؟*
+Email or WhatsApp: one is enough.¦E-mail ou WhatsApp : un seul suffit.¦البريد الإلكتروني أو واتساب: واحد يكفي.
+Your name¦Votre nom¦اسمك
+Brand¦Marque¦العلامة
+Email¦E-mail¦البريد الإلكتروني
+Instagram or website¦Instagram ou site web¦إنستغرام أو الموقع
+(optional)¦(facultatif)¦(اختياري)
+Need¦Besoin¦الحاجة
+Goal¦Objectif¦الهدف
+Budget¦Budget¦الميزانية
+You¦Vous¦أنت
+Step {n} of {total}¦Étape {n} sur {total}¦الخطوة {n} من {total}
+Back¦Retour¦رجوع
+Send the brief¦Envoyer le brief¦أرسل الطلب
+Brief *received.*¦Brief *reçu.*¦وصلنا *طلبك.*
+One last *step*¦Encore une *étape*¦خطوة *أخيرة*
+We’ll read it and reply by email or WhatsApp.¦Nous le lisons et vous répondons par e-mail ou WhatsApp.¦سنقرؤه ونجيبك بالبريد الإلكتروني أو واتساب.
+What you send goes to the Gecko team only.¦Ce que vous envoyez ne va qu’à l’équipe Gecko.¦ما ترسله يصل إلى فريق Gecko فقط.
+Rather write it out?¦Vous préférez l’écrire ?¦تفضّل أن تكتب لنا؟
+Your brief¦Votre brief¦طلبك
+Your brief so far¦Votre brief, jusqu’ici¦طلبك حتى الآن
+Draft¦Brouillon¦مسودّة
+Ready to send¦Prêt à envoyer¦جاهز للإرسال
+Sent¦Envoyé¦أُرسل
+Needs¦Besoins¦الاحتياجات
+From¦De¦من
+Or message us on WhatsApp¦Ou écrivez-nous sur WhatsApp¦أو راسلنا على واتساب
+Add your name.¦Ajoutez votre nom.¦أضف اسمك.
+Add the brand’s name.¦Ajoutez le nom de la marque.¦أضف اسم العلامة.
+Add an email or a WhatsApp number so we can reply.¦Ajoutez un e-mail ou un numéro WhatsApp pour que nous puissions vous répondre.¦أضف بريدًا إلكترونيًا أو رقم واتساب لنتمكّن من الردّ.
+Check the email address.¦Vérifiez l’adresse e-mail.¦تحقّق من البريد الإلكتروني.
+Check the WhatsApp number.¦Vérifiez le numéro WhatsApp.¦تحقّق من رقم واتساب.
+Pick one to go on.¦Choisissez une réponse pour continuer.¦اختر إجابة للمتابعة.
+We couldn’t save it, so it’s ready in WhatsApp instead.¦L’envoi n’a pas abouti, mais votre brief est prêt dans WhatsApp.¦لم نتمكّن من حفظ طلبك، لكنه جاهز في واتساب.
+Open WhatsApp with your brief¦Ouvrez WhatsApp avec votre brief¦افتح واتساب مع طلبك
+and press send, or email it to¦et appuyez sur Envoyer, ou envoyez-le à¦واضغط إرسال، أو أرسله إلى
+## join
+Make the work *with us*¦Créez *avec nous*¦لنصنع العمل *معًا*
+We bring in on-camera talent, creators and crew for each project. Share a link to your work, and we’ll be in touch when there’s a fit.¦Pour chaque projet, nous réunissons des talents face caméra, des créateurs et des techniciens. Envoyez-nous un lien vers votre travail, et nous vous écrirons quand un projet vous correspond.¦نستعين في كل مشروع بوجوه أمام الكاميرا وصنّاع محتوى وتقنيين. أرسل رابطًا لأعمالك، ونتواصل معك حين يناسبك مشروع.
+What do you work in?¦Dans quoi travaillez-vous ?¦ما مجال عملك؟
+Choose all that apply.¦Plusieurs choix possibles.¦اختر كل ما ينطبق.
+On-camera talent¦Face caméra¦الظهور أمام الكاميرا
+UGC creator¦Création UGC¦محتوى UGC
+DOP / camera¦Image / caméra¦إدارة التصوير / الكاميرا
+Editor¦Montage¦المونتاج
+Motion designer¦Motion design¦الموشن ديزاين
+Photographer¦Photographie¦التصوير الفوتوغرافي
+Scriptwriter¦Scénario¦كتابة السيناريو
+Stylist / makeup¦Stylisme / maquillage¦التنسيق / المكياج
+Sound¦Son¦الصوت
+How much experience do you have?¦Quelle est votre expérience ?¦ما مدّة خبرتك؟
+Just starting¦Je débute¦في بداية الطريق
+1 to 3 years¦1 à 3 ans¦من سنة إلى 3 سنوات
+3 years or more¦3 ans ou plus¦3 سنوات أو أكثر
+Links to your work: portfolio, Instagram, Drive or Vimeo¦Liens vers votre travail : portfolio, Instagram, Drive ou Vimeo¦روابط أعمالك: ملف أعمال أو إنستغرام أو Drive أو Vimeo
+Name¦Nom¦الاسم
+City¦Ville¦المدينة
+Anything else?¦Autre chose à ajouter ?¦هل تودّ إضافة شيء؟
+Send my application¦Envoyer ma candidature¦أرسل طلبي
+Send on WhatsApp¦Envoyer sur WhatsApp¦أرسل عبر واتساب
+Choose at least one role.¦Choisissez au moins un domaine.¦اختر مجالًا واحدًا على الأقل.
+Add a link to your work.¦Ajoutez un lien vers votre travail.¦أضف رابطًا لأعمالك.
+Enter your name.¦Indiquez votre nom.¦اكتب اسمك.
+Enter a valid WhatsApp number.¦Indiquez un numéro WhatsApp valide.¦اكتب رقم واتساب صحيحًا.
+Thank you. Your application has been sent.¦Merci. Votre candidature est envoyée.¦شكرًا. وصلنا طلبك.
+Your application is ready in WhatsApp.¦Votre candidature est prête dans WhatsApp.¦طلبك جاهز في واتساب.
+Press send there, and attach any files in the chat.¦Appuyez sur Envoyer, et joignez vos fichiers dans la conversation.¦اضغط إرسال هناك، وأرفق ملفاتك في المحادثة.
+Hi GECKO, I’d like to work with you.¦Bonjour GECKO, j’aimerais travailler avec vous.¦مرحبًا GECKO، أودّ العمل معكم.
+## privacy
+What our forms *collect*¦Ce que nos formulaires *recueillent*¦ما الذي *تجمعه* استماراتنا
+Only what you type into them, so we can reply to you.¦Seulement ce que vous y écrivez, pour pouvoir vous répondre.¦فقط ما تكتبه فيها، كي نجيبك.
+What we collect¦Ce que nous recueillons¦ما نجمعه
+Only what you type into our forms: your name, brand, email, WhatsApp number, website or Instagram, and what you tell us about your project. On the hiring page, also the links you share. We also count page views and taps on WhatsApp, without any detail about you.¦Seulement ce que vous écrivez dans nos formulaires : votre nom, votre marque, votre e-mail, votre numéro WhatsApp, votre site ou votre Instagram, et ce que vous nous dites de votre projet. Sur la page de recrutement, aussi les liens que vous partagez. Nous comptons également les pages vues et les clics sur WhatsApp, sans aucun détail sur vous.¦فقط ما تكتبه في استماراتنا: اسمك وعلامتك وبريدك الإلكتروني ورقم واتساب وموقعك أو إنستغرام، وما تخبرنا به عن مشروعك. وفي صفحة التوظيف، الروابط التي تشاركها أيضًا. كما نحصي مشاهدات الصفحات والنقرات على واتساب، دون أي معلومة عنك.
+Why¦Pourquoi¦لماذا
+To reply to you, to understand your project and to prepare a proposal. On the hiring page, to look at your work.¦Pour vous répondre, comprendre votre projet et préparer une proposition. Sur la page de recrutement, pour regarder votre travail.¦كي نجيبك ونفهم مشروعك ونُعدّ لك عرضًا. وفي صفحة التوظيف، كي نطّلع على أعمالك.
+Where it goes¦Où ça va¦أين تذهب
+To the GECKO team only: it is saved in our team workspace. If you choose WhatsApp or email instead, your message goes through that service.¦À l’équipe GECKO uniquement : c’est enregistré dans notre espace de travail. Si vous préférez WhatsApp ou l’e-mail, votre message passe par ce service.¦إلى فريق GECKO فقط: تُحفظ في مساحة عمل الفريق. وإن اخترت واتساب أو البريد الإلكتروني، تمرّ رسالتك عبر تلك الخدمة.
+Your choices¦Vos choix¦خياراتك
+Write to us at the address below to see, correct or delete what you sent. We will answer you.¦Écrivez-nous à l’adresse ci-dessous pour voir, corriger ou supprimer ce que vous avez envoyé. Nous vous répondrons.¦راسلنا على العنوان أدناه لرؤية ما أرسلته أو تصحيحه أو حذفه. سنجيبك.
+Write to us:¦Nous écrire :¦راسلنا:
+## not found
+This page has *moved*¦Cette page a *déménagé*¦انتقلت هذه *الصفحة*
+The address may be old, or the page may have a new name.¦L’adresse est peut-être ancienne, ou la page a changé de nom.¦قد يكون العنوان قديمًا، أو تغيّر اسم الصفحة.
+Go to the home page¦Aller à l’accueil¦إلى الصفحة الرئيسية
+See the offer¦Voir l’offre¦اطّلع على الباقات
+## workspace example
+Example¦Exemple¦مثال
+Overview¦Vue d’ensemble¦نظرة عامة
+Content plan¦Plan de contenu¦خطة المحتوى
+Shoot days¦Tournages¦أيام التصوير
+Your brand¦Votre marque¦علامتك
+Growth plan¦Formule Croissance¦باقة النمو
+This month¦Ce mois-ci¦هذا الشهر
+Your month, *so far*¦Votre mois, *à ce jour*¦شهرك *حتى الآن*
+Reels delivered¦Reels livrés¦الريلز المسلَّمة
+Next shoot¦Prochain tournage¦التصوير القادم
+Thursday¦Jeudi¦الخميس
+At your place, 9:00¦Chez vous, 9 h¦في مكانك، 9:00
+Waiting for you¦En attente de vous¦بانتظارك
+2 scripts¦2 scripts¦سيناريوهان
+1 script¦1 script¦سيناريو واحد
+Nothing¦Rien¦لا شيء
+Approve before Friday¦À valider avant vendredi¦وافق قبل الجمعة
+All approved. We film on Thursday.¦Tout est validé. On tourne jeudi.¦كل شيء معتمد. نصوّر يوم الخميس.
+Hooks tested¦Accroches testées¦الافتتاحيات المختبَرة
+Two openings on every reel¦Deux ouvertures par reel¦افتتاحيتان لكل ريل
+See the month¦Voir le mois¦شاهد الشهر
+What’s working¦Ce qui marche¦ما ينجح
+Before and after¦Avant / après¦قبل وبعد
+Tutorial¦Tutoriel¦شرح
+Skit¦Sketch¦سكتش
+Comparison¦Comparaison¦مقارنة
+Carousel¦Carrousel¦كاروسيل
+Behind the scenes¦Coulisses¦كواليس
+Ready to post¦Prêt à publier¦جاهز للنشر
+In edit¦En montage¦في المونتاج
+Your approval¦À valider¦بانتظار موافقتك
+Posted¦Publié¦نُشر
+Planned¦Prévu¦مخطَّط
+Hook B wins¦L’accroche B gagne¦تفوز الافتتاحية ب
+3 of 4¦3 sur 4¦3 من 4
+Saves¦Enregistrements¦مرّات الحفظ
+Ad cuts¦Versions pub¦نسخ الإعلان
+Next month¦Le mois prochain¦الشهر القادم
+Open on the product, not the face. More before and after, and one ad cut for each.¦Ouvrir sur le produit, pas sur le visage. Plus d’avant / après, et une version pub pour chacun.¦نفتتح بالمنتج لا بالوجه. المزيد من «قبل وبعد»، ونسخة إعلان لكل واحد.
+The month, *reel by reel*¦Le mois, *reel par reel*¦الشهر، *ريلًا بريل*
+Post¦Publication¦النشر
+Reel¦Reel¦ريل
+Goes out as¦Sort en¦يُنشر كـ
+Status¦Statut¦الحالة
+Week {n}¦Semaine {n}¦الأسبوع {n}
+Reel + ad cut¦Reel + version pub¦ريل + نسخة إعلان
+The first coffee¦Le premier café¦أوّل فنجان قهوة
+Before the class¦Avant le cours¦قبل الحصة
+What’s in the box¦Dans la boîte¦ماذا في العلبة
+Three ways to wear it¦Trois façons de le porter¦ثلاث طرق لارتدائه
+Made this morning¦Fait ce matin¦صُنع هذا الصباح
+A day at the studio¦Une journée au studio¦يوم في الاستوديو
+Approve the script¦Valider le script¦وافق على السيناريو
+Two shoot *days*¦Deux jours de *tournage*¦يوما *تصوير*
+Fifteen reels and a carousel, filmed in two days.¦Quinze reels et un carrousel, tournés en deux jours.¦خمسة عشر ريلًا وكاروسيل، في يومي تصوير.
+After that¦Ensuite¦وبعده
+Two weeks later¦Deux semaines après¦بعد أسبوعين
+Where¦Lieu¦المكان
+At your place¦Chez vous¦في مكانك
+A studio in Tunis¦Un studio à Tunis¦استوديو في تونس
+Call time¦Horaires¦التوقيت
+Crew¦Équipe¦الفريق
+Director, camera, light, styling¦Réalisation, image, lumière, stylisme¦إخراج وكاميرا وإضاءة وتنسيق
+Set up and light¦Installation et lumière¦التجهيز والإضاءة
+All the hooks, A and B¦Toutes les accroches, A et B¦كل الافتتاحيات، أ وب
+Reels 1 to 4¦Reels 1 à 4¦الريلز 1 إلى 4
+Lunch¦Déjeuner¦الغداء
+Reels 5 to 8 and the carousel¦Reels 5 à 8 et le carrousel¦الريلز 5 إلى 8 والكاروسيل
+Wrap¦Fin¦النهاية
+The run of the day lands here a week before.¦Le déroulé de la journée arrive ici une semaine avant.¦يصل برنامج اليوم هنا قبل أسبوع.
+Last six weeks¦Six dernières semaines¦آخر ستة أسابيع
+What the reels *did*¦Ce que les reels ont *fait*¦ماذا *حقّقت* الريلز
+Organic¦Organique¦نشر عادي
+As ads¦En publicité¦كإعلانات
+Views|Reach¦Vues|Portée¦المشاهدات|الوصول
++31% on last month|+22% on last month¦+31 % vs mois dernier|+22 % vs mois dernier¦+31% عن الشهر الماضي|+22% عن الشهر الماضي
+Watched to the end¦Vus jusqu’au bout¦شوهدت حتى النهاية
+Reels under 20 seconds|Ad cuts under 15 seconds¦Reels de moins de 20 secondes|Versions pub de moins de 15 secondes¦ريلز أقل من 20 ثانية|نسخ إعلان أقل من 15 ثانية
+Saves and shares|Clicks¦Enregistrements et partages|Clics¦الحفظ والمشاركة|النقرات
+Before and after leads|Click rate 1.7%¦L’avant / après en tête|Taux de clic 1,7 %¦«قبل وبعد» في الصدارة|نسبة النقر 1.7%
+Profile visits|Cost per click¦Visites du profil|Coût par clic¦زيارات الحساب|تكلفة النقرة
+Up from 9.8k|Down from 0.66 DT¦Contre 9,8 k avant|Contre 0,66 DT avant¦كانت 9.8k|كانت 0.66 د.ت
+Views a week¦Vues par semaine¦المشاهدات في الأسبوع
+Thousands¦En milliers¦بالآلاف
+Hook A or hook B¦Accroche A ou B¦الافتتاحية أ أم ب
+Still watching at 3s¦Encore là à 3 s¦ما زالوا يشاهدون عند 3 ث
+An example month, with made-up figures. Click around it.¦Un mois d’exemple, avec des chiffres inventés. Cliquez dedans.¦شهر على سبيل المثال، بأرقام غير حقيقية. جرّبه بنفسك.
+Workspace sections¦Sections de l’espace client¦أقسام المساحة
+Show¦Afficher¦عرض
+An example of a client workspace in Gecko’s app¦Exemple d’espace client dans l’app Gecko¦مثال على مساحة عميل في تطبيق Gecko
+Results (tab)¦Résultats¦النتائج
+## search titles and descriptions
+GECKO Creative Studio | Reels and campaigns for brands, Tunis¦GECKO Creative Studio | Reels et campagnes pour les marques, Tunis¦GECKO Creative Studio | ريلز وحملات للعلامات، تونس
+A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from {price} DT.¦Studio de création à Tunis. Gecko prépare, tourne et monte les reels, campagnes et photos des marques, toujours au service d’un objectif précis. Formules mensuelles dès {price} DT.¦استوديو إبداعي في تونس. يتولّى Gecko تخطيط الريلز والحملات والصور وتنفيذها للعلامات، ولكل عمل هدف واضح. باقات شهرية ابتداءً من {price} د.ت.
+A creative studio in Tunis that plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal.¦Un studio de création à Tunis qui prépare, tourne et monte les reels, campagnes et photos des marques, toujours au service d’un objectif.¦استوديو إبداعي في تونس يتولّى تخطيط الريلز والحملات والصور وتنفيذها للعلامات، ولكل عمل هدف.
+Plans and projects¦Formules et projets¦الباقات والمشاريع
+Offer and plans | GECKO Creative Studio¦Offre et formules | GECKO Creative Studio¦الباقات والأسعار | GECKO Creative Studio
+Monthly content plans from {price} DT: reels with two hooks each, carousels and photographs, shoot days, editing and your own workspace.¦Formules mensuelles dès {price} DT : reels à deux accroches, carrousels et photos, jours de tournage, montage et espace client.¦باقات شهرية ابتداءً من {price} د.ت: ريلز بافتتاحيتين وكاروسيل وصور وأيام تصوير ومونتاج ومساحة عمل خاصة بك.
+Work | GECKO Creative Studio¦Réalisations | GECKO Creative Studio¦أعمالنا | GECKO Creative Studio
+Reels, campaigns and photographs by Gecko, a creative studio in Tunis.¦Les reels, campagnes et photos de Gecko, studio de création à Tunis.¦ريلز وحملات وصور من Gecko، استوديو إبداعي في تونس.
+The studio | GECKO Creative Studio¦Le studio | GECKO Creative Studio¦الاستوديو | GECKO Creative Studio
+Gecko is a creative studio in Tunis led by Heni Barhoumi. One team plans, shoots and edits reels, campaigns and photographs for brands.¦Gecko est un studio de création à Tunis, dirigé par Heni Barhoumi. Une seule équipe prépare, tourne et monte les reels, campagnes et photos des marques.¦Gecko استوديو إبداعي في تونس يقوده Heni Barhoumi. فريق واحد يتولّى تخطيط الريلز والحملات والصور وتصويرها ومونتاجها.
+Contact | GECKO Creative Studio¦Contact | GECKO Creative Studio¦تواصل معنا | GECKO Creative Studio
+Tell Gecko about your brand and what the next months should move. Five quick steps, or WhatsApp and email.¦Parlez à Gecko de votre marque et de vos objectifs pour les prochains mois. Cinq étapes rapides, ou WhatsApp et e-mail.¦حدّث Gecko عن علامتك وعمّا تريد تحقيقه في الأشهر القادمة. خمس خطوات سريعة، أو واتساب والبريد الإلكتروني.
+Work with us | GECKO Creative Studio¦Travailler avec nous | GECKO Creative Studio¦اعمل معنا | GECKO Creative Studio
+GECKO works with on-camera talent and production specialists across advertising, campaigns and visual projects.¦GECKO travaille avec des talents face caméra et des professionnels de la production, pour des publicités, des campagnes et des projets visuels.¦يعمل GECKO مع وجوه أمام الكاميرا ومختصّين في الإنتاج، في الإعلانات والحملات والمشاريع البصرية.
+Privacy | GECKO Creative Studio¦Confidentialité | GECKO Creative Studio¦الخصوصية | GECKO Creative Studio
+What the GECKO forms collect, why, and how to ask us to change or delete it.¦Ce que recueillent les formulaires GECKO, pourquoi, et comment nous demander de le corriger ou de le supprimer.¦ما الذي تجمعه استمارات GECKO، ولماذا، وكيف تطلب تعديله أو حذفه.

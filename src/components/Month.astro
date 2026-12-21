@@ -1,13 +1,16 @@
 ---
 // How a month runs: four steps side by side. A word and a line each.
 import { month } from '../data/offer';
+import { useT } from '../i18n/t';
+import type { Locale } from '../i18n/locales';
+const t = useT((Astro.props as { lang: Locale }).lang);
 ---
 <ol class="steps">
   {month.map((s, i) => (
     <li class="rv">
       <p class="n label" aria-hidden="true">{i + 1}</p>
-      <p class="head">{s.name}</p>
-      <p class="body">{s.line}</p>
+      <p class="head">{t(s.name)}</p>
+      <p class="body">{t(s.line)}</p>
     </li>
   ))}
 </ol>

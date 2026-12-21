@@ -10,7 +10,7 @@ const star = '<path d="M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14
 ---
 <div class={`strip ${tone} ${type} ${size}`} style={tilt ? `--tilt:${tilt}deg` : undefined} aria-hidden="true">
   <div class="run" style={`--dur:${dur}s`} data-run={speed} data-rev={rev ? '' : undefined}>
-    {[0, 1, 2, 3].map(() => <ul>{items.map((x) => <li>{x}<svg class="st" viewBox="-100 -100 200 200" set:html={star} /></li>)}</ul>)}
+    {[0, 1, 2, 3].map(() => <ul>{items.map((x) => <li><span dir="auto">{x}</span><svg class="st" viewBox="-100 -100 200 200" set:html={star} /></li>)}</ul>)}
   </div>
 </div>
 <style>

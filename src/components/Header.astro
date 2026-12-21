@@ -5,67 +5,53 @@
 // home page that happens once the opening has played, so nothing competes with it; elsewhere after a short scroll.
 // On phones: the short logo and a Menu button that opens a white sheet.
 import Logo from './Logo.astro';
-import { href, locales, type Locale } from '../i18n/locales';
+import { href, locales, langNames, dir, type Locale } from '../i18n/locales';
+import { useT } from '../i18n/t';
 import { site } from '../data/site';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
+const t = useT(lang);
 const links = [['offer', 'Offer'], ['work', 'Work'], ['studio', 'Studio'], ['contact', 'Contact']] as const;
 const path = Astro.url.pathname;
-// Languages, English first. Only English is built for now (src/i18n/locales.ts); French and Arabic show as coming,
-// and become links once they are added to locales.
-const langs = [
-  { code: 'en', short: 'EN', name: 'English', dir: 'ltr' },
-  { code: 'fr', short: 'FR', name: 'Français', dir: 'ltr' },
-  { code: 'ar', short: 'AR', name: 'العربية', dir: 'rtl' },
-] as const;
-const built = (code: string) => (locales as readonly string[]).includes(code);
-const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
+const here = (code: string) => (/^\/[a-z]{2}\//.test(path) ? path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`) : `/${code}/`);
 ---
 <header class="hd" data-header>
   <div class="wrap bar">
-    <a class="brand" href={href(lang)} aria-label="GECKO Creative Studio, home">
+    <a class="brand" href={href(lang)} aria-label={t('GECKO Creative Studio, home')}>
       <Logo class="full" /><Logo variant="short" class="short" />
     </a>
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" aria-label={t('Main')}>
       <ul data-track>
-        {links.map(([id, label]) => <li><a href={href(lang, id)} aria-current={path.startsWith(href(lang, id)) ? 'page' : undefined}>{label}</a></li>)}
+        {links.map(([id, label]) => <li><a href={href(lang, id)} aria-current={path.startsWith(href(lang, id)) ? 'page' : undefined}>{t(label)}</a></li>)}
       </ul>
     </nav>
     <div class="side">
       <div class="lang" data-lang>
-        <button type="button" class="lang-b" aria-expanded="false" aria-controls="lang-list" aria-label={`Language: ${langs.find((l) => l.code === lang)?.name}`} data-lang-b>
+        <button type="button" class="lang-b" aria-expanded="false" aria-controls="lang-list" aria-label={`${t('Language')}: ${langNames[lang].name}`} data-lang-b>
           <svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z" /></svg>
-          <span>{langs.find((l) => l.code === lang)?.short}</span>
+          <span>{langNames[lang].short}</span>
         </button>
         <ul class="lang-list" id="lang-list" hidden data-lang-list>
-          {langs.map((l) => (
-            <li>
-              {l.code === lang ? <span class="lo on" aria-current="true" lang={l.code} dir={l.dir}>{l.name}</span>
-                : built(l.code) ? <a class="lo" href={here(l.code)} lang={l.code} dir={l.dir} hreflang={l.code}>{l.name}</a>
-                : <span class="lo soon" aria-disabled="true"><span lang={l.code} dir={l.dir}>{l.name}</span><small>Soon</small></span>}
-            </li>
-          ))}
+          {locales.map((l) => <li><a class:list={['lo', { on: l === lang }]} href={here(l)} lang={l} dir={dir(l)} hreflang={l} aria-current={l === lang ? 'true' : undefined} data-set-lang={l}>{langNames[l].name}</a></li>)}
         </ul>
       </div>
-      <a class="btn" href={href(lang, 'contact')}>Start a project</a>
+      <a class="btn" href={href(lang, 'contact')}>{t('Start a project')}</a>
       <button type="button" class="menu-b" aria-expanded="false" aria-controls="menu" data-menu-b>
-        <span class="mb-open">Menu</span><span class="mb-close">Close</span>
+        <span class="mb-open">{t('Menu')}</span><span class="mb-close">{t('Close')}</span>
       </button>
     </div>
   </div>
   <div class="sheet" id="menu" data-menu hidden>
-    <nav class="wrap sheet-in" aria-label="Menu">
+    <nav class="wrap sheet-in" aria-label={t('Menu')}>
       <ol>
-        {links.map(([id, label]) => <li><a href={href(lang, id)} aria-current={path.startsWith(href(lang, id)) ? 'page' : undefined}><span>{label}</span><span class="label" aria-hidden="true">→</span></a></li>)}
+        {links.map(([id, label]) => <li><a href={href(lang, id)} aria-current={path.startsWith(href(lang, id)) ? 'page' : undefined}><span>{t(label)}</span><span class="label" aria-hidden="true">→</span></a></li>)}
       </ol>
       <div class="sheet-foot">
-        <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
-        <a class="link" href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a>
-        <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
-        <p class="sheet-lang" aria-label="Language">
-          {langs.map((l) => l.code === lang ? <span class="on" aria-current="true">{l.short}</span>
-            : built(l.code) ? <a href={here(l.code)} lang={l.code} hreflang={l.code}>{l.short}</a>
-            : <span class="soon" aria-disabled="true" title={`${l.name}, soon`}>{l.short}</span>)}
+        <a class="btn" href={href(lang, 'contact')}>{t('Start a project')} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="link" href={site.whatsapp} rel="noopener">{t('WhatsApp')} <bdi dir="ltr">{site.phone}</bdi></a>
+        <a class="link" href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a>
+        <p class="sheet-lang" aria-label={t('Language')}>
+          {locales.map((l) => <a class:list={[{ on: l === lang }]} href={here(l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined} data-set-lang={l}>{langNames[l].name}</a>)}
         </p>
       </div>
     </nav>
@@ -89,6 +75,8 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
   track.querySelectorAll<HTMLElement>('a').forEach((a) => { a.addEventListener('pointerenter', () => moveTo(a)); a.addEventListener('focus', () => moveTo(a)); });
   track.addEventListener('pointerleave', () => moveTo(here)); track.addEventListener('focusout', () => moveTo(here));
   moveTo(here); document.fonts?.ready.then(() => { moveTo(here); requestAnimationFrame(() => track.classList.add('live')); });
+  // The language someone picks is remembered for their next visit to the home address (pages/index.astro).
+  hd.querySelectorAll<HTMLElement>('[data-set-lang]').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.setLang!); } catch { /* private window */ } }));
   // Menu sheet (phones): Escape closes it, focus stays inside while it is open.
   const setOpen = (open: boolean) => {
     btn.setAttribute('aria-expanded', String(open));
@@ -122,35 +110,38 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
 <style>
   .hd { position: fixed; inset: 0 0 auto 0; z-index: 50; color: var(--ink); pointer-events: none; }
   .hd > * { pointer-events: auto; }
+  /* A finger gets 44px even where the eye sees 38. */
+  .side :is(.btn, .lang-b)::after, .nav a::after { content: ''; position: absolute; inset: -4px 0; }
+  .lang-b { position: relative; }
+  /* On a black scene (the shoot, on home) the bar turns white. */
+  .hd { transition: color 300ms linear; }
   /* White behind the bar at the top of a page; on home the first screen shows through. */
   .hd::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--white); transition: opacity 260ms linear; }
   .hd:global(.scrolled)::before, :global(body:has(.film)) .hd::before { opacity: 0; }
   .bar { --t: 620ms var(--ease-out-lux); position: relative; width: min(100%, var(--page)); height: var(--header); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; transition: width var(--t), height var(--t), padding var(--t), transform var(--t); }
-  .bar::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); box-shadow: 0 0 0 1px rgba(10, 10, 10, .07), 0 2px 6px rgba(10, 10, 10, .05), 0 24px 48px -20px rgba(10, 10, 10, .32); opacity: 0; transition: opacity 260ms linear; }
-  .hd:global(.scrolled:not(.open)) .bar { width: min(100% - 32px, 1040px); height: 64px; padding-inline: 26px 10px; transform: translateY(14px); }
+  .bar::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: rgba(255, 255, 255, .95); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); box-shadow: 0 0 0 1px rgba(10, 10, 10, .07), 0 2px 6px rgba(10, 10, 10, .05), 0 24px 48px -20px rgba(10, 10, 10, .32); opacity: 0; transition: opacity 260ms linear; }
+  .hd:global(.scrolled:not(.open)) .bar { width: min(100% - 32px, 940px); height: 56px; padding-inline: 24px 9px; transform: translateY(12px); }
   .hd:global(.scrolled:not(.open)) .bar::before { opacity: 1; }
   .brand { justify-self: start; display: flex; align-items: center; min-height: 44px; color: inherit; }
-  .brand :global(.full) { width: 212px; }
+  .brand :global(.full) { width: 200px; }
   .brand :global(.short) { display: none; width: 84px; }
   .nav ul { position: relative; display: flex; }
   .nav ul::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w, 0); transform: translateX(var(--x, 0)); opacity: var(--o, 0); border-radius: 999px; background: rgba(10, 10, 10, .06); }
   .nav ul:global(.live)::before { transition: transform 420ms var(--ease-out-lux), width 420ms var(--ease-out-lux), opacity 200ms linear; }
-  .nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 17px; border-radius: 999px; font-size: 16px; font-weight: 500; letter-spacing: -.005em; text-decoration: none; }
-  .side { justify-self: end; display: flex; align-items: center; gap: 8px; }
-  .side .btn { min-height: 44px; padding-inline: 20px; font-size: 16px; }
-  .side .btn, .lang-b { flex: none; white-space: nowrap; }
+  .nav a { position: relative; display: inline-flex; align-items: center; min-height: 38px; padding: 0 15px; border-radius: 999px; font-size: 15px; font-weight: 500; letter-spacing: -.005em; text-decoration: none; }
+  .side { justify-self: end; display: flex; align-items: center; gap: 4px; }
+  .side .btn { min-height: 38px; padding-inline: 17px; font-size: 15px; }
+  .side .btn, .lang-b { flex: none; white-space: nowrap; transition: background 300ms linear, color 300ms linear; }
   .lang { position: relative; }
-  .lang-b { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 16px; font-weight: 500; transition: background 200ms var(--ease); }
+  .lang-b { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 10px; border-radius: 999px; font-size: 15px; font-weight: 500; transition: background 200ms var(--ease); }
   .lang-b:hover, .lang-b[aria-expanded='true'] { background: rgba(10, 10, 10, .05); }
-  .globe { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; flex: none; }
-  .lang-list { position: absolute; right: 0; top: calc(100% + 8px); min-width: 200px; padding: 8px; border-radius: 16px; background: var(--white); box-shadow: 0 0 0 1px var(--hair), 0 16px 40px -16px rgba(10, 10, 10, .28); display: grid; gap: 2px; }
+  .globe { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; flex: none; }
+  .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); min-width: 200px; padding: 8px; border-radius: 16px; background: var(--white); box-shadow: 0 0 0 1px var(--hair), 0 16px 40px -16px rgba(10, 10, 10, .28); display: grid; gap: 2px; }
   .lang-list[hidden] { display: none; }
-  .lo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 17px; text-decoration: none; color: var(--ink); }
+  .lo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 16px; text-decoration: none; color: var(--ink); }
   a.lo:hover, .lo.on { background: rgba(10, 10, 10, .05); }
   .lo.on { font-weight: 600; }
-  .lo.soon { cursor: default; } .lo.soon > span { opacity: .6; }
-  .lo small { font-size: 13px; opacity: .7; }
-  .menu-b { display: none; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 16px; font-weight: 500; }
+  .menu-b { display: none; min-height: 42px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 16px; font-weight: 500; }
   .mb-close { display: none; }
   .hd:global(.open) .mb-open { display: none; } .hd:global(.open) .mb-close { display: inline; }
   .sheet { position: fixed; inset: var(--header) 0 0 0; background: var(--white); overflow-y: auto; }
@@ -163,10 +154,9 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
   .sheet-foot { display: grid; gap: 8px; justify-items: start; }
   .sheet-foot .btn { width: 100%; justify-content: space-between; margin-bottom: 8px; min-height: 60px; }
   .sheet-foot .btn .arr { width: 46px; height: 46px; }
-  .sheet-lang { display: flex; gap: 8px; margin: 8px 0 0 -12px; }
-  .sheet-lang > * { display: grid; place-items: center; min-width: 48px; min-height: 48px; color: inherit; text-decoration: none; }
+  .sheet-lang { display: flex; gap: 8px; margin-block-start: 8px; margin-inline-start: -8px; }
+  .sheet-lang > * { display: grid; place-items: center; padding-inline: 8px; min-height: 48px; color: inherit; text-decoration: none; }
   .sheet-lang .on { font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
-  .sheet-lang .soon { opacity: .6; }
   @media (max-width: 1080px) { .brand :global(.full) { display: none; } .brand :global(.short) { display: inline-block; } }
   @media (max-width: 900px) {
     .nav, .lang, .side .btn { display: none; }
@@ -174,6 +164,6 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
     .menu-b { display: block; }
   }
     .hd:global(.open) { background: var(--white); }
-  @media (max-width: 900px) { .hd:global(.scrolled:not(.open)) .bar { width: calc(100% - 24px); height: 60px; padding-inline: 20px 8px; transform: translateY(10px); } }
+  @media (max-width: 900px) { .hd:global(.scrolled:not(.open)) .bar { width: calc(100% - 24px); height: 58px; padding-inline: 20px 8px; transform: translateY(10px); } }
   @media (prefers-reduced-motion: reduce) { .bar, .nav ul::before { transition: none !important; } }
 </style>

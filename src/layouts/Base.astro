@@ -5,32 +5,39 @@ import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 import { plans } from '../data/plans';
 import { around } from '../data/offer';
-import type { Locale } from '../i18n/locales';
+import { useT } from '../i18n/t';
+import { locales, dir, type Locale } from '../i18n/locales';
 interface Props { lang: Locale; title: string; description: string; image?: string; noindex?: boolean; schema?: Record<string, unknown>; org?: boolean }
 const { lang, title, description, image = '/og.png', noindex = false, schema, org = false } = Astro.props;
+const t = useT(lang);
+// The same page in the other languages, for search engines.
+const twin = (l: string) => abs(Astro.url.pathname.replace(/^\/[a-z]{2}(?=\/)/, `/${l}`));
 const abs = (p: string) => new URL(p, Astro.site).href;
 const url = abs(Astro.url.pathname);
 // Who GECKO is, for search engines: the studio, where it is, how to reach it, the monthly plans and the rest of its work.
 const orgData = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': abs('/#studio'), name: site.name, alternateName: 'GECKO',
-  url: abs('/en/'), logo: abs('/icon-512.png'), image: abs('/og.png'), description: 'A creative studio in Tunis that plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal.',
+  url: abs(`/${lang}/`), logo: abs('/icon-512.png'), image: abs('/og.png'), description: t('A creative studio in Tunis that plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal.'),
   email: site.email, telephone: site.phone, areaServed: ['Tunisia', 'Worldwide'],
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.country }, sameAs: [site.instagram],
-  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Plans and projects', itemListElement: [
-    ...plans.filter((p) => p.amount).map((p) => ({ '@type': 'Offer', name: `${p.name} plan`, description: `${p.size}. ${p.items.join(', ')}.`,
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: t('Plans and projects'), itemListElement: [
+    ...plans.filter((p) => p.amount).map((p) => ({ '@type': 'Offer', name: t(p.name), description: `${t(p.key)}. ${p.short.map((x) => t(x)).join(', ')}.`,
       priceSpecification: p.id === 'test' ? { '@type': 'PriceSpecification', price: p.amount, priceCurrency: 'TND' } : { '@type': 'UnitPriceSpecification', price: p.amount, priceCurrency: 'TND', unitText: 'MONTH' } })),
-    ...around.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.line } })),
+    ...around.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t(s.name), description: t(s.line) } })),
   ] },
 };
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} dir={dir(lang)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {!noindex && locales.map((l) => <link rel="alternate" hreflang={l} href={twin(l)} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={twin('en')} />}
+    {lang === 'ar' && <><link rel="preload" href="/fonts/markazi-arabic.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin /></>}
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
@@ -41,7 +48,7 @@ const orgData = {
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={{ en: 'en_US', fr: 'fr_FR', ar: 'ar_TN' }[lang]} />
     <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -54,7 +61,7 @@ const orgData = {
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t('Skip to content')}</a>
     <Header lang={lang} />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer lang={lang} />

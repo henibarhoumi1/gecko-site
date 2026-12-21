@@ -2,9 +2,11 @@
 // The footer: the stitched gecko, sewn in as it comes into view, then the pages and every way to reach the studio.
 import Logo from './Logo.astro';
 import { site } from '../data/site';
+import { useT } from '../i18n/t';
 import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
+const t = useT(lang);
 const d = (await import('../assets/brand/stitched-gecko.svg?raw')).default.match(/ d="([^"]+)"/)![1];
 const year = new Date().getFullYear();
 ---
@@ -16,32 +18,32 @@ const year = new Date().getFullYear();
     </svg>
     <div class="cols">
       <div class="col">
-        <p class="label">Studio</p>
-        <p class="body">{site.name}<br />{site.city}, Tunisia. Working worldwide.</p>
+        <p class="label">{t('Studio')}</p>
+        <p class="body"><bdi>{site.name}</bdi><br />{t('Tunis, Tunisia. Working worldwide.')}</p>
       </div>
       <div class="col">
-        <p class="label">Reach us</p>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-        <a href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a>
-        <a href={site.instagram} rel="noopener">Instagram {site.instagramHandle}</a>
+        <p class="label">{t('Reach us')}</p>
+        <a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a>
+        <a href={site.whatsapp} rel="noopener">{t('WhatsApp')} <bdi dir="ltr">{site.phone}</bdi></a>
+        <a href={site.instagram} rel="noopener">{t('Instagram')} <bdi dir="ltr">{site.instagramHandle}</bdi></a>
       </div>
       <div class="col">
-        <p class="label">Pages</p>
-        <a href={href(lang, 'offer')}>Offer</a>
-        <a href={href(lang, 'work')}>Work</a>
-        <a href={href(lang, 'studio')}>Studio</a>
-        <a href={href(lang, 'contact')}>Contact</a>
+        <p class="label">{t('Pages')}</p>
+        <a href={href(lang, 'offer')}>{t('Offer')}</a>
+        <a href={href(lang, 'work')}>{t('Work')}</a>
+        <a href={href(lang, 'studio')}>{t('Studio')}</a>
+        <a href={href(lang, 'contact')}>{t('Contact')}</a>
       </div>
       <div class="col">
-        <p class="label">More</p>
-        <a href={site.portal} rel="noopener">Client workspace</a>
-        <a href={href(lang, 'join')}>Work with us</a>
-        <a href={href(lang, 'privacy')}>Privacy</a>
+        <p class="label">{t('More')}</p>
+        <a href={site.portal} rel="noopener">{t('Client workspace')}</a>
+        <a href={href(lang, 'join')}>{t('Work with us')}</a>
+        <a href={href(lang, 'privacy')}>{t('Privacy')}</a>
       </div>
     </div>
     <div class="base">
-      <a class="brand" href={href(lang)} aria-label="GECKO Creative Studio, home"><Logo variant="mark" /></a>
-      <p class="label">© {year} {site.name}</p>
+      <a class="brand" href={href(lang)} aria-label={t('GECKO Creative Studio, home')}><Logo variant="mark" /></a>
+      <p class="label"><bdi dir="ltr">© {year} {site.name}</bdi></p>
     </div>
   </div>
 </footer>
@@ -53,7 +55,7 @@ const year = new Date().getFullYear();
   .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--gap); }
   .col { display: grid; gap: 2px; align-content: start; justify-items: start; }
   .col .label { margin-bottom: 10px; }
-  .col a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; }
+  .col a { display: inline-flex; align-items: center; gap: .35em; min-height: 36px; text-decoration: none; }
   .col a:hover { text-decoration: underline; }
   .base { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-top: clamp(56px, 7vw, 104px); }
   /* The (g) mark: the name is already written above, so the sign-off only needs the mark, a little larger than the type around it. */

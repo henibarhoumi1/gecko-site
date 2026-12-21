@@ -6,6 +6,7 @@ import Base from '../../../layouts/Base.astro';
 import { render } from 'astro:content';
 import Close from '../../../components/Close.astro';
 import { getWork, type Project } from '../../../data/work';
+import { useT } from '../../../i18n/t';
 import { locales, href, type Locale } from '../../../i18n/locales';
 import { site } from '../../../data/site';
 export async function getStaticPaths() {
@@ -15,10 +16,11 @@ export async function getStaticPaths() {
 interface Props { p: Project; next: Project }
 const { p, next } = Astro.props;
 const lang = Astro.params.lang as Locale;
+const t = useT(lang);
 const d = p.data;
 const { Content } = await render(p);
 const hasBody = !!p.body?.trim();
-const meta = [d.showBrand && d.brand ? ['Brand', d.brand] : null, d.category ? ['Category', d.category] : null, d.format ? ['Format', d.format] : null, d.year ? ['Year', d.year] : null].filter(Boolean) as [string, string][];
+const meta = [d.showBrand && d.brand ? [t('Brand'), d.brand] : null, d.category ? [t('Category'), d.category] : null, d.format ? [t('Format'), d.format] : null, d.year ? [t('Year'), d.year] : null].filter(Boolean) as [string, string][];
 const abs = (x: string) => new URL(x, Astro.site).href;
 const schema = d.video ? {
   '@context': 'https://schema.org', '@type': 'VideoObject', name: d.title, description: d.concept ?? d.title,
@@ -30,16 +32,16 @@ const schema = d.video ? {
   <article class="section first">
     <div class="wrap grid pj">
       <div class="info">
-        <p class="label"><a href={href(lang, 'work')}>Work</a> · {d.title}</p>
+        <p class="label"><a href={href(lang, 'work')}>{t('Work')}</a> · {d.title}</p>
         <h1 class="title" aria-label={d.title}>{d.title}<Stars /></h1>
         {meta.length > 0 && <dl class="box cells meta" style={`--n:${meta.length}`}>{meta.map(([k, v]) => <div><dt class="label">{k}</dt><dd class="name">{v}</dd></div>)}</dl>}
-        {d.concept && <div class="block rv"><h2 class="label">The idea</h2><p class="lead">{d.concept}</p></div>}
+        {d.concept && <div class="block rv"><h2 class="label">{t('The idea')}</h2><p class="lead">{d.concept}</p></div>}
         {d.credit && <p class="label credit rv">{d.credit.replace('GECKO', 'Gecko')}</p>}
         {hasBody && <div class="block body"><Content /></div>}
-        {d.production?.length ? <div class="block"><h2 class="label">Production</h2><ul class="list body">{d.production.map((x) => <li>{x}</li>)}</ul></div> : null}
-        {d.deliverables?.length ? <div class="block"><h2 class="label">Deliverables</h2><ul class="list body">{d.deliverables.map((x) => <li>{x}</li>)}</ul></div> : null}
-        {d.results?.length ? <div class="block"><h2 class="label">Results</h2><dl class="box rows">{d.results.map((r) => <div><dt class="label">{r.label}</dt><dd class="name">{r.value}</dd></div>)}</dl></div> : null}
-        {next.id !== p.id && <a class="link" href={href(lang, `work/${next.id}`)}>Next: {next.data.title} <span aria-hidden="true">→</span></a>}
+        {d.production?.length ? <div class="block"><h2 class="label">{t('Production')}</h2><ul class="list body">{d.production.map((x) => <li>{x}</li>)}</ul></div> : null}
+        {d.deliverables?.length ? <div class="block"><h2 class="label">{t('Deliverables')}</h2><ul class="list body">{d.deliverables.map((x) => <li>{x}</li>)}</ul></div> : null}
+        {d.results?.length ? <div class="block"><h2 class="label">{t('Results')}</h2><dl class="box rows">{d.results.map((r) => <div><dt class="label">{r.label}</dt><dd class="name">{r.value}</dd></div>)}</dl></div> : null}
+        {next.id !== p.id && <a class="link" href={href(lang, `work/${next.id}`)}>{t('Next')}: {next.data.title} <span aria-hidden="true">→</span></a>}
       </div>
       <figure class="film rv" data-film>
         {d.video ? (

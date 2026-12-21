@@ -1,0 +1,18 @@
+---
+// The top of every page but home: the page headline, one lead, the actions if there are any, and the star beside it.
+// Put something else in the `visual` slot to replace the star.
+import Sh from './Sh.astro';
+import Chrome from './Chrome.astro';
+interface Props { title: string; lead?: string; id?: string }
+const { title, lead, id } = Astro.props;
+---
+<header class="wrap ph-head">
+  <div class="say"><Sh as="h1" size="title" id={id} title={title} lead={lead} />{Astro.slots.has('default') && <div class="acts"><slot /></div>}</div>
+  <div class="vis"><slot name="visual"><Chrome /></slot></div>
+</header>
+<style>
+  .ph-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: 40px var(--gap); padding-top: calc(var(--header) + clamp(32px, 4.5vw, 64px)); isolation: isolate; }
+  .say { display: grid; gap: 40px; justify-items: start; } .say :global(.sh + *) { margin-top: 0; }
+  .vis { justify-self: end; width: min(100%, 420px); margin-inline-end: -3%; }
+  @media (max-width: 860px) { .ph-head { grid-template-columns: minmax(0, 1fr); gap: 8px; } .vis { grid-row: 1; justify-self: start; width: 44vw; margin-inline-start: -5%; margin-block-end: -4%; } .say { gap: 28px; } }
+</style>

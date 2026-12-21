@@ -20,10 +20,10 @@ export const principles = [
 
 // Who Gecko works with best.
 export const niches = [
-  { name: 'Wellness', line: 'Pilates studios, coaches, wellness' },
-  { name: 'Food', line: 'Cafés, desserts, restaurants' },
-  { name: 'Fashion', line: 'Labels and concept stores' },
-  { name: 'Beauty', line: 'Salons and beauty brands' },
-  { name: 'E-commerce', line: 'Brands that sell online' },
-  { name: 'Consumer brands', line: 'Products people buy every week' },
+  { name: 'Wellness', pic: 'pilates', line: 'Pilates studios, coaches, wellness' },
+  { name: 'Food', pic: 'macaron', line: 'Cafés, desserts, restaurants' },
+  { name: 'Fashion', pic: 'bag', line: 'Labels and concept stores' },
+  { name: 'Beauty', pic: 'perfume', line: 'Salons and beauty brands' },
+  { name: 'E-commerce', pic: 'parcel', line: 'Brands that sell online' },
+  { name: 'Consumer brands', pic: 'coffee', line: 'Products people buy every week' },
 ];

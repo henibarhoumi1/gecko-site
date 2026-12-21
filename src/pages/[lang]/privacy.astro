@@ -1,10 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Sh from '../../components/Sh.astro';
+import Head from '../../components/Head.astro';
 import { site } from '../../data/site';
+import { useT } from '../../i18n/t';
 import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
+const t = useT(lang);
 const blocks = [
   ['What we collect', 'Only what you type into our forms: your name, brand, email, WhatsApp number, website or Instagram, and what you tell us about your project. On the hiring page, also the links you share. We also count page views and taps on WhatsApp, without any detail about you.'],
   ['Why', 'To reply to you, to understand your project and to prepare a proposal. On the hiring page, to look at your work.'],
@@ -12,19 +14,16 @@ const blocks = [
   ['Your choices', 'Write to us at the address below to see, correct or delete what you sent. We will answer you.'],
 ];
 ---
-<Base lang={lang} title="Privacy | GECKO Creative Studio" description="What the GECKO forms collect, why, and how to ask us to change or delete it.">
-  <section class="section first">
-    <div class="wrap">
-      <Sh as="h1" size="title" name="Privacy" title="What our forms *collect*" lead="Only what you type into them, so we can reply to you." />
-      <div class="box rows b rv">
-        {blocks.map(([t, d]) => <div><h2 class="name">{t}</h2><p class="body">{d}</p></div>)}
-      </div>
-      <p class="mail"><a class="btn" href={`mailto:${site.email}`}>Write to us: {site.email}</a></p>
-    </div>
-  </section>
+<Base lang={lang} title={t('Privacy | GECKO Creative Studio')} description={t('What the GECKO forms collect, why, and how to ask us to change or delete it.')}>
+  <Head title={t('What our forms *collect*')} lead={t('Only what you type into them, so we can reply to you.')} />
+  <section class="section"><div class="wrap">
+    <dl class="pv">{blocks.map(([h, d]) => <div><dt class="head">{t(h)}</dt><dd class="body">{t(d)}</dd></div>)}</dl>
+    <p class="mail body">{t('Write to us:')} <a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></p>
+  </div></section>
 </Base>
 <style>
-  .b { max-width: 980px; }
-  .mail { margin-top: 32px; }
-  .mail .btn { max-width: 100%; white-space: normal; text-align: left; padding-block: 14px; overflow-wrap: anywhere; }
+  .pv { border-radius: 28px; box-shadow: var(--sh-2); overflow: hidden; }
+  .pv div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 12px var(--gap); padding: 36px 40px; } .pv div + div { border-top: 1px solid var(--hair); } .pv dd { max-width: 42em; }
+  .mail { margin-top: 32px; padding-inline-start: 40px; } .mail a { display: inline-block; padding-block: 9px; font-weight: 500; }
+  @media (max-width: 860px) { .pv div { grid-template-columns: minmax(0, 1fr); padding: 28px 24px; } .mail { padding-inline-start: 0; } }
 </style>

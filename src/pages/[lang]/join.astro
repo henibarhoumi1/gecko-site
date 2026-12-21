@@ -2,41 +2,41 @@
 // Hiring: talent, creators and crew. The application opens in WhatsApp (or goes by email with a Web3Forms key),
 // with everything filled in. Files travel as links, or in the WhatsApp chat.
 import Base from '../../layouts/Base.astro';
-import Sh from '../../components/Sh.astro';
+import Head from '../../components/Head.astro';
 import { site } from '../../data/site';
+import { useT } from '../../i18n/t';
 import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
+const t = useT(lang);
 const roles = ['On-camera talent', 'UGC creator', 'DOP / camera', 'Editor', 'Motion designer', 'Photographer', 'Scriptwriter', 'Stylist / makeup', 'Sound', 'Something else'];
 const levels = ['Just starting', '1 to 3 years', '3 years or more'];
+const say = Object.fromEntries(['Choose at least one role.', 'Add a link to your work.', 'Enter your name.', 'Enter a valid WhatsApp number.', 'Thank you. Your application has been sent.', 'Your application is ready in WhatsApp.', 'Press send there, and attach any files in the chat.', 'Hi GECKO, I’d like to work with you.'].map((k) => [k, t(k)]));
 const wa = site.whatsapp.replace('https://wa.me/', '');
 ---
-<Base lang={lang} title="Work with us | GECKO Creative Studio" description="GECKO works with on-camera talent and production specialists across advertising, campaigns and visual projects.">
-  <section class="section first page">
+<Base lang={lang} title={t('Work with us | GECKO Creative Studio')} description={t('GECKO works with on-camera talent and production specialists across advertising, campaigns and visual projects.')}>
+  <Head title={t('Make the work *with us*')} lead={t('We bring in on-camera talent, creators and crew for each project. Share a link to your work, and we’ll be in touch when there’s a fit.')} />
+  <section class="section">
     <div class="wrap">
-      <Sh as="h1" size="title" name="Work with us" title="Make the work *with us*" lead="We bring in on-camera talent, creators and crew for each project. Share a link to your work, and we’ll be in touch when there’s a fit." />
-    </div>
-    <div class="wrap grid body-g">
-      <div class="h"><p class="label">Talent · creators · crew</p></div>
-      <form class="form" data-join novalidate data-wa={wa} data-key={site.formKey} action="https://api.web3forms.com/submit" method="POST">
+      <form class="form" data-join novalidate data-wa={wa} data-key={site.formKey} data-say={JSON.stringify(say)} action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value={site.formKey} />
         <input type="hidden" name="subject" value="New application from gecko-creative.com" />
         <fieldset class="full">
-          <legend class="lab">What do you work in? <span class="opt">Choose all that apply.</span></legend>
-          <div class="roles">{roles.map((r) => <label class="chk"><input type="checkbox" name="role" value={r} /><span>{r}</span></label>)}</div>
+          <legend class="lab">{t('What do you work in?')} <span class="opt">{t('Choose all that apply.')}</span></legend>
+          <div class="roles">{roles.map((r) => <label class="chk"><input type="checkbox" name="role" value={r} /><span>{t(r)}</span></label>)}</div>
           <p class="err" data-err="role"></p>
         </fieldset>
         <fieldset class="full">
-          <legend class="lab">How much experience do you have?</legend>
-          <div class="roles">{levels.map((r) => <label class="chk"><input type="radio" name="level" value={r} /><span>{r}</span></label>)}</div>
+          <legend class="lab">{t('How much experience do you have?')}</legend>
+          <div class="roles">{levels.map((r) => <label class="chk"><input type="radio" name="level" value={r} /><span>{t(r)}</span></label>)}</div>
         </fieldset>
-        <div class="field full"><label for="j-links">Links to your work: portfolio, Instagram, Drive or Vimeo</label><textarea class="input" id="j-links" name="links" rows="2" required></textarea><p class="err" data-err="links"></p></div>
-        <div class="field half"><label for="j-name">Name</label><input class="input" id="j-name" name="name" autocomplete="name" required /><p class="err" data-err="name"></p></div>
-        <div class="field half"><label for="j-city">City <span class="opt">(optional)</span></label><input class="input" id="j-city" name="city" autocomplete="address-level2" /></div>
-        <div class="field half"><label for="j-phone">WhatsApp</label><input class="input" id="j-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required /><p class="err" data-err="phone"></p></div>
-        <div class="field half"><label for="j-email">Email <span class="opt">(optional)</span></label><input class="input" id="j-email" name="email" type="email" autocomplete="email" /></div>
-        <div class="field full"><label for="j-note">Anything else? <span class="opt">(optional)</span></label><textarea class="input" id="j-note" name="note" rows="3"></textarea></div>
-        <div class="full send"><button class="btn" type="submit">{site.formKey ? 'Send my application' : 'Send on WhatsApp'} <span class="arr" aria-hidden="true">→</span></button></div>
+        <div class="field full"><label for="j-links">{t('Links to your work: portfolio, Instagram, Drive or Vimeo')}</label><textarea class="input" id="j-links" name="links" dir="ltr" rows="2" required></textarea><p class="err" data-err="links"></p></div>
+        <div class="field half"><label for="j-name">{t('Name')}</label><input class="input" id="j-name" name="name" autocomplete="name" required /><p class="err" data-err="name"></p></div>
+        <div class="field half"><label for="j-city">{t('City')} <span class="opt">{t('(optional)')}</span></label><input class="input" id="j-city" name="city" autocomplete="address-level2" /></div>
+        <div class="field half"><label for="j-phone">{t('WhatsApp')}</label><input class="input" id="j-phone" name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" required /><p class="err" data-err="phone"></p></div>
+        <div class="field half"><label for="j-email">{t('Email')} <span class="opt">{t('(optional)')}</span></label><input class="input" id="j-email" name="email" type="email" dir="ltr" autocomplete="email" /></div>
+        <div class="field full"><label for="j-note">{t('Anything else?')} <span class="opt">{t('(optional)')}</span></label><textarea class="input" id="j-note" name="note" rows="3"></textarea></div>
+        <div class="full send"><button class="btn" type="submit">{site.formKey ? t('Send my application') : t('Send on WhatsApp')} <span class="arr" aria-hidden="true">→</span></button></div>
         <div class="full status" role="status" aria-live="polite" data-status></div>
       </form>
     </div>
@@ -45,6 +45,7 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-join]');
   if (form) {
+    const say: Record<string, string> = JSON.parse(form.dataset.say!);
     const status = form.querySelector<HTMLElement>('[data-status]')!;
     const val = (n: string) => (form.querySelector<HTMLInputElement>(`[name="${n}"]`)?.value ?? '').trim();
     const err = (k: string, m: string) => { form.querySelector(`[data-err="${k}"]`)!.textContent = m; };
@@ -52,39 +53,35 @@ const wa = site.whatsapp.replace('https://wa.me/', '');
       e.preventDefault();
       const roles = [...form.querySelectorAll<HTMLInputElement>('[name=role]:checked')].map((x) => x.value);
       const level = form.querySelector<HTMLInputElement>('[name=level]:checked')?.value ?? '';
-      err('role', roles.length ? '' : 'Choose at least one role.');
-      err('links', val('links') ? '' : 'Add a link to your work.');
-      err('name', val('name') ? '' : 'Enter your name.');
-      err('phone', val('phone').replace(/\D/g, '').length >= 8 ? '' : 'Enter a valid WhatsApp number.');
+      err('role', roles.length ? '' : say['Choose at least one role.']);
+      err('links', val('links') ? '' : say['Add a link to your work.']);
+      err('name', val('name') ? '' : say['Enter your name.']);
+      err('phone', val('phone').replace(/\D/g, '').length >= 8 ? '' : say['Enter a valid WhatsApp number.']);
       const first = form.querySelector('.err:not(:empty)'); if (first) { (first.closest('fieldset, .field')!.querySelector('input, textarea') as HTMLElement).focus(); return; }
-      const text = ['Hi GECKO, I’d like to work with you.', `Roles: ${roles.join(', ')}`, level && `Experience: ${level}`, `Work: ${val('links')}`, `Name: ${val('name')}`, val('city') && `City: ${val('city')}`, `WhatsApp: ${val('phone')}`, val('email') && `Email: ${val('email')}`, val('note') && `Note: ${val('note')}`].filter(Boolean).join('\n');
+      const text = [say['Hi GECKO, I’d like to work with you.'], `Roles: ${roles.join(', ')}`, level && `Experience: ${level}`, `Work: ${val('links')}`, `Name: ${val('name')}`, val('city') && `City: ${val('city')}`, `WhatsApp: ${val('phone')}`, val('email') && `Email: ${val('email')}`, val('note') && `Note: ${val('note')}`].filter(Boolean).join('\n');
       if (form.dataset.key) {
         try {
           const fd = new FormData(form); fd.set('message', text);
           const r = await fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
-          if (!r.ok) throw new Error(); form.reset(); status.innerHTML = '<p class="ok"><b>Thank you. Your application has been sent.</b></p>'; return;
+          if (!r.ok) throw new Error(); form.reset(); status.innerHTML = `<p class="ok"><b>${say['Thank you. Your application has been sent.']}</b></p>`; return;
         } catch { /* WhatsApp below */ }
       }
       open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-      status.innerHTML = '<p class="ok"><b>Your application is ready in WhatsApp.</b> Press send there, and attach any files in the chat.</p>';
+      status.innerHTML = `<p class="ok"><b>${say['Your application is ready in WhatsApp.']}</b> ${say['Press send there, and attach any files in the chat.']}</p>`;
     });
   }
 </script>
 <style>
-  .body-g { margin-top: clamp(48px, 6vw, 88px); }
-  .h { grid-column: 1 / span 4; display: grid; gap: 28px; align-content: start; }
-  .form { grid-column: 7 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--gap); }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 36px var(--gap); max-width: 980px; padding: clamp(24px, 4vw, 56px); border-radius: 32px; box-shadow: var(--sh-3); }
   .half { grid-column: span 1; } .full { grid-column: 1 / -1; }
-  fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 12px; }
-  .lab { font-size: 13px; font-weight: 600; padding: 0; }
-  .lab .opt { font-weight: 400; margin-left: 6px; }
-  .roles { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chk { position: relative; cursor: pointer; }
-  .chk input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .chk span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 999px; font-size: 15px; transition: background 200ms var(--ease), color 200ms var(--ease); }
-  .chk input:checked + span { background: var(--ink); color: var(--white); }
-  .chk input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .status :global(.ok) { margin: 0; padding: 20px 22px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--lilac); }
-  @media (max-width: 960px) { .h, .form { grid-column: 1 / -1; } .form { margin-top: 48px; } }
-  @media (max-width: 560px) { .form { grid-template-columns: 1fr; } .half { grid-column: 1 / -1; } }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .lab { padding: 0; margin-bottom: 14px; } .opt { font-weight: 400; }
+  .roles { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chk { position: relative; cursor: pointer; } .chk input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .chk span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; box-shadow: var(--sh-1); transition: background 250ms var(--ease), color 250ms var(--ease); }
+  .chk:hover span { background: var(--mist); } .chk input:checked + span { background: var(--ink); color: var(--white); } .chk input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .input { border-color: transparent; box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .32); border-radius: 14px; } .input:focus-visible { box-shadow: none; } :global([dir='rtl']) .input[dir='ltr'] { text-align: right; }
+  .err { margin: 8px 0 0; } .field .err { margin: 0; }
+  .status:empty { display: none; } .status :global(.ok) { margin: 0; padding: 20px 24px; border-radius: 18px; background: var(--mist); }
+  @media (max-width: 560px) { .form { grid-template-columns: minmax(0, 1fr); padding: 28px 20px; } .half { grid-column: 1 / -1; } }
 </style>

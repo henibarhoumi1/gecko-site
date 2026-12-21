@@ -1,50 +1,41 @@
 ---
-// The opening of the home page: one reel, followed from idea to ad, in one continuous move driven by the scroll.
-//   0 the promise    The headline runs through the phone; the words slide out from behind it.
-//   1 Plan           Four ideas land on the table. One goes into the phone and becomes the script; it gets its yes.
-//   2 Shoot          Frames come out of the phone like prints and spread over the table, in black and white.
-//   3 Edit           The same prints fall into place as the clips of a timeline. The playhead follows the scroll,
-//                    the phone shows the frame under it, and the colour arrives with the cut.
-//   4 Deliver        The timeline drops away and the film is running as an ad, hook A against hook B. B stays on.
-// Words and lines are switched by data-s on the section (CSS). Everything that travels is written as one transform per
-// element from a single eased scroll value (script below). The frames are public/work/reel/01..36.webp, cut from the film.
-import { getCollection } from 'astro:content';
+// The opening of the home page: one reel, from the job it is given to the job done, in one continuous move driven by
+// the scroll. Its star is Gecko's own sparkle, a chrome object modelled and lit for this page (no client film here).
+//   0 the promise    The headline runs through the phone, where the finished reel plays.
+//   1 Plan           What's the job? A booking, a sale, a launch, a follow. The booking is picked and becomes the script.
+//   2 Shoot          The lights go out. The star comes out of the phone, full size, and the light comes up on it.
+//   3 Edit           Lights back on; the star is back in the film. The playhead follows the scroll over the timeline and
+//                    the phone shows the frame under it.
+//   4 Deliver        The reel runs as an ad, hook A against hook B; B stays on; and the job gets done: a new booking.
+// Words are switched by data-s on the section (CSS). What travels is written as one transform per element from a single
+// eased scroll value. Frames: public/work/star/film/01..36.webp (the reel), public/work/star/cut/01..36.webp (the star).
 import { month } from '../data/offer';
 import Stars from './Stars.astro';
-import { href, type Locale } from '../i18n/locales';
+import { em, plain } from '../data/text';
+import { useT } from '../i18n/t';
+import { dir, href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
-const films = (await getCollection('work', (p) => !!p.data.clip && !p.filePath?.split('/').pop()?.startsWith('_'))).sort((a, b) => a.data.order - b.data.order).map((p) => p.data);
-const one = films.find((f) => f.title === 'Sad vs happy') ?? films[0];
-const frame = (n: number) => `/work/reel/${String(n).padStart(2, '0')}.webp`;
-const ideas = [
-  { t: 'Atef the chef', f: 'Tutorial' },
-  { t: 'Us vs the world', f: 'Comparison' },
-  { t: 'Sad vs happy', f: 'Before and after', on: true },
-  { t: 'Fad Meni!', f: 'Skit' },
-];
-// Each print is two small files, grey (g) over colour (c): fading one is far cheaper than a live filter on twelve.
-const prints = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
-// A soundtrack that looks like one: quiet under the sad bite, full once the plate lands.
-const wave = Array.from({ length: 144 }, (_, i) => {
-  const loud = i < 48 ? 0.34 : 0.78;
-  const beat = 0.55 + 0.45 * Math.abs(Math.sin(i * 0.52));
-  const grain = 0.6 + 0.4 * Math.abs(Math.sin(i * 12.9898) * 43.7 % 1);
-  return Math.max(0.08, loud * beat * grain);
-});
-const cards = [{ h: 'A', r: '4 / 5', n: 5 }, { h: 'A', r: '9 / 16', n: 9 }, { h: 'B', r: '9 / 16', n: 33 }, { h: 'B', r: '4 / 5', n: 24 }];
+const t = useT(lang);
+const frame = (n: number) => `/work/star/film/${String(n).padStart(2, '0')}.webp`;
+const strip = Array.from({ length: 12 }, (_, i) => frame(i * 3 + 2));
+// A soundtrack that looks like one: quiet in the dark, full once the light is on.
+const wave = Array.from({ length: 144 }, (_, i) => Math.max(0.08, (i < 48 ? 0.3 : 0.8) * (0.55 + 0.45 * Math.abs(Math.sin(i * 0.52))) * (0.6 + 0.4 * Math.abs((Math.sin(i * 12.9898) * 43.7) % 1))));
+const ads = [{ h: 'A', r: '4 / 5', n: 7 }, { h: 'A', r: '9 / 16', n: 11 }, { h: 'B', r: '9 / 16', n: 22 }, { h: 'B', r: '4 / 5', n: 34 }];
+const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C14 32 9 55 0 100C-9 55 -14 32 -23 23C-32 14 -55 9 -100 0C-55 -9 -32 -14 -23 -23C-14 -32 -9 -55 0 -100Z';
 ---
-<section class="film" data-reel data-s="0" aria-labelledby="hero-title">
+<section class="film" data-reel data-s="0" data-dir={dir(lang) === 'rtl' ? -1 : 1} style={`--sg:${dir(lang) === 'rtl' ? -1 : 1}`} aria-labelledby="hero-title">
   <div class="stage" data-stage>
     <span class="glow" aria-hidden="true"></span>
+    <span class="set-light" aria-hidden="true" data-beam></span>
 
     <div class="words">
-      <h1 id="hero-title" class="set h" aria-label="Every reel has a job.">
-        <span class="l" data-hl>Every<br />has a</span> <span class="r" data-hr>reel<br /><em>job.</em><Stars /></span>
+      <h1 id="hero-title" class="set h" aria-label={t('Every reel has a job.')}>
+        <span class="l" data-hl>{t('Every')}<br />{t('has a')}</span> <span class="r" data-hr>{t('reel')}<br /><Fragment set:html={em(t('*job.*'))} /><Stars /></span>
       </h1>
-      <ol class="steps" aria-label="How a month runs">
+      <ol class="steps" aria-label={t('How a month runs')}>
         {month.map((s, i) => (
-          <li class="set" data-n={i + 1}><h2 class="l">{s.name}</h2><p class="r">{s.line}</p></li>
+          <li class="set" data-n={i + 1}><h2 class="l">{t(s.name)}</h2><p class="r">{t(s.line)}</p></li>
         ))}
       </ol>
     </div>
@@ -52,330 +43,324 @@ const cards = [{ h: 'A', r: '4 / 5', n: 5 }, { h: 'A', r: '9 / 16', n: 9 }, { h:
     <div class="props" aria-hidden="true">
       <div class="lib" data-lib>
         <div class="lib-h">
-          <span class="find"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="6" /><path d="M13.5 13.5 18 18" /></svg>Your brand</span>
-          <span class="chip on">Running</span><span class="chip">Reels</span>
+          <span class="find"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="6" /><path d="M13.5 13.5 18 18" /></svg>{t('Your brand')}</span>
+          <span class="chip on">{t('Running')}</span><span class="chip">{t('Reels')}</span>
         </div>
         <div class="ads">
-          {cards.map((c, i) => (
+          {ads.map((c, i) => (
             <>
               {i === 2 && <span class="hole"></span>}
               <div class={`ad ${c.h === 'A' ? 'lose' : 'win'}`} data-ad>
-                <p class="who"><i>B</i><span><b>Your brand</b><small>Sponsored</small></span></p>
-                <span class="media" style={`aspect-ratio:${c.r}`}><img src={frame(c.n)} alt="" width="450" height="800" loading="lazy" /><em>Hook {c.h}</em></span>
-                <p class="state"><span class="dot"></span><span class="s1">Running</span><span class="s2">{c.h === 'A' ? 'Off' : 'Stays on'}</span></p>
+                <p class="who"><i><svg viewBox="-100 -100 200 200"><path d={spark} /></svg></i><span><b>{t('Your brand')}</b><small>{t('Sponsored')}</small></span></p>
+                <span class="media" style={`aspect-ratio:${c.r}`}><img src={frame(c.n)} alt="" width="450" height="800" loading="lazy" /><span class="hk">{t(`Hook ${c.h}`)}</span></span>
+                <p class="state"><span class="dot"></span><span class="s1">{t('Running')}</span><span class="s2">{t(c.h === 'A' ? 'Off' : 'Stays on')}</span></p>
               </div>
             </>
           ))}
         </div>
       </div>
 
-      <div class="tl" data-tl>
+      <div class="tl" data-tl dir="ltr">
         <div class="tl-h">
-          <span class="seq on">Sad vs happy, hook A</span><span class="seq">Sad vs happy, hook B</span>
+          <span class="seq">{t('Hook A')}</span><span class="seq on">{t('Hook B')}</span>
           <span class="tools"><svg viewBox="0 0 20 20"><path d="M5 2.5 15 11l-5 .6-2.4 4.6z" /></svg><svg class="t-on" viewBox="0 0 20 20"><path d="m4 12 8-8 4 4-8 8H4zM9.5 6.5l4 4" /></svg><svg viewBox="0 0 20 20"><path d="M4 5V3h12v2M10 3v14M7.5 17h5" /></svg></span>
         </div>
         <div class="tl-b">
-          <div class="heads"><span></span><span>V2</span><span class="v1">V1</span><span>A1</span></div>
+          <div class="heads"><span></span><span>V2</span><span>V1</span><span>A1</span></div>
           <div class="lanes" data-lanes>
             <div class="ruler">{[0, 1, 2, 3, 4, 5].map((n) => <span>{n}s</span>)}</div>
-            <div class="lane v2l"><span class="clip c1" style="--a:0;--b:4">One sad bite.</span><span class="clip c2" style="--a:4;--b:9">The plate lands.</span><span class="clip c3" style="--a:9;--b:12">That face.</span></div>
-            <div class="lane v1l" data-v1></div>
+            <div class="lane v2l">{[['One light.', 0, 4], ['All eyes.', 4, 9], ['Save your place.', 9, 12]].map(([x, a, b], i) => <span class={`clip c${i + 1}`} style={`--a:${a};--b:${b}`} dir="auto">{t(x as string)}</span>)}</div>
+            <div class="lane v1l" data-v1>{strip.map((src) => <span class="fr" data-cell><img src={src} alt="" width="450" height="800" loading="lazy" decoding="async" /></span>)}</div>
             <div class="lane a1l"><svg viewBox="0 0 576 40" preserveAspectRatio="none">{wave.map((v, i) => <rect x={i * 4 + 1} y={20 - v * 18} width="2" height={v * 36} rx="1" />)}</svg></div>
+            <span class="play" data-play></span>
           </div>
         </div>
       </div>
-
-      {prints.map((n) => <span class="print grey" data-print><img src={`/work/reel/c${n}.webp`} alt="" width="240" height="320" loading="lazy" decoding="async" /><img class="g" src={`/work/reel/g${n}.webp`} alt="" width="240" height="320" loading="lazy" decoding="async" /></span>)}
-      <span class="play" data-play></span>
     </div>
 
     <div class="mid" aria-hidden="true" data-phone>
       <span class="phone">
         <span class="screen">
-          <span class="v v0" data-cycle="">
-            {films.map((f, i) => (
-              <span class:list={['slide', { on: i === 0 }]} data-slide={f.title}>
-                <img src={f.poster} alt="" width="720" height="1280" loading={i === 0 ? 'eager' : 'lazy'} />
-                <video muted playsinline loop preload="none" tabindex="-1" data-src={f.clip}></video>
-              </span>
-            ))}
-          </span>
+          <span class="v v0"><img src="/work/star/poster.webp" alt="" width="540" height="960" fetchpriority="high" /><video muted playsinline loop preload="none" tabindex="-1" data-hero data-src="/work/star/star.mp4#t=2.05"></video></span>
           <span class="v v1">
-            <span class="ask"><span>Which one<br /><em>first?</em></span></span>
+            <span class="ask"><span set:html={em(t('What’s the *job?*'))} /></span>
             <span class="script">
-              <span class="sc-t">Sad vs happy</span>
-              <span class="sc"><b>Hook A</b>Rain on the window. One sad bite.</span>
-              <span class="sc"><b>Hook B</b><mark>The plate lands. Her face says the rest.</mark></span>
-              <span class="sc"><b>Then</b>The colour comes back.</span>
+              <span class="sc-t">{t('A booking')}</span>
+              <span class="sc"><b>{t('Hook A')}</b>{t('In the dark. One light comes on.')}</span>
+              <span class="sc"><b>{t('Hook B')}</b><mark>{t('Straight to the shine.')}</mark></span>
+              <span class="sc"><b>{t('Then')}</b>{t('Save your place.')}</span>
             </span>
-            <span class="ok"><span class="ok1">Approve</span><span class="ok2"><svg viewBox="0 0 16 16"><path d="m3 8.5 3.2 3.2L13 5" /></svg>Approved</span></span>
+            <span class="ok"><span class="ok1">{t('Approve')}</span><span class="ok2"><svg viewBox="0 0 16 16"><path d="m3 8.5 3.2 3.2L13 5" /></svg>{t('Approved')}</span></span>
           </span>
-          <span class="v v2"><img src={frame(2)} alt="" width="450" height="800" loading="lazy" data-first /><canvas width="450" height="800" data-canvas></canvas><span class="cap" data-cap></span></span>
+          <span class="v v2"><img src={frame(1)} alt="" width="450" height="800" loading="lazy" /><canvas width="450" height="800" data-canvas></canvas><span class="finder"><i></i><i></i><i></i><i></i></span><span class="cap" data-cap dir="auto"></span></span>
           <span class="v v4">
-            <video muted playsinline loop preload="none" tabindex="-1" poster={frame(33)} data-ad-film={one.clip}></video>
-            <span class="who on-film"><i>B</i><span><b>Your brand</b><small>Sponsored</small></span></span>
-            <span class="shop">Shop now<svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></svg></span>
+            <video muted playsinline loop preload="none" tabindex="-1" poster={frame(20)} data-ad-film="/work/star/star.mp4"></video>
+            <span class="who on-film"><i><svg viewBox="-100 -100 200 200"><path d={spark} /></svg></i><span><b>{t('Your brand')}</b><small>{t('Sponsored')}</small></span></span>
+            <span class="shop">{t('Book now')}<svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></svg></span>
           </span>
         </span>
       </span>
+      <span class="ping"><i><svg viewBox="-100 -100 200 200"><path d={spark} /></svg></i><span><b>{t('New booking')}</b><small>{t('Saturday, 10:00')}</small></span><span class="jd">{t('Job done.')}</span></span>
     </div>
 
-    <div class="ideas" aria-hidden="true">
-      {ideas.map((d) => <span class:list={['idea', { chosen: d.on }]} data-idea><b>{d.t}</b><small>{d.f}</small></span>)}
+    <canvas class="star" width="560" height="560" aria-hidden="true" data-star></canvas>
+
+    <div class="jobs" aria-hidden="true">
+      <span class="job sale" data-job><span class="paper"><b>{t('A sale')}</b><span class="rows"><i></i><i></i><i></i></span><span class="bar"></span></span></span>
+      <span class="job launch" data-job><b>{t('A launch')}</b><span class="stub">{t('Friday')}</span></span>
+      <span class="job booking" data-job data-chosen><b>{t('A booking')}</b><span class="cal">{Array.from({ length: 21 }, (_, i) => <i class:list={{ on: i === 12 }}></i>)}</span></span>
+      <span class="job follow" data-job><span class="av"><svg viewBox="-100 -100 200 200"><path d={spark} /></svg></span><b>{t('A follow')}</b><span class="fb">{t('Follow')}</span></span>
     </div>
 
     <div class="foot" data-foot>
-      <p class="lead">We plan, shoot and edit your brand’s reels, every month.</p>
+      <p class="lead">{t('We plan, shoot and edit your brand’s reels, every month.')}</p>
       <div class="acts">
-        <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#plans">See the prices</a>
+        <a class="btn" href={href(lang, 'contact')}>{t('Start a project')} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#plans">{t('See the prices')}</a>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  // One scroll value, t, runs from 0 to END. Each scene owns a stretch of it. A light easing smooths wheel steps; the
-  // loop sleeps as soon as the page rests. Only transforms and opacity are written, one element at a time.
-  const END = 5.6;
+  // One scroll value, t, runs from 0 to END. Each scene owns a stretch of it. A light easing smooths wheel steps; the loop
+  // sleeps as soon as the page rests. Only transforms and opacity are written, and only when they change.
+  const END = 6.3;
   const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const mix = (a: number, b: number, k: number) => a + (b - a) * k;
   const soft = (x: number) => x * x * (3 - 2 * x);
   const out = (x: number) => 1 - (1 - x) ** 3;
   type Pose = [x: number, y: number, s: number, r: number];
+  const between = (a: Pose, b: Pose, k: number): Pose => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k), mix(a[3], b[3], k)];
 
   document.querySelectorAll<HTMLElement>('[data-reel]').forEach((film) => {
     const $ = <T extends Element = HTMLElement>(q: string) => film.querySelector<T>(q)!;
     const $$ = (q: string) => [...film.querySelectorAll<HTMLElement>(q)];
-    const stage = $('[data-stage]'); const phone = $('[data-phone]'); const lib = $('[data-lib]'); const tl = $('[data-tl]');
-    const lanes = $('[data-lanes]'); const play = $('[data-play]'); const cap = $('[data-cap]'); const foot = $('[data-foot]');
-    const hl = $('[data-hl]'); const hr = $('[data-hr]'); const v1 = $('[data-v1]');
-    const ideas = $$('[data-idea]'); const prints = $$('[data-print]'); const ads = $$('[data-ad]'); const clips = $$('.clip');
-    const canvas = $<HTMLCanvasElement>('[data-canvas]'); const ctx = canvas.getContext('2d')!;
-    const adFilm = $<HTMLVideoElement>('[data-ad-film]');
+    const sg = Number(film.dataset.dir) || 1;
+    const root = document.documentElement;
+    const stage = $('[data-stage]'), phone = $('[data-phone]'), lib = $('[data-lib]'), tl = $('[data-tl]'), lanes = $('[data-lanes]'), play = $('[data-play]'), cap = $('[data-cap]'), foot = $('[data-foot]'), beam = $('[data-beam]');
+    const hl = $('[data-hl]'), hr = $('[data-hr]'), v1 = $('[data-v1]');
+    const jobs = $$('[data-job]'), cells = $$('[data-cell]'), ads = $$('[data-ad]'), clips = $$('.clip');
+    const canvas = $<HTMLCanvasElement>('[data-canvas]'), star = $<HTMLCanvasElement>('[data-star]');
+    const hero = $<HTMLVideoElement>('[data-hero]'), adFilm = $<HTMLVideoElement>('[data-ad-film]');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saving = !!(navigator as any).connection?.saveData;
 
-    // ---- the frames: fetched once the page has settled, never before the first screen
-    const N = 36; const frames: HTMLImageElement[] = []; let shown = -1;
-    const load = () => { for (let i = 0; i < N; i += saving ? 3 : 1) { const im = new Image(); im.decoding = 'async'; im.src = `/work/reel/${String(i + 1).padStart(2, '0')}.webp`; frames[i] = im; } };
-    if (document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', () => setTimeout(load, 300), { once: true });
-    const draw = (i: number) => {
-      let k = i; while (k >= 0 && !(frames[k]?.complete && frames[k].naturalWidth)) k--;
-      if (k < 0 || k === shown) return;
-      ctx.drawImage(frames[k], 0, 0, canvas.width, canvas.height); shown = k;
+    // ---- the two sequences: fetched once the page has settled, never before the first screen
+    const N = 36;
+    const seq = (dirName: string, cv: HTMLCanvasElement) => {
+      const im: HTMLImageElement[] = []; const ctx = cv.getContext('2d')!; let shown = -1;
+      return {
+        load() { for (let i = 0; i < N; i += saving ? 3 : 1) { const x = new Image(); x.decoding = 'async'; x.src = `/work/star/${dirName}/${String(i + 1).padStart(2, '0')}.webp`; im[i] = x; } },
+        draw(i: number) { let k = i; while (k >= 0 && !(im[k]?.complete && im[k].naturalWidth)) k--; if (k < 0 || k === shown) return; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im[k], 0, 0, cv.width, cv.height); shown = k; },
+        reset() { shown = -1; },
+      };
     };
+    const reel = seq('film', canvas); const solid = seq('cut', star);
+    const load = () => { reel.load(); solid.load(); if (!still && !saving) { hero.src = hero.dataset.src!; hero.play().catch(() => {}); } };
+    if (document.readyState === 'complete') setTimeout(load, 200); else addEventListener('load', () => setTimeout(load, 200), { once: true });
 
-    // Writes a style only when it has changed, so a scene that is off stage costs nothing.
+    // ---- writes a style only when it has changed, so a scene that is off stage costs nothing
     const kept = new Map<HTMLElement, Record<string, string>>();
     const set = (el: HTMLElement, k: string, v: string) => { let o = kept.get(el); if (!o) kept.set(el, (o = {})); if (o[k] !== v) { o[k] = v; el.style.setProperty(k, v); } };
-
-    // ---- the table: where everything lies, measured again when the window changes
-    let W = 0, H = 0, small = false, ph = 0, pw = 0, cy = 0, poses: Pose[] = [], P: Pose[] = [], I: Pose[] = [], pane = { y: 0, h: 0 }, cell = { x: 0, y: 0, w: 0, s: 1 }, run = 0, libY = 0, filmTop = 0, filmH = 0;
-    const measure = () => {
-      filmTop = film.getBoundingClientRect().top + scrollY; filmH = film.offsetHeight; W = stage.clientWidth; H = stage.clientHeight; small = W <= 860;
-      ph = phone.offsetHeight; pw = phone.offsetWidth; cy = phone.offsetTop;
-      const top = cy - ph / 2;
-      // Edit: the timeline takes the lower part, the phone shrinks into the room above it.
-      const hp = small ? clamp(H * 0.33, 208, 272) : clamp(H * 0.38, 252, 352);
-      const m = small ? 0 : 24;
-      pane = { y: H - hp - m, h: hp };
-      tl.style.height = `${hp}px`;
-      const roof = small ? top - 20 : 88; const room = pane.y - (small ? 14 : 22) - roof; const k3 = clamp(room / ph, 0.3, 1);
-      // Deliver: the phone stands in the middle of the ads.
-      const k4 = small ? 0.94 : 0.92; libY = small ? top + ph * 0.2 : H * 0.36;
-      poses = [[0, 0, 1, 0], [0, 0, 0.96, -2.5], [0, 0, small ? 0.9 : 0.86, 0], [0, roof + room / 2 - cy, k3, 0], [0, small ? 0 : 10, k4, 0]];
-      stage.style.setProperty('--y3', `${roof + room / 2}px`); stage.style.setProperty('--k3', String(k3));
-      stage.style.setProperty('--y4', `${76 + (libY - 76) / 2}px`);
-      lib.style.top = `${libY}px`; lib.style.setProperty('--hole', `${pw * k4 + (small ? 16 : 40)}px`);
-      // Prints: over and under the words, never on them.
-      P = small
-        ? prints.map((_, i) => { const L = i % 2 === 0; const row = Math.floor(i / 2); return [W * (L ? 0.105 : 0.895) + (row % 2 ? 6 : -6), top + ph * (0.06 + row * 0.175), 1, [-7, 6, 5, -5, -4, 8, 7, -8, -6, 4, 5, -6][i]]; })
-        : prints.map((_, i) => { const z = clamp(H / 800, 0.7, 1.12); const x = [0.085, 0.915, 0.205, 0.795, 0.325, 0.675][i % 6]; const up = i < 6; const y = up ? 94 + prints[0].offsetHeight * z * 0.5 + [22, 12, 4, 28, 24, 6][i] : H * [0.8, 0.785, 0.83, 0.82, 0.79, 0.835][i - 6]; return [W * x, y, z, [-8, 7, 5, -4, -3, 6, 6, -7, -5, 4, 7, -5][i]]; });
-      I = small
-        ? [[W * 0.26, top + ph * 0.1, 1, -7], [W * 0.76, top + ph * 0.3, 1, 5], [W * 0.27, top + ph * 0.62, 1, 4], [W * 0.74, top + ph * 0.86, 1, -5]]
-        : ([[0.21, 0.25, -7], [0.8, 0.235, 5], [0.18, 0.79, 4], [0.815, 0.78, -5]] as const).map(([x, y, r]) => [W * x, H * y + (y < 0.5 ? 14 : 0), clamp(H / 800, 0.78, 1.08), r] as Pose);
-      // The strip of clips: twelve prints side by side on V1.
-      lanes.style.transform = 'none'; kept.get(lanes) && (kept.get(lanes)!.transform = 'none');
-      const lh = v1.offsetHeight; const pH = prints[0].offsetHeight; const pW = prints[0].offsetWidth;
-      // On a low screen the clips are smaller, so the window draws in to fit them.
-      tl.style.width = ''; const w = small ? lh * 0.75 : Math.min(lh * 0.75, (lanes.clientWidth - 6) / 12); run = w * 12;
-      if (!small) tl.style.width = `${run + tl.clientWidth - lanes.clientWidth + 6}px`;
-      lanes.style.setProperty('--cw', `${w}px`);
-      const box = tl.getBoundingClientRect(); const lb = v1.getBoundingClientRect(); const st = stage.getBoundingClientRect();
-      cell = { x: lb.left - st.left, y: pane.y + (lb.top - box.top) + lh / 2, w, s: Math.max(w / pW, lh / pH) };
-      prints.forEach((p) => { p.style.setProperty('--clip', `${Math.max(0, (pW - w / cell.s) / 2)}px`); });
-    };
-
     const put = (el: HTMLElement, [x, y, s, r]: Pose, o = 1) => {
       set(el, 'visibility', o < 0.01 ? 'hidden' : 'visible'); if (o < 0.01) return;
       set(el, 'transform', `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(4)})`); set(el, 'opacity', o.toFixed(3));
     };
-    const between = (a: Pose, b: Pose, k: number): Pose => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k), mix(a[3], b[3], k)];
 
-    let step = -1; let capOn = -1;
+    // ---- where everything stands, measured again when the window changes
+    let W = 0, H = 0, small = false, ph = 0, cy = 0, poses: Pose[] = [], J: Pose[] = [], S: Pose = [0, 0, 1, 0], pane = { y: 0, h: 0 }, run = 0, laneX = 0, libY = 0, filmTop = 0, filmH = 0;
+    const measure = () => {
+      filmTop = film.getBoundingClientRect().top + scrollY; filmH = film.offsetHeight; W = stage.clientWidth; H = stage.clientHeight; small = W <= 860;
+      ph = phone.offsetHeight; const pw = phone.offsetWidth; cy = phone.offsetTop; const top = cy - ph / 2;
+      const hp = small ? clamp(H * 0.33, 208, 272) : clamp(H * 0.38, 252, 352); pane = { y: H - hp - (small ? 0 : 24), h: hp };
+      tl.style.height = `${hp}px`;
+      const roof = small ? top - 20 : 86; const room = pane.y - (small ? 14 : 22) - roof; const k3 = clamp(room / ph, 0.3, 1);
+      const k4 = small ? 0.94 : 0.92; libY = small ? top + ph * 0.2 : H * 0.36;
+      // On set: the phone steps back and up, the star stands in front of it at full size.
+      const k2 = small ? 0.8 : 0.86; const y2 = 0;
+      poses = [[0, 0, 1, 0], [0, 0, 0.96, -2.5 * sg], [0, y2, k2, 0], [0, roof + room / 2 - cy, k3, 0], [0, small ? 0 : 10, k4, 0]];
+      const size = small ? Math.min(W * 0.98, H * 0.5) : Math.min(H * 0.6, W * 0.37);
+      star.style.width = star.style.height = `${size}px`; S = [W / 2, cy + y2 + (small ? ph * 0.03 : 0), 1, 0];
+      stage.style.setProperty('--y3', `${roof + room / 2}px`); stage.style.setProperty('--k3', String(k3)); stage.style.setProperty('--y4', `${72 + (libY - 72) / 2}px`);
+      lib.style.top = `${libY}px`; lib.style.setProperty('--hole', `${pw * k4 + (small ? 16 : 40)}px`);
+      const z = small ? 1 : clamp(H / 800, 0.78, 1.1);
+      const spots = small ? [[0.2, 0.6, -7], [0.74, 0.49, 6], [0.76, 0.735, 5], [0.27, 0.97, -5]] : [[0.128, 0.245, -8], [0.8, 0.24, 6], [0.2, 0.83, 5], [0.8, 0.8, -5]];
+      J = spots.map(([x, y, r]) => [W * (sg > 0 ? x : 1 - x), small ? top + ph * y : H * y + (y < 0.5 ? 14 : 0), small ? Math.min(1, ph / 520) : z, r * sg]);
+      tl.style.width = ''; lanes.style.transform = 'none'; const kl = kept.get(lanes); if (kl) kl.transform = 'none';
+      const lh = v1.offsetHeight; const w = small ? lh * 0.75 : Math.min(lh * 0.75, (lanes.clientWidth - 6) / 12); run = w * 12;
+      if (!small) tl.style.width = `${run + tl.clientWidth - lanes.clientWidth + 6}px`;
+      lanes.style.setProperty('--cw', `${w}px`); laneX = lanes.getBoundingClientRect().left - stage.getBoundingClientRect().left;
+    };
+
+    let step = -1, capOn = -1;
     const render = (t: number) => {
       const seg = (a: number, b: number) => clamp((t - a) / (b - a));
-      const s = t < 0.42 ? 0 : t < 1.62 ? 1 : t < 2.74 ? 2 : t < 4.36 ? 3 : 4;
+      const s = t < 0.42 ? 0 : t < 1.72 ? 1 : t < 2.98 ? 2 : t < 4.42 ? 3 : 4;
       if (s !== step) {
         step = s; film.dataset.s = String(s);
-        canvas.classList.toggle('grey', s === 2);
-        $$('.v0 video').forEach((v) => { if (s !== 0) (v as HTMLVideoElement).pause(); else if (!still && v.closest('.on')) (v as HTMLVideoElement).play().catch(() => {}); });
-        if (s === 4) { if (!adFilm.src) adFilm.src = adFilm.dataset.adFilm!; adFilm.currentTime = 2.4; if (!still) adFilm.play().catch(() => {}); } else adFilm.pause();
+        if (s === 0 && hero.src && !still) hero.play().catch(() => {}); else hero.pause();
+        if (s === 4) { if (!adFilm.src) adFilm.src = adFilm.dataset.adFilm!; adFilm.currentTime = 2.1; if (!still) adFilm.play().catch(() => {}); } else adFilm.pause();
       }
-      film.classList.toggle('picked', t > 1.12); film.classList.toggle('yes', t > 1.42); film.classList.toggle('judged', t > 5.12);
+      const flag = (n: string, on: boolean) => film.classList.toggle(n, on);
+      flag('picked', t > 1.2); flag('yes', t > 1.5); flag('dark', t > 1.76 && t < 2.94); flag('judged', t > 5.28); flag('booked', t > 5.66);
+      root.classList.toggle('on-ink', t > 1.76 && t < 2.94);
 
       // the phone
       let p = poses[0];
-      ([[0.34, 0.74], [1.56, 1.86], [2.62, 3.08], [4.22, 4.72]] as const).forEach(([a, b], i) => { p = between(p, poses[i + 1], soft(seg(a, b))); });
+      ([[0.34, 0.76], [1.68, 2.02], [2.86, 3.24], [4.3, 4.78]] as const).forEach(([a, b], i) => { p = between(p, poses[i + 1], soft(seg(a, b))); });
       set(phone, 'transform', `translate(-50%,-50%) translate3d(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px,0) rotate(${p[3].toFixed(2)}deg) scale(${p[2].toFixed(4)})`);
 
       // the promise folds back behind the phone
-      const fold = soft(seg(0.06, 0.44)); const fade = 1 - seg(0.24, 0.42);
-      set(hl, 'translate', small ? `0 ${(fold * 24).toFixed(1)}px` : `${(fold * 46).toFixed(2)}% 0`); set(hr, 'translate', small ? `0 ${(fold * 24).toFixed(1)}px` : `${(fold * -46).toFixed(2)}% 0`);
+      const fold = soft(seg(0.06, 0.44)) * sg, fade = 1 - seg(0.24, 0.42);
+      set(hl, 'translate', small ? `0 ${(Math.abs(fold) * 24).toFixed(1)}px` : `${(fold * 46).toFixed(2)}% 0`); set(hr, 'translate', small ? `0 ${(Math.abs(fold) * 24).toFixed(1)}px` : `${(fold * -46).toFixed(2)}% 0`);
       [hl, hr, foot].forEach((el) => { set(el, 'opacity', fade.toFixed(3)); set(el, 'visibility', fade < 0.02 ? 'hidden' : 'visible'); });
 
-      // ideas: dealt on the table, one is picked
-      ideas.forEach((el, i) => {
-        const inn = out(seg(0.36 + i * 0.06, 0.78 + i * 0.06)); const home = I[i]; const chosen = el.classList.contains('chosen');
-        const from: Pose = [home[0] + (W / 2 - home[0]) * 0.5, H + 160, 1, home[3] * 4];
-        let q = between(from, home, inn); let o = inn > 0 ? 1 : 0;
-        if (chosen) { const go = soft(seg(0.98, 1.2)); q = between(q, [W / 2, cy, 0.78, -2.5], go); o *= 1 - seg(1.14, 1.2); }
-        else { const go = soft(seg(1.02 + i * 0.03, 1.4 + i * 0.03)); q = between(q, [home[0] + (home[0] < W / 2 ? -W * 0.34 : W * 0.34), home[1] + H * 0.06, 1, home[3] * 3], go); o *= 1 - seg(1.3, 1.42); }
+      // the jobs: four of them, one is picked
+      jobs.forEach((el, i) => {
+        const inn = out(seg(0.36 + i * 0.07, 0.82 + i * 0.07)), home = J[i], chosen = 'chosen' in el.dataset;
+        let q = between([home[0] + (W / 2 - home[0]) * 0.5, H + 170, 1, home[3] * 4], home, inn), o = inn > 0 ? 1 : 0;
+        if (chosen) { q = between(q, [W / 2, cy, 0.72, -2.5 * sg], soft(seg(1.04, 1.27))); o *= 1 - seg(1.21, 1.27); }
+        else { q = between(q, [home[0] + (home[0] < W / 2 ? -W : W) * 0.34, home[1] + H * 0.05, 1, home[3] * 3], soft(seg(1.08 + i * 0.03, 1.46 + i * 0.03))); o *= 1 - seg(1.36, 1.48); }
         put(el, q, o);
       });
 
-      // prints: out of the phone, onto the table, then into the timeline
-      const played = seg(3.22, 4.12); const drop = soft(seg(4.2, 4.6)) * (H - pane.y + 60);
-      const shift = small ? W / 2 - cell.x - played * run : 0;
-      const slot = soft(seg(2.86, 3.14));
-      prints.forEach((el, i) => {
-        const e = 1.74 + i * 0.056; const fly = out(seg(e, e + 0.34));
-        const fall = soft(seg(2.72 + i * 0.018, 3.06 + i * 0.018));
-        const start: Pose = [W / 2, cy, 0.5, 0];
-        let q = between(start, P[i], fly);
-        // each print sinks slightly after landing, so the table never stands still
-        q[1] += (1 - fall) * (t - e) * -10;
-        const gap = i >= 4 ? 5 * seg(3.5, 3.56) : 0;
-        q = between(q, [cell.x + shift + cell.w * (i + 0.5) + gap, cell.y + drop, cell.s, 0], fall);
-        put(el, q, fly > 0.02 && t < 4.62 ? 1 : 0);
-        el.classList.toggle('cut', slot > 0.6 && fall > 0.98);
-        el.classList.toggle('grey', played < (i + 0.4) / 12);
-      });
+      // on set: the star comes out of the phone, turns, and the light comes up
+      const come = soft(seg(1.74, 2.14)), back = soft(seg(2.8, 3.06)), light = soft(seg(2.0, 2.46));
+      const inPhone: Pose = [W / 2, cy + p[1], 0.24, -30];
+      const q = between(between(inPhone, S, come), inPhone, back); set(canvas, 'opacity', s === 2 ? '0' : '1'); q[1] += Math.sin(t * 5) * 7 * come * (1 - back);
+      put(star, q, clamp(seg(1.74, 1.82) - seg(3.0, 3.06)));
+      if (t > 1.7 && t < 3.1) { solid.draw(clamp(Math.floor(seg(1.74, 3.0) * N), 0, N - 1)); set(star, 'filter', light > 0.99 ? 'none' : `brightness(${(0.1 + 0.9 * light).toFixed(2)})`); }
+      set(beam, 'opacity', (light * (1 - seg(2.82, 2.94))).toFixed(3));
 
       // the timeline
-      const rise = out(seg(2.66, 3.02)); const ty = (1 - rise) * (pane.h + 80) + drop;
-      set(tl, 'transform', `translate3d(0,${ty.toFixed(1)}px,0)`); set(tl, 'visibility', rise > 0 && t < 4.62 ? 'visible' : 'hidden');
-      set(lanes, 'transform', small ? `translate3d(${shift.toFixed(1)}px,0,0)` : 'none');
-      const head = small ? W / 2 : cell.x + played * run;
-      set(play, 'transform', `translate3d(${head.toFixed(1)}px,${(pane.y + ty).toFixed(1)}px,0)`); set(play, 'height', `${pane.h}px`);
-      set(play, 'opacity', (seg(3.04, 3.16) * (1 - seg(4.16, 4.26))).toFixed(2));
+      const played = seg(3.42, 4.24), rise = out(seg(2.94, 3.26)), drop = soft(seg(4.3, 4.66)) * (H - pane.y + 60);
+      set(tl, 'transform', `translate3d(0,${((1 - rise) * (pane.h + 80) + drop).toFixed(1)}px,0)`); set(tl, 'visibility', rise > 0 && t < 4.68 ? 'visible' : 'hidden');
+      set(lanes, 'transform', small ? `translate3d(${(W / 2 - laneX - played * run).toFixed(1)}px,0,0)` : 'none');
+      set(play, 'transform', `translate3d(${(played * run).toFixed(1)}px,0,0)`); set(play, 'opacity', seg(3.3, 3.42).toFixed(2));
+      cells.forEach((el, i) => {
+        const k = out(seg(3.0 + i * 0.02, 3.3 + i * 0.02));
+        set(el, 'transform', `translate3d(${((1 - k) * (260 + i * 40) + (i >= 4 ? 4 : 0) + (i >= 9 ? 4 : 0)).toFixed(1)}px,0,0)`); el.classList.toggle('off', played < (i + 0.35) / 12);
+      });
 
-      // what the phone shows: the shot being taken, then the frame under the playhead
-      if (s === 2) draw(clamp(Math.floor(seg(1.74, 2.6) * N), 0, N - 1));
-      if (s === 3) draw(clamp(Math.floor(played * N), 0, N - 1));
+      // what the phone shows: the star being filmed, then the frame under the playhead
+      if (s === 2) reel.draw(clamp(Math.floor(seg(1.74, 2.9) * 12), 0, 11));
+      if (s === 3) reel.draw(clamp(Math.floor(played * N), 0, N - 1));
       const c = s === 3 && played > 0 ? (played < 4 / 12 ? 0 : played < 9 / 12 ? 1 : 2) : -1;
       if (c !== capOn) { capOn = c; clips.forEach((el, i) => el.classList.toggle('on', i === c)); cap.textContent = c < 0 ? '' : clips[c].textContent; }
 
       // the ads
-      const up = out(seg(4.3, 4.78));
+      const up = out(seg(4.36, 4.84));
       set(lib, 'transform', `translate3d(-50%,${((1 - up) * (H - libY + 60)).toFixed(1)}px,0)`); set(lib, 'visibility', up > 0 ? 'visible' : 'hidden');
-      ads.forEach((el, i) => { const k = out(seg(4.42 + [0.1, 0, 0, 0.1][i], 4.92 + [0.1, 0, 0, 0.1][i])); set(el, 'transform', `translate3d(0,${((1 - k) * 160).toFixed(1)}px,0)`); });
+      ads.forEach((el, i) => { const k = out(seg(4.48 + [0.1, 0, 0, 0.1][i], 4.98 + [0.1, 0, 0, 0.1][i])); set(el, 'transform', `translate3d(0,${((1 - k) * 160).toFixed(1)}px,0)`); });
     };
 
     // ---- the scroll
-    const REST = [0, 1.55, 2.68, 4.15, 5.5];
-    const goal = () => {
-      const t = clamp((scrollY - filmTop) / Math.max(1, filmH - H)) * END;
-      return still ? REST[t < 0.42 ? 0 : t < 1.62 ? 1 : t < 2.74 ? 2 : t < 4.36 ? 3 : 4] : t;
-    };
-    let cur = 0; let raf = 0; let last = 0;
+    const REST = [0, 1.66, 2.6, 4.25, 6.1];
+    const goal = () => { const t = clamp((scrollY - filmTop) / Math.max(1, filmH - H)) * END; return still ? REST[t < 0.42 ? 0 : t < 1.72 ? 1 : t < 2.98 ? 2 : t < 4.42 ? 3 : 4] : t; };
+    let cur = 0, raf = 0, last = 0;
     const tick = (now: number) => {
-      const g = goal(); const dt = Math.min(64, now - last || 16); last = now;
+      const g = goal(), dt = Math.min(64, now - last || 16); last = now;
       cur = still || Math.abs(g - cur) < 0.0008 ? g : cur + (g - cur) * (1 - Math.exp(-dt / 85));
-      render(cur);
-      raf = cur === g ? 0 : requestAnimationFrame(tick);
+      render(cur); raf = cur === g ? 0 : requestAnimationFrame(tick);
     };
     const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-    const fit = () => { measure(); shown = -1; cur = goal(); render(cur); };
+    const fit = () => { measure(); reel.reset(); solid.reset(); cur = goal(); render(cur); };
     fit(); addEventListener('scroll', wake, { passive: true }); addEventListener('resize', fit); document.fonts?.ready.then(fit);
-    film.classList.add('ready');
+    addEventListener('pagehide', () => root.classList.remove('on-ink'));
   });
 </script>
 
 <style>
   .film { position: relative; }
-  html:global(.js) .film { height: 560svh; }
+  html:global(.js) .film { height: 600svh; }
   .stage { --ph: min(76svh, 720px, 62vw); --pw: calc(var(--ph) * .48625); --w: min(16.6vw, 31svh, 300px); --gap2: clamp(20px, 2.6vw, 44px);
-    position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; overflow: clip; isolation: isolate; }
+    position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; overflow: clip; isolation: isolate; background: var(--white); transition: background 420ms linear, color 420ms linear; }
+  .dark .stage { background: var(--ink); color: var(--white); }
   .mid { position: absolute; z-index: 5; left: 50%; top: calc(50% + var(--header) * .42); width: var(--pw); transform: translate(-50%, -50%); will-change: transform; }
   .phone::before { box-shadow: 0 2px 6px rgba(10, 10, 10, .12), 0 30px 50px -18px rgba(10, 10, 10, .38), 0 70px 110px -30px rgba(10, 10, 10, .32); }
-  .glow { position: absolute; z-index: -1; left: 50%; top: 54%; width: 120vw; height: 110svh; translate: -50% -50%; background: radial-gradient(34% 44% at 36% 50%, rgba(218, 212, 243, .85), rgba(218, 212, 243, 0)), radial-gradient(34% 44% at 64% 54%, rgba(207, 224, 242, .95), rgba(207, 224, 242, 0)); opacity: .55; transition: opacity 700ms linear; }
-  [data-s='1'] .glow, [data-s='2'] .glow { opacity: 0; } [data-s='3'] .glow { opacity: .3; } [data-s='4'] .glow { opacity: 1; }
+  .glow { position: absolute; z-index: -1; left: 50%; top: 54%; width: 120vw; height: 110svh; translate: -50% -50%; background: radial-gradient(34% 44% at 36% 50%, rgba(218, 212, 243, .85), rgba(218, 212, 243, 0)), radial-gradient(34% 44% at 64% 54%, rgba(207, 224, 242, .95), rgba(207, 224, 242, 0)); opacity: .6; transition: opacity 600ms linear; }
+  [data-s='1'] .glow, [data-s='2'] .glow { opacity: 0; } [data-s='3'] .glow { opacity: .35; } [data-s='4'] .glow { opacity: 1; }
+  /* The set: one light from above, and the pool it makes on the floor. */
+  .set-light { position: absolute; inset: 0; z-index: 0; opacity: 0; background: radial-gradient(46% 22% at 50% 93%, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0)), radial-gradient(60% 70% at 50% 58%, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0)); }
+  .set-light::before { content: ''; position: absolute; left: 50%; top: -4%; width: 86svh; height: 104%; translate: -50% 0; background: linear-gradient(rgba(255, 255, 255, .26), rgba(255, 255, 255, .02) 88%); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter: blur(14px); }
 
   /* The words live behind the phone: every pair slides out from it and folds back into it. */
   .words { position: absolute; inset: 0; z-index: 1; }
   .set { position: absolute; inset: 0; margin: 0; pointer-events: none; }
   .l, .r { position: absolute; top: calc(50% + var(--header) * .3); width: calc(50% - var(--pw) / 2 - var(--gap2) - var(--m) * .5); }
-  .l { right: calc(50% + var(--pw) / 2 + var(--gap2)); text-align: right; }
-  .r { left: calc(50% + var(--pw) / 2 + var(--gap2)); }
+  .l { inset-inline-end: calc(50% + var(--pw) / 2 + var(--gap2)); text-align: end; }
+  .r { inset-inline-start: calc(50% + var(--pw) / 2 + var(--gap2)); }
   .h { font: 400 var(--w)/.86 var(--serif); letter-spacing: -.035em; }
   .h .l, .h .r { transform: translateY(-60%); white-space: nowrap; }
-  .h :global(.stars svg) { width: .34em; left: .02em; }
+  .h :global(.stars svg) { width: .34em; inset-inline-start: .02em; }
   .steps .l { font: 400 calc(var(--w) * .84)/.9 var(--serif); letter-spacing: -.035em; transform: translateY(-56%); }
   .steps .r { max-width: 9.5em; text-wrap: balance; font: 400 var(--t-head)/1.08 var(--serif); letter-spacing: -.015em; transform: translateY(-50%); }
+  /* Longer words (French, Arabic) are set a little smaller so they never touch the edge. */
+  :global([lang='fr']) .h { font-size: calc(var(--w) * .63); } :global([lang='fr']) .steps .l { font-size: calc(var(--w) * .56); }
+  :global([lang='ar']) .h { font-size: calc(var(--w) * .7); line-height: 1.05; } :global([lang='ar']) .steps .l { font-size: calc(var(--w) * .56); line-height: 1.2; } :global([lang='ar']) .steps .r { line-height: 1.3; }
   html:global(.js) .steps .set :is(.l, .r) { opacity: 0; transition: opacity 220ms linear, translate 640ms var(--ease-out-lux); }
-  html:global(.js) .steps .l { translate: 46% 0; } html:global(.js) .steps .r { translate: -46% 0; }
+  html:global(.js) .steps .l { translate: calc(46% * var(--sg)) 0; } html:global(.js) .steps .r { translate: calc(-46% * var(--sg)) 0; }
   html:global(.js) :is([data-s='1'] .set[data-n='1'], [data-s='2'] .set[data-n='2'], [data-s='3'] .set[data-n='3'], [data-s='4'] .set[data-n='4']) :is(.l, .r) { opacity: 1; translate: 0 0; }
   @media (min-width: 861px) {
+    .steps .set[data-n='2'] { --pw: calc(var(--ph) * .6); }
     .steps .set[data-n='3'] { --pw: calc(var(--ph) * .48625 * var(--k3, 1)); }
     .steps .set[data-n='3'] :is(.l, .r) { top: var(--y3, 40%); }
     .steps .set[data-n='4'] :is(.l, .r) { top: var(--y4, 24%); }
     .steps .set[data-n='4'] .l { font-size: min(var(--w) * .84, 19svh); }
+    :global(:is([lang='fr'], [lang='ar'])) .steps .set[data-n='4'] .l { font-size: min(var(--w) * .6, 16svh); }
     @media (prefers-reduced-motion: no-preference) {
       .h .l { animation: from-l 1000ms var(--ease-out-lux); } .h .r { animation: from-r 1000ms var(--ease-out-lux); }
-      @keyframes from-l { from { translate: 34% 0; } } @keyframes from-r { from { translate: -34% 0; } }
+      @keyframes from-l { from { translate: calc(34% * var(--sg)) 0; } } @keyframes from-r { from { translate: calc(-34% * var(--sg)) 0; } }
     }
   }
-
   .foot { position: absolute; z-index: 6; left: 0; right: 0; bottom: clamp(24px, 5svh, 56px); max-width: var(--page); margin-inline: auto; padding-inline: var(--m); display: flex; align-items: end; justify-content: space-between; gap: 24px; pointer-events: none; }
   .foot > * { pointer-events: auto; }
   .foot .lead { max-width: 14em; }
 
-  /* ---- things on the table ---- */
-  .props, .ideas { position: absolute; inset: 0; pointer-events: none; }
-  .props { z-index: 3; } .ideas { z-index: 7; }
-  .idea, .print { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform; }
-  .idea { display: flex; flex-direction: column; justify-content: space-between; width: 244px; height: 152px; padding: 20px 22px; border-radius: 6px; background: var(--white); box-shadow: 0 0 0 1px rgba(10, 10, 10, .06), 0 2px 5px rgba(10, 10, 10, .06), 0 26px 44px -18px rgba(10, 10, 10, .32); }
-  .idea b { font: 400 34px/1 var(--serif); letter-spacing: -.02em; }
-  .idea small { align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: var(--mist); font-size: 14px; font-weight: 500; line-height: 1.2; }
-  .idea:nth-child(2) small { background: var(--linen); } .idea:nth-child(3) small { background: var(--powder); } .idea:nth-child(4) small { background: #ECECEC; }
-  .print { width: 116px; aspect-ratio: 3 / 4; border-radius: 3px; clip-path: inset(-60px); }
-  .print img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; } .print .g { opacity: 0; transition: opacity 260ms linear; } .print.grey .g { opacity: 1; }
-  .print::before { content: ''; position: absolute; inset: -7px; z-index: -1; border-radius: 4px; background: var(--white); box-shadow: 0 0 0 1px rgba(10, 10, 10, .06), 0 2px 5px rgba(10, 10, 10, .08), 0 22px 36px -14px rgba(10, 10, 10, .36); transition: opacity 180ms linear; }
-  .print.cut { clip-path: inset(0 var(--clip, 0)); border-radius: 0; } .print.cut::before { opacity: 0; }
-  canvas.grey { filter: grayscale(1) contrast(1.06); }
+  /* ---- the star ---- */
+  .star { position: absolute; z-index: 6; left: 0; top: 0; visibility: hidden; pointer-events: none; will-change: transform; }
+
+  /* ---- the jobs, each drawn as the thing itself ---- */
+  .props, .jobs { position: absolute; inset: 0; pointer-events: none; }
+  .props { z-index: 3; } .jobs { z-index: 7; }
+  .job { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform; display: flex; flex-direction: column; background: var(--white); color: var(--ink); filter: drop-shadow(0 1px 1px rgba(10, 10, 10, .14)) drop-shadow(0 22px 26px rgba(10, 10, 10, .17)); }
+  .job b { font: 400 34px/1.05 var(--serif); letter-spacing: -.02em; }
+  .booking { width: 236px; padding: 20px 22px 22px; gap: 16px; border-radius: 20px; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; } .cal i { aspect-ratio: 1; border-radius: 50%; background: rgba(10, 10, 10, .08); } .cal .on { background: var(--ink); box-shadow: 0 0 0 4px var(--mist); }
+  .sale { width: 190px; background: none; }
+  .paper { display: flex; flex-direction: column; gap: 16px; padding: 22px 22px 32px; background: var(--white); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 91.6% 100%, 83.3% calc(100% - 9px), 75% 100%, 66.6% calc(100% - 9px), 58.3% 100%, 50% calc(100% - 9px), 41.6% 100%, 33.3% calc(100% - 9px), 25% 100%, 16.6% calc(100% - 9px), 8.3% 100%, 0 calc(100% - 9px)); }
+  .rows { display: grid; } .rows i { display: block; height: 18px; border-top: 1px dashed rgba(10, 10, 10, .28); background: linear-gradient(rgba(10, 10, 10, .16) 0 0) 0 50% / 58% 4px no-repeat, linear-gradient(rgba(10, 10, 10, .16) 0 0) 100% 50% / 18% 4px no-repeat; } .rows i:nth-child(2) { background-size: 40% 4px, 24% 4px; } .rows i:nth-child(3) { background: linear-gradient(var(--ink) 0 0) 0 50% / 30% 4px no-repeat, linear-gradient(var(--ink) 0 0) 100% 50% / 30% 4px no-repeat; }
+  .bar { height: 32px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 10px, var(--ink) 10px 13px, transparent 13px 16px); }
+  .launch { width: 268px; height: 124px; padding: 22px 24px; flex-direction: row; align-items: center; justify-content: space-between; border-radius: 18px; background: var(--ink); color: var(--white); -webkit-mask: radial-gradient(circle 11px at calc(50% + 40px * var(--sg)) 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 11px at calc(50% + 40px * var(--sg)) 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat; mask: radial-gradient(circle 11px at calc(50% + 40px * var(--sg)) 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 11px at calc(50% + 40px * var(--sg)) 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat; }
+  .launch b { max-width: 3.6em; } .stub { padding-inline-start: 18px; border-inline-start: 2px dashed rgba(255, 255, 255, .4); font-size: 15px; font-weight: 600; line-height: 60px; }
+  .follow { width: 222px; padding: 24px 22px 20px; gap: 12px; align-items: center; border-radius: 26px; }
+  .av { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--ink); } .av svg { width: 32px; fill: var(--white); }
+  .fb { width: 100%; padding: 12px; border-radius: 999px; background: var(--ink); color: var(--white); text-align: center; font-size: 15px; font-weight: 500; line-height: 1.2; }
 
   /* ---- the timeline ---- */
-  .tl, .lib { position: absolute; visibility: hidden; background: var(--white); will-change: transform; box-shadow: 0 0 0 1px rgba(10, 10, 10, .07), 0 4px 12px rgba(10, 10, 10, .05), 0 40px 90px -24px rgba(10, 10, 10, .34); }
+  .tl, .lib { position: absolute; visibility: hidden; background: var(--white); color: var(--ink); will-change: transform; box-shadow: 0 0 0 1px rgba(10, 10, 10, .07), 0 4px 12px rgba(10, 10, 10, .05), 0 40px 90px -24px rgba(10, 10, 10, .34); }
   .tl { left: var(--m); right: var(--m); max-width: calc(min(100%, var(--page)) - 2 * var(--m)); margin-inline: auto; bottom: 24px; border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; }
   .tl-h { display: flex; align-items: center; gap: 4px; height: 44px; flex: none; padding: 0 16px 0 10px; border-bottom: 1px solid var(--hair); font-size: 14px; font-weight: 500; }
-  .seq { display: flex; align-items: center; height: 100%; padding: 0 12px; opacity: .55; white-space: nowrap; } .seq.on { opacity: 1; box-shadow: inset 0 -2px 0 var(--ink); }
+  .seq { display: flex; align-items: center; height: 100%; padding: 0 14px; opacity: .55; white-space: nowrap; } .seq.on { opacity: 1; box-shadow: inset 0 -2px 0 var(--ink); }
   .tools { display: flex; gap: 4px; margin-left: auto; }
   .tools svg { width: 28px; height: 28px; padding: 5px; border-radius: 7px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; opacity: .6; } .tools .t-on { opacity: 1; background: rgba(10, 10, 10, .07); }
   .tl-b { flex: 1; min-height: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); padding: 0 20px 14px 0; }
   .heads, .lanes { display: grid; grid-template-rows: 26px 28px minmax(0, 1fr) 34px; gap: 6px; min-height: 0; }
+  .lanes { position: relative; }
   .heads span { display: grid; place-items: center; font-size: 13px; font-weight: 500; opacity: .6; }
   .lane, .ruler { position: relative; width: calc(var(--cw, 0px) * 12); }
   .ruler { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; font-size: 13px; background: repeating-linear-gradient(90deg, rgba(10, 10, 10, .28) 0 1px, transparent 1px calc(100% / 30)) 0 100% / 100% 5px no-repeat; padding-bottom: 6px; }
   .ruler span { line-height: 1; opacity: .6; padding-left: 5px; }
-  .clip { position: absolute; top: 0; bottom: 0; left: calc(var(--cw, 0px) * var(--a) + 1px); width: calc(var(--cw, 0px) * (var(--b) - var(--a)) - 2px); display: flex; align-items: center; padding: 0 10px; border-radius: 6px; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; background: var(--mist); transition: box-shadow 160ms linear; }
-  .c1 { background: #ECECEC; } .c2 { background: var(--powder); }
+  .clip { position: absolute; top: 0; bottom: 0; left: calc(var(--cw, 0px) * var(--a) + 1px); width: calc(var(--cw, 0px) * (var(--b) - var(--a)) - 2px); display: flex; align-items: center; padding: 0 10px; border-radius: 6px; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; overflow: hidden; background: var(--powder); transition: box-shadow 160ms linear; }
+  .c1 { background: #E6E6E8; } .c2 { background: var(--mist); }
   .clip.on { box-shadow: inset 0 0 0 1.5px var(--ink); }
-  .v1l { border-radius: 4px; background: rgba(10, 10, 10, .05); }
+  .v1l { display: flex; }
+  .fr { position: relative; flex: none; width: var(--cw, 60px); height: 100%; overflow: hidden; } .fr:nth-child(1), .fr:nth-child(5), .fr:nth-child(10) { border-radius: 8px 0 0 8px; } .fr:nth-child(4), .fr:nth-child(9), .fr:nth-child(12) { border-radius: 0 8px 8px 0; }
+  .fr img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; transition: opacity 240ms linear; } .fr.off img { opacity: .34; }
   .a1l { border-radius: 6px; background: var(--linen); } .a1l svg { width: 100%; height: 100%; fill: var(--ink); opacity: .72; }
-  .play { position: absolute; z-index: 4; left: -.75px; top: 0; width: 1.5px; background: var(--ink); opacity: 0; clip-path: inset(46px -10px 8px); }
-  .play::before { content: ''; position: absolute; left: 50%; top: 48px; width: 13px; height: 15px; translate: -50% 0; background: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%); border-radius: 2px; }
+  .play { position: absolute; z-index: 4; left: -.75px; top: 2px; bottom: -4px; width: 1.5px; background: var(--ink); opacity: 0; }
+  .play::before { content: ''; position: absolute; left: 50%; top: 0; width: 20px; height: 20px; translate: -50% -4px; background: var(--ink); clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0 50%, 40% 38%); }
 
   /* ---- the ads ---- */
   .lib { left: 50%; width: min(100% - var(--m) * 2, 1320px); height: 100svh; border-radius: 24px 24px 0 0; }
@@ -384,44 +369,50 @@ const cards = [{ h: 'A', r: '4 / 5', n: 5 }, { h: 'A', r: '9 / 16', n: 9 }, { h:
   .find svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
   .chip { display: grid; place-items: center; height: 42px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--hair); font-size: 15px; font-weight: 500; } .chip.on { background: var(--ink); color: var(--white); box-shadow: none; }
   .ads { display: grid; grid-template-columns: 1fr 1fr var(--hole, 300px) 1fr 1fr; gap: 16px; align-items: start; padding: 4px 22px; }
-  .ad { min-width: 0; padding: 14px; border-radius: 18px; background: var(--white); box-shadow: 0 0 0 1px rgba(10, 10, 10, .08), 0 18px 36px -20px rgba(10, 10, 10, .3); }
-  .who { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; line-height: 1.2; }
-  .who i { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--mist); color: var(--ink); font: 400 18px/1 var(--serif); }
+  .ad { min-width: 0; padding: 14px; border-radius: 18px; background: var(--white); box-shadow: 0 0 0 1px rgba(10, 10, 10, .08), 0 18px 36px -20px rgba(10, 10, 10, .3); transition: opacity 400ms linear, box-shadow 400ms linear; }
+  .who { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; line-height: 1.25; }
+  .who i, .ping i { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); } .who svg, .ping svg { width: 19px; fill: var(--white); }
   .who b { display: block; font-size: 15px; font-weight: 600; } .who small { font-size: 13px; opacity: .7; }
-  .media { position: relative; display: block; border-radius: 10px; overflow: hidden; transition: filter 400ms linear; } .media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-  .media em { position: absolute; left: 10px; bottom: 10px; padding: 7px 12px; border-radius: 999px; background: var(--white); font: 500 14px/1 var(--sans); letter-spacing: 0; }
-  .state { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 15px; font-weight: 500; }
+  .media { position: relative; display: block; border-radius: 10px; overflow: hidden; transition: filter 400ms linear; } .media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
+  .hk { white-space: nowrap; position: absolute; inset-inline-start: 10px; bottom: 10px; padding: 8px 12px; border-radius: 999px; background: var(--white); font-size: 14px; font-weight: 500; line-height: 1; }
+  .state { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 15px; font-weight: 500; line-height: 1.3; }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); } .s2 { display: none; }
-  .ad { transition: opacity 400ms linear, box-shadow 400ms linear; }
   .judged .s1 { display: none; } .judged .s2 { display: inline; }
-  .judged .lose { opacity: .5; } .judged .lose .media { filter: grayscale(1); } .judged .lose .dot { background: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .judged .lose { opacity: .45; } .judged .lose .dot { background: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
   .judged .win { box-shadow: 0 0 0 2px var(--ink), 0 34px 56px -22px rgba(10, 10, 10, .45); }
+  /* The job, done: it lands on the phone. */
+  .ping { position: absolute; z-index: 8; left: 50%; top: 40%; width: max(100% + 76px, 330px); translate: -50% 0; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 24px; background: var(--white); color: var(--ink); box-shadow: 0 0 0 1px rgba(10, 10, 10, .06), 0 30px 60px -18px rgba(10, 10, 10, .5); opacity: 0; scale: .82; transform: translateY(-26px); transition: opacity 160ms linear, scale 520ms cubic-bezier(.2, 1.3, .4, 1), transform 520ms cubic-bezier(.2, 1.3, .4, 1); }
+  .ping i { width: 46px; height: 46px; border-radius: 14px; } .ping svg { width: 26px; } .ping small { display: block; } .ping b { display: block; font-size: 18px; font-weight: 600; line-height: 1.25; } .ping small { font-size: 15px; line-height: 1.3; opacity: .7; }
+  .jd { margin-inline-start: auto; font: italic 400 22px/1.1 var(--serif); max-width: 4.4em; text-align: end; }
+  .booked .ping { opacity: 1; scale: 1; transform: none; }
 
   /* ---- what the phone shows ---- */
   .v { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 260ms linear, visibility 260ms; }
   [data-s='0'] .v0, [data-s='1'] .v1, [data-s='2'] .v2, [data-s='3'] .v2, [data-s='4'] .v4 { opacity: 1; visibility: visible; }
-  .slide { position: absolute; inset: 0; opacity: 0; } .slide.on { opacity: 1; } .slide:global(.in) { z-index: 2; }
   .v2 canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cap { position: absolute; left: 50%; bottom: 15%; translate: -50% 0; padding: .35em .6em; border-radius: .35em; background: var(--white); font: 500 max(15px, 8cqw)/1.15 var(--sans); white-space: nowrap; } .cap:empty { display: none; }
-  .v1 { background: var(--white); color: var(--ink); }
-  .ask { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 400 15cqw/1 var(--serif); letter-spacing: -.02em; transition: opacity 180ms linear; } .ask em { letter-spacing: -.02em; }
-  .script { position: absolute; inset: 26cqw 8cqw auto; display: flex; flex-direction: column; gap: 6cqw; }
+  .finder { position: absolute; inset: 15% 9% 9%; opacity: 0; transition: opacity 200ms linear; } [data-s='2'] .finder { opacity: 1; }
+  .finder i { position: absolute; width: 9cqw; height: 9cqw; border: solid var(--white); border-width: 2px 0 0 2px; } .finder i:nth-child(1), .finder i:nth-child(4) { left: 0; } .finder i:nth-child(2) { right: 0; rotate: 90deg; } .finder i:nth-child(3) { right: 0; bottom: 0; rotate: 180deg; } .finder i:nth-child(4) { bottom: 0; rotate: 270deg; }
+  .cap { position: absolute; left: 50%; bottom: 15%; translate: -50% 0; padding: .4em .65em; border-radius: .4em; background: var(--white); color: var(--ink); font: 500 max(15px, 8cqw)/1.15 var(--sans); white-space: nowrap; } .cap:empty { display: none; }
+  .v1 { background: var(--white); color: var(--ink); } .v1::before { content: ''; position: absolute; inset: 0; background: linear-gradient(170deg, var(--mist), var(--powder)); transition: opacity 260ms linear; } .picked .v1::before { opacity: 0; }
+  .ask { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 400 25cqw/.95 var(--serif); letter-spacing: -.03em; transition: opacity 180ms linear; } .ask span { max-width: 3.4em; } :global([lang='fr']) .ask { font-size: 22cqw; } :global([lang='ar']) .ask { font-size: 21cqw; line-height: 1.2; } .ask :global(em) { letter-spacing: -.02em; }
+  .script { position: absolute; inset: 27cqw 8cqw auto; display: flex; flex-direction: column; gap: 6cqw; }
   .script > * { opacity: 0; translate: 0 8px; transition: opacity 220ms linear, translate 360ms var(--ease-out-lux); }
   .picked .ask { opacity: 0; } .picked .script > * { opacity: 1; translate: 0 0; }
   .picked .script > :nth-child(2) { transition-delay: 90ms; } .picked .script > :nth-child(3) { transition-delay: 180ms; } .picked .script > :nth-child(4) { transition-delay: 270ms; }
-  .sc-t { font: 400 12.5cqw/1 var(--serif); letter-spacing: -.02em; }
-  .sc { font: 400 max(13px, 5.4cqw)/1.42 var(--sans); } .sc b { display: block; font-weight: 500; opacity: .6; }
-  .sc mark { background: linear-gradient(var(--powder), var(--powder)) 0 0 / 0 100% no-repeat; padding: 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size 500ms var(--ease) 420ms; }
+  .sc-t { font: 400 13.5cqw/1.05 var(--serif); letter-spacing: -.02em; }
+  .sc { font: 400 max(13px, 5.6cqw)/1.42 var(--sans); } .sc b { display: block; font-weight: 500; opacity: .6; }
+  .sc mark { background: linear-gradient(var(--mist), var(--mist)) 0 0 / 0 100% no-repeat; padding: 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size 500ms var(--ease) 420ms; }
   .picked .sc mark { background-size: 100% 100%; }
   .ok { position: absolute; left: 8cqw; right: 8cqw; bottom: 8cqw; display: grid; place-items: center; min-height: max(44px, 15cqw); border-radius: 999px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); font: 500 max(14px, 5.6cqw)/1 var(--sans); opacity: 0; transition: opacity 200ms linear, background 160ms linear, color 160ms linear; }
   .picked .ok { opacity: 1; }
   .ok > * { grid-area: 1 / 1; } .ok2 { display: flex; align-items: center; gap: .45em; opacity: 0; } .ok svg { width: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; }
   .yes .ok { background: var(--ink); color: var(--white); animation: press 340ms var(--ease-out-lux); } .yes .ok1 { opacity: 0; } .yes .ok2 { opacity: 1; } .yes .ok svg { stroke-dashoffset: 0; transition: stroke-dashoffset 300ms linear 120ms; }
   @keyframes press { 40% { scale: .94; } }
-  .on-film { position: absolute; left: 7cqw; top: 17cqw; color: var(--white); text-shadow: 0 1px 8px rgba(10, 10, 10, .5); } .on-film small { opacity: 1; }
-  .shop { position: absolute; left: 6cqw; right: 6cqw; bottom: 8cqw; display: flex; align-items: center; justify-content: space-between; min-height: max(44px, 15cqw); padding: 0 6cqw; border-radius: 12px; background: var(--white); color: var(--ink); font: 600 max(15px, 5.6cqw)/1 var(--sans); } .shop svg { width: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .on-film { position: absolute; inset-inline-start: 7cqw; top: 17cqw; color: var(--ink); } .on-film small { opacity: .8; }
+  .shop { position: absolute; left: 6cqw; right: 6cqw; bottom: 8cqw; display: flex; align-items: center; justify-content: space-between; min-height: max(44px, 15cqw); padding: 0 6cqw; border-radius: 14px; background: var(--ink); color: var(--white); font: 600 max(15px, 5.6cqw)/1 var(--sans); } .shop svg { width: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } :global([dir='rtl']) .shop svg { scale: -1 1; }
 
   @media (max-width: 1240px) { .lib .chip { display: none; } }
+  @media (min-width: 861px) and (max-width: 1140px) { :global([lang='fr']) .h :global(.stars) { display: none; } }
   @media (min-width: 861px) and (max-width: 1240px) { .foot .acts { flex-direction: column; align-items: flex-end; } }
   @media (max-width: 860px) {
     /* Headline, phone, buttons: the phone takes exactly the room the other two leave. */
@@ -429,25 +420,28 @@ const cards = [{ h: 'A', r: '4 / 5', n: 5 }, { h: 'A', r: '9 / 16', n: 9 }, { h:
     .mid { top: calc(var(--top) + var(--ph) / 2); }
     .l, .r { position: static; width: auto; text-align: center; }
     .set { inset: calc(var(--header) + 1.5svh) var(--m) auto; }
-    .h { font-size: var(--hf); line-height: .92; text-align: center; display: flex; justify-content: center; gap: .2em; }
-    .h .l { text-align: right; } .h .r { text-align: left; }
+    .h, :global(:is([lang='fr'], [lang='ar'])) .h { font-size: var(--hf); line-height: .92; display: flex; justify-content: center; gap: .2em; }
+    :global([lang='fr']) .h { font-size: calc(var(--hf) * .78); } :global([lang='ar']) .h { font-size: calc(var(--hf) * .9); line-height: 1.02; }
+    .h .l { text-align: end; } .h .r { text-align: start; }
     .h .l, .h .r { transform: none; }
-    .steps .l { font-size: calc(var(--hf) * 1.12); transform: none; }
-    .steps .r { max-width: 15em; margin: 1svh auto 0; font: 400 var(--t-lead)/1.3 var(--sans); transform: none; }
+    .steps .l, :global(:is([lang='fr'], [lang='ar'])) .steps .l { font-size: calc(var(--hf) * 1.06); transform: none; line-height: .95; }
+    .steps .r, :global([lang='ar']) .steps .r { max-width: 17em; margin: 1svh auto 0; font: 400 var(--t-lead)/1.3 var(--sans); transform: none; }
     html:global(.js) .steps :is(.l, .r) { translate: 0 24px; }
     .foot { flex-direction: column; align-items: stretch; text-align: center; gap: 12px; bottom: 20px; }
     .foot .lead { max-width: none; font-size: var(--t-body); text-wrap: balance; }
     .foot .acts { flex-wrap: nowrap; } .foot .btn { flex: 1 1 auto; font-size: 16px; white-space: nowrap; } .foot .btn.ghost { background: var(--white); padding-inline: 14px; }
-    @media (max-width: 370px) { .foot .btn { font-size: 15px; padding-left: 16px; } }
-    .idea { width: 172px; height: 104px; padding: 14px 16px; } .idea b { font-size: 25px; }
-    .print { width: 62px; } .print::before { inset: -4px; }
+    @media (max-width: 370px) { .foot .btn { font-size: 15px; padding-inline-start: 16px; } }
+    .ask { place-items: start center; padding-top: 23cqw; font-size: 22cqw !important; }
+    .job b { font-size: 25px; } .booking { width: 166px; padding: 14px 16px 16px; gap: 10px; border-radius: 16px; } .cal { gap: 5px; } .cal .on { box-shadow: 0 0 0 3px var(--mist); }
+    .sale { width: 138px; } .paper { padding: 16px 16px 26px; gap: 12px; } .bar { height: 26px; } .rows i { height: 15px; }
+    .launch { width: 186px; height: 92px; padding: 14px 16px; } .stub { font-size: 13px; padding-inline-start: 12px; } .follow { width: 150px; padding: 16px 14px 14px; gap: 8px; border-radius: 20px; } .av { width: 44px; height: 44px; } .av svg { width: 24px; } .fb { padding: 9px; font-size: 14px; }
     .tl { left: 0; right: 0; bottom: 0; max-width: none; border-radius: 20px 20px 0 0; }
-    .tl-b { grid-template-columns: minmax(0, 1fr); padding: 0 0 14px; } .heads { display: none; } .seq { font-size: 13px; padding: 0 8px; } .tools { display: none; }
+    .tl-b { grid-template-columns: minmax(0, 1fr); padding: 0 0 14px; } .heads, .tools { display: none; }
     .lib { width: 100%; border-radius: 20px 20px 0 0; } .lib-h { display: none; }
     .ads { grid-template-columns: minmax(0, 1fr) var(--hole) minmax(0, 1fr); gap: 0; padding: 20px 0; } .ad:first-child, .ad:last-child { display: none; }
-    .ad { width: 168px; } .ad:nth-child(2) { justify-self: end; } .ad:nth-child(2) .media em { left: auto; right: 10px; } .ad:nth-child(2) .state { justify-content: flex-end; }
+    .ad { width: 168px; } .ad:nth-child(2) { justify-self: end; } .ad:nth-child(2) .hk { inset-inline: auto 10px; } .ad:nth-child(2) .state { justify-content: flex-end; }
+    .ping { width: min(100vw - 32px, 350px); } .jd { font-size: 19px; }
   }
-  html:global(:not(.js)) :is(.steps .set, .props, .ideas) { display: none; }
-  html:global(:not(.js)) .v0 { opacity: 1; visibility: visible; }
-  @media (prefers-reduced-motion: reduce) { .stage * { transition-duration: 1ms !important; transition-delay: 0ms !important; animation: none !important; } }
+  html:global(:not(.js)) :is(.steps .set, .props, .jobs, .star, .ping) { display: none; }
+  @media (prefers-reduced-motion: reduce) { .stage, .stage * { transition-duration: 1ms !important; transition-delay: 0ms !important; animation: none !important; } }
 </style>

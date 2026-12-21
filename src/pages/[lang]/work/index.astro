@@ -1,128 +1,64 @@
 ---
-// Work answers: can they make it? One film per row, large, beside its idea: the format, the title, the concept in a
-// sentence and the way to the full film. Rows alternate sides so the page reads like a contact sheet, not a grid.
-// Until the first Gecko films are published (shot January 2027), a calm slate: the date, four soft blank frames in
-// the Powder room washes with a slow light passing over them, and the way in. Nothing pretends to play.
+// Work answers: can they make it? One film per row, large, beside its idea, rows alternating sides.
+// Until the first Gecko films are published (shot January 2027): the date, with Gecko's own star reel playing in the
+// phone, then the four films Heni directed before Gecko, large and credited as such.
 import Base from '../../../layouts/Base.astro';
+import Head from '../../../components/Head.astro';
 import Sh from '../../../components/Sh.astro';
 import Close from '../../../components/Close.astro';
 import { getWork } from '../../../data/work';
 import { getCollection } from 'astro:content';
 import { site } from '../../../data/site';
+import { useT } from '../../../i18n/t';
 import { href, langPaths, type Locale } from '../../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
+const t = useT(lang);
 const work = await getWork();
-// Until then, the slate shows the four films Heni directed before Gecko, credited as such. They stay drafts: no page,
-// card or sitemap entry of their own (Dec 2026 audit fix, proof on the page).
-const before = (await getCollection('work', (p) => !!p.data.poster && !p.filePath?.split('/').pop()?.startsWith('_'))).sort((a, b) => a.data.order - b.data.order);
+const before = (await getCollection('work', (p) => !!p.data.poster && !p.filePath?.split('/').pop()?.startsWith('_'))).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
 ---
-<Base lang={lang} title="Work | GECKO Creative Studio" description="Reels, campaigns and photographs by Gecko, a creative studio in Tunis.">
-  <section class="section first">
-    <div class="wrap">
-      {work.length > 0 && <Sh as="h1" size="title" title="Every reel has a *job*" lead="Every reel here was built around one job. The idea comes first, then the shot." />}
-      {work.length ? (
-        <ol class="wk-rows">
-          {work.map((p, i) => {
-            const x = p.data;
-            const kind = x.format?.split('·').pop()?.trim();
-            return (
-              <li class:list={['row', { flip: i % 2 === 1 }]}>
-                <a class="film wipe" href={href(lang, `work/${p.id}`)} data-film aria-label={`${x.title}, open the film`}>
-                  {x.poster && <img src={x.poster} alt="" width="720" height="1280" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />}
-                  {x.clip && <video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true" data-auto data-src={x.clip}></video>}
-                </a>
-                <div class="txt rv">
-                  {kind && <p class="label">{kind}{x.year && ` · ${x.year}`}</p>}
-                  <h2 class="title-s"><a href={href(lang, `work/${p.id}`)}>{x.title}</a></h2>
-                  {x.concept && <p class="lead">{x.concept}</p>}
-                  <a class="link" href={href(lang, `work/${p.id}`)}>Watch the film <span aria-hidden="true">→</span></a>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      ) : (
-        <div class="slate">
-          <div class="say">
-            <Sh as="h1" size="title" title="First Gecko films, shot *January 2027.*" lead="The Gecko portfolio starts with the first shoot. Until then, here are four films Heni directed before Gecko." />
-            <div class="acts rv" style="--d:300ms">
-              <a class="btn" href={href(lang, 'offer')}>See the plans <span class="arr" aria-hidden="true">→</span></a>
-              <a class="btn ghost" href={site.instagram} rel="noopener">Follow on Instagram</a>
-            </div>
-          </div>
-          {before.length > 0 ? (
-            <figure class="before">
-              <ul class="frames">
-                {before.slice(0, 4).map((p, i) => (
-                  <li class="fr-film rv" style={`--d:${150 + i * 90}ms`}>
-                    <span class="clip" data-film>
-                      <img src={p.data.poster} alt="" width="720" height="1280" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
-                      {p.data.clip && <video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true" data-auto data-src={p.data.clip}></video>}
-                    </span>
-                    <span class="nm">{p.data.title}</span>
-                    {p.data.format && <span class="fm label">{p.data.format}</span>}
-                  </li>
-                ))}
-              </ul>
-              <figcaption class="caption">Directed by Heni Barhoumi before GECKO was founded.</figcaption>
-            </figure>
-          ) : (
-            <ul class="frames" aria-hidden="true">
-              {['a', 'b', 'c', 'a'].map((t, i) => <li class={`fr ${t} rv`} style={`--d:${200 + i * 120}ms`}><i class="sheen" style={`--o:${i * 2.2}s`}></i></li>)}
-            </ul>
-          )}
+<Base lang={lang} title={t('Work | GECKO Creative Studio')} description={t('Reels, campaigns and photographs by Gecko, a creative studio in Tunis.')}>
+  {work.length ? (
+    <>
+      <Head title={t('Every reel has a *job*')} lead={t('Every reel here was built around one job. The idea comes first, then the shot.')} />
+      <section class="section"><ol class="wrap rows-w">
+        {work.map((p, i) => (
+          <li class:list={['row', { flip: i % 2 === 1 }]}>
+            <a class="film" href={href(lang, `work/${p.id}`)} data-film aria-label={`${p.data.title}: ${t('Watch the film')}`}>
+              {p.data.poster && <img src={p.data.poster} alt="" width="720" height="1280" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />}
+              {p.data.clip && <video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true" data-auto data-src={p.data.clip}></video>}
+            </a>
+            <div class="txt"><h2 class="title-s">{p.data.title}</h2>{p.data.concept && <p class="lead">{p.data.concept}</p>}<a class="link" href={href(lang, `work/${p.id}`)}>{t('Watch the film')} <span aria-hidden="true">→</span></a></div>
+          </li>
+        ))}
+      </ol></section>
+    </>
+  ) : (
+    <>
+      <Head title={t('Our first films arrive in *January 2027.*')} lead={t('The Gecko portfolio starts with the first shoot. Until then, here are four films Heni directed before Gecko.')}>
+        <a class="btn" href={href(lang, 'offer')}>{t('See the plans')} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href={site.instagram} rel="noopener">{t('Follow on Instagram')}</a>
+        <span class="own" slot="visual" aria-hidden="true"><span class="phone"><span class="screen"><img src="/work/star/poster.webp" alt="" width="540" height="960" /><video muted playsinline loop preload="none" tabindex="-1" data-auto data-src="/work/star/star.mp4#t=2.05"></video></span></span></span>
+      </Head>
+      <section class="section" aria-labelledby="before-title">
+        <div class="wrap">
+          <Sh id="before-title" title={t('Before *Gecko*')} lead={t('Directed by Heni Barhoumi before GECKO was founded.')} />
+          <ul class="four">
+            {before.map((p) => (
+              <li class="film" data-film><img src={p.data.poster} alt="" width="720" height="1280" loading="lazy" decoding="async" />{p.data.clip && <video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true" data-auto data-src={p.data.clip}></video>}</li>
+            ))}
+          </ul>
         </div>
-      )}
-    </div>
-  </section>
-  <Close lang={lang} title={work.length ? "Want one made for your *brand?*" : "Want yours among the *first?*"} line="Tell us what it should move. We’ll come back with an idea, not a template." />
+      </section>
+    </>
+  )}
+  <Close lang={lang} title={work.length ? 'Want one made for your *brand?*' : 'Want yours among the *first?*'} line="Tell us what it should move. We’ll come back with an idea, not a template." />
 </Base>
 <style>
-  .wk-rows { display: grid; gap: clamp(72px, 9vw, 160px); margin-top: clamp(56px, 7vw, 120px); }
-  .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; }
-  .film { grid-column: 2 / span 4; position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; overflow: clip; background: var(--ink); isolation: isolate; --r: 18px; }
-  .film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .film video { opacity: 0; transition: opacity 600ms var(--ease); }
-  .film:global(.live) video { opacity: 1; }
-  .txt { grid-column: 7 / span 5; display: grid; gap: clamp(16px, 1.6vw, 24px); justify-items: start; }
-  .txt .label { opacity: .6; }
-  .txt h2 a { text-decoration: none; }
-  .txt .lead { max-width: 24em; }
-  .flip .film { grid-column: 8 / span 4; grid-row: 1; }
-  .flip .txt { grid-column: 2 / span 5; grid-row: 1; }
-  .note { margin-top: clamp(64px, 7vw, 112px); opacity: .7; }
-  .slate { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; row-gap: clamp(48px, 6vw, 80px); }
-  .say { grid-column: 1 / span 6; display: grid; gap: clamp(32px, 3.4vw, 48px); justify-items: start; }
-  .say .acts { display: flex; flex-wrap: wrap; gap: 12px; }
-  .frames { grid-column: 8 / span 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.1vw, 18px); padding-bottom: clamp(24px, 3vw, 48px); }
-  .before { grid-column: 8 / span 5; display: grid; gap: 18px; }
-  .before .frames { grid-column: auto; padding-bottom: 0; }
-  .fr-film { display: grid; gap: 6px; align-content: start; }
-  .fr-film:nth-child(even) { translate: 0 clamp(24px, 3vw, 48px); }
-  .clip { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: clamp(10px, 1vw, 16px); overflow: hidden; overflow: clip; background: var(--ink); }
-  .clip img, .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .clip video { opacity: 0; transition: opacity 600ms var(--ease); }
-  .clip:global(.live) video { opacity: 1; }
-  .nm { font-size: 14px; font-weight: 600; line-height: 1.2; margin-top: 4px; }
-  .fm { opacity: .6; }
-  .before .caption { opacity: .7; margin-top: clamp(24px, 3vw, 48px); }
-  .fr { position: relative; aspect-ratio: 9 / 16; border-radius: clamp(10px, 1vw, 16px); overflow: hidden; overflow: clip; box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .06); }
-  .fr:nth-child(even) { translate: 0 clamp(24px, 3vw, 48px); }
-  .fr.a { background: linear-gradient(170deg, #DCE8F5, var(--powder) 60%, #C3D6EC); }
-  .fr.b { background: linear-gradient(190deg, #E6E1F7, var(--mist) 55%, #CFC7EF); }
-  .fr.c { background: linear-gradient(165deg, var(--linen), #EAE6F5 50%, var(--powder)); }
-  .sheen { position: absolute; inset: -10% -80%; background: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, .55) 50%, transparent 60%); transform: translateX(-60%); }
-  @media (prefers-reduced-motion: no-preference) { .fr:global(.in) .sheen { animation: sheen 9s var(--ease-lux) var(--o) infinite; } }
-  @keyframes sheen { 0% { transform: translateX(-60%); } 35%, 100% { transform: translateX(60%); } }
-  @media (max-width: 960px) {
-    .say, .frames, .before { grid-column: 1 / -1; }
-    .frames { max-width: 520px; }
-    .before .frames { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 860px) {
-    .row { grid-template-columns: 1fr; row-gap: 28px; }
-    .film, .flip .film { grid-column: 1; grid-row: auto; width: min(100%, 420px); }
-    .txt, .flip .txt { grid-column: 1; grid-row: auto; }
-  }
+  .own { display: block; width: min(72%, 270px); margin-inline: auto; } @media (max-width: 860px) { .own { margin-block-end: 28px; } }
+  .film { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; overflow: clip; background: var(--ink); box-shadow: var(--sh-2); isolation: isolate; }
+  .film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .film video { opacity: 0; transition: opacity 400ms linear; } .film:global(.live) video { opacity: 1; }
+  .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+  .rows-w { display: grid; gap: clamp(72px, 9vw, 140px); } .row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px clamp(40px, 7vw, 112px); align-items: center; } .flip .film { order: 2; } .txt { display: grid; gap: 24px; justify-items: start; } .txt .lead { max-width: 24em; }
+  @media (max-width: 860px) { .four { grid-template-columns: 1fr 1fr; gap: 12px; } .four .film { border-radius: 20px; } .row { grid-template-columns: minmax(0, 1fr); } .flip .film { order: 0; } .own { width: 100%; } }
 </style>

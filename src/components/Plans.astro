@@ -3,11 +3,13 @@
 // Custom as one line under them, and the way to ask for something in between. White cards; the recommended one carries
 // the soft wash. Each button opens the enquiry with that plan already chosen.
 import { plans, planTerms, between } from '../data/plans';
+import { useT, money } from '../i18n/t';
 import { site } from '../data/site';
 import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale; terms?: boolean }
 const { lang, terms = true } = Astro.props;
-const cta = (id: string, name: string) => (id === 'test' ? 'Start with a test' : `Choose ${name}`);
+const t = useT(lang);
+const cta = (id: string, name: string) => (id === 'test' ? t('Start with a test') : `${t('Choose')} ${t(name)}`);
 const cards = plans.filter((p) => p.amount);
 const custom = plans.find((p) => p.id === 'custom')!;
 const ask = (pick: string) => `${href(lang, 'contact')}?type=${encodeURIComponent(pick)}`;
@@ -16,25 +18,25 @@ const ask = (pick: string) => `${href(lang, 'contact')}?type=${encodeURIComponen
   {cards.map((p) => (
     <article class:list={['plan rv', { feat: p.featured }]}>
       <header class="hd">
-        <h3 class="head">{p.name}</h3>
-        {p.tag && <span class="flag tag">{p.tag}</span>}
+        <h3 class="head">{t(p.name)}</h3>
+        {p.tag && <span class="flag tag">{t(p.tag)}</span>}
       </header>
-      <p class="price"><span class="num">{p.price}</span><span class="per label">{p.per}</span></p>
-      <p class="key">{p.key}</p>
-      <ul class="inc">{p.short.map((it) => <li>{it}</li>)}</ul>
+      <p class="price"><span class="num">{money(lang, p.price)}</span><span class="per label">{t(p.per!)}</span></p>
+      <p class="key">{t(p.key)}</p>
+      <ul class="inc">{p.short.map((it) => <li>{t(it)}</li>)}</ul>
       <a class:list={['btn', { ghost: !p.featured }]} href={ask(p.pick)}>{cta(p.id, p.name)} <span class="arr" aria-hidden="true">→</span></a>
     </article>
   ))}
 </div>
 <div class="custom rv">
-  <h3 class="head">{custom.name}</h3>
-  <p class="body">{custom.key}. Quoted for your month.</p>
-  <a class="link" href={ask(custom.pick)}>Ask for a quote <span aria-hidden="true">→</span></a>
+  <h3 class="head">{t(custom.name)}</h3>
+  <p class="body">{t(custom.key)}. {t('Quoted for your month.')}</p>
+  <a class="link" href={ask(custom.pick)}>{t('Ask for a quote')} <span aria-hidden="true">→</span></a>
 </div>
-<div class="under rv"><p class="body">{between} <a href={site.whatsapp} rel="noopener">Ask us</a>.</p><slot /></div>
+<div class="under rv"><p class="body">{t(between)} <a href={site.whatsapp} rel="noopener">{t('Ask us')}</a>.</p><slot /></div>
 {terms && (
   <ul class="terms rv">
-    {planTerms.map(([t, d]) => <li><p class="name">{t}</p><p class="body">{d}</p></li>)}
+    {planTerms.map(([h, d]) => <li><p class="name">{t(h)}</p><p class="body">{t(d)}</p></li>)}
   </ul>
 )}
 <style>
