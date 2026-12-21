@@ -1,181 +1,59 @@
 ---
-// Home answers one question: should I talk to them? The promise with the starting prices, over the films in phones;
-// the crossing strips; how a month runs; the workspace; the plans; who leads it; five questions; the way in.
+// Home, in five moves: one reel followed from script to post (Reel); the crossing strips; the workspace; the prices,
+// picked by how many reels you need; who leads it, in one sentence; the way in. Pictures carry it, words stay short.
+// The questions, the full plans and the terms are on Offer.
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
+import Reel from '../../components/Reel.astro';
 import Crossing from '../../components/Crossing.astro';
-import Month from '../../components/Month.astro';
-import Plans from '../../components/Plans.astro';
-import Faq from '../../components/Faq.astro';
-import { Image } from 'astro:assets';
-import heni from '../../assets/photos/heni-barhoumi.jpg';
 import Workspace from '../../components/Workspace.astro';
+import Pick from '../../components/Pick.astro';
 import Close from '../../components/Close.astro';
+import heni from '../../assets/photos/heni-barhoumi.jpg';
 import { plans } from '../../data/plans';
-import { getCollection } from 'astro:content';
 import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
-// The hero phones keep playing the films Heni directed before Gecko (Heni's call, Dec 2026), whatever their status:
-// they are drafts, so they have no page, card or sitemap entry; the Work page shows the first-films slate instead.
-const work = (await getCollection('work', (p) => !!p.data.poster && !p.filePath?.split('/').pop()?.startsWith('_'))).sort((a, b) => a.data.order - b.data.order);
-const plan = (id: string) => plans.find((p) => p.id === id)!;
+const from = plans.find((p) => p.id === 'presence')!.price;
 ---
-<Base lang={lang} title="GECKO Creative Studio | Reels and campaigns for brands, Tunis" description={`A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from ${plan('presence').price} DT.`} org>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="halo" aria-hidden="true"><i></i><i></i></div>
-    <div class="wrap copy">
-      <h1 class="title" id="hero-title" aria-label="Every reel has a job.">Every reel has a <em>job.</em><span class="stars" aria-hidden="true">***</span></h1>
-      <p class="lead">We plan, shoot and edit your brand’s reels, every month.</p>
-      <div class="acts">
-        <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#plans">See the prices</a>
-      </div>
-      <p class="from body">Start with a test at <b>{plan('test').price} DT</b>. Monthly plans from <b>{plan('presence').price} DT</b>.</p>
-    </div>
-    {work.length > 0 && (
-      <div class="stage" aria-hidden="true" data-in data-stage>
-        <div class="rig">
-          {[1, 2].map((n, k) => {
-            const w = work[n % work.length].data;
-            return (
-              <div class={`unit side s${k + 1}`}><div class="float" style={`--k:${k + 1}`} data-film>
-                <span class="phone"><span class="screen">
-                  <img src={w.poster} alt="" width="720" height="1280" loading="lazy" />
-                  {w.clip && <video muted playsinline loop preload="none" tabindex="-1" data-auto data-src={w.clip}></video>}
-                </span><span class="glare"></span></span>
-              </div></div>
-            );
-          })}
-          <div class="unit main"><div class="float" style="--k:0">
-            <span class="phone">
-              <span class="screen reel" data-cycle="#now">
-                {(work.length >= 4 ? [work[0], ...work.slice(3)] : work).map((p, i) => (
-                  <span class:list={['slide', { on: i === 0 }]} data-slide={p.data.title}>
-                    <img src={p.data.poster} alt="" width="720" height="1280" loading={i === 0 ? 'eager' : 'lazy'} />
-                    {p.data.clip && <video muted playsinline loop preload="none" tabindex="-1" data-src={p.data.clip}></video>}
-                  </span>
-                ))}
-                <span class="hud br" id="now">{work[0].data.title}</span>
-              </span>
-              <span class="glare"></span>
-            </span>
-          </div></div>
-          <span class="tag-f t1"><i></i>Hook A</span>
-          <span class="tag-f t2"><i></i>Script approved</span>
-          <span class="tag-f t3"><i></i>Shoot day, 9:00</span>
-          <span class="tag-f t4"><i></i>Ready to post</span>
-        </div>
-      </div>
-    )}
-  </section>
-
+<Base lang={lang} title="GECKO Creative Studio | Reels and campaigns for brands, Tunis" description={`A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from ${from} DT.`} org>
+  <Reel lang={lang} />
   <Crossing lift to="var(--white)" />
 
-  {work.length > 0 && <div class="wrap"><p class="credit label">Films in the phones: directed by Heni Barhoumi before GECKO. <a href={href(lang, 'work')}>See them</a></p></div>}
-
-  <section class="section" id="month" aria-labelledby="month-title">
+  <section class="section ws" id="workspace" aria-labelledby="ws-title">
     <div class="wrap">
-      <Sh id="month-title" title="How a month *runs*" lead="We do the work. You say yes, host us for a day, and post." />
-      <Month />
-    </div>
-  </section>
-
-  <section class="section tight ws" id="workspace" aria-labelledby="ws-title">
-    <div class="wrap">
-      <Sh id="ws-title" title="Your whole month, in one *place*" lead="Scripts to approve, shoot days and what’s working. Private to you." />
+      <Sh id="ws-title" title="Your whole month, in one *place*" center />
       <div class="ws-app"><Workspace /></div>
     </div>
   </section>
 
   <section class="section tight" id="plans" aria-labelledby="plans-title">
     <div class="wrap">
-      <Sh id="plans-title" title="Prices, out in the *open*" lead="Start with a test, then choose a month. Each plan is shaped to your brand in a short proposal." />
-      <Plans lang={lang} terms={false}><a class="link" href={href(lang, 'offer')}>What each plan holds <span aria-hidden="true">→</span></a></Plans>
+      <Sh id="plans-title" title="How many reels do you *need?*" />
+      <Pick lang={lang} />
     </div>
   </section>
 
-  <section class="section tight" aria-labelledby="who-title">
-    <div class="wrap grid who">
-      <figure class="ph"><Image src={heni} alt="Heni Barhoumi, creative director of Gecko." widths={[480, 800, 1000]} sizes="(max-width: 860px) 90vw, 40vw" /></figure>
-      <div class="bio">
-        <h2 class="title-s" id="who-title">Led by <em>Heni Barhoumi</em></h2>
-        <p class="lead">A creative director and filmmaker in Tunis. He started behind the camera, shooting and editing. Gecko works the same way: one team, from the first idea to the final cut.</p>
-        <a class="link" href={href(lang, 'studio')}>Meet the studio <span aria-hidden="true">→</span></a>
-      </div>
+  <section class="section tight who" aria-label="Who leads the studio">
+    <div class="wrap">
+      <p class="title-s">Led by <span class="ph"><Image src={heni} alt="" widths={[240, 480]} sizes="160px" /></span> <em>Heni Barhoumi,</em> creative director and filmmaker in Tunis.</p>
+      <a class="link" href={href(lang, 'studio')}>Meet the studio <span aria-hidden="true">→</span></a>
     </div>
   </section>
-
-  <div class="faq-h"><Faq pick={[0, 1, 3, 5, 6]} /></div>
 
   <Close lang={lang} title="Your next month starts with a *message*" line="A few questions, two minutes, and we’ll take it from there." />
 </Base>
-
-
 <style>
-  /* Hero: the promise, centred, over three phones playing the work. A soft lilac and beige light sits behind them;
-     small tags float around like notes on a set. The crossing strips run over the bottom of the phones. */
-  .hero { position: relative; padding-top: calc(var(--header) + clamp(24px, 2.8vw, 40px)); overflow: hidden; overflow: clip; isolation: isolate; }
-  .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .halo i { position: absolute; border-radius: 50%; }
-  .halo i:nth-child(1) { width: 62vw; height: 62vw; left: 4%; top: 30%; background: radial-gradient(closest-side, rgba(218, 212, 243, .6), rgba(218, 212, 243, 0)); }
-  .halo i:nth-child(2) { width: 56vw; height: 56vw; right: 0; top: 38%; background: radial-gradient(closest-side, rgba(207, 224, 242, .6), rgba(207, 224, 242, 0)); }
-  .copy { display: grid; justify-items: center; gap: 24px; text-align: center; }
-  .from b { font-weight: 600; }
-  .credit { padding-top: 24px; text-align: center; }
-  .credit a { display: inline-block; padding-block: 13px; }
-  .copy .lead { max-width: 24em; text-wrap: balance; }
-  .copy .acts { justify-content: center; }
-  /* The phones in 3D: .unit places each phone and spreads the side ones as the hero scrolls away (--p, 0 to 1);
-     .float deals it in. The rig holds still (the cursor tilt and the drift were retired for speed); a light sits on the
-     glass (--gx). */
-  /* The side phones spread as the hero scrolls away, driven by the browser's scroll timeline (no script). */
-  @property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
+  /* The workspace window grows to full size as it comes up the page, driven by the scroll itself. */
   @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) { .stage { animation: spread linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; } }
-    @keyframes spread { to { --p: 1; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .ws-app { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; transform-origin: 50% 0; }
+      @keyframes grow { from { transform: scale(.88); } to { transform: none; } }
+    }
   }
-  .stage { position: relative; display: grid; place-items: center; margin-top: 40px; perspective: 1600px; --p: 0; --rx: 0deg; --ry: 0deg; --gx: 50%; }
-  .rig { position: relative; display: grid; place-items: center; width: min(100%, 980px); transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); }
-  .unit, .float { transform-style: preserve-3d; }
-  .main { position: relative; z-index: 3; width: clamp(200px, 17vw, 270px); transform: translate3d(0, calc(var(--p) * -30px), 80px); }
-  .side { position: absolute; top: 14%; width: clamp(150px, 13.5vw, 214px); }
-  .s1 { left: 9%; z-index: 1; transform: translate3d(calc(var(--p) * -90px), calc(var(--p) * 40px), -110px) rotateY(calc(18deg + var(--p) * 12deg)) rotateZ(-6deg); }
-  .s2 { right: 9%; z-index: 2; transform: translate3d(calc(var(--p) * 90px), calc(var(--p) * 40px), -110px) rotateY(calc(-18deg - var(--p) * 12deg)) rotateZ(6deg); }
-  html:global(.js) .float { opacity: 0; transform: translate3d(0, 24px, 0); }
-  .stage:global(.in) .float { opacity: 1; transform: none; transition: opacity 280ms ease-out, transform 400ms var(--ease-out-lux); }
-  .side .screen video { opacity: 0; transition: opacity 600ms var(--ease); }
-  .side :global(.live) .screen video, .side .float:global(.live) video { opacity: 1; }
-  .glare { position: absolute; z-index: 4; left: 3.86%; right: 3.6%; top: 1.5%; bottom: 1.5%; border-radius: 14.4% / 6.7%; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .2) 48%, rgba(255, 255, 255, .05) 56%, transparent 70%) var(--gx) 0 / 260% 100% no-repeat; mix-blend-mode: screen; }
-  .slide { position: absolute; inset: 0; opacity: 0; }
-  .slide.on { opacity: 1; }
-  .hud { position: absolute; z-index: 5; padding: 6px 9px; border-radius: 999px; background: rgba(10, 10, 10, .62); color: var(--white); font: 500 13px/1 var(--sans); white-space: nowrap; overflow: hidden; max-width: calc(100% - 12cqw); }
-  .br { bottom: 6cqw; left: 50%; translate: -50% 0; transition: opacity .22s ease; }
-  .slide.in { z-index: 2; animation: soft 420ms cubic-bezier(.2, .7, .2, 1) both; }
-  @keyframes soft { from { opacity: 0; transform: scale(1.03); filter: saturate(1.3); } to { opacity: 1; transform: none; filter: none; } }
-  /* Notes on set: small glass tags that float near the phones. */
-  .tag-f { position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 999px; background: var(--white); box-shadow: 0 0 0 1px rgba(10, 10, 10, .08), 0 18px 30px -18px rgba(10, 10, 10, .3); font: 500 15px/1 var(--sans); white-space: nowrap; transform: translateZ(140px); opacity: 0; transition: opacity 280ms ease-out 250ms; }
-  .stage:global(.in) .tag-f { opacity: 1; }
-  .tag-f i { width: 8px; height: 8px; border-radius: 50%; background: var(--lilac); }
-  .t1 { left: 24%; top: 10%; } .t1 i { background: var(--ink); }
-  .t2 { right: 21%; top: 30%; } .t2 i { background: var(--mist); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .15); }
-  .t3 { left: 18%; top: 58%; } .t3 i { background: var(--powder); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .15); }
-  .t4 { right: 25%; top: 64%; } .t4 i { background: var(--ink); }
-  @media (max-width: 900px) {
-    .main { width: clamp(190px, 46vw, 270px); }
-    .side { width: clamp(140px, 34vw, 210px); top: 16%; }
-    .s1 { left: -4%; } .s2 { right: -4%; }
-    .t1 { left: 4%; top: 4%; } .t2 { right: 2%; top: 26%; } .t3, .t4 { display: none; }
-  }
-
-  /* One white page: each section starts one section-space below the last. A faint glow sits behind the workspace. */
-  .ws { position: relative; isolation: isolate; }
-  .ws::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(28% 42% at 28% 52%, rgba(218, 212, 243, .6), rgba(218, 212, 243, 0)), radial-gradient(26% 42% at 74% 54%, rgba(207, 224, 242, .7), rgba(207, 224, 242, 0)); pointer-events: none; }
-  .who { row-gap: 40px; align-items: center; }
-  .ph { grid-column: 1 / span 5; border-radius: 24px; overflow: hidden; }
-  .ph :global(img) { width: 100%; height: auto; }
-  .bio { grid-column: 7 / -1; display: grid; gap: 24px; justify-items: start; }
-  .bio .lead { max-width: 26em; }
-  .faq-h :global(.section) { padding-top: 0; }
-  @media (max-width: 860px) { .ph, .bio { grid-column: 1 / -1; } }
+  .who .wrap { display: grid; gap: 32px; justify-items: start; }
+  .who .title-s { max-width: 15em; line-height: 1.08; text-wrap: balance; }
+  .ph { display: inline-block; vertical-align: -.16em; width: 1.05em; height: 1.05em; border-radius: .22em; overflow: hidden; margin-inline: .06em .1em; }
+  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; }
 </style>

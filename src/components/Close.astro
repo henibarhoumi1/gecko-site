@@ -1,7 +1,9 @@
 ---
 // The last word on each page, on black: the question, then two clear ways to start (the brief, WhatsApp) and the
 // email. Smaller than the page's own headline, and only white on black. Each page passes its own title and line.
+import Stars from './Stars.astro';
 import { em, plain } from '../data/text';
+import Strip from './Strip.astro';
 import { site } from '../data/site';
 import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale; title?: string; line?: string }
@@ -9,7 +11,7 @@ const { lang, title = 'Want one like *this?*', line = 'Tell us the goal. We read
 ---
 <section class="f-ink close" aria-labelledby="close-title">
   <div class="wrap inner">
-    <h2 class="title-s" id="close-title" aria-label={plain(title)}><span set:html={em(title)} /><span class="stars" aria-hidden="true">***</span></h2>
+    <h2 class="title-s" id="close-title" aria-label={plain(title)}><span set:html={em(title)} /><Stars /></h2>
     <div class="do">
       <p class="lead">{line}</p>
       <div class="acts">
@@ -19,9 +21,11 @@ const { lang, title = 'Want one like *this?*', line = 'Tell us the goal. We read
       <p class="mail body">Or write to <a href={`mailto:${site.email}`}>{site.email}</a></p>
     </div>
   </div>
+  <div class="tail"><Strip items={['Start a project', 'Tunis', 'Worldwide', 'Reels with a job']} tone="white" speed={24} tilt={-1.6} rev /></div>
 </section>
 <style>
-  .close { padding-block: var(--section); }
+  .close { padding-top: var(--section); overflow: hidden; overflow: clip; }
+  .tail { margin-top: var(--section); padding-block: clamp(26px, 3.4vw, 52px); background: linear-gradient(var(--ink) 50%, var(--white) 50%); color: var(--ink); overflow: hidden; overflow: clip; }
   .inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px var(--gap); align-items: end; }
   .title-s { max-width: 9em; text-wrap: balance; }
   .do { display: grid; gap: 24px; justify-items: start; }

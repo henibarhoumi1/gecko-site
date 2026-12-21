@@ -50,8 +50,7 @@
   --m: clamp(20px, 4.2vw, 64px);
   --gap: clamp(16px, 2vw, 28px);
   --section: clamp(80px, 8.9vw, 136px);
-  --header: 88px;
-  --header-s: 72px;
+  --header: 76px;
   --r: 14px;
   --line: 1px solid currentColor;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -59,7 +58,7 @@
   --ease-lux: cubic-bezier(.4, 0, .6, 1);
   --ease-out-lux: cubic-bezier(.16, 1, .3, 1);
 }
-@media (max-width: 860px) { :root { --header: 72px; --header-s: 72px; --t-body: 17px; } }
+@media (max-width: 860px) { :root { --header: 68px; --t-body: 17px; } }
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -119,12 +118,8 @@ main:focus { outline: none; }
 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; padding-right: .04em; }
 .body em, .lead em, .name em { font-size: 1.15em; line-height: 1; }
 .title em, .title-s em, .head em { font-size: 1em; letter-spacing: -.02em; }
-.stars { display: inline-block; font-family: var(--serif); font-weight: 400; font-style: normal; letter-spacing: .04em; color: var(--ink); font-size: .42em; vertical-align: .55em; margin-left: 0; text-indent: .45em; width: 0; white-space: nowrap; line-height: 0; }
-/* The stars take no width, so they never drop to a line of their own; they hang just after the last word. */
-.title-s .stars { font-size: .44em; vertical-align: .5em; }
-.f-lilac .stars, .f-sky .stars { color: var(--ink); }
-.f-ink .stars { color: var(--white); }
-.head .stars { font-size: .4em; vertical-align: .5em; }
+.stars { position: relative; display: inline-block; width: 0; height: 0; vertical-align: .34em; }
+.stars svg { position: absolute; left: .16em; bottom: 0; width: .52em; max-width: none; height: auto; fill: currentColor; }
 .measure { max-width: 34em; }
 .measure-l { max-width: 24em; }
 
@@ -224,7 +219,7 @@ html.js .wipe.in > :first-child { transform: none; }
 @media (prefers-reduced-motion: reduce) { .run { animation: none; } }
 .run ul { display: flex; flex-shrink: 0; }
 .run li { display: flex; align-items: center; white-space: nowrap; }
-.run .st { width: .5em; height: .5em; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
+.run .st { width: .62em; height: .62em; fill: currentColor; flex-shrink: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html.js .rv, html.js .wipe, html.js .wipe > :first-child { opacity: 1; transform: none; clip-path: none; transition: none; }

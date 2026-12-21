@@ -1,0 +1,89 @@
+---
+// The prices on the home page: pick how many reels you need and the number, the price and what's in it change.
+// Every price stays visible on its tab. The full cards are on Offer.
+import { plans, between } from '../data/plans';
+import { site } from '../data/site';
+import { href, type Locale } from '../i18n/locales';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const first = plans.find((p) => p.featured)!.id;
+const n = (p: (typeof plans)[number]) => p.stats[0][0];
+const cta = (p: (typeof plans)[number]) => (p.id === 'test' ? 'Start with a test' : p.amount ? `Choose ${p.name}` : 'Ask for a quote');
+---
+<div class="pick" data-pick>
+  <div class="tabs" role="tablist" aria-label="Plans">
+    {plans.map((p) => (
+      <button type="button" role="tab" id={`pt-${p.id}`} aria-controls={`pp-${p.id}`} aria-selected={String(p.id === first)} tabindex={p.id === first ? 0 : -1}>
+        <span class="tn">{p.name}</span><span class="tp">{p.price}{p.amount && ' DT'}</span>
+      </button>
+    ))}
+  </div>
+  <div class="panes">
+    {plans.map((p) => (
+      <div class:list={['pane', { on: p.id === first }]} id={`pp-${p.id}`} role="tabpanel" aria-labelledby={`pt-${p.id}`}>
+        <div class="big">
+          <p class="count"><span class="num">{n(p)}</span><span class="head">{p.id === 'test' ? 'reels and a carousel, once' : 'reels a month'}</span></p>
+          <div class="tiles" aria-hidden="true">{Array.from({ length: parseInt(n(p)) }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
+        </div>
+        <div class="what">
+          <p class="price"><span class="title-s">{p.price}</span>{p.per && <span class="label">{p.per}</span>}</p>
+          <ul>{p.short.slice(0, 3).map((s) => <li>{s}</li>)}</ul>
+          <a class="btn" href={`${href(lang, 'contact')}?type=${encodeURIComponent(p.pick)}`}>{cta(p)} <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="more body">{between} <a href={site.whatsapp} rel="noopener">Ask us</a>, or <a href={href(lang, 'offer')}>compare the plans</a>.</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pick]').forEach((el) => {
+    const tabs = [...el.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const show = (i: number, focus = false) => tabs.forEach((t, k) => {
+      const on = k === i;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      el.querySelector(`#${t.getAttribute('aria-controls')}`)!.classList.toggle('on', on);
+      if (on && focus) t.focus();
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); }
+      });
+    });
+  });
+</script>
+<style>
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--hair); }
+  .tabs button { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 64px; padding: 16px 24px 16px 0; text-align: left; opacity: .5; transition: opacity 200ms linear; }
+  .tabs button:hover, .tabs button[aria-selected='true'] { opacity: 1; }
+  .tabs button::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform 380ms var(--ease-out-lux); }
+  .tabs button[aria-selected='true']::after { transform: none; }
+  .tn { font: 400 var(--t-name)/1.1 var(--serif); }
+  .tp { font-size: var(--t-label); font-weight: 500; }
+  html:not(.js) .tabs { display: none; }
+  html:global(.js) .panes { display: grid; grid-template-columns: minmax(0, 1fr); }
+  html:global(.js) .pane { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 220ms linear, visibility 220ms; }
+  html:global(.js) .pane.on { visibility: visible; opacity: 1; }
+  .pane { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px var(--gap); align-items: end; padding-top: 48px; }
+  .count { display: flex; align-items: flex-end; gap: 24px; }
+  .num { font: 400 clamp(180px, 26vw, 400px)/.74 var(--serif); letter-spacing: -.05em; font-variant-numeric: lining-nums; }
+  .count .head { max-width: 6em; }
+  /* One small frame for each reel you get. */
+  .tiles { display: flex; gap: 6px; margin-top: 48px; height: 56px; }
+  .tiles i { width: 28px; min-width: 0; flex: 0 1 28px; border-radius: 5px; background: var(--mist); transition: transform 380ms var(--ease-out-lux) calc(var(--i) * 16ms); }
+  .tiles i:nth-child(3n + 2) { background: var(--powder); } .tiles i:nth-child(3n) { background: var(--linen); }
+  html:global(.js) .pane:not(.on) .tiles i { transform: scaleY(0); transform-origin: 50% 100%; transition: none; }
+  .what { display: grid; gap: 24px; justify-items: start; }
+  .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+  .what ul { display: grid; gap: 6px; }
+  .more { margin-top: 48px; } .more a { display: inline-block; padding-block: 9px; }
+  @media (max-width: 860px) {
+    .tabs button { padding: 12px 8px 12px 0; flex-direction: column; align-items: flex-start; justify-content: end; }
+    .tn { font-size: 21px; } .tp { font-size: 13px; }
+    .pane { grid-template-columns: minmax(0, 1fr); padding-top: 40px; }
+    .num { font-size: 46vw; } .tiles { margin-top: 32px; gap: 4px; height: 38px; }
+    .what .btn { width: 100%; justify-content: space-between; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tiles i, .tabs button::after { transition: none; } }
+</style>

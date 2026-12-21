@@ -4,7 +4,6 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
-import Stitch from '../../components/Stitch.astro';
 import Close from '../../components/Close.astro';
 import heni from '../../assets/photos/heni-barhoumi.jpg';
 import { principles, niches } from '../../data/offer';
@@ -61,8 +60,6 @@ const lang = Astro.params.lang as Locale;
       <a class="btn ghost rv" href={href(lang, 'join')}>Work with us <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </section>
-
-  <section class="section"><div class="wrap"><Stitch /></div></section>
 
   <Close lang={lang} title="Work with the *studio*" line="Tell us about the brand. We read every message ourselves." />
 </Base>

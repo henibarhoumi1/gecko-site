@@ -66,7 +66,7 @@ if (canPlay) {
 // ---- The hero reel: moves to the next film every few seconds, with a soft cut -----------------------------
 document.querySelectorAll<HTMLElement>('[data-cycle]').forEach((box) => {
   const slides = [...box.querySelectorAll<HTMLElement>('[data-slide]')];
-  const label = document.querySelector<HTMLElement>(box.dataset.cycle || '');
+  const label = box.dataset.cycle ? document.querySelector<HTMLElement>(box.dataset.cycle) : null;
   if (slides.length < 2) return;
   let i = 0; let on = true;
   const vids = slides.map((s) => s.querySelector('video'));

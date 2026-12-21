@@ -2,6 +2,7 @@
 // The Contact page: a brief in five quick steps, on black. One question at a time, answered with a tap; the brief
 // builds itself on the right as they go. A plan chosen on Offer (?type=…) is carried in and preselects the need. It is saved to the Gecko app like the Contact form
 // (scripts/intake.ts); if saving fails it is handed to WhatsApp instead, and the visitor is told so.
+import Stars from './Stars.astro';
 import { em, plain } from '../data/text';
 import Strip from './Strip.astro';
 import { site } from '../data/site';
@@ -21,7 +22,7 @@ const steps = [
 <section class="section first f-ink brief" id="start" aria-labelledby="brief-title">
   <div class="wrap">
     <div class="top">
-      <h1 class="title" id="brief-title" tabindex="-1" aria-label={plain(title)}><span set:html={em(title)} /><span class="stars" aria-hidden="true">***</span></h1>
+      <h1 class="title" id="brief-title" tabindex="-1" aria-label={plain(title)}><span set:html={em(title)} /><Stars /></h1>
       <p class="lead rv" style="--d:250ms">{lead}</p>
     </div>
 

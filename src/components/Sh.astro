@@ -1,12 +1,13 @@
 ---
-// A section head: the headline, then an optional one-line lead. Titles take *word* for italics. The stars mark the page headline only.
+// A section head: the headline, then an optional one-line lead. Titles take *word* for italics. The sparkles mark the page headline only.
 // No numbered label above it: each page's sections are few enough to read without one.
+import Stars from './Stars.astro';
 import { em, plain } from '../data/text';
 interface Props { name?: string; title: string; lead?: string; id?: string; as?: 'h1' | 'h2'; size?: 'title' | 'title-s'; center?: boolean }
 const { title, lead, id, as: Tag = 'h2', size = 'title-s', center = false } = Astro.props;
 ---
 <div class={center ? 'sh c' : 'sh'}>
-  <Tag class={size} id={id} tabindex="-1" aria-label={plain(title)}><span set:html={em(title)} />{Tag === 'h1' && <span class="stars" aria-hidden="true">***</span>}</Tag>
+  <Tag class={size} id={id} tabindex="-1" aria-label={plain(title)}><span set:html={em(title)} />{Tag === 'h1' && <Stars />}</Tag>
   {lead && <p class="lead rv" style="--d:200ms" set:html={em(lead)} />}
   <slot />
 </div>

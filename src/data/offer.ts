@@ -1,9 +1,9 @@
 // What Gecko does: the monthly content at the centre, and the work around it (Offer page and home page).
 export const month = [
-  { n: '01', name: 'Plan', line: 'We bring the ideas and write every script.', you: 'Approve each script' },
-  { n: '02', name: 'Shoot', line: 'At your place, planned to the shot.', you: 'Host us for the day' },
-  { n: '03', name: 'Edit', line: 'Two hooks on each reel, so the better opening wins.', you: 'Watch and comment' },
-  { n: '04', name: 'Deliver', line: 'Ready to post, or to run as an ad.', you: 'Post, and see what worked' },
+  { name: 'Plan', line: 'You approve every script.' },
+  { name: 'Shoot', line: 'At your place, planned to the shot.' },
+  { name: 'Edit', line: 'Two hooks. The better one wins.' },
+  { name: 'Deliver', line: 'Ready to post, or run as an ad.' },
 ];
 
 export const around = [

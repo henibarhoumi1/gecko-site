@@ -1,5 +1,5 @@
 ---
-// How a month runs: four steps side by side. Each one says what Gecko does, then the one thing the client does.
+// How a month runs: four steps side by side. A word and a line each.
 import { month } from '../data/offer';
 ---
 <ol class="steps">
@@ -8,7 +8,6 @@ import { month } from '../data/offer';
       <p class="n label" aria-hidden="true">{i + 1}</p>
       <p class="head">{s.name}</p>
       <p class="body">{s.line}</p>
-      <p class="you"><span class="label">You</span><span class="body">{s.you}</span></p>
     </li>
   ))}
 </ol>
@@ -17,9 +16,6 @@ import { month } from '../data/offer';
   li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; padding-top: 24px; border-top: 1px solid currentColor; }
   .n { margin-bottom: 24px; }
   li > .body { max-width: 17em; }
-  .you { display: grid; gap: 4px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--hair); }
-  .you .body { font-weight: 500; }
-  :global(.f-ink) .you { border-color: rgba(255, 255, 255, .3); }
   @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .steps { grid-template-columns: 1fr; gap: 32px; } .n { margin-bottom: 0; } li > .body { max-width: none; } .you { margin-top: 8px; } }
+  @media (max-width: 600px) { .steps { grid-template-columns: 1fr; gap: 32px; } .n { margin-bottom: 0; } li > .body { max-width: none; } }
 </style>

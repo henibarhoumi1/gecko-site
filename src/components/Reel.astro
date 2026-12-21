@@ -1,0 +1,162 @@
+---
+// The opening of the home page: one reel, followed from script to post. The phone stays in the middle of the screen
+// while the page scrolls; the words on both sides change and the phone shows each step. The film itself goes from
+// black and white to colour, and so does the page: the soft light behind the phone only comes on at the end.
+// The current step is data-s on the section (0 = the promise, 1 to 4 = the steps), set by which marker is on screen.
+import { getCollection } from 'astro:content';
+import { month } from '../data/offer';
+import Stars from './Stars.astro';
+import { href, type Locale } from '../i18n/locales';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const films = (await getCollection('work', (p) => !!p.data.clip && !p.filePath?.split('/').pop()?.startsWith('_'))).sort((a, b) => a.data.order - b.data.order).map((p) => p.data);
+const one = films.find((f) => f.title === 'Sad vs happy') ?? films[0];
+---
+<section class="film" data-reel data-s="0" aria-labelledby="hero-title">
+  <div class="stage">
+    <span class="glow" aria-hidden="true"></span>
+    <div class="words">
+      <h1 id="hero-title" class="set h" aria-label="Every reel has a job.">
+        <span class="l">Every<br />has a</span> <span class="r">reel<br /><em>job.</em><Stars /></span>
+      </h1>
+      <ol class="steps" aria-label="How a month runs">
+        {month.map((s, i) => (
+          <li class="set" data-n={i + 1}><h2 class="l">{s.name}</h2><p class="r">{s.line}</p></li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="mid" aria-hidden="true">
+      <span class="phone">
+        <span class="screen">
+          <span class="v v0" data-cycle="">
+            {films.map((f, i) => (
+              <span class:list={['slide', { on: i === 0 }]} data-slide={f.title}>
+                <img src={f.poster} alt="" width="720" height="1280" loading={i === 0 ? 'eager' : 'lazy'} />
+                <video muted playsinline loop preload="none" tabindex="-1" data-src={f.clip}></video>
+              </span>
+            ))}
+          </span>
+          <span class="v v1">
+            <span class="sc-t">Sad vs happy</span>
+            <span class="sc"><b>Hook A</b>Rain on the window. One sad bite.</span>
+            <span class="sc"><b>Hook B</b><mark>The plate lands. Her face says the rest.</mark></span>
+            <span class="sc"><b>Then</b>The colour comes back.</span>
+            <span class="ok">Approved</span>
+          </span>
+          <span class="v v2"><img src="/work/sheet-sad-vs-happy.webp" alt="" width="540" height="1164" loading="lazy" /></span>
+          <span class="v v3">
+            <span class="cut a"><img src="/work/hook-a-sad-vs-happy.webp" alt="" width="540" height="960" loading="lazy" /><i>Hook A</i></span>
+            <span class="cut b"><img src="/work/hook-b-sad-vs-happy.webp" alt="" width="540" height="960" loading="lazy" /><i>Hook B</i></span>
+          </span>
+          <span class="v v4">
+            <img src="/work/hook-b-sad-vs-happy.webp" alt="" width="540" height="960" loading="lazy" />
+            <video muted playsinline loop preload="none" tabindex="-1" data-auto data-src={one.clip}></video>
+            <i>Ready to post</i>
+          </span>
+        </span>
+      </span>
+    </div>
+
+    <div class="foot">
+      <p class="lead">We plan, shoot and edit your brand’s reels, every month.</p>
+      <div class="acts">
+        <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#plans">See the prices</a>
+      </div>
+    </div>
+  </div>
+  <div class="marks" aria-hidden="true">{[0, 1, 2, 3, 4].map((n) => <i data-mark={n}></i>)}</div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reel]').forEach((el) => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) el.dataset.s = (e.target as HTMLElement).dataset.mark!;
+    }), { rootMargin: '-50% 0px -50% 0px' });
+    el.querySelectorAll('[data-mark]').forEach((m) => io.observe(m));
+  });
+</script>
+
+<style>
+  .film { position: relative; }
+  html:global(.js) .film { height: 460svh; }
+  .marks { position: absolute; inset: 0; z-index: -1; display: grid; grid-template-rows: 100fr 78fr 78fr 78fr 126fr; pointer-events: none; }
+  html:global(:not(.js)) .marks { display: none; }
+  .stage { --ph: min(76svh, 720px, 62vw); --pw: calc(var(--ph) * .48625); --w: min(16.6vw, 31svh, 300px); --gap2: clamp(20px, 2.6vw, 44px);
+    position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; overflow: clip; isolation: isolate; }
+  .mid { position: absolute; left: 50%; top: calc(50% + var(--header) * .42); width: var(--pw); transform: translate(-50%, -50%); }
+  .phone { transition: transform 600ms var(--ease-out-lux); }
+  [data-s='1'] .phone { transform: rotate(-3deg); } [data-s='3'] .phone { transform: rotate(3deg); }
+  .glow { position: absolute; z-index: -1; left: 50%; top: 54%; width: 120vw; height: 110svh; translate: -50% -50%; background: radial-gradient(34% 44% at 36% 50%, rgba(218, 212, 243, .85), rgba(218, 212, 243, 0)), radial-gradient(34% 44% at 64% 54%, rgba(207, 224, 242, .95), rgba(207, 224, 242, 0)); opacity: .55; transition: opacity 700ms linear; }
+  [data-s='1'] .glow, [data-s='2'] .glow, [data-s='3'] .glow { opacity: 0; } [data-s='4'] .glow { opacity: 1; }
+
+  /* The words: one set at a time, left and right of the phone, so each pair reads as one line through it. */
+  .set { position: absolute; inset: 0; margin: 0; pointer-events: none; }
+  .l, .r { position: absolute; top: calc(50% + var(--header) * .3); width: calc(50% - var(--pw) / 2 - var(--gap2) - var(--m) * .5); transition: opacity 260ms linear, transform 520ms var(--ease-out-lux); }
+  .l { right: calc(50% + var(--pw) / 2 + var(--gap2)); text-align: right; }
+  .r { left: calc(50% + var(--pw) / 2 + var(--gap2)); }
+  .h { font: 400 var(--w)/.86 var(--serif); letter-spacing: -.035em; }
+  .h .l, .h .r { transform: translateY(-60%); white-space: nowrap; }
+  .h :global(.stars svg) { width: .34em; left: .02em; }
+  .steps .l { font: 400 calc(var(--w) * .84)/.9 var(--serif); letter-spacing: -.035em; transform: translateY(-56%); }
+  .steps .r { max-width: 9.5em; text-wrap: balance; font: 400 var(--t-head)/1.08 var(--serif); letter-spacing: -.015em; transform: translateY(-50%); }
+  /* A set waits a little below, and leaves a little above. */
+  html:global(.js) .steps .set :is(.l, .r) { opacity: 0; translate: 0 40px; transition: opacity 260ms linear, translate 520ms var(--ease-out-lux); }
+  html:global(.js) .h :is(.l, .r) { transition: opacity 260ms linear, translate 520ms var(--ease-out-lux); }
+  html:global(.js) .film:not([data-s='0']) .h :is(.l, .r) { opacity: 0; translate: 0 -40px; }
+  html:global(.js) [data-s='1'] .set[data-n='1'] :is(.l, .r), html:global(.js) [data-s='2'] .set[data-n='2'] :is(.l, .r), html:global(.js) [data-s='3'] .set[data-n='3'] :is(.l, .r), html:global(.js) [data-s='4'] .set[data-n='4'] :is(.l, .r) { opacity: 1; translate: 0 0; }
+
+  .foot { position: absolute; left: 0; right: 0; bottom: clamp(24px, 5svh, 56px); max-width: var(--page); margin-inline: auto; padding-inline: var(--m); display: flex; align-items: end; justify-content: space-between; gap: 24px; pointer-events: none; transition: opacity 260ms linear, visibility 260ms; }
+  .foot > * { pointer-events: auto; }
+  .foot .lead { max-width: 14em; }
+  html:global(.js) .film:not([data-s='0']) .foot { opacity: 0; visibility: hidden; }
+
+  /* What the phone shows. */
+  .v { position: absolute; inset: 0; opacity: 0; transition: opacity 320ms linear; }
+  [data-s='0'] .v0, [data-s='1'] .v1, [data-s='2'] .v2, [data-s='3'] .v3, [data-s='4'] .v4 { opacity: 1; }
+  .slide { position: absolute; inset: 0; opacity: 0; } .slide.on { opacity: 1; } .slide:global(.in) { z-index: 2; }
+  .v i { position: absolute; padding: 8px 13px; border-radius: 999px; background: var(--white); color: var(--ink); font: 500 15px/1 var(--sans); white-space: nowrap; }
+  /* Plan: the script, with the chosen hook under the marker, then the client's yes. */
+  .v1 { display: flex; flex-direction: column; gap: 6cqw; padding: 26cqw 8cqw 8cqw; background: var(--white); color: var(--ink); container-type: normal; }
+  .sc-t { font: 400 12.5cqw/1 var(--serif); letter-spacing: -.02em; }
+  .sc { font: 400 max(13px, 5.4cqw)/1.42 var(--sans); } .sc b { display: block; font-weight: 500; opacity: .6; }
+  .sc mark { background: linear-gradient(var(--powder), var(--powder)) 0 0 / 0 100% no-repeat; padding: 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size 500ms var(--ease) 350ms; }
+  [data-s='1'] .sc mark { background-size: 100% 100%; }
+  .ok { margin-top: auto; display: grid; place-items: center; min-height: 15cqw; border-radius: 999px; background: var(--ink); color: var(--white); font: 500 max(14px, 5.6cqw)/1 var(--sans); scale: .8; opacity: 0; transition: scale 380ms var(--ease-out-lux) 800ms, opacity 200ms linear 800ms; }
+  [data-s='1'] .ok { scale: 1; opacity: 1; }
+  /* Shoot: the contact sheet fills row by row. */
+  .v2 { background: #0C0C0C; } .v2 img { clip-path: inset(0 0 92% 0); }
+  [data-s='2'] .v2 img { clip-path: inset(0); transition: clip-path 1100ms steps(4, end) 200ms; }
+  /* Edit: two openings, then the better one takes the screen. */
+  .v3 { background: var(--ink); }
+  .cut { position: absolute; left: 0; right: 0; overflow: hidden; transition: height 700ms var(--ease-out-lux) 700ms, filter 500ms linear 700ms; }
+  .cut img { object-position: 50% 34%; }
+  .cut.a img { object-position: 50% 58%; } .cut.a { top: 0; height: 50%; } .cut.b { bottom: 0; height: calc(50% - 2px); }
+  [data-s='3'] .cut.a { height: 26%; } [data-s='3'] .cut.b { height: calc(74% - 2px); }
+  .cut i { left: 50%; translate: -50% 0; bottom: 5cqw; }
+  .v4 i { left: 50%; translate: -50% 0; bottom: 8cqw; }
+
+  @media (min-width: 861px) and (max-width: 1240px) { .foot .acts { flex-direction: column; align-items: flex-end; } }
+  @media (max-width: 860px) {
+    /* Headline, phone, buttons: the phone takes exactly the room the other two leave. */
+    .stage { --hf: min(18.5vw, 10svh); --top: calc(var(--header) + 3.6svh + var(--hf) * 1.86); --ph: min(100svh - var(--top) - 158px, 124vw); }
+    .mid { top: var(--top); transform: translate(-50%, 0); }
+    /* Words above the phone, centred. */
+    .l, .r { position: static; width: auto; text-align: center; }
+    .set { inset: calc(var(--header) + 1.5svh) var(--m) auto; }
+    .h { font-size: var(--hf); line-height: .92; text-align: center; }
+    .h { display: flex; justify-content: center; gap: .2em; }
+    .h .l { text-align: right; } .h .r { text-align: left; }
+    .h .l, .h .r { transform: none; }
+    .steps .l { font-size: calc(var(--hf) * 1.12); transform: none; }
+    .steps .r { max-width: 15em; margin: 1svh auto 0; font: 400 var(--t-lead)/1.3 var(--sans); transform: none; }
+    .foot { flex-direction: column; align-items: stretch; text-align: center; gap: 12px; bottom: 20px; }
+    .foot .lead { max-width: none; font-size: var(--t-body); text-wrap: balance; }
+    .foot .acts { flex-wrap: nowrap; } .foot .btn { flex: 1 1 auto; font-size: 16px; white-space: nowrap; }
+    @media (max-width: 370px) { .foot .btn { font-size: 15px; padding-left: 16px; } } .foot .btn.ghost { background: var(--white); padding-inline: 14px; }
+  }
+  html:global(:not(.js)) .steps { position: relative; z-index: 2; }
+  html:global(:not(.js)) .steps .set { display: none; }
+  @media (prefers-reduced-motion: reduce) { .phone, .glow, .cut, .ok, .sc mark, .v2 img { transition: none !important; } }
+</style>

@@ -14,10 +14,10 @@ const { from = 'transparent', to = 'var(--paper)', lift = false } = Astro.props;
 </div>
 <style>
   .cross { position: relative; z-index: 4; height: clamp(150px, 17vw, 270px); background: linear-gradient(var(--from) 50%, var(--to) 50%); overflow: hidden; overflow: clip; }
-  .lift { margin-top: calc(clamp(150px, 17vw, 270px) * -.62); background: linear-gradient(transparent 50%, var(--to) 50%); }
+  .lift { margin-top: calc(clamp(150px, 17vw, 270px) * -.5); background: linear-gradient(transparent 50%, var(--to) 50%); }
   .x { position: absolute; left: -8%; right: -8%; top: 50%; }
-  .x1 { transform: translateY(-50%) rotate(3.4deg); }
-  .x2 { transform: translateY(-50%) rotate(-3.8deg); }
+  .x1 { transform: translateY(-50%) rotate(4.6deg); }
+  .x2 { transform: translateY(-50%) rotate(-5deg); }
   .main { z-index: 2; transform: translateY(-50%) rotate(-.8deg); }
   @media (max-width: 700px) { .x1 { transform: translateY(-50%) rotate(7deg); } .x2 { transform: translateY(-50%) rotate(-8deg); } .main { transform: translateY(-50%) rotate(-2deg); } }
 </style>

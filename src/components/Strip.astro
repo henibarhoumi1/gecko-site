@@ -6,11 +6,11 @@ interface Props { items: readonly string[]; tone?: 'lilac' | 'paper' | 'sand' | 
 const { items, tone = 'lilac', speed = 50, rev = false, tilt = 0, type = 'serif', size = 'big' } = Astro.props;
 const chars = items.join('').length + items.length * 3;
 const dur = Math.round((chars * (size === 'small' ? 9 : 30)) / speed);
-const star = '<path d="M8 1v14M1 8h14M3 3l10 10M13 3L3 13" />';
+const star = '<path d="M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C14 32 9 55 0 100C-9 55 -14 32 -23 23C-32 14 -55 9 -100 0C-55 -9 -32 -14 -23 -23C-14 -32 -9 -55 0 -100Z" />';
 ---
 <div class={`strip ${tone} ${type} ${size}`} style={tilt ? `--tilt:${tilt}deg` : undefined} aria-hidden="true">
   <div class="run" style={`--dur:${dur}s`} data-run={speed} data-rev={rev ? '' : undefined}>
-    {[0, 1, 2, 3].map(() => <ul>{items.map((x) => <li>{x}<svg class="st" viewBox="0 0 16 16" set:html={star} /></li>)}</ul>)}
+    {[0, 1, 2, 3].map(() => <ul>{items.map((x) => <li>{x}<svg class="st" viewBox="-100 -100 200 200" set:html={star} /></li>)}</ul>)}
   </div>
 </div>
 <style>
@@ -22,8 +22,7 @@ const star = '<path d="M8 1v14M1 8h14M3 3l10 10M13 3L3 13" />';
   .serif li:nth-child(even) { font-style: italic; }
   .caps li { font-family: var(--serif); text-transform: none; line-height: 1; letter-spacing: -.01em; }
   .caps.big li { gap: clamp(22px, 2.4vw, 40px); padding: clamp(16px, 1.5vw, 24px) clamp(22px, 2.4vw, 40px) clamp(14px, 1.3vw, 22px) 0; font-size: clamp(30px, 2.78vw, 42px); font-weight: 400; letter-spacing: -.015em; }
-  .caps.big .st { width: .62em; height: .62em; stroke-width: 2.4; }
-  .ink.caps.big .st { stroke: var(--white); }
+  .caps.big .st { width: .7em; height: .7em; }
   .caps.small li { gap: clamp(14px, 1.4vw, 22px); padding: clamp(9px, .8vw, 12px) clamp(14px, 1.4vw, 22px) clamp(8px, .7vw, 11px) 0; font-family: var(--sans); font-size: var(--t-label); font-weight: 500; letter-spacing: 0; }
-  .caps.small .st { width: .9em; height: .9em; stroke-width: 2.2; }
+  .caps.small .st { width: .95em; height: .95em; }
 </style>
