@@ -1,16 +1,14 @@
 ---
-// Home, in five moves: one reel followed from script to post (Reel); the crossing strips; the workspace; the prices,
-// picked by how many reels you need; who leads it, in one sentence; the way in. Pictures carry it, words stay short.
-// The questions, the full plans and the terms are on Offer.
-import { Image } from 'astro:assets';
+// Home, in six moves: one reel followed from idea to ad (Reel); the crossing strips; the workspace; the prices, picked
+// by how many reels you need; five questions on linen; the way in. Pictures carry it, words stay short.
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
 import Reel from '../../components/Reel.astro';
 import Crossing from '../../components/Crossing.astro';
 import Workspace from '../../components/Workspace.astro';
 import Pick from '../../components/Pick.astro';
+import Faq from '../../components/Faq.astro';
 import Close from '../../components/Close.astro';
-import heni from '../../assets/photos/heni-barhoumi.jpg';
 import { plans } from '../../data/plans';
 import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
@@ -35,12 +33,7 @@ const from = plans.find((p) => p.id === 'presence')!.price;
     </div>
   </section>
 
-  <section class="section tight who" aria-label="Who leads the studio">
-    <div class="wrap">
-      <p class="title-s">Led by <span class="ph"><Image src={heni} alt="" widths={[240, 480]} sizes="160px" /></span> <em>Heni Barhoumi,</em> creative director and filmmaker in Tunis.</p>
-      <a class="link" href={href(lang, 'studio')}>Meet the studio <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
+  <Faq pick={[0, 1, 3, 5, 6]} />
 
   <Close lang={lang} title="Your next month starts with a *message*" line="A few questions, two minutes, and we’ll take it from there." />
 </Base>
@@ -52,8 +45,4 @@ const from = plans.find((p) => p.id === 'presence')!.price;
       @keyframes grow { from { transform: scale(.88); } to { transform: none; } }
     }
   }
-  .who .wrap { display: grid; gap: 32px; justify-items: start; }
-  .who .title-s { max-width: 15em; line-height: 1.08; text-wrap: balance; }
-  .ph { display: inline-block; vertical-align: -.16em; width: 1.05em; height: 1.05em; border-radius: .22em; overflow: hidden; margin-inline: .06em .1em; }
-  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; }
 </style>

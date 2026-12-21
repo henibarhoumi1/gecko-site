@@ -1,7 +1,8 @@
 ---
-// The top bar, always on screen: the logo on the left; the four pages in the middle, the current one underlined;
-// the language and "Start a project" on the right. As you scroll it draws in to a small floating pill with the short
-// logo; back at the top it opens out again.
+// The top bar, always on screen: the logo on the left; the four pages in the middle, with a soft highlight that slides
+// under the pointer and rests on the current page; the language and "Start a project" on the right. It is one bar with two
+// states: open at the top, then drawn in to a floating bar with the same things in it, same sizes, same order. On the
+// home page that happens once the opening has played, so nothing competes with it; elsewhere after a short scroll.
 // On phones: the short logo and a Menu button that opens a white sheet.
 import Logo from './Logo.astro';
 import { href, locales, type Locale } from '../i18n/locales';
@@ -26,7 +27,7 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
       <Logo class="full" /><Logo variant="short" class="short" />
     </a>
     <nav class="nav" aria-label="Main">
-      <ul>
+      <ul data-track>
         {links.map(([id, label]) => <li><a href={href(lang, id)} aria-current={path.startsWith(href(lang, id)) ? 'page' : undefined}>{label}</a></li>)}
       </ul>
     </nav>
@@ -75,8 +76,19 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
   const hd = document.querySelector<HTMLElement>('[data-header]')!;
   const btn = hd.querySelector<HTMLButtonElement>('[data-menu-b]')!;
   const sheet = hd.querySelector<HTMLElement>('[data-menu]')!;
-  const onScroll = () => hd.classList.toggle('scrolled', scrollY > 24);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const film = document.querySelector<HTMLElement>('.film');
+  const onScroll = () => hd.classList.toggle('scrolled', scrollY > (film ? film.offsetHeight - innerHeight + 60 : 60));
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+  // The highlight slides to the link under the pointer, and back to the current page.
+  const track = hd.querySelector<HTMLElement>('[data-track]')!;
+  const here = track.querySelector<HTMLElement>('a[aria-current]');
+  const moveTo = (a: HTMLElement | null) => {
+    track.style.setProperty('--o', a ? '1' : '0'); if (!a) return;
+    track.style.setProperty('--x', `${a.parentElement!.offsetLeft}px`); track.style.setProperty('--w', `${a.offsetWidth}px`);
+  };
+  track.querySelectorAll<HTMLElement>('a').forEach((a) => { a.addEventListener('pointerenter', () => moveTo(a)); a.addEventListener('focus', () => moveTo(a)); });
+  track.addEventListener('pointerleave', () => moveTo(here)); track.addEventListener('focusout', () => moveTo(here));
+  moveTo(here); document.fonts?.ready.then(() => { moveTo(here); requestAnimationFrame(() => track.classList.add('live')); });
   // Menu sheet (phones): Escape closes it, focus stays inside while it is open.
   const setOpen = (open: boolean) => {
     btn.setAttribute('aria-expanded', String(open));
@@ -113,20 +125,17 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
   /* White behind the bar at the top of a page; on home the first screen shows through. */
   .hd::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--white); transition: opacity 260ms linear; }
   .hd:global(.scrolled)::before, :global(body:has(.film)) .hd::before { opacity: 0; }
-  .bar { position: relative; height: var(--header); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; transition: max-width 560ms var(--ease-out-lux), height 420ms var(--ease-out-lux), padding 560ms var(--ease-out-lux), transform 420ms var(--ease-out-lux); }
-  .bar::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 0 0 1px var(--hair), 0 14px 34px -20px rgba(10, 10, 10, .4); opacity: 0; transition: opacity 260ms linear; }
-  .hd:global(.scrolled:not(.open)) .bar { max-width: 800px; height: 58px; padding-inline: 20px 7px; transform: translateY(12px); }
+  .bar { --t: 620ms var(--ease-out-lux); position: relative; width: min(100%, var(--page)); height: var(--header); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; transition: width var(--t), height var(--t), padding var(--t), transform var(--t); }
+  .bar::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); box-shadow: 0 0 0 1px rgba(10, 10, 10, .07), 0 2px 6px rgba(10, 10, 10, .05), 0 24px 48px -20px rgba(10, 10, 10, .32); opacity: 0; transition: opacity 260ms linear; }
+  .hd:global(.scrolled:not(.open)) .bar { width: min(100% - 32px, 1040px); height: 64px; padding-inline: 26px 10px; transform: translateY(14px); }
   .hd:global(.scrolled:not(.open)) .bar::before { opacity: 1; }
-  .brand { justify-self: start; display: grid; align-items: center; width: 212px; min-height: 44px; color: inherit; transition: width 560ms var(--ease-out-lux); }
-  .brand > :global(*) { grid-area: 1 / 1; transition: opacity 240ms linear; }
+  .brand { justify-self: start; display: flex; align-items: center; min-height: 44px; color: inherit; }
   .brand :global(.full) { width: 212px; }
-  .brand :global(.short) { width: 76px; opacity: 0; }
-  .hd:global(.scrolled) .brand { width: 76px; }
-  .hd:global(.scrolled) .brand :global(.full) { opacity: 0; } .hd:global(.scrolled) .brand :global(.short) { opacity: 1; }
-  .nav ul { display: flex; gap: 2px; }
-  .nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px; font-size: 16px; font-weight: 500; letter-spacing: -.005em; text-decoration: none; }
-  .nav a::after { content: ''; position: absolute; left: 13px; right: 13px; bottom: 8px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 260ms var(--ease-out-lux); }
-  .nav a:hover::after, .nav a[aria-current]::after { transform: none; }
+  .brand :global(.short) { display: none; width: 84px; }
+  .nav ul { position: relative; display: flex; }
+  .nav ul::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w, 0); transform: translateX(var(--x, 0)); opacity: var(--o, 0); border-radius: 999px; background: rgba(10, 10, 10, .06); }
+  .nav ul:global(.live)::before { transition: transform 420ms var(--ease-out-lux), width 420ms var(--ease-out-lux), opacity 200ms linear; }
+  .nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 17px; border-radius: 999px; font-size: 16px; font-weight: 500; letter-spacing: -.005em; text-decoration: none; }
   .side { justify-self: end; display: flex; align-items: center; gap: 8px; }
   .side .btn { min-height: 44px; padding-inline: 20px; font-size: 16px; }
   .side .btn, .lang-b { flex: none; white-space: nowrap; }
@@ -134,7 +143,6 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
   .lang-b { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 16px; font-weight: 500; transition: background 200ms var(--ease); }
   .lang-b:hover, .lang-b[aria-expanded='true'] { background: rgba(10, 10, 10, .05); }
   .globe { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; flex: none; }
-  .hd:global(.scrolled) .globe { display: none; }
   .lang-list { position: absolute; right: 0; top: calc(100% + 8px); min-width: 200px; padding: 8px; border-radius: 16px; background: var(--white); box-shadow: 0 0 0 1px var(--hair), 0 16px 40px -16px rgba(10, 10, 10, .28); display: grid; gap: 2px; }
   .lang-list[hidden] { display: none; }
   .lo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 17px; text-decoration: none; color: var(--ink); }
@@ -159,13 +167,13 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
   .sheet-lang > * { display: grid; place-items: center; min-width: 48px; min-height: 48px; color: inherit; text-decoration: none; }
   .sheet-lang .on { font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
   .sheet-lang .soon { opacity: .6; }
-  @media (max-width: 1080px) { .brand { width: 84px; } .brand :global(.full) { display: none; } .brand :global(.short) { opacity: 1; width: 84px; } }
+  @media (max-width: 1080px) { .brand :global(.full) { display: none; } .brand :global(.short) { display: inline-block; } }
   @media (max-width: 900px) {
     .nav, .lang, .side .btn { display: none; }
     .bar { grid-template-columns: 1fr auto; }
     .menu-b { display: block; }
   }
     .hd:global(.open) { background: var(--white); }
-  @media (max-width: 900px) { .hd:global(.scrolled:not(.open)) .bar { max-width: calc(100% - 24px); } }
-  @media (prefers-reduced-motion: reduce) { .brand, .bar, .nav a::after { transition: none; } }
+  @media (max-width: 900px) { .hd:global(.scrolled:not(.open)) .bar { width: calc(100% - 24px); height: 60px; padding-inline: 20px 8px; transform: translateY(10px); } }
+  @media (prefers-reduced-motion: reduce) { .bar, .nav ul::before { transition: none !important; } }
 </style>

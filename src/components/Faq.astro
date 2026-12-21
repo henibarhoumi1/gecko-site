@@ -1,13 +1,13 @@
 ---
 // Questions people ask before they start: the title on the left, the questions on the right. Each one opens
-// smoothly; only one is open at a time. Home passes `pick` to show a few; Offer shows them all.
+// smoothly; only one is open at a time. On linen. Home passes `pick` to show a few; Offer shows them all.
 import Sh from './Sh.astro';
 import { faq } from '../data/faq';
 interface Props { pick?: number[] }
 const { pick } = Astro.props;
 const list = pick ? pick.map((i) => faq[i]) : faq;
 ---
-<section class="section" id="faq" aria-labelledby="faq-title">
+<section class="section f-paper" id="faq" aria-labelledby="faq-title">
   <div class="wrap grid fq">
     <div class="side">
       <Sh id="faq-title" title="Before you *ask*" lead="The short answers. Anything else, ask us on WhatsApp." />
@@ -26,7 +26,7 @@ const list = pick ? pick.map((i) => faq[i]) : faq;
   .fq { row-gap: 40px; align-items: start; }
   .side { grid-column: 1 / span 5; position: sticky; top: calc(var(--header) + 32px); }
   .qbox { grid-column: 6 / -1; border-top: 1px solid var(--ink); }
-  details { border-bottom: 1px solid var(--hair); interpolate-size: allow-keywords; }
+  details { border-bottom: 1px solid rgba(10, 10, 10, .16); interpolate-size: allow-keywords; }
   details::details-content { height: 0; overflow: hidden; transition: height 320ms var(--ease-out-lux), content-visibility 320ms allow-discrete; }
   details[open]::details-content { height: auto; }
   summary { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 16px; padding-block: 20px; cursor: pointer; list-style: none; }

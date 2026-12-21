@@ -89,5 +89,5 @@ document.querySelectorAll<HTMLElement>('[data-cycle]').forEach((box) => {
     if (on) { load(v); v.play().catch(() => {}); } else v.pause();
   }).observe(box);
   if (still) return;
-  setInterval(() => { if (!on || document.hidden) return; i = (i + 1) % slides.length; show(i); }, 5200);
+  setInterval(() => { if (!on || document.hidden || (box.closest<HTMLElement>('[data-s]')?.dataset.s ?? '0') !== '0') return; i = (i + 1) % slides.length; show(i); }, 5200);
 });
