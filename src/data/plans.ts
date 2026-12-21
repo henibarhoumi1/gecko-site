@@ -18,20 +18,23 @@ export const plans: Plan[] = [
     pick: 'Presence plan',
   },
   {
-    id: 'growth', name: 'Growth', price: '3,699', amount: 3699, per: 'DT / month', tag: 'Recommended', for: 'More reels, so more hooks to test each month.', size: '16 reels a month', featured: true,
-    stats: [['16', 'reels a month'], ['2', 'hooks a reel'], ['231', 'DT a reel']],
+    id: 'growth', name: 'Growth', price: '3,799', amount: 3799, per: 'DT / month', tag: 'Recommended', for: 'More reels, so more hooks to test each month.', size: '15 reels a month', featured: true,
+    stats: [['15', 'reels a month'], ['2', 'hooks a reel'], ['253', 'DT a reel']],
     items: ['Shoot days, planning and editing', 'Carousels and photographs', 'Your own workspace', 'Organic and paid use, no extra fee'],
-    key: '16 reels a month', short: ['Shoot days for all 16 reels', 'Two hooks on every reel', 'Carousels and photographs', 'Your own workspace'],
+    key: '15 reels a month', short: ['Shoot days for all 15 reels', 'Two hooks on every reel', 'Carousels and photographs', 'Your own workspace'],
     pick: 'Growth plan',
   },
   {
     id: 'custom', name: 'Custom', price: 'Quoted', for: 'For brands with several locations, launches or campaigns.', size: 'More reels, more shoot days',
-    stats: [['16+', 'reels a month'], ['2', 'hooks a reel'], ['2+', 'locations']],
+    stats: [['20+', 'reels a month'], ['2', 'hooks a reel'], ['2+', 'locations']],
     items: ['Everything in Growth', 'Built around your month', 'Shoot days where you need them'],
-    key: '16+ reels, 2+ locations', short: ['Shoot days where you need them', 'Two hooks on every reel', 'Carousels and photographs', 'Built around your launches'],
+    key: '20+ reels a month, several locations or a launch', short: ['Shoot days where you need them', 'Two hooks on every reel', 'Carousels and photographs', 'Built around your launches'],
     pick: 'Custom plan',
   },
 ];
+
+// Between Growth (15) and Custom (20+).
+export const between = 'Need something in between?';
 
 // The lines under the plans.
 export const planTerms = [

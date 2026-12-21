@@ -1,8 +1,7 @@
 ---
-// The top bar, always on screen. The logo on the left; the four pages in the middle, in a soft track where a white
-// pill slides to the page under the pointer and rests on the current one; the main action on the right.
-// A fine line separates it from the page. It gets
-// a little shorter once you scroll. On phones: the short logo and a Menu pill that opens a black sheet.
+// The top bar, always on screen: the logo on the left; the four pages in the middle, the current one underlined;
+// the language and "Start a project" on the right. 88px tall, 72px once you scroll, with a hairline from then on.
+// On phones: the short logo and a Menu button that opens a white sheet.
 import Logo from './Logo.astro';
 import { href, locales, type Locale } from '../i18n/locales';
 import { site } from '../data/site';
@@ -26,8 +25,7 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
       <Logo class="full" /><Logo variant="short" class="short" />
     </a>
     <nav class="nav" aria-label="Main">
-      <ul data-track>
-        <li class="slide" aria-hidden="true"></li>
+      <ul>
         {links.map(([id, label]) => <li><a href={href(lang, id)} aria-current={path.startsWith(href(lang, id)) ? 'page' : undefined}>{label}</a></li>)}
       </ul>
     </nav>
@@ -47,15 +45,16 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
           ))}
         </ul>
       </div>
+      <a class="btn" href={href(lang, 'contact')}>Start a project</a>
       <button type="button" class="menu-b" aria-expanded="false" aria-controls="menu" data-menu-b>
         <span class="mb-open">Menu</span><span class="mb-close">Close</span>
       </button>
     </div>
   </div>
-  <div class="sheet f-ink" id="menu" data-menu hidden>
+  <div class="sheet" id="menu" data-menu hidden>
     <nav class="wrap sheet-in" aria-label="Menu">
       <ol>
-        {links.map(([id, label], i) => <li style={`--i:${i}`}><a href={href(lang, id)} aria-current={path.startsWith(href(lang, id)) ? 'page' : undefined}><span class="label">0{i + 1}</span>{label}</a></li>)}
+        {links.map(([id, label]) => <li><a href={href(lang, id)} aria-current={path.startsWith(href(lang, id)) ? 'page' : undefined}><span>{label}</span><span class="label" aria-hidden="true">→</span></a></li>)}
       </ol>
       <div class="sheet-foot">
         <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
@@ -77,22 +76,6 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
   const sheet = hd.querySelector<HTMLElement>('[data-menu]')!;
   const onScroll = () => hd.classList.toggle('scrolled', scrollY > 24);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  // The white pill in the track slides to the link under the pointer and back to the current page.
-  const track = hd.querySelector<HTMLElement>('[data-track]')!;
-  const current = track.querySelector<HTMLElement>('a[aria-current]');
-  const moveTo = (a: HTMLElement | null) => {
-    if (!a) { track.style.setProperty('--o', '0'); return; }
-    track.style.setProperty('--x', `${a.parentElement!.offsetLeft}px`);
-    track.style.setProperty('--w', `${a.offsetWidth}px`);
-    track.style.setProperty('--o', '1');
-  };
-  track.querySelectorAll<HTMLElement>('a').forEach((a) => {
-    a.addEventListener('pointerenter', () => moveTo(a));
-    a.addEventListener('focus', () => moveTo(a));
-  });
-  track.addEventListener('pointerleave', () => moveTo(current));
-  document.fonts?.ready.then(() => { track.classList.add('still'); moveTo(current); requestAnimationFrame(() => track.classList.remove('still')); });
-  moveTo(current);
   // Menu sheet (phones): Escape closes it, focus stays inside while it is open.
   const setOpen = (open: boolean) => {
     btn.setAttribute('aria-expanded', String(open));
@@ -120,63 +103,56 @@ const here = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
   lb.addEventListener('click', () => setLang(lb.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('click', (e) => { if (!lw.contains(e.target as Node)) setLang(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ll.hidden) { setLang(false); lb.focus(); } });
-  matchMedia('(min-width: 861px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
+  matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
 </script>
 
 <style>
-  /* The blur sits on a layer behind the bar: a blur on the header itself would trap the phone menu inside the bar. */
-  .hd { position: fixed; inset: 0 0 auto 0; z-index: 50; border-bottom: 1px solid var(--hair); color: var(--ink); transition: color 260ms var(--ease), border-color 260ms var(--ease); }
-  .hd::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--white); transition: background 260ms var(--ease); }
-  .bar { height: var(--header); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; transition: height 420ms var(--ease); }
-  .hd:global(.scrolled) .bar { height: calc(var(--header) - 10px); }
-  .brand { justify-self: start; display: flex; align-items: center; min-height: 44px; color: inherit; }
-  .brand :global(.full) { width: clamp(168px, 12.6vw, 206px); }
-  .brand :global(.short) { display: none; width: 66px; }
-  .nav ul { position: relative; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(10, 10, 10, .05); }
-  .nav li.slide { position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 0)); opacity: var(--o, 0); border-radius: 999px; background: var(--white); box-shadow: 0 1px 2px rgba(10, 10, 10, .08), 0 6px 16px -8px rgba(10, 10, 10, .25); transition: transform 460ms var(--ease), width 460ms var(--ease), opacity 260ms var(--ease); pointer-events: none; }
-  .still .slide { transition: none; }
-  .nav li { position: relative; }
-  .nav a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 15px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; }
-  .side { justify-self: end; display: flex; align-items: center; gap: 22px; }
-  /* Language menu: a quiet pill with a globe, opening a small white list under it. */
+  .hd { position: fixed; inset: 0 0 auto 0; z-index: 50; background: var(--white); color: var(--ink); border-bottom: 1px solid transparent; transition: border-color 200ms var(--ease); }
+  .hd:global(.scrolled) { border-color: var(--hair); }
+  .bar { height: var(--header); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; transition: height 260ms var(--ease); }
+  .hd:global(.scrolled) .bar { height: var(--header-s); }
+  .brand { justify-self: start; display: flex; align-items: center; min-height: 48px; color: inherit; }
+  .brand :global(.full) { width: 240px; }
+  .brand :global(.short) { display: none; width: 104px; }
+  .nav ul { display: flex; gap: 8px; }
+  .nav a { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; font-size: 17px; font-weight: 500; letter-spacing: -.005em; text-decoration: none; }
+  .nav a::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: 9px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 260ms var(--ease-out-lux); }
+  .nav a:hover::after, .nav a[aria-current]::after { transform: none; }
+  .side { justify-self: end; display: flex; align-items: center; gap: 8px; }
+  .side .btn { min-height: 48px; padding-inline: 22px; }
   .lang { position: relative; }
-  .lang-b { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 13px 0 11px; border: 1px solid var(--hair); border-radius: 999px; background: var(--white); color: var(--ink); font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color 200ms var(--ease); }
-  .lang-b:hover, .lang-b[aria-expanded='true'] { border-color: var(--ink); }
-  .globe { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-  .lang-list { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; padding: 6px; border-radius: 16px; background: var(--white); box-shadow: 0 1px 2px rgba(10, 10, 10, .08), 0 16px 40px -12px rgba(10, 10, 10, .3); display: grid; gap: 2px; }
+  .lang-b { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border-radius: 999px; font-size: 17px; font-weight: 500; transition: background 200ms var(--ease); }
+  .lang-b:hover, .lang-b[aria-expanded='true'] { background: rgba(10, 10, 10, .05); }
+  .globe { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .lang-list { position: absolute; right: 0; top: calc(100% + 8px); min-width: 200px; padding: 8px; border-radius: 16px; background: var(--white); box-shadow: 0 0 0 1px var(--hair), 0 16px 40px -16px rgba(10, 10, 10, .28); display: grid; gap: 2px; }
   .lang-list[hidden] { display: none; }
-  .lo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 15px; text-decoration: none; color: var(--ink); }
-  a.lo:hover { background: rgba(10, 10, 10, .05); }
-  .lo.on { font-weight: 600; background: rgba(10, 10, 10, .05); }
-  .lo.soon { opacity: .5; cursor: default; }
-  .lo small { font-size: 12px; }
-  .sheet-lang { display: flex; gap: 18px; margin-top: 20px; font-size: 15px; }
-  .sheet-lang a { color: inherit; }
-  .sheet-lang .on { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-  .sheet-lang .soon { opacity: .45; }
-  .menu-b { display: none; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 15px; font-weight: 500; cursor: pointer; }
+  .lo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 17px; text-decoration: none; color: var(--ink); }
+  a.lo:hover, .lo.on { background: rgba(10, 10, 10, .05); }
+  .lo.on { font-weight: 600; }
+  .lo.soon { cursor: default; } .lo.soon > span { opacity: .6; }
+  .lo small { font-size: 13px; opacity: .7; }
+  .menu-b { display: none; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 17px; font-weight: 500; }
   .mb-close { display: none; }
   .hd:global(.open) .mb-open { display: none; } .hd:global(.open) .mb-close { display: inline; }
-  /* The phone menu: black, large serif links. */
-  .hd:global(.open) { color: var(--white); border-color: rgba(255, 255, 255, .14); }
-  .hd:global(.open)::before { background: var(--ink); }
-  .hd:global(.open) .menu-b { background: var(--white); color: var(--ink); }
-  .sheet { position: fixed; inset: calc(var(--header) - 1px) 0 0 0; background: var(--ink); color: var(--white); overflow-y: auto; }
-  .sheet-in { min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-top: 24px; padding-bottom: 32px; }
-  .sheet ol a { display: flex; align-items: baseline; gap: 16px; min-height: 68px; font: 400 52px/1 var(--serif); letter-spacing: -.03em; text-decoration: none; animation: sheet-in 520ms var(--ease) both; animation-delay: calc(var(--i) * 60ms); }
-  .sheet ol a .label { opacity: .5; }
+  .sheet { position: fixed; inset: var(--header) 0 0 0; background: var(--white); overflow-y: auto; }
+  .sheet[hidden] { display: none; }
+  .sheet-in { min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-top: 16px; padding-bottom: 32px; }
+  .sheet ol { border-top: 1px solid var(--hair); }
+  .sheet ol a { display: flex; align-items: center; justify-content: space-between; min-height: 76px; border-bottom: 1px solid var(--hair); font: 400 44px/1 var(--serif); letter-spacing: -.02em; text-decoration: none; }
   .sheet ol a[aria-current] { font-style: italic; }
-  .sheet-foot { display: grid; gap: 4px; justify-items: start; }
-  .sheet-foot .btn { margin-bottom: 12px; }
-  @keyframes sheet-in { from { opacity: 0; transform: translateY(12px); } }
-  @media (max-width: 960px) { .bar { grid-template-columns: auto 1fr auto; } .nav { justify-self: center; } }
-  @media (max-width: 860px) {
-    .nav { display: none; }
+  .sheet ol .label { opacity: .6; font-style: normal; }
+  .sheet-foot { display: grid; gap: 8px; justify-items: start; }
+  .sheet-foot .btn { width: 100%; justify-content: space-between; margin-bottom: 8px; min-height: 60px; }
+  .sheet-foot .btn .arr { width: 46px; height: 46px; }
+  .sheet-lang { display: flex; gap: 8px; margin: 8px 0 0 -12px; }
+  .sheet-lang > * { display: grid; place-items: center; min-width: 48px; min-height: 48px; color: inherit; text-decoration: none; }
+  .sheet-lang .on { font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+  .sheet-lang .soon { opacity: .6; }
+  @media (max-width: 1180px) { .brand :global(.full) { display: none; } .brand :global(.short) { display: inline-block; } }
+  @media (max-width: 900px) {
+    .nav, .lang, .side .btn { display: none; }
     .bar { grid-template-columns: 1fr auto; }
     .menu-b { display: block; }
-    .lang { display: none; }
-    .brand :global(.full) { display: none; }
-    .brand :global(.short) { display: inline-block; }
   }
-  @media (prefers-reduced-motion: reduce) { .sheet ol a { animation: none; } .slide, .bar { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .bar, .nav a::after { transition: none; } }
 </style>

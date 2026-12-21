@@ -1,15 +1,13 @@
 ---
 // The client workspace, drawn in HTML (no screenshot): what a client sees in Gecko's app during a month. It is an
 // example, labelled as one, with made-up content; the films are Gecko's own reels. Every tab in the sidebar opens
-// its own view, the scripts can be approved and the files filtered, so a visitor can click around it like the real one.
+// its own view, and the scripts can be approved, so a visitor can click around it like the real one.
 // Motion follows video-shotcraft's rules: the cards are dealt in faster and faster, then everything holds still.
-// All six views share one grid cell, so switching never changes the window's height or moves the page.
+// All the views share one grid cell, so switching never changes the window's height or moves the page.
 import { getCollection } from 'astro:content';
 import Logo from './Logo.astro';
-import { plans } from '../data/plans';
 // The four films Heni directed before Gecko give the thumbnails their stills until Gecko's own films are published.
 const work = (await getCollection('work', (p) => !!p.data.poster && !p.filePath?.split('/').pop()?.startsWith('_'))).sort((a, b) => a.data.order - b.data.order);
-const amount = (id: string) => `${plans.find((p) => p.id === id)!.price} DT`;
 const pic = (i: number) => work[i % work.length]?.data.poster;
 const reels = [
   { t: 'Sad vs happy', f: 'Before and after', s: 'Ready to post', k: 'ok', hook: 'B' },
@@ -21,9 +19,7 @@ const nav = [
   { id: 'overview', n: 'Overview' },
   { id: 'plan', n: 'Content plan' },
   { id: 'shoots', n: 'Shoot days' },
-  { id: 'files', n: 'Files' },
   { id: 'results', n: 'Results' },
-  { id: 'invoices', n: 'Invoices' },
 ];
 const work_ = [
   ['Before and after', 82],
@@ -32,33 +28,19 @@ const work_ = [
 ] as const;
 // Content plan: the month's reels by week. "wait" rows carry an Approve button.
 const plan = [
-  { w: 'Week 1', d: 'Tue 1 Dec', t: 'Sad vs happy', f: 'Before and after', p: 'Reel + ad cut', h: 'A / B', k: 'ok', s: 'Posted' },
-  { w: 'Week 1', d: 'Fri 4 Dec', t: 'Atef the chef', f: 'Tutorial', p: 'Reel', h: 'A / B', k: 'ok', s: 'Posted' },
-  { w: 'Week 2', d: 'Tue 8 Dec', t: 'Us vs the world', f: 'Comparison', p: 'Reel + ad cut', h: 'A / B', k: 'edit', s: 'In edit' },
-  { w: 'Week 3', d: 'Tue 15 Dec', t: 'Fad Meni', f: 'Skit', p: 'Reel', h: 'A / B', k: 'wait', s: 'Script' },
-  { w: 'Week 3', d: 'Fri 18 Dec', t: 'Three ways to wear it', f: 'Carousel', p: 'Carousel', h: '—', k: 'wait', s: 'Script' },
-  { w: 'Week 4', d: 'Tue 22 Dec', t: 'A day at the studio', f: 'Behind the scenes', p: 'Reel', h: 'A / B', k: 'plan', s: 'Planned' },
+  { w: 'Week 1', d: 'Tue 1 Dec', i: 0, t: 'Sad vs happy', f: 'Before and after', p: 'Reel + ad cut', h: 'A / B', k: 'ok', s: 'Posted' },
+  { w: 'Week 1', d: 'Fri 4 Dec', i: 3, t: 'Atef the chef', f: 'Tutorial', p: 'Reel', h: 'A / B', k: 'ok', s: 'Posted' },
+  { w: 'Week 2', d: 'Tue 8 Dec', i: 1, t: 'Us vs the world', f: 'Comparison', p: 'Reel + ad cut', h: 'A / B', k: 'edit', s: 'In edit' },
+  { w: 'Week 3', d: 'Tue 15 Dec', i: 2, t: 'Fad Meni', f: 'Skit', p: 'Reel', h: 'A / B', k: 'wait', s: 'Script' },
+  { w: 'Week 3', d: 'Fri 18 Dec', i: 1, t: 'Three ways to wear it', f: 'Carousel', p: 'Carousel', h: '—', k: 'wait', s: 'Script' },
+  { w: 'Week 4', d: 'Tue 22 Dec', i: 3, t: 'A day at the studio', f: 'Behind the scenes', p: 'Reel', h: 'A / B', k: 'plan', s: 'Planned' },
 ];
 const shoots = [
   { d: 'Thu 7 Jan', where: 'At your place', call: '9:00', wrap: '15:00', reels: 8, crew: 'Director, camera, light, styling',
     run: [['9:00', 'Set up and light'], ['9:45', 'All the hooks, A and B'], ['11:00', 'Reels 1 to 4'], ['13:00', 'Lunch'], ['13:45', 'Reels 5 to 8 and the carousel'], ['15:00', 'Wrap']] },
-  { d: 'Thu 21 Jan', where: 'Studio, Les Berges du Lac', call: '10:00', wrap: '14:00', reels: 8, crew: 'Director, camera, light', run: [] },
-];
-const files = [
-  { n: 'Sad-vs-happy_HookB_9x16.mp4', k: 'reel', tag: 'Reel', sz: '84 MB', i: 0 },
-  { n: 'Sad-vs-happy_Ad_4x5.mp4', k: 'ad', tag: 'Ad cut', sz: '61 MB', i: 0 },
-  { n: 'Atef-the-chef_HookA_9x16.mp4', k: 'reel', tag: 'Reel', sz: '92 MB', i: 3 },
-  { n: 'Us-vs-the-world_HookA_9x16.mp4', k: 'reel', tag: 'Reel', sz: '77 MB', i: 1 },
-  { n: 'Us-vs-the-world_Ad_1x1.mp4', k: 'ad', tag: 'Ad cut', sz: '48 MB', i: 1 },
-  { n: 'Cover_Fad-Meni_4x5.jpg', k: 'photo', tag: 'Photo', sz: '6 MB', i: 2 },
+  { d: 'Thu 21 Jan', where: 'Studio, Les Berges du Lac', call: '10:00', wrap: '14:00', reels: 7, crew: 'Director, camera, light', run: [] },
 ];
 const weeks = [38, 52, 47, 71, 66, 88];
-const invoices = [
-  { m: 'December 2026', p: 'Growth plan', a: amount('growth'), s: 'Due 5 Jan', k: 'due' },
-  { m: 'November 2026', p: 'Growth plan', a: amount('growth'), s: 'Paid', k: 'paid' },
-  { m: 'October 2026', p: 'Growth plan', a: amount('growth'), s: 'Paid', k: 'paid' },
-  { m: 'September 2026', p: 'Test', a: amount('test'), s: 'Paid', k: 'paid' },
-];
 ---
 <figure class="ws" aria-label="An example of a client workspace in Gecko's app" data-deal data-ws>
   <div class="win">
@@ -85,7 +67,7 @@ const invoices = [
           <section class="pane on" id="wsp-overview" role="tabpanel" aria-labelledby="wst-overview">
             <div class="top">
               <div><p class="label dim">December</p><p class="hd">Your month, <em>so far</em></p></div>
-              <div class="prog"><span class="label dim">Reels delivered</span><span class="num">11<small> / 16</small></span><span class="bar"><i style="--v:.69"></i></span></div>
+              <div class="prog"><span class="label dim">Reels delivered</span><span class="num">11<small> / 15</small></span><span class="bar"><i style="--v:.73"></i></span></div>
             </div>
             <div class="kpis">
               <div class="card c" style="--k:0"><span class="label dim">Next shoot</span><span class="big">Thu 7 Jan</span><span class="sm">At your place · call time 9:00</span></div>
@@ -127,14 +109,14 @@ const invoices = [
           <section class="pane" id="wsp-plan" role="tabpanel" aria-labelledby="wst-plan" hidden>
             <div class="top">
               <div><p class="label dim">December</p><p class="hd">The month, <em>reel by reel</em></p></div>
-              <p class="sm">Every reel has two hooks. We post the one that holds people longer.</p>
+              <p class="sm">On a monthly plan every reel has two hooks. We post the one that holds people longer.</p>
             </div>
             <div class="card flush">
               <div class="tr th-row label dim"><span>Post</span><span>Reel</span><span class="hide-s">Format</span><span class="hide-s">Goes out as</span><span>Status</span></div>
-              {plan.map((r, i) => (
+              {plan.map((r) => (
                 <div class="tr" data-row>
                   <span class="when"><b>{r.d}</b><small>{r.w}</small></span>
-                  <span class="what"><span class="mini">{pic(i) && <img src={pic(i)} alt="" width="720" height="1280" loading="lazy" />}</span><span><b>{r.t}</b><small>Hooks {r.h}</small></span></span>
+                  <span class="what"><span class="mini">{pic(r.i) && <img src={pic(r.i)} alt="" width="720" height="1280" loading="lazy" />}</span><span><b>{r.t}</b><small>Hooks {r.h}</small></span></span>
                   <span class="hide-s sm">{r.f}</span>
                   <span class="hide-s sm">{r.p}</span>
                   <span class="state">
@@ -150,7 +132,7 @@ const invoices = [
           <section class="pane" id="wsp-shoots" role="tabpanel" aria-labelledby="wst-shoots" hidden>
             <div class="top">
               <div><p class="label dim">January</p><p class="hd">Two shoot <em>days</em></p></div>
-              <p class="sm">Sixteen reels and a carousel, filmed in two days.</p>
+              <p class="sm">Fifteen reels and a carousel, filmed in two days.</p>
             </div>
             <div class="shoots">
               {shoots.map((s, i) => (
@@ -164,33 +146,12 @@ const invoices = [
                     <div><dt class="label dim">Crew</dt><dd>{s.crew}</dd></div>
                   </dl>
                   {s.run.length > 0 && (
-                    <ol class="run">{s.run.map(([t, x]) => <li><span>{t}</span><span>{x}</span></li>)}</ol>
+                    <ol class="rota">{s.run.map(([t, x]) => <li><span>{t}</span><span>{x}</span></li>)}</ol>
                   )}
                   {s.run.length === 0 && <p class="sm soon">The run of the day lands here a week before.</p>}
                 </article>
               ))}
             </div>
-          </section>
-
-          <section class="pane" id="wsp-files" role="tabpanel" aria-labelledby="wst-files" hidden>
-            <div class="top">
-              <div><p class="label dim">Delivered</p><p class="hd">Ready to <em>post</em></p></div>
-              <div class="chips" role="group" aria-label="Show">
-                <button type="button" class="chip on" data-filter="all" aria-pressed="true">All</button>
-                <button type="button" class="chip" data-filter="reel" aria-pressed="false">Reels</button>
-                <button type="button" class="chip" data-filter="ad" aria-pressed="false">Ad cuts</button>
-                <button type="button" class="chip" data-filter="photo" aria-pressed="false">Photos</button>
-              </div>
-            </div>
-            <ul class="files">
-              {files.map((f) => (
-                <li class="file" data-kind={f.k}>
-                  <span class:list={['fth', { sq: f.n.includes('1x1'), fr: f.n.includes('4x5') }]}>{pic(f.i) && <img src={pic(f.i)} alt="" width="720" height="1280" loading="lazy" />}<b>{f.tag}</b></span>
-                  <span class="fn">{f.n}</span>
-                  <span class="sm">{f.sz}</span>
-                </li>
-              ))}
-            </ul>
           </section>
 
           <section class="pane" id="wsp-results" role="tabpanel" aria-labelledby="wst-results" hidden>
@@ -225,19 +186,6 @@ const invoices = [
             </div>
           </section>
 
-          <section class="pane" id="wsp-invoices" role="tabpanel" aria-labelledby="wst-invoices" hidden>
-            <div class="top">
-              <div><p class="label dim">Billing</p><p class="hd">One price, <em>every month</em></p></div>
-              <p class="sm">No extra fee to run your reels as ads.</p>
-            </div>
-            <div class="card flush">
-              <div class="tr inv th-row label dim"><span>Month</span><span class="hide-s">Plan</span><span>Amount</span><span>Status</span></div>
-              {invoices.map((v) => (
-                <div class="tr inv"><span><b>{v.m}</b></span><span class="hide-s sm">{v.p}</span><span class="amt">{v.a}</span><span><span class={`st ${v.k === 'due' ? 'wait' : 'ok'}`}>{v.s}</span></span></div>
-              ))}
-            </div>
-          </section>
-
         </div>
       </div>
     </div>
@@ -249,8 +197,8 @@ const invoices = [
   // Deal the cards in once the window is on screen: each gap a little shorter than the last.
   document.querySelectorAll<HTMLElement>('[data-deal]').forEach((ws) => {
     const cards = [...ws.querySelectorAll<HTMLElement>('.c')];
-    let t = 0; let gap = 240;
-    cards.forEach((c) => { c.style.setProperty('--t', `${Math.round(t)}ms`); t += gap; gap = Math.max(55, gap * 0.78); });
+    let t = 0; let gap = 40;
+    cards.forEach((c) => { c.style.setProperty('--t', `${Math.round(t)}ms`); t += gap; gap = Math.max(16, gap * 0.8); });
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { ws.classList.add('in'); return; }
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ws.classList.add('in'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
     io.observe(ws);
@@ -300,13 +248,6 @@ const invoices = [
       if (dot) dot.hidden = wait === 0;
     }));
 
-    // Files: filter by kind.
-    const chipsF = [...ws.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-    chipsF.forEach((c) => c.addEventListener('click', () => {
-      chipsF.forEach((x) => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
-      ws.querySelectorAll<HTMLElement>('[data-kind]').forEach((f) => { f.hidden = c.dataset.filter !== 'all' && f.dataset.kind !== c.dataset.filter; });
-    }));
-
     // Results: organic or as ads. Each figure holds both values, split by "|".
     const chipsM = [...ws.querySelectorAll<HTMLButtonElement>('[data-mode]')];
     chipsM.forEach((c) => c.addEventListener('click', () => {
@@ -320,25 +261,25 @@ const invoices = [
 
 <style>
   .ws { display: grid; gap: 16px; }
-  .win { border-radius: 22px; background: var(--white); overflow: hidden; box-shadow: 0 1px 0 rgba(10, 10, 10, .04), 0 50px 100px -50px rgba(20, 30, 80, .45); }
+  .win { border-radius: 22px; background: var(--white); overflow: hidden; box-shadow: 0 0 0 1px var(--hair), 0 40px 80px -48px rgba(10, 10, 10, .28); }
   .chrome { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--hair); background: #FBFBFC; }
   .dots { display: flex; gap: 7px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(10, 10, 10, .12); }
-  .url { padding: 5px 14px; border-radius: 999px; background: rgba(10, 10, 10, .05); font-size: 12px; opacity: .8; }
-  .ex { justify-self: end; opacity: .5; font-size: 10px; }
+  .url { padding: 5px 14px; border-radius: 999px; background: rgba(10, 10, 10, .05); font-size: 13px; opacity: .8; }
+  .ex { justify-self: end; opacity: .5; font-size: 13px; }
   .app { display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: 520px; }
   .side { display: flex; flex-direction: column; gap: 22px; padding: 20px 14px; border-right: 1px solid var(--hair); background: #FBFBFC; }
   .lg { width: 58px; padding-left: 8px; }
   .me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px; font-size: 13px; font-weight: 500; }
   .me i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--lilac); font-style: normal; font-family: var(--serif); font-size: 16px; }
-  .me small { display: block; font-weight: 400; opacity: .6; font-size: 12px; }
+  .me small { display: block; font-weight: 400; opacity: .6; font-size: 13px; }
   .main { display: grid; gap: 16px; padding: 22px; align-content: start; background: #F6F7F9; }
   .top { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
   .hd { font: 400 clamp(26px, 2.4vw, 34px)/1 var(--serif); letter-spacing: -.02em; margin-top: 6px; }
-  .dim { opacity: .5; font-size: 10px; }
+  .dim { opacity: .66; font-size: 13px; }
   .prog { display: grid; gap: 6px; min-width: 220px; }
-  .num { font: 400 30px/1 var(--serif); } .num small { font-size: 16px; opacity: .5; }
+  .num { font: 400 30px/1 var(--serif); } .num small { font-size: 16px; opacity: .66; }
   .bar, .track { display: block; height: 6px; border-radius: 9px; background: rgba(10, 10, 10, .07); overflow: hidden; }
-  .bar i, .track i { display: block; height: 100%; border-radius: inherit; background: var(--cobalt); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1600ms var(--ease-lux) 900ms; }
+  .bar i, .track i { display: block; height: 100%; border-radius: inherit; background: var(--cobalt); transform: scaleX(0); transform-origin: 0 50%; transition: transform 400ms var(--ease-out-lux) 150ms; }
   .track i { background: var(--ink); }
   .ws:global(.in) .bar i, .ws:global(.in) .track i { transform: scaleX(var(--v)); }
   .card { border-radius: 14px; background: var(--white); padding: 16px; box-shadow: 0 1px 2px rgba(10, 10, 10, .05); }
@@ -356,10 +297,10 @@ const invoices = [
   li:nth-child(3n + 2) > * > .th, li:nth-child(3n + 2) .fth, li:nth-child(3n + 2) .mini { background: linear-gradient(190deg, #E6E1F7, var(--mist)); }
   li:nth-child(3n) > * > .th, li:nth-child(3n) .fth, li:nth-child(3n) .mini { background: linear-gradient(165deg, var(--linen), #E9E4F4); }
   .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .th b { position: absolute; left: 6px; top: 6px; padding: 3px 7px; border-radius: 99px; background: rgba(255, 255, 255, .9); font-size: 10px; font-weight: 600; }
+  .th b { position: absolute; left: 6px; top: 6px; padding: 3px 7px; border-radius: 99px; background: rgba(255, 255, 255, .9); font-size: 13px; font-weight: 600; }
   .rt { font-size: 13px; font-weight: 500; line-height: 1.2; margin-top: 3px; }
-  .rf { font-size: 12px; opacity: .55; }
-  .st { justify-self: start; margin-top: 2px; padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 500; }
+  .rf { font-size: 13px; opacity: .66; }
+  .st { justify-self: start; margin-top: 2px; padding: 3px 8px; border-radius: 99px; font-size: 13px; font-weight: 500; }
   .st.ok { background: #E6F0FA; } .st.edit { background: #EEEEF9; } .st.wait { background: var(--cobalt); color: var(--white); }
   .insight { display: flex; flex-direction: column; }
   .bars { display: grid; gap: 12px; }
@@ -373,59 +314,49 @@ const invoices = [
 
   /* Tabs */
   .tabs { display: grid; gap: 2px; }
-  .tabs button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 9px 10px; border-radius: 9px; font: inherit; font-size: 14px; text-align: left; opacity: .6; transition: opacity 300ms var(--ease), background-color 300ms var(--ease), box-shadow 300ms var(--ease); }
+  .tabs button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 9px 10px; border-radius: 9px; font: inherit; font-size: 15px; text-align: left; opacity: .6; transition: opacity 300ms var(--ease), background-color 300ms var(--ease), box-shadow 300ms var(--ease); }
   .tabs button:hover { opacity: .9; background: rgba(10, 10, 10, .03); }
   .tabs button[aria-selected='true'] { opacity: 1; background: var(--white); box-shadow: 0 1px 2px rgba(10, 10, 10, .08); font-weight: 500; }
-  .badge { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--cobalt); color: var(--white); font-size: 11px; font-weight: 600; }
+  .badge { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--cobalt); color: var(--white); font-size: 13px; font-weight: 600; }
   .badge[hidden] { display: none; }
   .panes { display: grid; }
   .pane { grid-area: 1 / 1; display: grid; gap: 16px; align-content: start; min-width: 0; }
-  html:global(.js) .pane { opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity 450ms var(--ease-lux), transform 600ms var(--ease-out-lux); }
+  html:global(.js) .pane { opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity 200ms ease-out, transform 260ms var(--ease-out-lux); }
   html:global(.js) .pane.on { opacity: 1; transform: none; }
   /* Hidden panes keep their place in the grid, so the window keeps the height of the tallest view. */
   .pane[hidden] { display: grid; visibility: hidden; pointer-events: none; }
   .go { text-align: left; font: inherit; color: inherit; cursor: pointer; transition: box-shadow 300ms var(--ease), transform 300ms var(--ease); }
   .go:hover { box-shadow: 0 0 0 2px var(--cobalt); }
-  .lnk { opacity: .7; font-size: 10px; transition: opacity 200ms; } .lnk:hover { opacity: 1; }
+  .lnk { opacity: .7; font-size: 13px; transition: opacity 200ms; } .lnk:hover { opacity: 1; }
   .top > .sm { max-width: 22em; display: block; }
   /* Rows (plan and invoices) */
   .flush { padding: 4px 0; }
   .tr { display: grid; grid-template-columns: 110px minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) 150px; align-items: center; gap: 14px; padding: 11px 16px; border-top: 1px solid var(--hair); font-size: 13px; }
   .tr.th-row { border-top: 0; padding-top: 8px; padding-bottom: 8px; }
-  .tr.inv { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 120px; padding-top: 16px; padding-bottom: 16px; }
-  .tr b { font-weight: 500; } .tr small { display: block; font-size: 11px; opacity: .55; }
+  .tr b { font-weight: 500; } .tr small { display: block; font-size: 13px; opacity: .66; }
   .when b { display: block; }
   .what { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .mini { position: relative; flex-shrink: 0; width: 26px; aspect-ratio: 9 / 16; border-radius: 5px; overflow: hidden; background: linear-gradient(170deg, #DCE8F5, var(--powder)); }
   .mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .state { justify-self: start; }
   .st.plan { background: rgba(10, 10, 10, .06); }
-  .approve { padding: 6px 12px; border-radius: 99px; background: var(--cobalt); color: var(--white); font: 500 12px/1 var(--sans); cursor: pointer; transition: background-color 400ms var(--ease), color 400ms var(--ease), transform 200ms var(--ease); }
+  .approve { padding: 6px 12px; border-radius: 99px; background: var(--cobalt); color: var(--white); font: 500 13px/1 var(--sans); cursor: pointer; transition: background-color 400ms var(--ease), color 400ms var(--ease), transform 200ms var(--ease); }
   .approve:hover { transform: translateY(-1px); }
   .approve.done { background: #E6F0FA; color: var(--ink); cursor: default; transform: none; }
-  .amt { font-family: var(--serif); font-size: 20px; }
   /* Shoot days */
   .shoots { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; align-items: start; }
   .shoot { display: grid; gap: 10px; }
   .shoot.lead { background: var(--white); box-shadow: 0 0 0 2px var(--lilac); }
   .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin-top: 4px; }
   .facts dd { font-size: 13px; margin-top: 3px; }
-  .run { display: grid; margin-top: 6px; border-top: 1px solid var(--hair); }
-  .run li { display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 13px; }
-  .run li span:first-child { font-variant-numeric: tabular-nums; opacity: .55; }
+  .rota { display: grid; margin-top: 6px; border-top: 1px solid var(--hair); }
+  .rota li { display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 13px; }
+  .rota li span:first-child { font-variant-numeric: tabular-nums; opacity: .66; }
   .soon { display: block; padding: 12px; border-radius: 10px; background: var(--paper); }
   /* Files */
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { padding: 6px 12px; border-radius: 99px; background: var(--white); font-family: inherit; font-weight: 500; font-size: 12px; line-height: 1; box-shadow: inset 0 0 0 1px var(--hair); cursor: pointer; transition: background-color 300ms var(--ease), color 300ms var(--ease); }
+  .chip { padding: 6px 12px; border-radius: 99px; background: var(--white); font-family: inherit; font-weight: 500; font-size: 13px; line-height: 1; box-shadow: inset 0 0 0 1px var(--hair); cursor: pointer; transition: background-color 300ms var(--ease), color 300ms var(--ease); }
   .chip.on { background: var(--ink); color: var(--white); box-shadow: none; }
-  .files { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: end; }
-  .file { display: grid; gap: 5px; min-width: 0; }
-  .file[hidden] { display: none; }
-  .fth { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 9px; overflow: hidden; background: linear-gradient(170deg, #DCE8F5, var(--powder)); }
-  .fth.fr { aspect-ratio: 4 / 5; } .fth.sq { aspect-ratio: 1; }
-  .fth img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .fth b { position: absolute; left: 6px; bottom: 6px; padding: 3px 7px; border-radius: 99px; background: rgba(255, 255, 255, .9); font-size: 10px; font-weight: 600; }
-  .fn { font-size: 11px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* Results */
   .kpis.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .kpis.four .card { display: grid; gap: 6px; }
@@ -433,16 +364,16 @@ const invoices = [
   .col { display: grid; grid-template-rows: 1fr auto; gap: 6px; height: 100%; text-align: center; }
   .col i { align-self: end; height: calc(var(--h) * 100%); border-radius: 6px 6px 3px 3px; background: var(--sky); transform-origin: 50% 100%; transition: transform 900ms var(--ease-out-lux); }
   .col:last-child i { background: var(--cobalt); }
-  .col small { font-size: 10px; opacity: .5; }
+  .col small { font-size: 13px; opacity: .66; }
   html:global(.js) .pane:not(.on) .col i { transform: scaleY(.2); }
   .ab { display: grid; gap: 12px; }
   .ab li { display: grid; gap: 5px; }
   .pair { display: grid; gap: 3px; }
   .pair i { position: relative; display: block; height: 16px; width: calc(var(--v) * 100%); border-radius: 4px; font-style: normal; }
   .pair .a { background: rgba(10, 10, 10, .08); } .pair .b { background: var(--lilac); }
-  .pair em { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); font-family: inherit; font-weight: 600; font-size: 10px; line-height: 1; font-style: normal; }
+  .pair em { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); font-family: inherit; font-weight: 600; font-size: 13px; line-height: 1; font-style: normal; }
   /* The deal */
-  html:global(.js) .c { opacity: 0; transform: translate3d(0, 18px, 0) scale(.985); transition: opacity 700ms var(--ease-lux), transform 900ms var(--ease-out-lux); transition-delay: calc(var(--t, 0ms) + 250ms); }
+  html:global(.js) .c { opacity: 0; transform: translate3d(0, 18px, 0) scale(.985); transition: opacity 280ms ease-out, transform 380ms var(--ease-out-lux); transition-delay: var(--t, 0ms); }
   .ws:global(.in) .c { opacity: 1; transform: none; }
   .caption { opacity: .7; }
   @media (max-width: 960px) {
@@ -452,7 +383,6 @@ const invoices = [
     .tabs { display: flex; gap: 4px; }
     .tabs button { width: auto; white-space: nowrap; }
     .cols, .shoots { grid-template-columns: 1fr; }
-    .files { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .kpis.four { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 620px) {
@@ -461,9 +391,7 @@ const invoices = [
     .kpis .card:last-child { display: none; }
     .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tr { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 10px; padding: 10px 12px; }
-    .tr.inv { grid-template-columns: minmax(0, 1fr) auto auto; }
-    .hide-s { display: none; }
-    .files { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .hide-s { display: none; }
     .kpis.four .card:last-child { display: grid; }
     .facts { grid-template-columns: 1fr; }
     .chrome { grid-template-columns: auto 1fr; } .ex { display: none; }

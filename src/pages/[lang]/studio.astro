@@ -4,6 +4,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
+import Stitch from '../../components/Stitch.astro';
 import Close from '../../components/Close.astro';
 import heni from '../../assets/photos/heni-barhoumi.jpg';
 import { principles, niches } from '../../data/offer';
@@ -32,7 +33,7 @@ const lang = Astro.params.lang as Locale;
 
   <section class="section belief" aria-labelledby="belief-title">
     <div class="wrap">
-      <h2 class="say" id="belief-title" data-split>A reel without a job is just <em>noise.</em> So every one we make has one: a booking, a sale, a launch, a <em>follow.</em> If we can’t name it, we don’t film it.</h2>
+      <h2 class="say" id="belief-title">A reel without a job is just <em>noise.</em> So every one we make has one: a booking, a sale, a launch, a <em>follow.</em> If we can’t name it, we don’t film it.</h2>
     </div>
   </section>
 
@@ -60,6 +61,8 @@ const lang = Astro.params.lang as Locale;
       <a class="btn ghost rv" href={href(lang, 'join')}>Work with us <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </section>
+
+  <section class="section"><div class="wrap"><Stitch /></div></section>
 
   <Close lang={lang} title="Work with the *studio*" line="Tell us about the brand. We read every message ourselves." />
 </Base>

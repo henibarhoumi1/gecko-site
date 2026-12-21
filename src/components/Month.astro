@@ -1,35 +1,25 @@
 ---
-// How a month works: four steps on one line that draws itself across as it comes into view.
+// How a month runs: four steps side by side. Each one says what Gecko does, then the one thing the client does.
 import { month } from '../data/offer';
 ---
-<ol class="steps" data-in>
+<ol class="steps">
   {month.map((s, i) => (
-    <li class="rv" style={`--d:${i * 120}ms`}>
-      <span class="num" aria-hidden="true">{s.n}</span>
-      <p class="head"><em>{s.name}</em></p>
+    <li class="rv">
+      <p class="n label" aria-hidden="true">{i + 1}</p>
+      <p class="head">{s.name}</p>
       <p class="body">{s.line}</p>
+      <p class="you"><span class="label">You</span><span class="body">{s.you}</span></p>
     </li>
   ))}
 </ol>
 <style>
-  .steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding-top: 36px; }
-  .steps::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1600ms var(--ease); }
-  .steps:global(.in)::before { transform: none; }
-  li { position: relative; display: grid; gap: 10px; align-content: start; }
-  li::before { content: ''; position: absolute; top: -42px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 5px var(--white); }
-  :global(.f-sky) li::before { box-shadow: 0 0 0 5px var(--sky); }
-  :global(.f-sand) li::before { box-shadow: 0 0 0 5px var(--sand); }
-  :global(.f-lilac) li::before { box-shadow: 0 0 0 5px var(--lilac); }
-  :global(.f-paper) li::before { box-shadow: 0 0 0 5px var(--paper); }
-  :global(.f-ink) li::before { background: var(--white); box-shadow: 0 0 0 5px var(--ink); }
-  :global(.f-ink) .num { color: var(--white); }
-  :global(.f-ink) .body { color: rgba(255, 255, 255, .78); }
-  .num { font: 400 clamp(64px, 7vw, 120px)/.85 var(--serif); letter-spacing: -.04em; margin-bottom: 6px; }
-  .body { max-width: 18em; }
-  @media (max-width: 860px) {
-    .steps { grid-template-columns: 1fr; gap: 36px; padding: 0 0 0 32px; }
-    .steps::before { left: 5px; right: auto; top: 0; bottom: 0; width: 1.5px; height: auto; transform: scaleY(0); transform-origin: 50% 0; }
-    li::before { top: 8px; left: -32px; }
-    .num { font-size: 56px; }
-  }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px var(--gap); }
+  li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; padding-top: 24px; border-top: 1px solid currentColor; }
+  .n { margin-bottom: 24px; }
+  li > .body { max-width: 17em; }
+  .you { display: grid; gap: 4px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--hair); }
+  .you .body { font-weight: 500; }
+  :global(.f-ink) .you { border-color: rgba(255, 255, 255, .3); }
+  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .steps { grid-template-columns: 1fr; gap: 32px; } .n { margin-bottom: 0; } li > .body { max-width: none; } .you { margin-top: 8px; } }
 </style>

@@ -30,7 +30,7 @@ const schema = d.video ? {
     <div class="wrap grid pj">
       <div class="info">
         <p class="label"><a href={href(lang, 'work')}>Work</a> · {d.title}</p>
-        <h1 class="title" aria-label={d.title} data-split>{d.title}<span class="stars" aria-hidden="true">***</span></h1>
+        <h1 class="title" aria-label={d.title}>{d.title}<span class="stars" aria-hidden="true">***</span></h1>
         {meta.length > 0 && <dl class="box cells meta" style={`--n:${meta.length}`}>{meta.map(([k, v]) => <div><dt class="label">{k}</dt><dd class="name">{v}</dd></div>)}</dl>}
         {d.concept && <div class="block rv"><h2 class="label">The idea</h2><p class="lead">{d.concept}</p></div>}
         {d.credit && <p class="label credit rv">{d.credit.replace('GECKO', 'Gecko')}</p>}

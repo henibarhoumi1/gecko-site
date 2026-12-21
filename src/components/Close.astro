@@ -1,50 +1,31 @@
 ---
-// The last word on each page, on black: the question on the left, three ways to start on the right as large
-// rows that fill with lilac on hover, and a beige strip running across the seam into the footer. Each page passes its own title and line.
+// The last word on each page, on black: the question, then two clear ways to start (the brief, WhatsApp) and the
+// email. Smaller than the page's own headline, and only white on black. Each page passes its own title and line.
 import { em, plain } from '../data/text';
-import Strip from './Strip.astro';
 import { site } from '../data/site';
 import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale; title?: string; line?: string }
 const { lang, title = 'Want one like *this?*', line = 'Tell us the goal. We read every message ourselves.' } = Astro.props;
-const ways = [
-  { k: 'Brief', v: 'Start a project', to: href(lang, 'contact'), ext: false },
-  { k: 'WhatsApp', v: site.phone, to: site.whatsapp, ext: true },
-  { k: 'Email', v: site.email, to: `mailto:${site.email}`, ext: false },
-];
 ---
-<section class="section f-ink close" aria-labelledby="close-title">
-  <div class="wrap grid inner">
-    <div class="say">
-      <h2 class="title" id="close-title" aria-label={plain(title)} data-split><span set:html={em(title)} /><span class="stars" aria-hidden="true">***</span></h2>
-      <p class="lead rv" style="--d:300ms">{line}</p>
+<section class="f-ink close" aria-labelledby="close-title">
+  <div class="wrap inner">
+    <h2 class="title-s" id="close-title" aria-label={plain(title)}><span set:html={em(title)} /><span class="stars" aria-hidden="true">***</span></h2>
+    <div class="do">
+      <p class="lead">{line}</p>
+      <div class="acts">
+        <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href={site.whatsapp} rel="noopener">WhatsApp</a>
+      </div>
+      <p class="mail body">Or write to <a href={`mailto:${site.email}`}>{site.email}</a></p>
     </div>
-    <ul class="ways">
-      {ways.map((w, i) => (
-        <li class="rv" style={`--d:${300 + i * 120}ms`}>
-          <a href={w.to} rel={w.ext ? 'noopener' : undefined}><span class="label">{w.k}</span><span class="v">{w.v}</span><span class="go" aria-hidden="true">↗</span></a>
-        </li>
-      ))}
-    </ul>
   </div>
-  <div class="tail"><Strip items={['Start a project', 'Tunis', 'Worldwide', 'Reels with a job']} tone="white" speed={36} tilt={-1.6} rev /></div>
 </section>
 <style>
-  .inner { row-gap: 48px; align-items: end; }
-  .say { grid-column: 1 / span 7; display: grid; gap: clamp(22px, 2.6vw, 34px); }
-  .say .title { max-width: 10em; }
-  .say .lead { opacity: .75; max-width: 22em; }
-  .ways { grid-column: 8 / -1; border-top: 1px solid rgba(255, 255, 255, .18); }
-  .ways a { position: relative; display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 16px; padding: 24px 12px; border-bottom: 1px solid rgba(255, 255, 255, .18); text-decoration: none; isolation: isolate; overflow: hidden; transition: color 500ms var(--ease); }
-  .ways a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--white); transform: translateY(101%); transition: transform 700ms var(--ease-out-lux); }
-  .ways a:hover { color: var(--ink); }
-  .ways a:hover::before { transform: none; }
-  .ways .label { opacity: .6; }
-  .v { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 34px); line-height: 1.1; overflow-wrap: anywhere; }
-  .go { font-size: 22px; transition: transform 500ms var(--ease-out-lux); }
-  .ways a:hover .go { transform: rotate(45deg); }
-  .close { padding-bottom: 0; overflow: hidden; overflow: clip; }
-  .tail { margin-top: var(--section); padding-block: clamp(26px, 3.4vw, 52px); background: linear-gradient(var(--ink) 50%, var(--white) 50%); color: var(--ink); overflow: hidden; overflow: clip; }
-  @media (max-width: 960px) { .say, .ways { grid-column: 1 / -1; } }
-  @media (max-width: 520px) { .ways a { grid-template-columns: 1fr auto; } .ways .label { grid-column: 1 / -1; } }
+  .close { padding-block: var(--section); }
+  .inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px var(--gap); align-items: end; }
+  .title-s { max-width: 9em; text-wrap: balance; }
+  .do { display: grid; gap: 24px; justify-items: start; }
+  .do .lead { max-width: 22em; }
+  .mail a { display: inline-block; padding-block: 8px; }
+  @media (max-width: 960px) { .inner { grid-template-columns: 1fr; } }
 </style>

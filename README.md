@@ -1,7 +1,7 @@
 # GECKO website
 
 The public site for GECKO Creative Studio, Tunis. English, static, built with [Astro](https://astro.build), served by Cloudflare.
-Website V2 (December 2026), in the "paper and ink" identity shared with Gecko's documents.
+Website V2 (December 2026), in the "Powder room" identity shared with Gecko's documents.
 
 ## Run it
 
@@ -24,7 +24,7 @@ npm run build    # static files in dist/
 | Reels and posters | `public/work/` |
 | Photographs (the site makes WebP sizes itself) | `src/assets/photos/` |
 | Logo SVGs (lockup, short), stitched gecko | `src/assets/brand/` |
-| Colours, the seven type sizes, boxes, buttons, forms | `src/styles/site.css` (rules at the top) |
+| Colours, the eight type sizes, boxes, buttons, forms | `src/styles/site.css` (rules at the top) |
 | Pages: home, offer, work, studio, contact, join, privacy | `src/pages/[lang]/` |
 | Shared blocks: section head, plans, month, workspace, questions, closing field | `src/components/` |
 | Where enquiries go | `src/scripts/intake.ts` |
@@ -39,8 +39,8 @@ Copy a file in `src/content/work/`, change the fields, put the reel and poster i
 
 ## Fonts
 
-- **Instrument Serif** (titles, names, emphasis) and **Archivo** (everything you read, normal width): SIL Open Font
-  License, `public/fonts/OFL-*.txt`. Latin subsets, self-hosted. Only the `***` stars use Archivo at 125% width, 900.
+- **Instrument Serif** (titles, names, emphasis) and **Instrument Sans** (everything you read): SIL Open Font
+  License, `public/fonts/OFL-*.txt`. Latin subsets, self-hosted.
 - Arabic: a matching Arabic face is still to choose before the Arabic version.
 
 ## Enquiries

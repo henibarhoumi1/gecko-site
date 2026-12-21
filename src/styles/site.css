@@ -1,14 +1,10 @@
-/* GECKO — the website's design system ("paper and ink", December 2026).
-   Same rules as Gecko's documents (gecko-documents kit, approved 16 Dec 2026), set for screens:
-   - White first. Black for the calls to action and for sub pages that suit it. Beige (paper, sand) and lilac as the
-     soft fields; strips cross the seams so one section runs into the next. Iris, a deeper lilac, for small marks.
-   - Two fonts: Instrument Serif for titles, names and emphasis (italic <em>); Instrument Sans for everything you read.
-     The *** stars are Instrument Serif in lilac (ink on lilac or blue fields).
-   - Seven type sizes, set by class: .label .body .name .lead .head .title-s .title.
-   - Fine hairlines (--hair) separate the header and list rows. Buttons are lilac pills, never black or blue.
-   - Bold only for a person's name. The (bracket)(device) from the logo, at most twice a page.
-   - Motion (scripts/motion.ts), kept light: headlines rise and cut in with a short glitch; the hero reel cuts between
-     films; three running strips move with the scroll; films play while on screen. Nothing else glitches. */
+/* GECKO: the website's design system ("Powder room", final polish, December 2026).
+   - White leads. Black for the main action and the closing section; black carries only white, never grey.
+   - Pastels (powder, mist, linen) only as a soft touch on white: one highlighted card, a glow, a marker. No big blocks.
+   - Instrument Serif for titles, names and figures (one italic word); Instrument Sans for everything you read.
+   - Eight type sizes, set by class or token. The page headline is the biggest thing on the page; nothing passes it.
+   - Spacing: 8, 16, 24, 40, 64, 96, 128. Every tap target is at least 44px.
+   - Motion is short (under 400ms) and never hides a headline. Off with reduced motion. */
 
 @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
@@ -40,20 +36,22 @@
   --serif: 'Instrument Serif', 'Serif Fallback', Georgia, serif;
   --sans: 'Instrument Sans', 'Sans Fallback', Arial, sans-serif;
 
-  /* The seven sizes */
-  --t-label: 12px;
-  --t-body: 17px;
-  --t-name: clamp(19px, 1.5vw, 22px);
-  --t-lead: clamp(19px, 1.6vw, 23px);
-  --t-head: clamp(28px, 2.7vw, 40px);
-  --t-title-s: clamp(44px, 5.4vw, 84px);
-  --t-title: clamp(58px, 9.2vw, 156px);
+  /* The eight sizes (desktop / phone): 120/60, 72/44, 40/30, 26/22, 22/19, 18/17, 15, 13. Nothing else, nothing smaller. */
+  --t-min: 13px;
+  --t-label: 15px;
+  --t-body: 18px;
+  --t-name: clamp(22px, 1.8vw, 27px);
+  --t-lead: clamp(19px, 1.53vw, 23px);
+  --t-head: clamp(30px, 2.78vw, 42px);
+  --t-title-s: clamp(44px, 5vw, 76px);
+  --t-title: clamp(60px, 8.33vw, 128px);
 
   --page: 1440px;
   --m: clamp(20px, 4.2vw, 64px);
   --gap: clamp(16px, 2vw, 28px);
-  --section: clamp(88px, 9.5vw, 144px);
-  --header: 68px;
+  --section: clamp(80px, 8.9vw, 136px);
+  --header: 88px;
+  --header-s: 72px;
   --r: 14px;
   --line: 1px solid currentColor;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -61,13 +59,13 @@
   --ease-lux: cubic-bezier(.4, 0, .6, 1);
   --ease-out-lux: cubic-bezier(.16, 1, .3, 1);
 }
-@media (max-width: 860px) { :root { --header: 64px; --t-body: 16px; } }
+@media (max-width: 860px) { :root { --header: 72px; --header-s: 72px; --t-body: 17px; } }
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 16PX; }
 /* Grows with the screen from 1100px, but stops at 17px (about 1530px wide) so big screens don't blow everything up. */
-@media (min-width: 1100px) { html { font-size: clamp(14PX, calc(100vw / 90), 17PX); } }
+@media (min-width: 1100px) { html { font-size: clamp(16PX, calc(100vw / 90), 17PX); } }
 html { overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: var(--header); }
 html.locked { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -111,13 +109,13 @@ main:focus { outline: none; }
 .f-cobalt ::selection, .f-ink ::selection { background: var(--white); color: var(--ink); }
 
 /* ---------- the seven sizes ---------- */
-.label { font: 500 14px/1.3 var(--sans); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.label { font: 500 var(--t-label)/1.3 var(--sans); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .body { font-size: var(--t-body); line-height: 1.55; }
 .name { font-size: var(--t-name); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
 .lead { font-size: var(--t-lead); font-weight: 300; line-height: 1.3; letter-spacing: -.015em; }
 .head { font: 400 var(--t-head)/1.1 var(--serif); letter-spacing: -.015em; }
-.title-s { font: 400 var(--t-title-s)/.96 var(--serif); letter-spacing: -.025em; }
-.title { font: 400 var(--t-title)/.9 var(--serif); letter-spacing: -.035em; }
+.title-s { font: 400 var(--t-title-s)/.96 var(--serif); letter-spacing: -.02em; }
+.title { font: 400 var(--t-title)/.94 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; padding-right: .04em; }
 .body em, .lead em, .name em { font-size: 1.15em; line-height: 1; }
 .title em, .title-s em, .head em { font-size: 1em; letter-spacing: -.02em; }
@@ -131,21 +129,24 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .measure-l { max-width: 24em; }
 
 /* Section head: "01 · Name", the title with its stars, then an optional lead. */
-.sh { display: grid; gap: clamp(20px, 2.4vw, 32px); }
+.sh { display: grid; gap: 24px; }
 .sh .lead { max-width: 30em; }
+.sh h1.title { max-width: 7.6em; }
+.sh.c h1.title { max-width: none; }
 .sh.c { justify-items: center; text-align: center; }
 .sh.c .lead { margin-inline: auto; text-wrap: balance; }
 .sh.c .acts { justify-content: center; }
-.sh + * { margin-top: clamp(48px, 6vw, 88px); }
+.sh + * { margin-top: clamp(40px, 4.45vw, 64px); }
 
 /* ---------- actions ---------- */
 /* Pills. The main action is ink with white type and a white circle for the arrow; on hover it lifts. On black it
    turns white with ink type (black carries white only). The second action is an ink outline that fills with linen. */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 7px 0 24px; border: 0; border-radius: 999px; background: var(--ink); color: var(--white); font: 500 16px/1.2 var(--sans); letter-spacing: -.005em; text-decoration: none; cursor: pointer; isolation: isolate; overflow: hidden; transition: transform 400ms var(--ease-out-lux), box-shadow 400ms var(--ease-out-lux), color 300ms var(--ease); }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 7px 0 24px; border: 0; border-radius: 999px; background: var(--ink); color: var(--white); font: 500 17px/1.2 var(--sans); letter-spacing: -.005em; text-decoration: none; cursor: pointer; isolation: isolate; overflow: hidden; transition: transform 400ms var(--ease-out-lux), box-shadow 400ms var(--ease-out-lux), color 300ms var(--ease); }
 .btn:not(:has(.arr)) { padding-right: 24px; }
 .btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #2A2A2A; transform: translateY(101%); transition: transform 520ms var(--ease-out-lux); }
 .btn:hover::before { transform: none; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(10, 10, 10, .45); }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: scale(.98); transition-duration: 90ms; }
 .btn .arr { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--white); color: var(--ink); font-size: 17px; transition: transform 400ms var(--ease-out-lux); }
 .btn:hover .arr { transform: translateX(3px) rotate(-45deg); }
 .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
@@ -165,7 +166,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .link:hover span[aria-hidden] { transform: translateX(4px); }
 
 /* A small caption for a category, set like a label. */
-.tag { font: 500 13px/1.2 var(--sans); letter-spacing: 0; }
+.tag { font: 500 var(--t-min)/1.2 var(--sans); letter-spacing: 0; }
 
 /* ---------- boxes: the only place lines live ---------- */
 .box { border: var(--line); border-radius: var(--r); overflow: hidden; }
@@ -186,7 +187,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 
 /* ---------- forms ---------- */
 .field { display: grid; gap: 8px; align-content: start; }
-.field label, .lab { font-size: 14px; font-weight: 500; }
+.field label, .lab { font-size: var(--t-label); font-weight: 500; }
 .opt { font-weight: 400; opacity: .7; }
 .input { width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 10px; background: var(--white); font-size: 16px; }
 textarea.input { padding: 14px 16px; min-height: 120px; resize: vertical; line-height: 1.5; }
@@ -196,25 +197,23 @@ select.input { appearance: none; padding-right: 44px; background-image: url("dat
 .field[data-bad] .input { border-width: 2px; }
 .err { font-size: 14px; font-weight: 600; }
 .err:empty { display: none; }
-.caption { font-size: 14px; }
+.caption { font-size: var(--t-label); }
 
 /* ---------- motion ---------- */
 /* Things settle in as they come into view. */
-html.js .rv { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 500ms var(--ease-lux), transform 650ms var(--ease-out-lux); transition-delay: var(--d, 0ms); }
+html.js .rv { opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity 280ms ease-out, transform 380ms var(--ease-out-lux); }
 html.js .rv.in { opacity: 1; transform: none; }
-/* Titles rise word by word from under a line (motion.ts wraps the words). */
-.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
-.w > span { display: inline-block; }
-/* Italic words lean past their box; give them room so the last letter (a question mark, a j) is never cut. */
-em .w, em.w { padding-right: .16em; margin-right: -.16em; }
-html.js [data-split] .w > span { transform: translate3d(0, 102%, 0); transition: transform 650ms var(--ease-out-lux); transition-delay: calc(var(--wi, 0) * 22ms + var(--d, 0ms)); }
-html.js [data-split].in .w > span { transform: none; }
-html.js [data-split] .stars { opacity: 0; transition: opacity 400ms var(--ease) 250ms; }
-html.js [data-split].in .stars { opacity: 1; }
+/* Titles are never hidden: they are there to be read the moment the page opens.
+   Pages fade into each other natively, and the header holds still between them. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .hd { view-transition-name: site-header; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
+}
 /* Pictures and films open like a curtain. */
-html.js .wipe { clip-path: inset(100% 0 0 0 round var(--r)); transition: clip-path 800ms var(--ease); transition-delay: var(--d, 0ms); }
+html.js .wipe { clip-path: inset(100% 0 0 0 round var(--r)); transition: clip-path 400ms var(--ease); }
 html.js .wipe.in { clip-path: inset(0 0 0 0 round var(--r)); }
-html.js .wipe > :first-child { transform: scale(1.18); transition: transform 1000ms var(--ease); transition-delay: var(--d, 0ms); }
+html.js .wipe > :first-child { transform: scale(1.04); transition: transform 400ms var(--ease); }
 html.js .wipe.in > :first-child { transform: none; }
 
 /* Running strips: the words move sideways and speed up with the scroll (motion.ts). */
@@ -228,8 +227,7 @@ html.js .wipe.in > :first-child { transform: none; }
 .run .st { width: .5em; height: .5em; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js .rv, html.js [data-split] .w > span, html.js .wipe, html.js .wipe > :first-child { opacity: 1; transform: none; clip-path: none; transition: none; }
-  html.js [data-split] .stars { opacity: 1; }
+  html.js .rv, html.js .wipe, html.js .wipe > :first-child { opacity: 1; transform: none; clip-path: none; transition: none; }
   * { scroll-behavior: auto !important; }
 }
 
