@@ -4,7 +4,6 @@
 // Answers are saved in English whatever the language (the team reads them), shown in the visitor's own.
 // It goes to the Gecko app (scripts/intake.ts); if saving fails it is handed to WhatsApp, and the visitor is told so.
 import Stars from './Stars.astro';
-import Chrome from './Chrome.astro';
 import { em, plain } from '../data/text';
 import { site } from '../data/site';
 import { niches } from '../data/offer';
@@ -39,7 +38,6 @@ const say = Object.fromEntries(['Step {n} of {total}', 'Draft', 'Ready to send',
     </div>
 
     <div class="main">
-      <Chrome class="b-star" />
       <form class="bf" data-brief novalidate data-wa={wa} data-mail={site.email} data-say={JSON.stringify(say)}>
         <div class="trap" aria-hidden="true"><label for="b-website">Leave this empty</label><input id="b-website" name="botcheck" tabindex="-1" autocomplete="off" /></div>
         <ol class="rail" aria-hidden="true">
@@ -211,7 +209,6 @@ const say = Object.fromEntries(['Step {n} of {total}', 'Draft', 'Ready to send',
   .sum dd:global(.pop) { animation: pop 500ms var(--ease-out-lux); } @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
   .or { margin: 0; }
   .main { position: relative; isolation: isolate; display: grid; gap: 20px; }
-  .main :global(.b-star) { position: absolute; z-index: -1; width: 250px; inset-inline-end: -84px; bottom: -84px; }
   .bf { position: relative; display: grid; grid-template-rows: auto auto 1fr auto auto; min-height: 580px; padding: clamp(24px, 3vw, 44px); border-radius: 32px; background: var(--white); box-shadow: var(--sh-3); }
   .rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
   .rail li { display: grid; gap: 10px; color: rgba(10, 10, 10, .55); transition: color 300ms var(--ease); } .rail .label { font-weight: 400; }
@@ -237,7 +234,7 @@ const say = Object.fromEntries(['Step {n} of {total}', 'Draft', 'Ready to send',
   .nav[hidden], .nav [hidden] { display: none; } .btn[data-busy] { opacity: .6; pointer-events: none; }
   .small { margin: 0; padding-inline: clamp(8px, 3vw, 44px); font-size: var(--t-label); line-height: 1.6; } .small a { display: inline-block; }
   .done { display: grid; gap: 16px; animation: stepIn 700ms var(--ease-out-lux) both; } .done[hidden], .q[hidden] { display: none; } .done:focus { outline: none; }
-  @media (max-width: 960px) { .deck { grid-template-columns: minmax(0, 1fr); } .side { display: contents; } .side h1 { order: 1; } .side .lead { order: 2; margin-top: -20px; } .main { order: 3; } .note { order: 4; margin-top: 0; } .or { order: 5; } .main :global(.b-star) { width: 170px; inset-inline-end: -26px; bottom: -40px; } .bf { min-height: 520px; } }
-  @media (max-width: 560px) { .rail li:not(.on) .label { visibility: hidden; } .rail .label { white-space: nowrap; } .ch { flex-wrap: wrap; } .ch .head { flex: 1 0 100%; } .fields { grid-template-columns: 1fr; } .chip span { min-height: 48px; padding: 0 20px; } .bf { border-radius: 28px; } .main :global(.b-star) { display: none; } }
+  @media (max-width: 960px) { .deck { grid-template-columns: minmax(0, 1fr); } .side { display: contents; } .side h1 { order: 1; } .side .lead { order: 2; margin-top: -20px; } .main { order: 3; } .note { order: 4; margin-top: 0; } .or { order: 5; } .bf { min-height: 520px; } }
+  @media (max-width: 560px) { .rail li:not(.on) .label { visibility: hidden; } .rail .label { white-space: nowrap; } .ch { flex-wrap: wrap; } .ch .head { flex: 1 0 100%; } .fields { grid-template-columns: 1fr; } .chip span { min-height: 48px; padding: 0 20px; } .bf { border-radius: 28px; } }
   @media (prefers-reduced-motion: reduce) { .step.on, .done, .sum dd:global(.pop) { animation: none; } }
 </style>

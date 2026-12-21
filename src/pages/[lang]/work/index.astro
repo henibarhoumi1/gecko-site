@@ -1,7 +1,6 @@
 ---
 // Work answers: can they make it? One film per row, large, beside its idea, rows alternating sides.
-// Until the first Gecko films are published (shot January 2027): the date, with Gecko's own star reel playing in the
-// phone, then the four films Heni directed before Gecko, large and credited as such.
+// Until the first Gecko films are published (shot January 2027): the date, then the four films Heni directed before Gecko, large and credited as such.
 import Base from '../../../layouts/Base.astro';
 import Head from '../../../components/Head.astro';
 import Sh from '../../../components/Sh.astro';
@@ -38,7 +37,6 @@ const before = (await getCollection('work', (p) => !!p.data.poster && !p.filePat
       <Head title={t('Our first films arrive in *January 2027.*')} lead={t('The Gecko portfolio starts with the first shoot. Until then, here are four films Heni directed before Gecko.')}>
         <a class="btn" href={href(lang, 'offer')}>{t('See the plans')} <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn ghost" href={site.instagram} rel="noopener">{t('Follow on Instagram')}</a>
-        <span class="own" slot="visual" aria-hidden="true"><span class="phone"><span class="screen"><img src="/work/star/poster.webp" alt="" width="540" height="960" /><video muted playsinline loop preload="none" tabindex="-1" data-auto data-src="/work/star/star.mp4#t=2.05"></video></span></span></span>
       </Head>
       <section class="section" aria-labelledby="before-title">
         <div class="wrap">
@@ -55,10 +53,9 @@ const before = (await getCollection('work', (p) => !!p.data.poster && !p.filePat
   <Close lang={lang} title={work.length ? 'Want one made for your *brand?*' : 'Want yours among the *first?*'} line="Tell us what it should move. We’ll come back with an idea, not a template." />
 </Base>
 <style>
-  .own { display: block; width: min(72%, 270px); margin-inline: auto; } @media (max-width: 860px) { .own { margin-block-end: 28px; } }
   .film { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; overflow: clip; background: var(--ink); box-shadow: var(--sh-2); isolation: isolate; }
   .film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .film video { opacity: 0; transition: opacity 400ms linear; } .film:global(.live) video { opacity: 1; }
   .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
   .rows-w { display: grid; gap: clamp(72px, 9vw, 140px); } .row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px clamp(40px, 7vw, 112px); align-items: center; } .flip .film { order: 2; } .txt { display: grid; gap: 24px; justify-items: start; } .txt .lead { max-width: 24em; }
-  @media (max-width: 860px) { .four { grid-template-columns: 1fr 1fr; gap: 12px; } .four .film { border-radius: 20px; } .row { grid-template-columns: minmax(0, 1fr); } .flip .film { order: 0; } .own { width: 100%; } }
+  @media (max-width: 860px) { .four { grid-template-columns: 1fr 1fr; gap: 12px; } .four .film { border-radius: 20px; } .row { grid-template-columns: minmax(0, 1fr); } .flip .film { order: 0; } }
 </style>

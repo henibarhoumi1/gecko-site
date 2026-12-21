@@ -2,7 +2,6 @@
 // One page for every wrong address; it speaks the language of the address it was asked for.
 import Base from '../layouts/Base.astro';
 import Sh from '../components/Sh.astro';
-import Chrome from '../components/Chrome.astro';
 import { useT } from '../i18n/t';
 import { locales, dir, href } from '../i18n/locales';
 ---
@@ -10,7 +9,6 @@ import { locales, dir, href } from '../i18n/locales';
   {locales.map((l) => { const t = useT(l); return (
     <section class="nf" lang={l} dir={dir(l)} data-nf={l} hidden={l !== 'en'}>
       <div class="wrap">
-        <Chrome class="nf-star" />
         <Sh as="h1" size="title" title={t('This page has *moved*')} lead={t('The address may be old, or the page may have a new name.')} center>
           <div class="acts"><a class="btn" href={href(l)}>{t('Go to the home page')} <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href={href(l, 'offer')}>{t('See the offer')}</a></div>
         </Sh>
@@ -19,4 +17,4 @@ import { locales, dir, href } from '../i18n/locales';
   ); })}
   <script is:inline>(function () { var l = location.pathname.split('/')[1]; if (l !== 'fr' && l !== 'ar') return; document.querySelectorAll('[data-nf]').forEach(function (s) { s.hidden = s.dataset.nf !== l; }); })();</script>
 </Base>
-<style>.nf { min-height: 92svh; padding: calc(var(--header) + 24px) 0 80px; } .nf[hidden] { display: none; } .nf :global(.nf-star) { width: min(300px, 60vw); margin: 0 auto 8px; }</style>
+<style>.nf { min-height: 92svh; padding: calc(var(--header) + 18svh) 0 80px; } .nf[hidden] { display: none; }</style>
