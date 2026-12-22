@@ -1,0 +1,20 @@
+---
+// The page for a wrong address, in the language of the address: /404.html and /fr/404.html. Cloudflare serves the nearest one.
+import Base from '../layouts/Base.astro';
+import Sh from './Sh.astro';
+import { useT } from '../i18n/t';
+import { href, type Locale } from '../i18n/locales';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<Base lang={lang} title={t('Page not found | GECKO Creative Studio')} description={t('This page doesn’t exist.')} noindex>
+  <section class="nf">
+    <div class="wrap">
+      <Sh as="h1" size="title" title={t('This page has *moved*')} lead={t('The address may be old, or the page may have a new name.')} center>
+        <div class="acts"><a class="btn" href={href(lang)}>{t('Go to the home page')} <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href={href(lang, 'offer')}>{t('See the offer')}</a></div>
+      </Sh>
+    </div>
+  </section>
+</Base>
+<style>.nf { min-height: 92svh; padding: calc(var(--header) + 18svh) 0 80px; }</style>

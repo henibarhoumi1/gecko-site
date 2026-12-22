@@ -326,6 +326,8 @@ This page has *moved*¦Cette page a *déménagé*
 The address may be old, or the page may have a new name.¦L’adresse est peut-être ancienne, ou la page a changé de nom.
 Go to the home page¦Aller à l’accueil
 See the offer¦Voir l’offre
+Page not found | GECKO Creative Studio¦Page introuvable | GECKO Creative Studio
+This page doesn’t exist.¦Cette page n’existe pas.
 ## workspace example
 Example¦Exemple
 Overview¦Vue d’ensemble

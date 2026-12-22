@@ -18,7 +18,7 @@ const ask = (pick: string) => `${href(lang, 'contact')}?type=${encodeURIComponen
   {cards.map((p) => (
     <article class:list={['plan rv', { feat: p.featured }]}>
       <header class="hd">
-        <h3 class="head">{t(p.name)}</h3>
+        <h2 class="head">{t(p.name)}</h2>
         {p.tag && <span class="flag tag">{t(p.tag)}</span>}
       </header>
       <p class="price"><span class="num">{money(lang, p.price)}</span><span class="per label">{t(p.per!)}</span></p>
@@ -29,7 +29,7 @@ const ask = (pick: string) => `${href(lang, 'contact')}?type=${encodeURIComponen
   ))}
 </div>
 <div class="custom rv">
-  <h3 class="head">{t(custom.name)}</h3>
+  <h2 class="head">{t(custom.name)}</h2>
   <p class="body">{t(custom.key)}. {t('Quoted for your month.')}</p>
   <a class="link" href={ask(custom.pick)}>{t('Ask for a quote')} <span aria-hidden="true">→</span></a>
 </div>

@@ -10,14 +10,18 @@ import Month from '../../components/Month.astro';
 import Faq from '../../components/Faq.astro';
 import Close from '../../components/Close.astro';
 import { plans } from '../../data/plans';
+import { faq } from '../../data/faq';
 const from = plans.find((p) => p.id === 'presence')!.price;
 import { useT, money } from '../../i18n/t';
 import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
+// The questions on this page, for search engines, in the words shown on it.
+const test = plans.find((p) => p.id === 'test')!;
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: t(q), acceptedAnswer: { '@type': 'Answer', text: t(a, { key: t(test.key), price: money(lang, test.price) }) } })) };
 ---
-<Base lang={lang} title={t('Offer and plans | GECKO Creative Studio')} description={t('Monthly content plans from {price} DT: reels with two hooks each, carousels and photographs, shoot days, editing and your own workspace.', { price: money(lang, from) })}>
+<Base lang={lang} title={t('Offer and plans | GECKO Creative Studio')} description={t('Monthly content plans from {price} DT: reels with two hooks each, carousels and photographs, shoot days, editing and your own workspace.', { price: money(lang, from) })} schema={schema}>
   <Head id="offer-title" title={t('A month of content, one *standard*')} lead={t('A test to start, then a monthly plan. Every plan is shaped to the brand in a short proposal; the figures below are where it starts. Prices in Tunisian dinars (DT).')} />
   <section class="section" id="plans" aria-labelledby="offer-title">
     <div class="wrap">

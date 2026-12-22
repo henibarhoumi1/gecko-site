@@ -29,5 +29,13 @@
 /en/work/chatgpt-fad-meni/ /en/work/ 302
 /en/work/sad-vs-happy/ /en/work/ 302
 /en/work/us-vs-the-world/ /en/work/ 302
+/fr/packages/ /fr/offer/ 301
+/fr/services/ /fr/offer/ 301
+/fr/work/atef-the-chef/ /fr/work/ 302
+/fr/work/chatgpt-fad-meni/ /fr/work/ 302
+/fr/work/sad-vs-happy/ /fr/work/ 302
+/fr/work/us-vs-the-world/ /fr/work/ 302
+# The old share image.
+/og.png /og/home.jpg 301
 # There is no Arabic version.
 /ar/* /en/ 302

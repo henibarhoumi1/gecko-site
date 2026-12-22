@@ -31,7 +31,7 @@ npm run build    # static files in dist/
 | Shared blocks: section head, plans, month, workspace, questions, closing field | `src/components/` |
 | Where enquiries go | `src/scripts/intake.ts` |
 | Motion: section links, reveals, films on screen (no scroll library, no frame loop) | `src/scripts/motion.ts` |
-| Share image (1200×630) | `public/og.png` |
+| Share images (1200×630), one per page and language | `public/og/` (made by `tools/share/render.py`) |
 
 ### Add or publish a project
 

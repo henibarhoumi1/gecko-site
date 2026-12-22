@@ -13,7 +13,7 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const links = [['offer', 'Offer'], ['work', 'Work'], ['studio', 'Studio'], ['contact', 'Contact']] as const;
 const path = Astro.url.pathname;
-const here = (code: string) => (/^\/[a-z]{2}\//.test(path) ? path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`) : `/${code}/`);
+const here = (code: string) => (/^\/[a-z]{2}\/(?!404)/.test(path) ? path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`) : `/${code}/`);
 ---
 <header class="hd" data-header>
   <div class="wrap bar">

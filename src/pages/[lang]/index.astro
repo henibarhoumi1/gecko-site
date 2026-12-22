@@ -17,7 +17,7 @@ const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 const from = plans.find((p) => p.id === 'presence')!.price;
 ---
-<Base lang={lang} title={t('GECKO Creative Studio | Reels and campaigns for brands, Tunis')} description={t('A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from {price} DT.', { price: money(lang, from) })} org>
+<Base lang={lang} title={t('GECKO Creative Studio | Reels and campaigns for brands, Tunis')} description={t('A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from {price} DT.', { price: money(lang, from) })} org preload="/img/iphone-18-pro.webp">
   <Reel lang={lang} />
   <Crossing lang={lang} lift to="var(--white)" />
 

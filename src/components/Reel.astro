@@ -52,7 +52,7 @@ const ads = [{ h: 'A', r: '4 / 5', n: 7 }, { h: 'A', r: '9 / 16', n: 11 }, { h: 
               {i === 2 && <span class="hole"></span>}
               <div class={`ad ${c.h === 'A' ? 'lose' : 'win'}`} data-ad>
                 <p class="who"><i><Logo variant="mark" /></i><span><b>{t('Your brand')}</b><small>{t('Sponsored')}</small></span></p>
-                <span class="media" style={`aspect-ratio:${c.r}`}><img src={frame(c.n)} alt="" width="450" height="800" loading="lazy" /><span class="hk">{t(`Hook ${c.h}`)}</span></span>
+                <span class="media" style={`aspect-ratio:${c.r}`}><img src={frame(c.n)} alt="" width="450" height="800" loading="lazy" fetchpriority="low" /><span class="hk">{t(`Hook ${c.h}`)}</span></span>
                 <p class="state"><span class="dot"></span><span class="s1">{t('Running')}</span><span class="s2">{t(c.h === 'A' ? 'Off' : 'Stays on')}</span></p>
               </div>
             </>
@@ -70,7 +70,7 @@ const ads = [{ h: 'A', r: '4 / 5', n: 7 }, { h: 'A', r: '9 / 16', n: 11 }, { h: 
           <div class="lanes" data-lanes>
             <div class="ruler">{[0, 1, 2, 3, 4, 5].map((n) => <span>{n}s</span>)}</div>
             <div class="lane v2l">{[['Saturday.', 0, 4], ['One place left.', 4, 9], ['Save your place.', 9, 12]].map(([x, a, b], i) => <span class={`clip c${i + 1}`} style={`--a:${a};--b:${b}`} dir="auto">{t(x as string)}</span>)}</div>
-            <div class="lane v1l" data-v1>{strip.map((src) => <span class="fr" data-cell><img src={src} alt="" width="450" height="800" loading="lazy" decoding="async" /></span>)}</div>
+            <div class="lane v1l" data-v1>{strip.map((src) => <span class="fr" data-cell><img src={src} alt="" width="450" height="800" loading="lazy" decoding="async" fetchpriority="low" /></span>)}</div>
             <div class="lane a1l"><svg viewBox="0 0 576 40" preserveAspectRatio="none">{wave.map((v, i) => <rect x={i * 4 + 1} y={20 - v * 18} width="2" height={v * 36} rx="1" />)}</svg></div>
             <span class="play" data-play></span>
           </div>
@@ -150,7 +150,7 @@ const ads = [{ h: 'A', r: '4 / 5', n: 7 }, { h: 'A', r: '9 / 16', n: 11 }, { h: 
     const seq = (dirName: string, cv: HTMLCanvasElement) => {
       const im: HTMLImageElement[] = []; const ctx = cv.getContext('2d')!; let shown = -1;
       return {
-        load() { for (let i = 0; i < N; i += saving ? 3 : 1) { const x = new Image(); x.decoding = 'async'; x.src = `/work/slot/${dirName}/${String(i + 1).padStart(2, '0')}.webp`; im[i] = x; } },
+        load() { for (let i = 0; i < N; i += saving ? 3 : 1) { const x = new Image(); x.decoding = 'async'; x.fetchPriority = 'low'; x.src = `/work/slot/${dirName}/${String(i + 1).padStart(2, '0')}.webp`; im[i] = x; } },
         draw(i: number) { let k = i; while (k >= 0 && !(im[k]?.complete && im[k].naturalWidth)) k--; if (k < 0 || k === shown) return; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im[k], 0, 0, cv.width, cv.height); shown = k; },
         reset() { shown = -1; },
       };
