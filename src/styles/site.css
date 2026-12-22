@@ -205,7 +205,7 @@ html.js .rv.in { opacity: 1; transform: none; }
    Pages fade into each other natively, and the header holds still between them. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  .hd { view-transition-name: site-header; }
+  header.hd[data-header] { view-transition-name: site-header; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
 }
 /* Pictures and films open like a curtain. */

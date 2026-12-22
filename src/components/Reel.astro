@@ -103,7 +103,7 @@ const ads = [{ h: 'A', r: '4 / 5', n: 7 }, { h: 'A', r: '9 / 16', n: 11 }, { h: 
       <span class="ping"><i><Logo variant="mark" /></i><span><b>{t('New booking')}</b><small>{t('Saturday, 10:00')}</small></span><span class="jd">{t('Job done.')}</span></span>
     </div>
 
-    <span class="hour" aria-hidden="true" dir="ltr" data-hour>10:00</span>
+    <span class="hour" aria-hidden="true" dir="ltr" data-hour data-h="10:00">10:00</span>
 
     <div class="jobs" aria-hidden="true">
       <span class="job sale" data-job><span class="paper"><b>{t('A sale')}</b><span class="rows"><i></i><i></i><i></i></span><span class="bar"></span></span></span>
@@ -229,7 +229,7 @@ const ads = [{ h: 'A', r: '4 / 5', n: 7 }, { h: 'A', r: '9 / 16', n: 11 }, { h: 
       const inPhone: Pose = [W / 2, cy + p[1], 0.4, 0];
       const q = between(between(inPhone, S, come), inPhone, back); set(canvas, 'opacity', s === 2 ? '0' : '1');
       put(hour, q, clamp(seg(1.74, 1.82) - seg(3.0, 3.06)));
-      set(hour, 'background-position', `${((1 - light) * 100).toFixed(1)}% 0`);
+      set(hour, '--dim', `${((1 - light) * 100).toFixed(1)}%`);
       set(beam, 'opacity', (light * (1 - seg(2.82, 2.94))).toFixed(3));
 
       // the timeline
@@ -295,7 +295,7 @@ const ads = [{ h: 'A', r: '4 / 5', n: 7 }, { h: 'A', r: '9 / 16', n: 11 }, { h: 
   .steps .l { font: 400 calc(var(--w) * .84)/.9 var(--serif); letter-spacing: -.035em; transform: translateY(-56%); }
   .steps .r { max-width: 9.5em; text-wrap: balance; font: 400 var(--t-head)/1.08 var(--serif); letter-spacing: -.015em; transform: translateY(-50%); }
   /* Longer words (French) are set a little smaller so they never touch the edge. */
-  :global([lang='fr']) .h { font-size: calc(var(--w) * .63); } :global([lang='fr']) .steps .l { font-size: calc(var(--w) * .56); }
+  :global([lang='fr']) .h { font-size: calc(var(--w) * .6); } :global([lang='fr']) .steps .l { font-size: calc(var(--w) * .56); }
 
   html:global(.js) .steps .set :is(.l, .r) { opacity: 0; transition: opacity 220ms linear, translate 640ms var(--ease-out-lux); }
   html:global(.js) .steps .l { translate: 46% 0; } html:global(.js) .steps .r { translate: -46% 0; }
@@ -317,7 +317,9 @@ const ads = [{ h: 'A', r: '4 / 5', n: 7 }, { h: 'A', r: '9 / 16', n: 11 }, { h: 
   .foot .lead { max-width: 14em; }
 
   /* ---- the hour ---- */
-  .hour { font-family: var(--serif); line-height: 1; letter-spacing: -.035em; white-space: nowrap; color: transparent; background: linear-gradient(100deg, #fff 0 44%, #1d1d1d 62%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; padding: 0 .06em; position: absolute; z-index: 6; left: 0; top: 0; visibility: hidden; pointer-events: none; will-change: transform; }
+  .hour { font-family: var(--serif); line-height: 1; letter-spacing: -.035em; white-space: nowrap; color: #1d1d1d; padding: 0 .06em; position: absolute; z-index: 6; left: 0; top: 0; visibility: hidden; pointer-events: none; will-change: transform; }
+  /* The lit figures lie over the dark ones and a soft edge uncovers them. (Not background-clip: text: Firefox draws nothing once it is transformed.) */
+  .hour::after { content: attr(data-h); position: absolute; inset: 0; padding: inherit; color: var(--white); -webkit-mask: linear-gradient(100deg, #000 0 44%, transparent 62%) var(--dim, 100%) 0 / 260% 100%; mask: linear-gradient(100deg, #000 0 44%, transparent 62%) var(--dim, 100%) 0 / 260% 100%; }
 
   /* ---- the jobs, each drawn as the thing itself ---- */
   .props, .jobs { position: absolute; inset: 0; pointer-events: none; }
@@ -330,7 +332,7 @@ const ads = [{ h: 'A', r: '4 / 5', n: 7 }, { h: 'A', r: '9 / 16', n: 11 }, { h: 
   .paper { display: flex; flex-direction: column; gap: 16px; padding: 22px 22px 32px; background: var(--white); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 91.6% 100%, 83.3% calc(100% - 9px), 75% 100%, 66.6% calc(100% - 9px), 58.3% 100%, 50% calc(100% - 9px), 41.6% 100%, 33.3% calc(100% - 9px), 25% 100%, 16.6% calc(100% - 9px), 8.3% 100%, 0 calc(100% - 9px)); }
   .rows { display: grid; } .rows i { display: block; height: 18px; border-top: 1px dashed rgba(10, 10, 10, .28); background: linear-gradient(rgba(10, 10, 10, .16) 0 0) 0 50% / 58% 4px no-repeat, linear-gradient(rgba(10, 10, 10, .16) 0 0) 100% 50% / 18% 4px no-repeat; } .rows i:nth-child(2) { background-size: 40% 4px, 24% 4px; } .rows i:nth-child(3) { background: linear-gradient(var(--ink) 0 0) 0 50% / 30% 4px no-repeat, linear-gradient(var(--ink) 0 0) 100% 50% / 30% 4px no-repeat; }
   .bar { height: 32px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 10px, var(--ink) 10px 13px, transparent 13px 16px); }
-  .launch { width: 268px; height: 124px; padding: 22px 24px; flex-direction: row; align-items: center; justify-content: space-between; border-radius: 18px; background: var(--ink); color: var(--white); -webkit-mask: radial-gradient(circle 11px at calc(50% + 40px) 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 11px at calc(50% + 40px) 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat; mask: radial-gradient(circle 11px at calc(50% + 40px) 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 11px at calc(50% + 40px) 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat; }
+  .launch { filter: none; width: 268px; height: 124px; padding: 22px 24px; flex-direction: row; align-items: center; justify-content: space-between; border-radius: 18px; background: var(--ink); color: var(--white); -webkit-mask: radial-gradient(circle 11px at calc(50% + 40px) 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 11px at calc(50% + 40px) 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat; mask: radial-gradient(circle 11px at calc(50% + 40px) 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 11px at calc(50% + 40px) 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat; }
   .launch b { max-width: 3.6em; } .stub { padding-inline-start: 18px; border-inline-start: 2px dashed rgba(255, 255, 255, .4); font-size: 15px; font-weight: 600; line-height: 60px; }
   .follow { width: 222px; padding: 24px 22px 20px; gap: 12px; align-items: center; border-radius: 26px; }
   .av { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--ink); } .av { color: var(--white); } .av :global(svg) { height: 32px; width: auto; display: block; }
