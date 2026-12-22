@@ -9,7 +9,7 @@ const origin = Astro.site?.origin ?? 'https://gecko-creative.com';
     <meta charset="utf-8" />
     <title>GECKO Creative Studio</title>
     <link rel="canonical" href={`${origin}/en/`} />
-    <script is:inline>(function () { var ok = ['en', 'fr', 'ar'], l; try { l = localStorage.getItem('lang'); } catch (e) {} if (ok.indexOf(l) < 0) { l = (navigator.languages || [navigator.language || 'en']).map(function (x) { return x.slice(0, 2).toLowerCase(); }).filter(function (x) { return ok.indexOf(x) >= 0; })[0] || 'en'; } location.replace('/' + l + '/' + location.search + location.hash); })();</script>
+    <script is:inline>(function () { var ok = ['en', 'fr'], l; try { l = localStorage.getItem('lang'); } catch (e) {} if (ok.indexOf(l) < 0) { l = (navigator.languages || [navigator.language || 'en']).map(function (x) { return x.slice(0, 2).toLowerCase(); }).filter(function (x) { return ok.indexOf(x) >= 0; })[0] || 'en'; } location.replace('/' + l + '/' + location.search + location.hash); })();</script>
     <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
     <meta name="robots" content="noindex" />
   </head>

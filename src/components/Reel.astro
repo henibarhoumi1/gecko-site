@@ -1,30 +1,30 @@
 ---
 // The opening of the home page: one reel, from the job it is given to the job done, in one continuous move driven by
-// the scroll. Its star is Gecko's own sparkle, a chrome object modelled and lit for this page (no client film here).
+// the scroll. The reel is drawn, no client film: one free hour in a full week, and it gets booked.
 //   0 the promise    The headline runs through the phone, where the finished reel plays.
 //   1 Plan           What's the job? A booking, a sale, a launch, a follow. The booking is picked and becomes the script.
-//   2 Shoot          The lights go out. The star comes out of the phone, full size, and the light comes up on it.
-//   3 Edit           Lights back on; the star is back in the film. The playhead follows the scroll over the timeline and
+//   2 Shoot          The lights go out. The hour comes out of the phone, full size, and the light comes up on it.
+//   3 Edit           Lights back on; the hour is back in the film. The playhead follows the scroll over the timeline and
 //                    the phone shows the frame under it.
 //   4 Deliver        The reel runs as an ad, hook A against hook B; B stays on; and the job gets done: a new booking.
 // Words are switched by data-s on the section (CSS). What travels is written as one transform per element from a single
-// eased scroll value. Frames: public/work/star/film/01..36.webp (the reel), public/work/star/cut/01..36.webp (the star).
+// eased scroll value. Frames: public/work/slot/film/01..36.webp (made by tools/slot).
 import { month } from '../data/offer';
 import Stars from './Stars.astro';
+import Logo from './Logo.astro';
 import { em, plain } from '../data/text';
 import { useT } from '../i18n/t';
-import { dir, href, type Locale } from '../i18n/locales';
+import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = useT(lang);
-const frame = (n: number) => `/work/star/film/${String(n).padStart(2, '0')}.webp`;
+const frame = (n: number) => `/work/slot/film/${String(n).padStart(2, '0')}.webp`;
 const strip = Array.from({ length: 12 }, (_, i) => frame(i * 3 + 2));
 // A soundtrack that looks like one: quiet in the dark, full once the light is on.
 const wave = Array.from({ length: 144 }, (_, i) => Math.max(0.08, (i < 48 ? 0.3 : 0.8) * (0.55 + 0.45 * Math.abs(Math.sin(i * 0.52))) * (0.6 + 0.4 * Math.abs((Math.sin(i * 12.9898) * 43.7) % 1))));
 const ads = [{ h: 'A', r: '4 / 5', n: 7 }, { h: 'A', r: '9 / 16', n: 11 }, { h: 'B', r: '9 / 16', n: 22 }, { h: 'B', r: '4 / 5', n: 34 }];
-const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C14 32 9 55 0 100C-9 55 -14 32 -23 23C-32 14 -55 9 -100 0C-55 -9 -32 -14 -23 -23C-14 -32 -9 -55 0 -100Z';
 ---
-<section class="film" data-reel data-s="0" data-dir={dir(lang) === 'rtl' ? -1 : 1} style={`--sg:${dir(lang) === 'rtl' ? -1 : 1}`} aria-labelledby="hero-title">
+<section class="film" data-reel data-s="0" aria-labelledby="hero-title">
   <div class="stage" data-stage>
     <span class="glow" aria-hidden="true"></span>
     <span class="set-light" aria-hidden="true" data-beam></span>
@@ -51,7 +51,7 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
             <>
               {i === 2 && <span class="hole"></span>}
               <div class={`ad ${c.h === 'A' ? 'lose' : 'win'}`} data-ad>
-                <p class="who"><i><svg viewBox="-100 -100 200 200"><path d={spark} /></svg></i><span><b>{t('Your brand')}</b><small>{t('Sponsored')}</small></span></p>
+                <p class="who"><i><Logo variant="mark" /></i><span><b>{t('Your brand')}</b><small>{t('Sponsored')}</small></span></p>
                 <span class="media" style={`aspect-ratio:${c.r}`}><img src={frame(c.n)} alt="" width="450" height="800" loading="lazy" /><span class="hk">{t(`Hook ${c.h}`)}</span></span>
                 <p class="state"><span class="dot"></span><span class="s1">{t('Running')}</span><span class="s2">{t(c.h === 'A' ? 'Off' : 'Stays on')}</span></p>
               </div>
@@ -69,7 +69,7 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
           <div class="heads"><span></span><span>V2</span><span>V1</span><span>A1</span></div>
           <div class="lanes" data-lanes>
             <div class="ruler">{[0, 1, 2, 3, 4, 5].map((n) => <span>{n}s</span>)}</div>
-            <div class="lane v2l">{[['One light.', 0, 4], ['All eyes.', 4, 9], ['Save your place.', 9, 12]].map(([x, a, b], i) => <span class={`clip c${i + 1}`} style={`--a:${a};--b:${b}`} dir="auto">{t(x as string)}</span>)}</div>
+            <div class="lane v2l">{[['Saturday.', 0, 4], ['One place left.', 4, 9], ['Save your place.', 9, 12]].map(([x, a, b], i) => <span class={`clip c${i + 1}`} style={`--a:${a};--b:${b}`} dir="auto">{t(x as string)}</span>)}</div>
             <div class="lane v1l" data-v1>{strip.map((src) => <span class="fr" data-cell><img src={src} alt="" width="450" height="800" loading="lazy" decoding="async" /></span>)}</div>
             <div class="lane a1l"><svg viewBox="0 0 576 40" preserveAspectRatio="none">{wave.map((v, i) => <rect x={i * 4 + 1} y={20 - v * 18} width="2" height={v * 36} rx="1" />)}</svg></div>
             <span class="play" data-play></span>
@@ -81,35 +81,35 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
     <div class="mid" aria-hidden="true" data-phone>
       <span class="phone">
         <span class="screen">
-          <span class="v v0"><img src="/work/star/poster.webp" alt="" width="540" height="960" fetchpriority="high" /><video muted playsinline loop preload="none" tabindex="-1" data-hero data-src="/work/star/star.mp4#t=2.05"></video></span>
+          <span class="v v0"><img src="/work/slot/poster.webp" alt="" width="540" height="960" fetchpriority="high" /><video muted playsinline loop preload="none" tabindex="-1" data-hero data-src="/work/slot/slot.mp4#t=2.05"></video></span>
           <span class="v v1">
             <span class="ask"><span set:html={em(t('What’s the *job?*'))} /></span>
             <span class="script">
               <span class="sc-t">{t('A booking')}</span>
-              <span class="sc"><b>{t('Hook A')}</b>{t('In the dark. One light comes on.')}</span>
-              <span class="sc"><b>{t('Hook B')}</b><mark>{t('Straight to the shine.')}</mark></span>
+              <span class="sc"><b>{t('Hook A')}</b>{t('The week fills up, day by day.')}</span>
+              <span class="sc"><b>{t('Hook B')}</b><mark>{t('Straight to the last free hour.')}</mark></span>
               <span class="sc"><b>{t('Then')}</b>{t('Save your place.')}</span>
             </span>
             <span class="ok"><span class="ok1">{t('Approve')}</span><span class="ok2"><svg viewBox="0 0 16 16"><path d="m3 8.5 3.2 3.2L13 5" /></svg>{t('Approved')}</span></span>
           </span>
-          <span class="v v2"><img src={frame(1)} alt="" width="450" height="800" loading="lazy" /><canvas width="450" height="800" data-canvas></canvas><span class="finder"><i></i><i></i><i></i><i></i></span><span class="cap" data-cap dir="auto"></span></span>
+          <span class="v v2"><canvas width="450" height="800" data-canvas></canvas><span class="finder"><i></i><i></i><i></i><i></i></span><span class="cap" data-cap dir="auto"></span></span>
           <span class="v v4">
-            <video muted playsinline loop preload="none" tabindex="-1" poster={frame(20)} data-ad-film="/work/star/star.mp4"></video>
-            <span class="who on-film"><i><svg viewBox="-100 -100 200 200"><path d={spark} /></svg></i><span><b>{t('Your brand')}</b><small>{t('Sponsored')}</small></span></span>
+            <video muted playsinline loop preload="none" tabindex="-1" poster={frame(20)} data-ad-film="/work/slot/slot.mp4"></video>
+            <span class="who on-film"><i><Logo variant="mark" /></i><span><b>{t('Your brand')}</b><small>{t('Sponsored')}</small></span></span>
             <span class="shop">{t('Book now')}<svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></svg></span>
           </span>
         </span>
       </span>
-      <span class="ping"><i><svg viewBox="-100 -100 200 200"><path d={spark} /></svg></i><span><b>{t('New booking')}</b><small>{t('Saturday, 10:00')}</small></span><span class="jd">{t('Job done.')}</span></span>
+      <span class="ping"><i><Logo variant="mark" /></i><span><b>{t('New booking')}</b><small>{t('Saturday, 10:00')}</small></span><span class="jd">{t('Job done.')}</span></span>
     </div>
 
-    <canvas class="star" width="560" height="560" aria-hidden="true" data-star></canvas>
+    <span class="hour" aria-hidden="true" dir="ltr" data-hour>10:00</span>
 
     <div class="jobs" aria-hidden="true">
       <span class="job sale" data-job><span class="paper"><b>{t('A sale')}</b><span class="rows"><i></i><i></i><i></i></span><span class="bar"></span></span></span>
       <span class="job launch" data-job><b>{t('A launch')}</b><span class="stub">{t('Friday')}</span></span>
       <span class="job booking" data-job data-chosen><b>{t('A booking')}</b><span class="cal">{Array.from({ length: 21 }, (_, i) => <i class:list={{ on: i === 12 }}></i>)}</span></span>
-      <span class="job follow" data-job><span class="av"><svg viewBox="-100 -100 200 200"><path d={spark} /></svg></span><b>{t('A follow')}</b><span class="fb">{t('Follow')}</span></span>
+      <span class="job follow" data-job><span class="av"><Logo variant="mark" /></span><b>{t('A follow')}</b><span class="fb">{t('Follow')}</span></span>
     </div>
 
     <div class="foot" data-foot>
@@ -136,12 +136,11 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
   document.querySelectorAll<HTMLElement>('[data-reel]').forEach((film) => {
     const $ = <T extends Element = HTMLElement>(q: string) => film.querySelector<T>(q)!;
     const $$ = (q: string) => [...film.querySelectorAll<HTMLElement>(q)];
-    const sg = Number(film.dataset.dir) || 1;
     const root = document.documentElement;
     const stage = $('[data-stage]'), phone = $('[data-phone]'), lib = $('[data-lib]'), tl = $('[data-tl]'), lanes = $('[data-lanes]'), play = $('[data-play]'), cap = $('[data-cap]'), foot = $('[data-foot]'), beam = $('[data-beam]');
     const hl = $('[data-hl]'), hr = $('[data-hr]'), v1 = $('[data-v1]');
     const jobs = $$('[data-job]'), cells = $$('[data-cell]'), ads = $$('[data-ad]'), clips = $$('.clip');
-    const canvas = $<HTMLCanvasElement>('[data-canvas]'), star = $<HTMLCanvasElement>('[data-star]');
+    const canvas = $<HTMLCanvasElement>('[data-canvas]'), hour = $('[data-hour]');
     const hero = $<HTMLVideoElement>('[data-hero]'), adFilm = $<HTMLVideoElement>('[data-ad-film]');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saving = !!(navigator as any).connection?.saveData;
@@ -151,13 +150,13 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
     const seq = (dirName: string, cv: HTMLCanvasElement) => {
       const im: HTMLImageElement[] = []; const ctx = cv.getContext('2d')!; let shown = -1;
       return {
-        load() { for (let i = 0; i < N; i += saving ? 3 : 1) { const x = new Image(); x.decoding = 'async'; x.src = `/work/star/${dirName}/${String(i + 1).padStart(2, '0')}.webp`; im[i] = x; } },
+        load() { for (let i = 0; i < N; i += saving ? 3 : 1) { const x = new Image(); x.decoding = 'async'; x.src = `/work/slot/${dirName}/${String(i + 1).padStart(2, '0')}.webp`; im[i] = x; } },
         draw(i: number) { let k = i; while (k >= 0 && !(im[k]?.complete && im[k].naturalWidth)) k--; if (k < 0 || k === shown) return; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im[k], 0, 0, cv.width, cv.height); shown = k; },
         reset() { shown = -1; },
       };
     };
-    const reel = seq('film', canvas); const solid = seq('cut', star);
-    const load = () => { reel.load(); solid.load(); if (!still && !saving) { hero.src = hero.dataset.src!; hero.play().catch(() => {}); } };
+    const reel = seq('film', canvas);
+    const load = () => { reel.load(); if (!still && !saving) { hero.src = hero.dataset.src!; hero.play().catch(() => {}); } };
     if (document.readyState === 'complete') setTimeout(load, 200); else addEventListener('load', () => setTimeout(load, 200), { once: true });
 
     // ---- writes a style only when it has changed, so a scene that is off stage costs nothing
@@ -177,16 +176,16 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
       tl.style.height = `${hp}px`;
       const roof = small ? top - 20 : 86; const room = pane.y - (small ? 14 : 22) - roof; const k3 = clamp(room / ph, 0.3, 1);
       const k4 = small ? 0.94 : 0.92; libY = small ? top + ph * 0.2 : H * 0.36;
-      // On set: the phone steps back and up, the star stands in front of it at full size.
+      // On set: the phone steps back and up, the hour stands in front of it at full size.
       const k2 = small ? 0.8 : 0.86; const y2 = 0;
-      poses = [[0, 0, 1, 0], [0, 0, 0.96, -2.5 * sg], [0, y2, k2, 0], [0, roof + room / 2 - cy, k3, 0], [0, small ? 0 : 10, k4, 0]];
-      const size = small ? Math.min(W * 0.98, H * 0.5) : Math.min(H * 0.6, W * 0.37);
-      star.style.width = star.style.height = `${size}px`; S = [W / 2, cy + y2 + (small ? ph * 0.03 : 0), 1, 0];
+      poses = [[0, 0, 1, 0], [0, 0, 0.96, -2.5], [0, y2, k2, 0], [0, roof + room / 2 - cy, k3, 0], [0, small ? 0 : 10, k4, 0]];
+      const size = small ? W * 0.44 : Math.min(H * 0.31, W * 0.158);
+      hour.style.fontSize = `${size}px`; S = [W / 2, cy + y2, 1, 0];
       stage.style.setProperty('--y3', `${roof + room / 2}px`); stage.style.setProperty('--k3', String(k3)); stage.style.setProperty('--y4', `${72 + (libY - 72) / 2}px`);
       lib.style.top = `${libY}px`; lib.style.setProperty('--hole', `${pw * k4 + (small ? 16 : 40)}px`);
       const z = small ? 1 : clamp(H / 800, 0.78, 1.1);
       const spots = small ? [[0.2, 0.6, -7], [0.74, 0.49, 6], [0.76, 0.735, 5], [0.27, 0.97, -5]] : [[0.128, 0.245, -8], [0.8, 0.24, 6], [0.2, 0.83, 5], [0.8, 0.8, -5]];
-      J = spots.map(([x, y, r]) => [W * (sg > 0 ? x : 1 - x), small ? top + ph * y : H * y + (y < 0.5 ? 14 : 0), small ? Math.min(1, ph / 520) : z, r * sg]);
+      J = spots.map(([x, y, r]) => [W * (x), small ? top + ph * y : H * y + (y < 0.5 ? 14 : 0), small ? Math.min(1, ph / 520) : z, r]);
       tl.style.width = ''; lanes.style.transform = 'none'; const kl = kept.get(lanes); if (kl) kl.transform = 'none';
       const lh = v1.offsetHeight; const w = small ? lh * 0.75 : Math.min(lh * 0.75, (lanes.clientWidth - 6) / 12); run = w * 12;
       if (!small) tl.style.width = `${run + tl.clientWidth - lanes.clientWidth + 6}px`;
@@ -212,7 +211,7 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
       set(phone, 'transform', `translate(-50%,-50%) translate3d(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px,0) rotate(${p[3].toFixed(2)}deg) scale(${p[2].toFixed(4)})`);
 
       // the promise folds back behind the phone
-      const fold = soft(seg(0.06, 0.44)) * sg, fade = 1 - seg(0.24, 0.42);
+      const fold = soft(seg(0.06, 0.44)), fade = 1 - seg(0.24, 0.42);
       set(hl, 'translate', small ? `0 ${(Math.abs(fold) * 24).toFixed(1)}px` : `${(fold * 46).toFixed(2)}% 0`); set(hr, 'translate', small ? `0 ${(Math.abs(fold) * 24).toFixed(1)}px` : `${(fold * -46).toFixed(2)}% 0`);
       [hl, hr, foot].forEach((el) => { set(el, 'opacity', fade.toFixed(3)); set(el, 'visibility', fade < 0.02 ? 'hidden' : 'visible'); });
 
@@ -220,17 +219,17 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
       jobs.forEach((el, i) => {
         const inn = out(seg(0.36 + i * 0.07, 0.82 + i * 0.07)), home = J[i], chosen = 'chosen' in el.dataset;
         let q = between([home[0] + (W / 2 - home[0]) * 0.5, H + 170, 1, home[3] * 4], home, inn), o = inn > 0 ? 1 : 0;
-        if (chosen) { q = between(q, [W / 2, cy, 0.72, -2.5 * sg], soft(seg(1.04, 1.27))); o *= 1 - seg(1.21, 1.27); }
+        if (chosen) { q = between(q, [W / 2, cy, 0.72, -2.5], soft(seg(1.04, 1.27))); o *= 1 - seg(1.21, 1.27); }
         else { q = between(q, [home[0] + (home[0] < W / 2 ? -W : W) * 0.34, home[1] + H * 0.05, 1, home[3] * 3], soft(seg(1.08 + i * 0.03, 1.46 + i * 0.03))); o *= 1 - seg(1.36, 1.48); }
         put(el, q, o);
       });
 
-      // on set: the star comes out of the phone, turns, and the light comes up
+      // on set: the hour comes out of the phone and the light crosses it
       const come = soft(seg(1.74, 2.14)), back = soft(seg(2.8, 3.06)), light = soft(seg(2.0, 2.46));
-      const inPhone: Pose = [W / 2, cy + p[1], 0.24, -30];
-      const q = between(between(inPhone, S, come), inPhone, back); set(canvas, 'opacity', s === 2 ? '0' : '1'); q[1] += Math.sin(t * 5) * 7 * come * (1 - back);
-      put(star, q, clamp(seg(1.74, 1.82) - seg(3.0, 3.06)));
-      if (t > 1.7 && t < 3.1) { solid.draw(clamp(Math.floor(seg(1.74, 3.0) * N), 0, N - 1)); set(star, 'filter', light > 0.99 ? 'none' : `brightness(${(0.1 + 0.9 * light).toFixed(2)})`); }
+      const inPhone: Pose = [W / 2, cy + p[1], 0.4, 0];
+      const q = between(between(inPhone, S, come), inPhone, back); set(canvas, 'opacity', s === 2 ? '0' : '1');
+      put(hour, q, clamp(seg(1.74, 1.82) - seg(3.0, 3.06)));
+      set(hour, 'background-position', `${((1 - light) * 100).toFixed(1)}% 0`);
       set(beam, 'opacity', (light * (1 - seg(2.82, 2.94))).toFixed(3));
 
       // the timeline
@@ -243,9 +242,8 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
         set(el, 'transform', `translate3d(${((1 - k) * (260 + i * 40) + (i >= 4 ? 4 : 0) + (i >= 9 ? 4 : 0)).toFixed(1)}px,0,0)`); el.classList.toggle('off', played < (i + 0.35) / 12);
       });
 
-      // what the phone shows: the star being filmed, then the frame under the playhead
-      if (s === 2) reel.draw(clamp(Math.floor(seg(1.74, 2.9) * 12), 0, 11));
-      if (s === 3) reel.draw(clamp(Math.floor(played * N), 0, N - 1));
+      // what the phone shows: the dark set, then the frame under the playhead
+            if (s === 3) reel.draw(clamp(Math.floor(played * N), 0, N - 1));
       const c = s === 3 && played > 0 ? (played < 4 / 12 ? 0 : played < 9 / 12 ? 1 : 2) : -1;
       if (c !== capOn) { capOn = c; clips.forEach((el, i) => el.classList.toggle('on', i === c)); cap.textContent = c < 0 ? '' : clips[c].textContent; }
 
@@ -265,7 +263,7 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
       render(cur); raf = cur === g ? 0 : requestAnimationFrame(tick);
     };
     const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-    const fit = () => { measure(); reel.reset(); solid.reset(); cur = goal(); render(cur); };
+    const fit = () => { measure(); reel.reset(); cur = goal(); render(cur); };
     fit(); addEventListener('scroll', wake, { passive: true }); addEventListener('resize', fit); document.fonts?.ready.then(fit);
     addEventListener('pagehide', () => root.classList.remove('on-ink'));
   });
@@ -296,11 +294,11 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
   .h :global(.stars svg) { width: .34em; inset-inline-start: .02em; }
   .steps .l { font: 400 calc(var(--w) * .84)/.9 var(--serif); letter-spacing: -.035em; transform: translateY(-56%); }
   .steps .r { max-width: 9.5em; text-wrap: balance; font: 400 var(--t-head)/1.08 var(--serif); letter-spacing: -.015em; transform: translateY(-50%); }
-  /* Longer words (French, Arabic) are set a little smaller so they never touch the edge. */
+  /* Longer words (French) are set a little smaller so they never touch the edge. */
   :global([lang='fr']) .h { font-size: calc(var(--w) * .63); } :global([lang='fr']) .steps .l { font-size: calc(var(--w) * .56); }
-  :global([lang='ar']) .h { font-size: calc(var(--w) * .7); line-height: 1.05; } :global([lang='ar']) .steps .l { font-size: calc(var(--w) * .56); line-height: 1.2; } :global([lang='ar']) .steps .r { line-height: 1.3; }
+
   html:global(.js) .steps .set :is(.l, .r) { opacity: 0; transition: opacity 220ms linear, translate 640ms var(--ease-out-lux); }
-  html:global(.js) .steps .l { translate: calc(46% * var(--sg)) 0; } html:global(.js) .steps .r { translate: calc(-46% * var(--sg)) 0; }
+  html:global(.js) .steps .l { translate: 46% 0; } html:global(.js) .steps .r { translate: -46% 0; }
   html:global(.js) :is([data-s='1'] .set[data-n='1'], [data-s='2'] .set[data-n='2'], [data-s='3'] .set[data-n='3'], [data-s='4'] .set[data-n='4']) :is(.l, .r) { opacity: 1; translate: 0 0; }
   @media (min-width: 861px) {
     .steps .set[data-n='2'] { --pw: calc(var(--ph) * .6); }
@@ -308,18 +306,18 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
     .steps .set[data-n='3'] :is(.l, .r) { top: var(--y3, 40%); }
     .steps .set[data-n='4'] :is(.l, .r) { top: var(--y4, 24%); }
     .steps .set[data-n='4'] .l { font-size: min(var(--w) * .84, 19svh); }
-    :global(:is([lang='fr'], [lang='ar'])) .steps .set[data-n='4'] .l { font-size: min(var(--w) * .6, 16svh); }
+    :global([lang='fr']) .steps .set[data-n='4'] .l { font-size: min(var(--w) * .6, 16svh); }
     @media (prefers-reduced-motion: no-preference) {
       .h .l { animation: from-l 1000ms var(--ease-out-lux); } .h .r { animation: from-r 1000ms var(--ease-out-lux); }
-      @keyframes from-l { from { translate: calc(34% * var(--sg)) 0; } } @keyframes from-r { from { translate: calc(-34% * var(--sg)) 0; } }
+      @keyframes from-l { from { translate: 34% 0; } } @keyframes from-r { from { translate: -34% 0; } }
     }
   }
   .foot { position: absolute; z-index: 6; left: 0; right: 0; bottom: clamp(24px, 5svh, 56px); max-width: var(--page); margin-inline: auto; padding-inline: var(--m); display: flex; align-items: end; justify-content: space-between; gap: 24px; pointer-events: none; }
   .foot > * { pointer-events: auto; }
   .foot .lead { max-width: 14em; }
 
-  /* ---- the star ---- */
-  .star { position: absolute; z-index: 6; left: 0; top: 0; visibility: hidden; pointer-events: none; will-change: transform; }
+  /* ---- the hour ---- */
+  .hour { font-family: var(--serif); line-height: 1; letter-spacing: -.035em; white-space: nowrap; color: transparent; background: linear-gradient(100deg, #fff 0 44%, #1d1d1d 62%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; padding: 0 .06em; position: absolute; z-index: 6; left: 0; top: 0; visibility: hidden; pointer-events: none; will-change: transform; }
 
   /* ---- the jobs, each drawn as the thing itself ---- */
   .props, .jobs { position: absolute; inset: 0; pointer-events: none; }
@@ -332,10 +330,10 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
   .paper { display: flex; flex-direction: column; gap: 16px; padding: 22px 22px 32px; background: var(--white); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 91.6% 100%, 83.3% calc(100% - 9px), 75% 100%, 66.6% calc(100% - 9px), 58.3% 100%, 50% calc(100% - 9px), 41.6% 100%, 33.3% calc(100% - 9px), 25% 100%, 16.6% calc(100% - 9px), 8.3% 100%, 0 calc(100% - 9px)); }
   .rows { display: grid; } .rows i { display: block; height: 18px; border-top: 1px dashed rgba(10, 10, 10, .28); background: linear-gradient(rgba(10, 10, 10, .16) 0 0) 0 50% / 58% 4px no-repeat, linear-gradient(rgba(10, 10, 10, .16) 0 0) 100% 50% / 18% 4px no-repeat; } .rows i:nth-child(2) { background-size: 40% 4px, 24% 4px; } .rows i:nth-child(3) { background: linear-gradient(var(--ink) 0 0) 0 50% / 30% 4px no-repeat, linear-gradient(var(--ink) 0 0) 100% 50% / 30% 4px no-repeat; }
   .bar { height: 32px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 10px, var(--ink) 10px 13px, transparent 13px 16px); }
-  .launch { width: 268px; height: 124px; padding: 22px 24px; flex-direction: row; align-items: center; justify-content: space-between; border-radius: 18px; background: var(--ink); color: var(--white); -webkit-mask: radial-gradient(circle 11px at calc(50% + 40px * var(--sg)) 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 11px at calc(50% + 40px * var(--sg)) 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat; mask: radial-gradient(circle 11px at calc(50% + 40px * var(--sg)) 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 11px at calc(50% + 40px * var(--sg)) 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat; }
+  .launch { width: 268px; height: 124px; padding: 22px 24px; flex-direction: row; align-items: center; justify-content: space-between; border-radius: 18px; background: var(--ink); color: var(--white); -webkit-mask: radial-gradient(circle 11px at calc(50% + 40px) 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 11px at calc(50% + 40px) 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat; mask: radial-gradient(circle 11px at calc(50% + 40px) 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 11px at calc(50% + 40px) 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat; }
   .launch b { max-width: 3.6em; } .stub { padding-inline-start: 18px; border-inline-start: 2px dashed rgba(255, 255, 255, .4); font-size: 15px; font-weight: 600; line-height: 60px; }
   .follow { width: 222px; padding: 24px 22px 20px; gap: 12px; align-items: center; border-radius: 26px; }
-  .av { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--ink); } .av svg { width: 32px; fill: var(--white); }
+  .av { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--ink); } .av { color: var(--white); } .av :global(svg) { height: 32px; width: auto; display: block; }
   .fb { width: 100%; padding: 12px; border-radius: 999px; background: var(--ink); color: var(--white); text-align: center; font-size: 15px; font-weight: 500; line-height: 1.2; }
 
   /* ---- the timeline ---- */
@@ -360,7 +358,7 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
   .fr img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; transition: opacity 240ms linear; } .fr.off img { opacity: .34; }
   .a1l { border-radius: 6px; background: var(--linen); } .a1l svg { width: 100%; height: 100%; fill: var(--ink); opacity: .72; }
   .play { position: absolute; z-index: 4; left: -.75px; top: 2px; bottom: -4px; width: 1.5px; background: var(--ink); opacity: 0; }
-  .play::before { content: ''; position: absolute; left: 50%; top: 0; width: 20px; height: 20px; translate: -50% -4px; background: var(--ink); clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0 50%, 40% 38%); }
+  .play::before { content: ''; position: absolute; left: 50%; top: 0; width: 20px; height: 20px; translate: -50% -4px; background: var(--ink); clip-path: polygon(15% 0, 85% 0, 85% 55%, 50% 100%, 15% 55%); }
 
   /* ---- the ads ---- */
   .lib { left: 50%; width: min(100% - var(--m) * 2, 1320px); height: 100svh; border-radius: 24px 24px 0 0; }
@@ -371,7 +369,7 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
   .ads { display: grid; grid-template-columns: 1fr 1fr var(--hole, 300px) 1fr 1fr; gap: 16px; align-items: start; padding: 4px 22px; }
   .ad { min-width: 0; padding: 14px; border-radius: 18px; background: var(--white); box-shadow: 0 0 0 1px rgba(10, 10, 10, .08), 0 18px 36px -20px rgba(10, 10, 10, .3); transition: opacity 400ms linear, box-shadow 400ms linear; }
   .who { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; line-height: 1.25; }
-  .who i, .ping i { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); } .who svg, .ping svg { width: 19px; fill: var(--white); }
+  .who i, .ping i { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); } .who i, .ping i { color: var(--white); } .who :global(svg) { height: 18px; width: auto; display: block; }
   .who b { display: block; font-size: 15px; font-weight: 600; } .who small { font-size: 13px; opacity: .7; }
   .media { position: relative; display: block; border-radius: 10px; overflow: hidden; transition: filter 400ms linear; } .media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
   .hk { white-space: nowrap; position: absolute; inset-inline-start: 10px; bottom: 10px; padding: 8px 12px; border-radius: 999px; background: var(--white); font-size: 14px; font-weight: 500; line-height: 1; }
@@ -382,19 +380,19 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
   .judged .win { box-shadow: 0 0 0 2px var(--ink), 0 34px 56px -22px rgba(10, 10, 10, .45); }
   /* The job, done: it lands on the phone. */
   .ping { position: absolute; z-index: 8; left: 50%; top: 40%; width: max(100% + 76px, 330px); translate: -50% 0; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 24px; background: var(--white); color: var(--ink); box-shadow: 0 0 0 1px rgba(10, 10, 10, .06), 0 30px 60px -18px rgba(10, 10, 10, .5); opacity: 0; scale: .82; transform: translateY(-26px); transition: opacity 160ms linear, scale 520ms cubic-bezier(.2, 1.3, .4, 1), transform 520ms cubic-bezier(.2, 1.3, .4, 1); }
-  .ping i { width: 46px; height: 46px; border-radius: 14px; } .ping svg { width: 26px; } .ping small { display: block; } .ping b { display: block; font-size: 18px; font-weight: 600; line-height: 1.25; } .ping small { font-size: 15px; line-height: 1.3; opacity: .7; }
+  .ping i { width: 46px; height: 46px; border-radius: 14px; } .ping :global(svg) { height: 25px; width: auto; display: block; } .ping small { display: block; } .ping b { display: block; font-size: 18px; font-weight: 600; line-height: 1.25; } .ping small { font-size: 15px; line-height: 1.3; opacity: .7; }
   .jd { margin-inline-start: auto; font: italic 400 22px/1.1 var(--serif); max-width: 4.4em; text-align: end; }
   .booked .ping { opacity: 1; scale: 1; transform: none; }
 
   /* ---- what the phone shows ---- */
   .v { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 260ms linear, visibility 260ms; }
   [data-s='0'] .v0, [data-s='1'] .v1, [data-s='2'] .v2, [data-s='3'] .v2, [data-s='4'] .v4 { opacity: 1; visibility: visible; }
-  .v2 canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .v2 { background: #0A0A0A; } .v2 canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .finder { position: absolute; inset: 15% 9% 9%; opacity: 0; transition: opacity 200ms linear; } [data-s='2'] .finder { opacity: 1; }
   .finder i { position: absolute; width: 9cqw; height: 9cqw; border: solid var(--white); border-width: 2px 0 0 2px; } .finder i:nth-child(1), .finder i:nth-child(4) { left: 0; } .finder i:nth-child(2) { right: 0; rotate: 90deg; } .finder i:nth-child(3) { right: 0; bottom: 0; rotate: 180deg; } .finder i:nth-child(4) { bottom: 0; rotate: 270deg; }
   .cap { position: absolute; left: 50%; bottom: 15%; translate: -50% 0; padding: .4em .65em; border-radius: .4em; background: var(--white); color: var(--ink); font: 500 max(15px, 8cqw)/1.15 var(--sans); white-space: nowrap; } .cap:empty { display: none; }
   .v1 { background: var(--white); color: var(--ink); } .v1::before { content: ''; position: absolute; inset: 0; background: linear-gradient(170deg, var(--mist), var(--powder)); transition: opacity 260ms linear; } .picked .v1::before { opacity: 0; }
-  .ask { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 400 25cqw/.95 var(--serif); letter-spacing: -.03em; transition: opacity 180ms linear; } .ask span { max-width: 3.4em; } :global([lang='fr']) .ask { font-size: 22cqw; } :global([lang='ar']) .ask { font-size: 21cqw; line-height: 1.2; } .ask :global(em) { letter-spacing: -.02em; }
+  .ask { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 400 25cqw/.95 var(--serif); letter-spacing: -.03em; transition: opacity 180ms linear; } .ask span { max-width: 3.4em; } :global([lang='fr']) .ask { font-size: 22cqw; } .ask :global(em) { letter-spacing: -.02em; }
   .script { position: absolute; inset: 27cqw 8cqw auto; display: flex; flex-direction: column; gap: 6cqw; }
   .script > * { opacity: 0; translate: 0 8px; transition: opacity 220ms linear, translate 360ms var(--ease-out-lux); }
   .picked .ask { opacity: 0; } .picked .script > * { opacity: 1; translate: 0 0; }
@@ -408,8 +406,8 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
   .ok > * { grid-area: 1 / 1; } .ok2 { display: flex; align-items: center; gap: .45em; opacity: 0; } .ok svg { width: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; }
   .yes .ok { background: var(--ink); color: var(--white); animation: press 340ms var(--ease-out-lux); } .yes .ok1 { opacity: 0; } .yes .ok2 { opacity: 1; } .yes .ok svg { stroke-dashoffset: 0; transition: stroke-dashoffset 300ms linear 120ms; }
   @keyframes press { 40% { scale: .94; } }
-  .on-film { position: absolute; inset-inline-start: 7cqw; top: 17cqw; color: var(--ink); } .on-film small { opacity: .8; }
-  .shop { position: absolute; left: 6cqw; right: 6cqw; bottom: 8cqw; display: flex; align-items: center; justify-content: space-between; min-height: max(44px, 15cqw); padding: 0 6cqw; border-radius: 14px; background: var(--ink); color: var(--white); font: 600 max(15px, 5.6cqw)/1 var(--sans); } .shop svg { width: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } :global([dir='rtl']) .shop svg { scale: -1 1; }
+  .on-film { position: absolute; inset-inline-start: 7cqw; top: 16cqw; margin: 0; padding: 7px 16px 7px 7px; border-radius: 999px; background: var(--white); color: var(--ink); } .on-film small { opacity: .8; }
+  .shop { position: absolute; left: 6cqw; right: 6cqw; bottom: 8cqw; display: flex; align-items: center; justify-content: space-between; min-height: max(44px, 15cqw); padding: 0 6cqw; border-radius: 14px; background: var(--white); color: var(--ink); font: 600 max(15px, 5.6cqw)/1 var(--sans); } .shop svg { width: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   @media (max-width: 1240px) { .lib .chip { display: none; } }
   @media (min-width: 861px) and (max-width: 1140px) { :global([lang='fr']) .h :global(.stars) { display: none; } }
@@ -420,12 +418,12 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
     .mid { top: calc(var(--top) + var(--ph) / 2); }
     .l, .r { position: static; width: auto; text-align: center; }
     .set { inset: calc(var(--header) + 1.5svh) var(--m) auto; }
-    .h, :global(:is([lang='fr'], [lang='ar'])) .h { font-size: var(--hf); line-height: .92; display: flex; justify-content: center; gap: .2em; }
-    :global([lang='fr']) .h { font-size: calc(var(--hf) * .78); } :global([lang='ar']) .h { font-size: calc(var(--hf) * .9); line-height: 1.02; }
+    .h, :global([lang='fr']) .h { font-size: var(--hf); line-height: .92; display: flex; justify-content: center; gap: .2em; }
+    :global([lang='fr']) .h { font-size: calc(var(--hf) * .78); }
     .h .l { text-align: end; } .h .r { text-align: start; }
     .h .l, .h .r { transform: none; }
-    .steps .l, :global(:is([lang='fr'], [lang='ar'])) .steps .l { font-size: calc(var(--hf) * 1.06); transform: none; line-height: .95; }
-    .steps .r, :global([lang='ar']) .steps .r { max-width: 17em; margin: 1svh auto 0; font: 400 var(--t-lead)/1.3 var(--sans); transform: none; }
+    .steps .l, :global([lang='fr']) .steps .l { font-size: calc(var(--hf) * 1.06); transform: none; line-height: .95; }
+    .steps .r { max-width: 17em; margin: 1svh auto 0; font: 400 var(--t-lead)/1.3 var(--sans); transform: none; }
     html:global(.js) .steps :is(.l, .r) { translate: 0 24px; }
     .foot { flex-direction: column; align-items: stretch; text-align: center; gap: 12px; bottom: 20px; }
     .foot .lead { max-width: none; font-size: var(--t-body); text-wrap: balance; }
@@ -442,6 +440,6 @@ const spark = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C1
     .ad { width: 168px; } .ad:nth-child(2) { justify-self: end; } .ad:nth-child(2) .hk { inset-inline: auto 10px; } .ad:nth-child(2) .state { justify-content: flex-end; }
     .ping { width: min(100vw - 32px, 350px); } .jd { font-size: 19px; }
   }
-  html:global(:not(.js)) :is(.steps .set, .props, .jobs, .star, .ping) { display: none; }
+  html:global(:not(.js)) :is(.steps .set, .props, .jobs, .hour, .ping) { display: none; }
   @media (prefers-reduced-motion: reduce) { .stage, .stage * { transition-duration: 1ms !important; transition-delay: 0ms !important; animation: none !important; } }
 </style>

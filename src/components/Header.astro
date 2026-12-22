@@ -5,7 +5,7 @@
 // home page that happens once the opening has played, so nothing competes with it; elsewhere after a short scroll.
 // On phones: the short logo and a Menu button that opens a white sheet.
 import Logo from './Logo.astro';
-import { href, locales, langNames, dir, type Locale } from '../i18n/locales';
+import { href, locales, langNames, type Locale } from '../i18n/locales';
 import { useT } from '../i18n/t';
 import { site } from '../data/site';
 interface Props { lang: Locale }
@@ -32,7 +32,7 @@ const here = (code: string) => (/^\/[a-z]{2}\//.test(path) ? path.replace(/^\/[a
           <span>{langNames[lang].short}</span>
         </button>
         <ul class="lang-list" id="lang-list" hidden data-lang-list>
-          {locales.map((l) => <li><a class:list={['lo', { on: l === lang }]} href={here(l)} lang={l} dir={dir(l)} hreflang={l} aria-current={l === lang ? 'true' : undefined} data-set-lang={l}>{langNames[l].name}</a></li>)}
+          {locales.map((l) => <li><a class:list={['lo', { on: l === lang }]} href={here(l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined} data-set-lang={l}>{langNames[l].name}</a></li>)}
         </ul>
       </div>
       <a class="btn" href={href(lang, 'contact')}>{t('Start a project')}</a>

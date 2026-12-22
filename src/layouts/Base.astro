@@ -6,7 +6,7 @@ import { site } from '../data/site';
 import { plans } from '../data/plans';
 import { around } from '../data/offer';
 import { useT } from '../i18n/t';
-import { locales, dir, type Locale } from '../i18n/locales';
+import { locales, type Locale } from '../i18n/locales';
 interface Props { lang: Locale; title: string; description: string; image?: string; noindex?: boolean; schema?: Record<string, unknown>; org?: boolean }
 const { lang, title, description, image = '/og.png', noindex = false, schema, org = false } = Astro.props;
 const t = useT(lang);
@@ -28,7 +28,7 @@ const orgData = {
 };
 ---
 <!doctype html>
-<html lang={lang} dir={dir(lang)}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -37,7 +37,6 @@ const orgData = {
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     {!noindex && locales.map((l) => <link rel="alternate" hreflang={l} href={twin(l)} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={twin('en')} />}
-    {lang === 'ar' && <><link rel="preload" href="/fonts/markazi-arabic.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin /></>}
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
@@ -48,7 +47,7 @@ const orgData = {
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content={{ en: 'en_US', fr: 'fr_FR', ar: 'ar_TN' }[lang]} />
+    <meta property="og:locale" content={{ en: 'en_US', fr: 'fr_FR' }[lang]} />
     <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

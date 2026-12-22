@@ -29,3 +29,5 @@
 /en/work/chatgpt-fad-meni/ /en/work/ 302
 /en/work/sad-vs-happy/ /en/work/ 302
 /en/work/us-vs-the-world/ /en/work/ 302
+# There is no Arabic version.
+/ar/* /en/ 302

@@ -3,11 +3,11 @@
 import Base from '../layouts/Base.astro';
 import Sh from '../components/Sh.astro';
 import { useT } from '../i18n/t';
-import { locales, dir, href } from '../i18n/locales';
+import { locales, href } from '../i18n/locales';
 ---
 <Base lang="en" title="Page not found | GECKO Creative Studio" description="This page doesn’t exist." noindex>
   {locales.map((l) => { const t = useT(l); return (
-    <section class="nf" lang={l} dir={dir(l)} data-nf={l} hidden={l !== 'en'}>
+    <section class="nf" lang={l} data-nf={l} hidden={l !== 'en'}>
       <div class="wrap">
         <Sh as="h1" size="title" title={t('This page has *moved*')} lead={t('The address may be old, or the page may have a new name.')} center>
           <div class="acts"><a class="btn" href={href(l)}>{t('Go to the home page')} <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href={href(l, 'offer')}>{t('See the offer')}</a></div>
@@ -15,6 +15,6 @@ import { locales, dir, href } from '../i18n/locales';
       </div>
     </section>
   ); })}
-  <script is:inline>(function () { var l = location.pathname.split('/')[1]; if (l !== 'fr' && l !== 'ar') return; document.querySelectorAll('[data-nf]').forEach(function (s) { s.hidden = s.dataset.nf !== l; }); })();</script>
+  <script is:inline>(function () { var l = location.pathname.split('/')[1]; if (l !== 'fr') return; document.querySelectorAll('[data-nf]').forEach(function (s) { s.hidden = s.dataset.nf !== l; }); })();</script>
 </Base>
 <style>.nf { min-height: 92svh; padding: calc(var(--header) + 18svh) 0 80px; } .nf[hidden] { display: none; }</style>

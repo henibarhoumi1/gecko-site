@@ -1,6 +1,6 @@
 ---
 // Studio answers: who are they? Who leads it, what we believe (said once, large), the three rules, the worlds we know,
-// each with its own still life, the crew we bring in (links to Join), and the way in.
+// as a plain list, the crew we bring in (links to Join), and the way in.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Head from '../../components/Head.astro';
@@ -38,7 +38,7 @@ const t = useT(lang);
       <Sh id="for-title" title={t('The worlds we know *well*')} lead={t('Brands people choose with their eyes, where a good reel shows up in the bookings.')} />
       <ul class="worlds">
         {niches.map((x) => (
-          <li><span class="im"><img src={`/work/still/${x.pic}.webp`} alt="" width="540" height="960" loading="lazy" decoding="async" /></span><p><span class="head">{t(x.name)}</span><span class="label">{t(x.line)}</span></p></li>
+          <li><span class="name-l">{t(x.name)}</span><span class="body">{t(x.line)}</span></li>
         ))}
       </ul>
     </div>
@@ -64,15 +64,11 @@ const t = useT(lang);
   .who { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px clamp(40px, 7vw, 112px); align-items: center; }
   .pic { border-radius: 28px; overflow: hidden; box-shadow: var(--sh-3); } .pic :global(img) { width: 100%; height: auto; }
   .bio { display: grid; gap: 24px; } .bio .head { font-size: var(--t-title-s); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; } .bio .head :global(b) { font-weight: 400; font-style: italic; } .bio .body { max-width: 32em; }
-  :global([lang='ar']) .bio .head { line-height: 1.25; } :global([lang='ar']) .bio .head :global(b) { font-style: normal; }
-  .say { max-width: 19em; text-wrap: pretty; line-height: 1.06; } :global([lang='ar']) .say { line-height: 1.35; }
-  .worlds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--gap); }
-  .worlds li { display: grid; gap: 18px; }
-  .worlds .im { display: block; aspect-ratio: 5 / 7; border-radius: 28px; overflow: hidden; box-shadow: var(--sh-2); isolation: isolate; }
-  .worlds img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: scale 900ms var(--ease-out-lux); } .worlds li:hover img { scale: 1.04; }
-  .worlds p { display: grid; gap: 4px; padding-inline: 6px; } .worlds .label { font-weight: 400; }
+  .say { max-width: 19em; text-wrap: pretty; line-height: 1.06; }
+  .worlds li { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 4px var(--gap); align-items: baseline; padding-block: 22px 24px; border-top: 1px solid var(--hair); } .worlds li:last-child { border-bottom: 1px solid var(--hair); }
+  .name-l { font: 400 var(--t-title-s)/1.05 var(--serif); letter-spacing: -.025em; }
   .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
   .rules li { display: grid; gap: 12px; align-content: start; padding: 36px; min-height: 230px; border-radius: 28px; box-shadow: var(--sh-1); } .rules .body { align-self: end; }
   .crew-in { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; } .crew-in :global(.sh) { flex: 1 1 560px; } .crew-in :global(.sh + *) { margin-top: 0; }
-  @media (max-width: 860px) { .who, .rules { grid-template-columns: minmax(0, 1fr); } .worlds { grid-template-columns: 1fr 1fr; gap: 28px 12px; } .worlds li { gap: 12px; } .worlds .im { border-radius: 20px; } .rules li { min-height: 0; padding: 28px; } }
+  @media (max-width: 860px) { .who, .rules { grid-template-columns: minmax(0, 1fr); } .worlds li { grid-template-columns: minmax(0, 1fr); padding-block: 16px 18px; } .rules li { min-height: 0; padding: 28px; } }
 </style>

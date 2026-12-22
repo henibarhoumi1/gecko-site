@@ -29,7 +29,7 @@ function call(fn: string, body: unknown): Promise<boolean> {
   }
 }
 
-const lang = () => (['fr', 'ar'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en');
+const lang = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
 
 export type EventKind = 'view' | 'brief_start' | 'brief_done' | 'contact_done' | 'wa_click';
 

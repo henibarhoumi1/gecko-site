@@ -1,6 +1,6 @@
 ---
 // The client workspace, drawn in HTML (no screenshot): what a client sees in Gecko's app during a month. It is an
-// example, labelled as one, with made-up content that never dates (no month names) and Gecko's own still lifes. Every
+// example, labelled as one, with made-up content that never dates (no month names) and simple drawn covers. Every
 // tab opens its own view and the scripts can be approved, so a visitor can click around it like the real one.
 // All the views share one grid cell, so switching never changes the window's height or moves the page.
 import Logo from './Logo.astro';
@@ -10,7 +10,7 @@ import type { Locale } from '../i18n/locales';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = useT(lang);
-const pic = (n: string) => `/work/still/${n}.webp`;
+const pic = (n: string) => `/work/covers/${n}.webp`;
 const reels = [
   { t: 'The first coffee', f: 'Before and after', s: 'Ready to post', k: 'ok', hook: 'B', p: 'coffee' },
   { t: 'Before the class', f: 'Comparison', s: 'In edit', k: 'edit', hook: 'A', p: 'pilates' },
@@ -74,7 +74,7 @@ const words = { w2: t('2 scripts'), w1: t('1 script'), w0: t('Nothing'), before:
                 <ul class="reels">
                   {reels.map((r, i) => (
                     <li class="c" style={`--k:${4 + i}`}>
-                      <span class="th"><img src={pic(r.p)} alt="" width="540" height="960" loading="lazy" />{r.hook && <b>{t(`Hook ${r.hook}`)}</b>}</span>
+                      <span class="th"><img src={pic(r.p)} alt="" width="270" height="480" loading="lazy" />{r.hook && <b>{t(`Hook ${r.hook}`)}</b>}</span>
                       <span class="rt">{t(r.t)}</span>
                       <span class="rf">{t(r.f)}</span>
                       <span class={`st ${r.k}`}>{t(r.s)}</span>
@@ -109,7 +109,7 @@ const words = { w2: t('2 scripts'), w1: t('1 script'), w0: t('Nothing'), before:
               {plan.map((r) => (
                 <div class="tr" data-row>
                   <span class="when"><b>{t('Week {n}', { n: r.w })}</b></span>
-                  <span class="what"><span class="mini"><img src={pic(r.p)} alt="" width="540" height="960" loading="lazy" /></span><span><b>{t(r.t)}</b></span></span>
+                  <span class="what"><span class="mini"><img src={pic(r.p)} alt="" width="270" height="480" loading="lazy" /></span><span><b>{t(r.t)}</b></span></span>
                   <span class="hide-s sm">{t(r.f)}</span>
                   <span class="hide-s sm">{t(r.o)}</span>
                   <span class="state">
@@ -390,6 +390,6 @@ const words = { w2: t('2 scripts'), w1: t('1 script'), w0: t('Nothing'), before:
     .chrome { grid-template-columns: auto 1fr; } .ex { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { html:global(.js) .c { opacity: 1; transform: none; transition: none; } .pulse { animation: none; } .bar i, .track i { transition: none; } }
-  :global([dir='rtl']) :is(.bar, .track) { direction: rtl; } :global([dir='rtl']) :is(.bar i, .track i) { transform-origin: 100% 50%; }
-  :global([lang='ar']) .hd, :global([lang='ar']) .big { line-height: 1.3; }
+
+
 </style>

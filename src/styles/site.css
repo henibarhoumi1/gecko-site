@@ -10,14 +10,8 @@
 @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Instrument Sans'; src: url('/fonts/instrument-sans.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Instrument Sans'; src: url('/fonts/instrument-sans-italic.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
-/* Arabic: the Instrument faces have no Arabic letters, so these take over for them only; figures and Latin stay Instrument. */
-@font-face { font-family: 'Markazi Text'; src: url('/fonts/markazi-arabic.woff2') format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; size-adjust: 112%; }
-@font-face { font-family: 'Plex Arabic'; src: url('/fonts/plex-arabic-400.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: 'Plex Arabic'; src: url('/fonts/plex-arabic-500.woff2') format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: 'Plex Arabic'; src: url('/fonts/plex-arabic-600.woff2') format('woff2'); font-weight: 600 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
 @font-face { font-family: 'Serif Fallback'; src: local('Times New Roman'), local('Times'), local('Georgia'); size-adjust: 88%; ascent-override: 102%; descent-override: 26%; }
 @font-face { font-family: 'Sans Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'); size-adjust: 104%; ascent-override: 90%; descent-override: 22%; }
-
 :root {
   --white: #FFFFFF;
   --ink: #0A0A0A;
@@ -42,8 +36,8 @@
   --sh-2: 0 0 0 1px rgba(10, 10, 10, .06), 0 2px 6px rgba(10, 10, 10, .05), 0 28px 56px -22px rgba(10, 10, 10, .28);
   --sh-3: 0 0 0 1px rgba(10, 10, 10, .06), 0 4px 12px rgba(10, 10, 10, .05), 0 30px 60px -24px rgba(10, 10, 10, .24), 0 80px 140px -56px rgba(10, 10, 10, .3);
 
-  --serif: 'Instrument Serif', 'Markazi Text', 'Serif Fallback', Georgia, serif;
-  --sans: 'Instrument Sans', 'Plex Arabic', 'Sans Fallback', Arial, sans-serif;
+  --serif: 'Instrument Serif', 'Serif Fallback', Georgia, serif;
+  --sans: 'Instrument Sans', 'Sans Fallback', Arial, sans-serif;
 
   /* The eight sizes (desktop / phone): 120/60, 72/44, 40/30, 26/22, 22/19, 18/17, 15, 13. Nothing else, nothing smaller. */
   --t-min: 13px;
@@ -277,19 +271,16 @@ mark, .mk { background: linear-gradient(transparent 42%, var(--sky) 42%, var(--s
 @media (prefers-reduced-motion: no-preference) { .ast.spin svg { animation: astspin 18s linear infinite; } }
 @keyframes astspin { to { transform: rotate(360deg); } }
 
-/* ---------- right to left (Arabic) ---------- */
-/* The page mirrors by itself (logical properties); arrows turn, strips keep running, the logo never flips. Arabic letters
-   join, so they are never tracked; there is no italic, so the stressed word gets the marker instead. */
-[dir='rtl'] :is(.arr, .link span[aria-hidden]) { scale: -1 1; }
-[dir='rtl'] .strip { direction: ltr; }
-[dir='rtl'] .stars svg { scale: -1 1; }
-[lang='ar'] body, [lang='ar'] :is(.title, .title-s, .head, .name, .lead, .btn, .label, em, b, span, a, p, h1, h2, h3, li, dd, button) { letter-spacing: 0 !important; }
-[lang='ar'] body { line-height: 1.75; }
-[lang='ar'] .body { line-height: 1.75; } [lang='ar'] .lead { line-height: 1.55; font-weight: 400; }
-[lang='ar'] .title { line-height: 1.12; } [lang='ar'] .title-s { line-height: 1.16; } [lang='ar'] .head { line-height: 1.25; }
-[lang='ar'] em { font-style: normal; padding: 0 .08em; border-radius: .12em; background: linear-gradient(transparent 52%, var(--mist) 52%, var(--mist) 88%, transparent 88%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-[lang='ar'] .f-ink em { background: linear-gradient(transparent 82%, currentColor 82%, currentColor 86%, transparent 86%); }
-[lang='ar'] .f-mist em { background: linear-gradient(transparent 52%, var(--white) 52%, var(--white) 88%, transparent 88%); }
+
+
+
+
+
+
+
+
+
+
 bdi { unicode-bidi: isolate; }
 
 /* While the opening's stage is dark (Reel.astro), the bar turns white. */
@@ -297,6 +288,6 @@ html.on-ink header.hd:not(.scrolled):not(.open) :is(a, button):not(.btn) { color
 html.on-ink header.hd:not(.scrolled):not(.open) :is(.side > .btn, .menu-b) { background: var(--white); color: var(--ink); }
 /* On a phone the page headline leaves room at the end of its line for the sparkles. */
 @media (max-width: 860px) { .sh:not(.c) h1.title { padding-inline-end: .55em; } }
-[dir='rtl'] .hd li span[aria-hidden] { scale: -1 1; }
+
 /* Without script no film can play, and the browser would show its controls: the still stays. */
 html:not(.js) video { display: none; }
