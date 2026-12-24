@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '../..'); out = os.path.join(root, 'public/og')
 PAGES = {
     'offer': 'A month of content, one *standard*',
-    'work': 'Our first films arrive in *January 2027.*',
+    'work': 'Our first shoot is in *January 2027.*',
     'studio': 'A studio in Tunis, for brands with *taste*',
     'contact': 'Tell us about your *brand*',
     'join': 'Make the work *with us*',
