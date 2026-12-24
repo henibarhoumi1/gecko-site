@@ -11,17 +11,18 @@ Menu¦Menu
 Close¦Fermer
 Main¦Navigation principale
 Language¦Langue
+Language: {name}¦Langue : {name}
 GECKO Creative Studio, home¦GECKO Creative Studio, accueil
 Skip to content¦Aller au contenu
-Reach us¦Nous joindre
+Reach us¦Nous contacter
 WhatsApp¦WhatsApp
 Instagram¦Instagram
 Pages¦Pages
-More¦Plus
+More¦Et aussi
 Client workspace¦Espace client
-Work with us¦Travailler avec nous
+Work with us¦Nous rejoindre
 Privacy¦Confidentialité
-Tunis, Tunisia. Working worldwide.¦Tunis, Tunisie. Partout dans le monde.
+Tunis, Tunisia. Working worldwide.¦Tunis, Tunisie. Nous travaillons partout dans le monde.
 Tunis¦Tunis
 Worldwide¦Partout dans le monde
 Reels with a job¦Des reels avec une mission
@@ -47,9 +48,9 @@ Follow¦Suivre
 Hook A¦Accroche A
 Hook B¦Accroche B
 The week fills up, day by day.¦La semaine se remplit, jour après jour.
-Straight to the last free hour.¦Droit sur la dernière heure libre.
+Straight to the last free hour.¦D’entrée, la dernière heure libre.
 Then¦Ensuite
-Save your place.¦Réservez votre place.
+Save your place.¦Réservez-la.
 Approve¦Valider
 Approved¦Validé
 Saturday.¦Samedi.
@@ -57,8 +58,8 @@ One place left.¦Une seule place.
 Running¦En ligne
 Sponsored¦Sponsorisé
 Book now¦Réserver
-Off¦Coupée
-Stays on¦Reste en ligne
+Off¦Arrêtée
+Stays on¦Gardée
 New booking¦Nouvelle réservation
 Saturday, 10:00¦Samedi, 10 h
 Job done.¦Mission accomplie.
@@ -70,8 +71,8 @@ A few questions, two minutes, and we’ll take it from there.¦Quelques question
 ## strips
 Every script approved by you¦Chaque script validé par vous
 Shot at your place¦Tourné chez vous
-Ready to post or run as an ad¦Prêt à publier ou à diffuser
-Planned to the shot¦Préparé au plan près
+Ready to post or run as an ad¦À publier ou à diffuser en pub
+Planned to the shot¦Préparé plan par plan
 Reels¦Reels
 Campaigns¦Campagnes
 Photographs¦Photos
@@ -83,9 +84,9 @@ Shoot¦Tourner
 Edit¦Monter
 Deliver¦Livrer
 You approve every script.¦Vous validez chaque script.
-At your place, planned to the shot.¦Chez vous, préparé au plan près.
+At your place, planned to the shot.¦Chez vous, préparé plan par plan.
 Two hooks. The better one wins.¦Deux accroches. La meilleure gagne.
-Ready to post, or run as an ad.¦Prêt à publier, ou à diffuser.
+Ready to post, or run as an ad.¦À publier, ou à diffuser en pub.
 ## what we make, how we work, who for
 Campaigns and films¦Campagnes et films
 Launches, seasons, brand films.¦Lancements, saisons, films de marque.
@@ -98,11 +99,11 @@ Direction, shoot, edit and design, under one roof.¦Réalisation, tournage, mont
 One place¦Un seul endroit
 Scripts, files and dates in your own workspace.¦Scripts, fichiers et dates dans votre espace client.
 Wellness¦Bien-être
-Pilates studios, coaches, wellness¦Studios de Pilates, coachs, bien-être
-Food¦Gastronomie
+Pilates studios, coaches, wellness¦Studios de Pilates et coachs
+Food¦Restauration
 Cafés, desserts, restaurants¦Cafés, desserts, restaurants
 Fashion¦Mode
-Labels and concept stores¦Créateurs et concept stores
+Labels and concept stores¦Marques de mode et concept stores
 Beauty¦Beauté
 Salons and beauty brands¦Salons et marques de beauté
 E-commerce¦E-commerce
@@ -119,7 +120,7 @@ Recommended¦Recommandée
 DT, one time¦DT, une seule fois
 DT / month¦DT / mois
 3 reels and 1 carousel¦3 reels et 1 carrousel
-One shoot day, planned and edited¦Un jour de tournage, préparé et monté
+One shoot day, planned and edited¦Un jour de tournage, montage compris
 One hook a reel¦Une accroche par reel
 Post it or run it as an ad¦À publier ou à diffuser en publicité
 10 reels a month¦10 reels par mois
@@ -128,10 +129,10 @@ One shoot day a month¦Un jour de tournage par mois
 Two hooks on every reel¦Deux accroches par reel
 Carousels and photographs¦Carrousels et photos
 Your own workspace¦Votre espace client
-Shoot days for all 15 reels¦Les jours de tournage des 15 reels
+Shoot days for all 15 reels¦Tournage des 15 reels compris
 20+ reels a month, several locations or a launch¦20 reels ou plus par mois, plusieurs adresses ou un lancement
-Shoot days where you need them¦Des jours de tournage là où il vous les faut
-Built around your launches¦Construite autour de vos lancements
+Shoot days where you need them¦Des tournages là où vous en avez besoin
+Built around your launches¦Un mois pensé pour vos lancements
 reels and a carousel, once¦reels et un carrousel, une seule fois
 reels a month¦reels par mois
 reels a month (10)¦reels par mois
@@ -140,68 +141,68 @@ A reel every three days¦Un reel tous les trois jours
 A reel every other day¦Un reel tous les deux jours
 A reel most days¦Un reel presque chaque jour
 Need something in between?¦Besoin d’un entre-deux ?
-Ask us¦Demandez-nous
+Ask us¦Écrivez-nous
 , or¦, ou
 compare the plans¦comparez les formules
 Start with a test¦Commencer par un test
 Choose¦Choisir
-Quoted for your month.¦Sur devis, selon votre mois.
+Quoted for your month.¦Sur devis, selon vos besoins.
 Ask for a quote¦Demander un devis
-Start small¦Commencer petit
-The Test is three reels, once. Monthly plans then run one month at a time. We recommend three months: each one builds on what the last one taught us.¦Le Test, c’est trois reels, une seule fois. Les formules avancent ensuite un mois à la fois. Nous en recommandons trois : chacun s’appuie sur ce que le précédent nous a appris.
-Yours to use¦À vous de les utiliser
-Every finished file can be posted or run as an ad, at no extra fee. Raw footage stays with us.¦Chaque fichier final peut être publié ou diffusé en publicité, sans supplément. Les rushes restent chez nous.
+Start small¦D’abord, un test
+The Test is three reels, once. Monthly plans then run one month at a time. We recommend three months: each one builds on what the last one taught us.¦Le Test, c’est trois reels, une seule fois. Ensuite, les formules se prennent au mois. Nous conseillons trois mois : chacun s’appuie sur ce que le précédent nous a appris.
+Yours to use¦Vos fichiers, sans supplément
+Every finished file can be posted or run as an ad, at no extra fee. Raw footage stays with us.¦Chaque fichier final peut être publié ou diffusé en publicité, sans supplément. Les images brutes restent chez nous.
 Ads¦Publicité
-We make the ads and their variations. Buying the media isn’t included: your team or agency runs it, and we work with them.¦Nous créons les publicités et leurs variantes. L’achat média n’est pas inclus : votre équipe ou votre agence s’en charge, et nous travaillons avec elle.
+We make the ads and their variations. Buying the media isn’t included: your team or agency runs it, and we work with them.¦Nous créons les publicités et leurs variantes. Le budget et la gestion du sponsoring ne sont pas inclus : votre équipe ou votre agence s’en charge, et nous travaillons avec elle.
 ## questions
-Before you *ask*¦Avant de *demander*
-The short answers. Anything else, ask us on WhatsApp.¦Les réponses courtes. Pour le reste, écrivez-nous sur WhatsApp.
+Before you *ask*¦Avant de nous *écrire*
+The short answers. Anything else, ask us on WhatsApp.¦Les réponses courtes. Pour le reste, nous sommes sur WhatsApp.
 What’s in a monthly plan?¦Que contient une formule mensuelle ?
 Reels with two hooks each, carousels and photographs. We plan them, shoot them at your place and edit them, and everything lands in your workspace.¦Des reels à deux accroches, des carrousels et des photos. Nous les préparons, les tournons chez vous et les montons, et tout arrive dans votre espace client.
-Can we start smaller?¦Peut-on commencer plus petit ?
+Can we start smaller?¦Peut-on commencer par un test ?
 Yes. The Test is {key}, with one hook a reel, for {price} DT once. You see how we work before you choose a monthly plan.¦Oui. Le Test, c’est {key}, avec une accroche par reel, pour {price} DT, une seule fois. Vous voyez comment nous travaillons avant de choisir une formule.
 Why two hooks a reel on monthly plans?¦Pourquoi deux accroches par reel dans les formules mensuelles ?
-The first two seconds decide whether people keep watching. Two openings let us see which one holds them, and the next month starts from the winner.¦Tout se joue dans les deux premières secondes : on reste, ou on passe. Avec deux ouvertures, on voit laquelle retient, et le mois suivant repart de la gagnante.
+The first two seconds decide whether people keep watching. Two openings let us see which one holds them, and the next month starts from the winner.¦Tout se joue dans les deux premières secondes : on reste, ou on passe. Avec deux accroches, on voit laquelle retient le regard, et le mois suivant repart de celle-là.
 Can we run the reels as ads?¦Peut-on diffuser les reels en publicité ?
-Yes. Every finished file can be posted or run as an ad, at no extra fee. Raw footage stays with us.¦Oui. Chaque fichier final peut être publié ou diffusé en publicité, sans supplément. Les rushes restent chez nous.
-Do you buy the ads too?¦Achetez-vous aussi l’espace publicitaire ?
+Yes. Every finished file can be posted or run as an ad, at no extra fee. Raw footage stays with us.¦Oui. Chaque fichier final peut être publié ou diffusé en publicité, sans supplément. Les images brutes restent chez nous.
+Do you buy the ads too?¦Gérez-vous aussi le sponsoring ?
 We make the ads and their variations. Your team or agency buys the media, and we work with them on what to cut next.¦Nous créons les publicités et leurs variantes. Votre équipe ou votre agence achète l’espace, et nous décidons ensemble de ce qu’on monte ensuite.
 How long do we commit for?¦On s’engage pour combien de temps ?
 One month at a time. We recommend three, because the second and third months build on what the first one teaches us.¦Un mois à la fois. Nous en recommandons trois, parce que le deuxième et le troisième s’appuient sur ce que le premier nous apprend.
-Do we approve before you film?¦Valide-t-on tout avant le tournage ?
+Do we approve before you film?¦Est-ce qu’on valide tout avant le tournage ?
 Always. Ideas and scripts go to your workspace first, and nothing is shot until you’ve said yes.¦Toujours. Les idées et les scripts passent d’abord par votre espace client, et rien ne se tourne avant votre oui.
 ## offer
-A month of content, one *standard*¦Un mois de contenu, toujours au même *niveau*
-A test to start, then a monthly plan. Every plan is shaped to the brand in a short proposal; the figures below are where it starts. Prices in Tunisian dinars (DT).¦Un test pour commencer, puis une formule mensuelle. Chaque formule s’adapte à la marque dans une courte proposition ; les chiffres ci-dessous en sont le point de départ. Prix en dinars tunisiens (DT).
+A month of content, one *standard*¦Un mois de contenu, la même *exigence*
+A test to start, then a monthly plan. Every plan is shaped to the brand in a short proposal; the figures below are where it starts. Prices in Tunisian dinars (DT).¦Un test pour commencer, puis une formule mensuelle. Nous adaptons chaque formule à votre marque, dans une courte proposition. Les prix ci-dessous, en dinars tunisiens (DT), sont le point de départ.
 Four steps. Every *month.*¦Quatre étapes. Chaque *mois.*
-The same rhythm each month, so you always know what comes next and when.¦Le même rythme chaque mois : vous savez toujours ce qui vient, et quand.
+The same rhythm each month, so you always know what comes next and when.¦Le même rythme chaque mois : vous savez toujours ce qui vient ensuite, et quand.
 Pick a plan, or ask *first*¦Choisissez une formule, ou *parlons-en*
-Tell us the brand and the goal. We’ll say which plan fits, or whether a test comes first.¦Parlez-nous de la marque et de l’objectif. Nous vous dirons quelle formule convient, ou s’il vaut mieux commencer par un test.
+Tell us the brand and the goal. We’ll say which plan fits, or whether a test comes first.¦Parlez-nous de votre marque et de votre objectif. Nous vous dirons quelle formule vous convient, ou s’il vaut mieux commencer par un test.
 ## studio
 A studio in Tunis, for brands with *taste*¦Un studio à Tunis, pour les marques qui ont du *goût*
 Reels, campaigns, photographs. Identity and websites when a brand needs more.¦Des reels, des campagnes, des photos. Une identité et un site quand la marque en a besoin.
 **Heni Barhoumi** is a creative director and filmmaker in Tunis.¦**Heni Barhoumi** est directeur créatif et réalisateur à Tunis.
-Heni started behind the camera, shooting and editing. Gecko does the same for brands: one team, from the first idea to the final cut.¦Heni a commencé derrière la caméra, au tournage et au montage. Gecko fait de même pour les marques : une seule équipe, de la première idée au montage final.
+Heni started behind the camera, shooting and editing. Gecko does the same for brands: one team, from the first idea to the final cut.¦Heni a commencé derrière la caméra, au tournage et au montage. Gecko travaille de la même façon pour les marques : une seule équipe, de la première idée au montage final.
 Heni’s photography is at¦Ses photos sont sur
 Heni Barhoumi, creative director of Gecko.¦Heni Barhoumi, directeur créatif de Gecko.
 A reel without a job is just *noise.* So every one we make has one: a booking, a sale, a launch, a *follow.* If we can’t name it, we don’t film it.¦Un reel sans mission, c’est du *bruit.* Alors chacun des nôtres en a une : une réservation, une vente, un lancement, un *abonné.* Si on ne peut pas la nommer, on ne tourne pas.
 The idea comes before the *camera*¦L’idée passe avant la *caméra*
-Three rules on every project, whatever its size.¦Trois règles sur chaque projet, quelle que soit sa taille.
+Three rules on every project, whatever its size.¦Trois règles pour chaque projet, quelle que soit sa taille.
 The worlds we know *well*¦Les univers que nous connaissons *bien*
-Brands people choose with their eyes, where a good reel shows up in the bookings.¦Des marques qu’on choisit avec les yeux, où un bon reel se voit dans les réservations.
+Brands people choose with their eyes, where a good reel shows up in the bookings.¦Des marques qu’on choisit avec les yeux. Un bon reel, ça se voit dans leurs réservations.
 On set, we bring the *right* people¦Sur le plateau, les *bonnes* personnes
 On-camera talent, creators and crew, chosen for each project. If that’s you, we’d like to see your work.¦Talents face caméra, créateurs et techniciens, choisis pour chaque projet. Si c’est vous, montrez-nous votre travail.
-Work with the *studio*¦Travailler avec le *studio*
-Tell us about the brand. We read every message ourselves.¦Parlez-nous de la marque. Nous lisons chaque message nous-mêmes.
+Work with the *studio*¦Confiez-nous un *projet*
+Tell us about the brand. We read every message ourselves.¦Parlez-nous de votre marque. Nous lisons chaque message nous-mêmes.
 ## work
-Our first films arrive in *January 2027.*¦Nos premiers films arrivent en *janvier 2027.*
+Our first shoot is in *January 2027.*¦Premier tournage en *janvier 2027.*
 The Gecko portfolio starts with the first shoot. Until then, here are four films Heni directed before Gecko.¦Le portfolio de Gecko commence au premier tournage. En attendant, voici quatre films réalisés par Heni avant Gecko.
 See the plans¦Voir les formules
 Follow on Instagram¦Suivre sur Instagram
 Before *Gecko*¦Avant *Gecko*
-Directed by Heni Barhoumi before GECKO was founded.¦Réalisés par Heni Barhoumi avant la création de GECKO.
+Directed by Heni Barhoumi before GECKO was founded.¦Réalisés par Heni Barhoumi avant la création de Gecko.
 Want yours among the *first?*¦Et si le vôtre était parmi les *premiers ?*
-Tell us what it should move. We’ll come back with an idea, not a template.¦Dites-nous ce qu’il doit faire bouger. Nous reviendrons avec une idée, pas un modèle.
+Tell us what it should move. We’ll come back with an idea, not a template.¦Dites-nous ce qu’il doit changer pour vous. Nous reviendrons avec une idée, pas avec un modèle tout fait.
 Every reel has a *job*¦Chaque reel a une *mission*
 Every reel here was built around one job. The idea comes first, then the shot.¦Chaque reel ici est né d’une seule mission. L’idée d’abord, l’image ensuite.
 Watch the film¦Voir le film
@@ -225,16 +226,16 @@ A campaign or film¦Une campagne ou un film
 A website¦Un site web
 Not sure yet¦Je ne sais pas encore
 What kind of *brand?*¦Quel type de *marque ?*
-The closest one is fine.¦La plus proche suffit.
+The closest one is fine.¦Choisissez le plus proche.
 Something else¦Autre chose
-What should it *move?*¦Que voulez-vous faire *bouger ?*
+What should it *move?*¦Quel est votre *objectif ?*
 The one thing that matters most next month.¦Ce qui compte le plus le mois prochain.
 More sales¦Plus de ventes
 More bookings¦Plus de réservations
 More followers¦Plus d’abonnés
 A launch¦Un lancement
 A new look¦Une nouvelle image
-Roughly, the *budget?*¦À peu près, quel *budget ?*
+Roughly, the *budget?*¦Quel *budget*, à peu près ?
 In DT. It helps us suggest the right plan.¦En DT. Cela nous aide à proposer la bonne formule.
 Under 2,000 DT¦Moins de 2 000 DT
 2,000 to 3,000 DT¦De 2 000 à 3 000 DT
@@ -245,6 +246,8 @@ And who are *you?*¦Et vous, qui *êtes-vous ?*
 Email or WhatsApp: one is enough.¦E-mail ou WhatsApp : un seul suffit.
 Your name¦Votre nom
 Brand¦Marque
+Brand (field)¦Nom de la marque
+Leave this empty¦Laissez ce champ vide
 Email¦E-mail
 Instagram or website¦Instagram ou site web
 (optional)¦(facultatif)
@@ -259,7 +262,7 @@ Brief *received.*¦Brief *reçu.*
 One last *step*¦Encore une *étape*
 We’ll read it and reply by email or WhatsApp.¦Nous le lisons et vous répondons par e-mail ou WhatsApp.
 What you send goes to the Gecko team only.¦Ce que vous envoyez ne va qu’à l’équipe Gecko.
-Rather write it out?¦Vous préférez l’écrire ?
+Rather write it out?¦Vous préférez un e-mail ?
 Your brief¦Votre brief
 Your brief so far¦Votre brief, jusqu’ici
 Draft¦Brouillon
@@ -279,8 +282,8 @@ Open WhatsApp with your brief¦Ouvrez WhatsApp avec votre brief
 and press send, or email it to¦et appuyez sur Envoyer, ou envoyez-le à
 ## join
 Make the work *with us*¦Créez *avec nous*
-We bring in on-camera talent, creators and crew for each project. Share a link to your work, and we’ll be in touch when there’s a fit.¦Pour chaque projet, nous réunissons des talents face caméra, des créateurs et des techniciens. Envoyez-nous un lien vers votre travail, et nous vous écrirons quand un projet vous correspond.
-What do you work in?¦Dans quoi travaillez-vous ?
+We bring in on-camera talent, creators and crew for each project. Share a link to your work, and we’ll be in touch when there’s a fit.¦Pour chaque projet, nous réunissons des talents face caméra, des créateurs et des techniciens. Envoyez-nous un lien vers votre travail, et nous vous écrirons quand un projet vous correspondra.
+What do you work in?¦Que faites-vous ?
 Choose all that apply.¦Plusieurs choix possibles.
 On-camera talent¦Face caméra
 UGC creator¦Création UGC
@@ -313,13 +316,13 @@ Hi GECKO, I’d like to work with you.¦Bonjour GECKO, j’aimerais travailler a
 What our forms *collect*¦Ce que nos formulaires *recueillent*
 Only what you type into them, so we can reply to you.¦Seulement ce que vous y écrivez, pour pouvoir vous répondre.
 What we collect¦Ce que nous recueillons
-Only what you type into our forms: your name, brand, email, WhatsApp number, website or Instagram, and what you tell us about your project. On the hiring page, also the links you share. We also count page views and taps on WhatsApp, without any detail about you.¦Seulement ce que vous écrivez dans nos formulaires : votre nom, votre marque, votre e-mail, votre numéro WhatsApp, votre site ou votre Instagram, et ce que vous nous dites de votre projet. Sur la page de recrutement, aussi les liens que vous partagez. Nous comptons également les pages vues et les clics sur WhatsApp, sans aucun détail sur vous.
+Only what you type into our forms: your name, brand, email, WhatsApp number, website or Instagram, and what you tell us about your project. On the hiring page, also the links you share. We also count page views and taps on WhatsApp, without any detail about you.¦Seulement ce que vous écrivez dans nos formulaires : votre nom, votre marque, votre e-mail, votre numéro WhatsApp, votre site ou votre Instagram, et ce que vous nous dites de votre projet. Sur la page de recrutement, nous recueillons aussi les liens que vous partagez. Nous comptons également les pages vues et les clics sur WhatsApp, sans aucun détail sur vous.
 Why¦Pourquoi
 To reply to you, to understand your project and to prepare a proposal. On the hiring page, to look at your work.¦Pour vous répondre, comprendre votre projet et préparer une proposition. Sur la page de recrutement, pour regarder votre travail.
-Where it goes¦Où ça va
-To the GECKO team only: it is saved in our team workspace. If you choose WhatsApp or email instead, your message goes through that service.¦À l’équipe GECKO uniquement : c’est enregistré dans notre espace de travail. Si vous préférez WhatsApp ou l’e-mail, votre message passe par ce service.
+Where it goes¦Où vont vos données
+To the GECKO team only: it is saved in our team workspace. If you choose WhatsApp or email instead, your message goes through that service.¦À l’équipe Gecko uniquement : tout est enregistré dans notre espace de travail. Si vous préférez WhatsApp ou l’e-mail, votre message passe par ce service.
 Your choices¦Vos choix
-Write to us at the address below to see, correct or delete what you sent. We will answer you.¦Écrivez-nous à l’adresse ci-dessous pour voir, corriger ou supprimer ce que vous avez envoyé. Nous vous répondrons.
+Write to us at the address below to see, correct or delete what you sent. We will answer you.¦Écrivez-nous à l’adresse ci-dessous pour consulter, corriger ou faire supprimer ce que vous avez envoyé. Nous vous répondrons.
 Write to us:¦Nous écrire :
 ## not found
 This page has *moved*¦Cette page a *déménagé*
@@ -336,19 +339,19 @@ Shoot days¦Tournages
 Your brand¦Votre marque
 Growth plan¦Formule Croissance
 This month¦Ce mois-ci
-Your month, *so far*¦Votre mois, *à ce jour*
+Your month, *so far*¦Votre mois, *jusqu’ici*
 Reels delivered¦Reels livrés
 Next shoot¦Prochain tournage
 Thursday¦Jeudi
 At your place, 9:00¦Chez vous, 9 h
-Waiting for you¦En attente de vous
+Waiting for you¦De votre côté
 2 scripts¦2 scripts
 1 script¦1 script
 Nothing¦Rien
 Approve before Friday¦À valider avant vendredi
 All approved. We film on Thursday.¦Tout est validé. On tourne jeudi.
 Hooks tested¦Accroches testées
-Two openings on every reel¦Deux ouvertures par reel
+Two openings on every reel¦Deux par reel
 See the month¦Voir le mois
 What’s working¦Ce qui marche
 Before and after¦Avant / après
@@ -367,17 +370,17 @@ Hook B wins¦L’accroche B gagne
 Saves¦Enregistrements
 Ad cuts¦Versions pub
 Next month¦Le mois prochain
-Open on the product, not the face. More before and after, and one ad cut for each.¦Ouvrir sur le produit, pas sur le visage. Plus d’avant / après, et une version pub pour chacun.
+Open on the product, not the face. More before and after, and one ad cut for each.¦Ouvrir sur le produit, pas sur le visage. Davantage d’avant / après, avec une version pub pour chacun.
 The month, *reel by reel*¦Le mois, *reel par reel*
 Post¦Publication
 Reel¦Reel
-Goes out as¦Sort en
+Goes out as¦Livrable
 Status¦Statut
 Week {n}¦Semaine {n}
 Reel + ad cut¦Reel + version pub
 The first coffee¦Le premier café
 Before the class¦Avant le cours
-What’s in the box¦Dans la boîte
+What’s in the box¦On ouvre la boîte
 Three ways to wear it¦Trois façons de le porter
 Made this morning¦Fait ce matin
 A day at the studio¦Une journée au studio
@@ -399,23 +402,23 @@ Lunch¦Déjeuner
 Reels 5 to 8 and the carousel¦Reels 5 à 8 et le carrousel
 Wrap¦Fin
 The run of the day lands here a week before.¦Le déroulé de la journée arrive ici une semaine avant.
-Last six weeks¦Six dernières semaines
-What the reels *did*¦Ce que les reels ont *fait*
+Last six weeks¦Les six dernières semaines
+What the reels *did*¦Ce que les reels ont *donné*
 Organic¦Organique
 As ads¦En publicité
 Views|Reach¦Vues|Portée
-+31% on last month|+22% on last month¦+31 % vs mois dernier|+22 % vs mois dernier
++31% on last month|+22% on last month¦+31 % sur un mois|+22 % sur un mois
 Watched to the end¦Vus jusqu’au bout
 Reels under 20 seconds|Ad cuts under 15 seconds¦Reels de moins de 20 secondes|Versions pub de moins de 15 secondes
 Saves and shares|Clicks¦Enregistrements et partages|Clics
 Before and after leads|Click rate 1.7%¦L’avant / après en tête|Taux de clic 1,7 %
 Profile visits|Cost per click¦Visites du profil|Coût par clic
 Up from 9.8k|Down from 0.66 DT¦Contre 9,8 k avant|Contre 0,66 DT avant
-Views a week¦Vues par semaine
+Views a week|Reach a week¦Vues par semaine|Portée par semaine
 Thousands¦En milliers
 Hook A or hook B¦Accroche A ou B
 Still watching at 3s¦Encore là à 3 s
-An example month, with made-up figures. Click around it.¦Un mois d’exemple, avec des chiffres inventés. Cliquez dedans.
+An example month, with made-up figures. Click around it.¦Un mois d’exemple, aux chiffres inventés. Explorez-le.
 Workspace sections¦Sections de l’espace client
 Show¦Afficher
 An example of a client workspace in Gecko’s app¦Exemple d’espace client dans l’app Gecko
@@ -433,7 +436,7 @@ The studio | GECKO Creative Studio¦Le studio | GECKO Creative Studio
 Gecko is a creative studio in Tunis led by Heni Barhoumi. One team plans, shoots and edits reels, campaigns and photographs for brands.¦Gecko est un studio de création à Tunis, dirigé par Heni Barhoumi. Une seule équipe prépare, tourne et monte les reels, campagnes et photos des marques.
 Contact | GECKO Creative Studio¦Contact | GECKO Creative Studio
 Tell Gecko about your brand and what the next months should move. Five quick steps, or WhatsApp and email.¦Parlez à Gecko de votre marque et de vos objectifs pour les prochains mois. Cinq étapes rapides, ou WhatsApp et e-mail.
-Work with us | GECKO Creative Studio¦Travailler avec nous | GECKO Creative Studio
+Work with us | GECKO Creative Studio¦Nous rejoindre | GECKO Creative Studio
 GECKO works with on-camera talent and production specialists across advertising, campaigns and visual projects.¦GECKO travaille avec des talents face caméra et des professionnels de la production, pour des publicités, des campagnes et des projets visuels.
 Privacy | GECKO Creative Studio¦Confidentialité | GECKO Creative Studio
 What the GECKO forms collect, why, and how to ask us to change or delete it.¦Ce que recueillent les formulaires GECKO, pourquoi, et comment nous demander de le corriger ou de le supprimer.

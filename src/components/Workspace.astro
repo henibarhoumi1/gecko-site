@@ -5,7 +5,7 @@
 // All the views share one grid cell, so switching never changes the window's height or moves the page.
 import Logo from './Logo.astro';
 import { em } from '../data/text';
-import { useT } from '../i18n/t';
+import { useT, figure, hour } from '../i18n/t';
 import type { Locale } from '../i18n/locales';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -33,7 +33,7 @@ const shoots = [
     run: [['9:00', 'Set up and light'], ['9:45', 'All the hooks, A and B'], ['11:00', 'Reels 1 to 4'], ['13:00', 'Lunch'], ['13:45', 'Reels 5 to 8 and the carousel'], ['15:00', 'Wrap']] },
   { d: 'Two weeks later', where: 'A studio in Tunis', call: '10:00 – 14:00', reels: 7, crew: 'Director, camera, light, styling', run: [] },
 ];
-const weeks = [38, 52, 47, 71, 66, 88];
+const weeks = [[38, 24], [52, 41], [47, 36], [71, 58], [66, 63], [88, 80]]; // organic, as ads
 const words = { w2: t('2 scripts'), w1: t('1 script'), w0: t('Nothing'), before: t('Approve before Friday'), all: t('All approved. We film on Thursday.'), ok: t('Approved') };
 ---
 <figure class="ws" aria-label={t("An example of a client workspace in Gecko’s app")} data-deal data-ws data-words={JSON.stringify(words)}>
@@ -85,11 +85,11 @@ const words = { w2: t('2 scripts'), w1: t('1 script'), w0: t('Nothing'), before:
               <div class="card insight c" style="--k:8">
                 <p class="ct"><span class="label">{t('What’s working')}</span><button type="button" class="lnk label" data-open="results">{t('Results (tab)')}</button></p>
                 <ul class="bars">
-                  {work_.map(([n, v]) => <li><span class="sm row"><span>{t(n)}</span><b dir="ltr">{v}%</b></span><span class="track"><i style={`--v:${v / 100}`}></i></span></li>)}
+                  {work_.map(([n, v]) => <li><span class="sm row"><span>{t(n)}</span><b dir="ltr">{figure(lang, `${v}%`)}</b></span><span class="track"><i style={`--v:${v / 100}`}></i></span></li>)}
                 </ul>
                 <dl class="hooks">
                   <div><dt class="label dim">{t('Hook B wins')}</dt><dd>{t('3 of 4')}</dd></div>
-                  <div><dt class="label dim">{t('Saves')}</dt><dd dir="ltr">+18%</dd></div>
+                  <div><dt class="label dim">{t('Saves')}</dt><dd dir="ltr">{figure(lang, '+18%')}</dd></div>
                   <div><dt class="label dim">{t('Ad cuts')}</dt><dd>4</dd></div>
                 </dl>
                 <div class="note">
@@ -134,12 +134,12 @@ const words = { w2: t('2 scripts'), w1: t('1 script'), w0: t('Nothing'), before:
                   <p class="big">{t(s.d)}</p>
                   <dl class="facts">
                     <div><dt class="label dim">{t('Where')}</dt><dd>{t(s.where)}</dd></div>
-                    <div><dt class="label dim">{t('Call time')}</dt><dd dir="ltr">{s.call}</dd></div>
+                    <div><dt class="label dim">{t('Call time')}</dt><dd dir="ltr">{hour(lang, s.call)}</dd></div>
                     <div><dt class="label dim">{t('Reels')}</dt><dd>{s.reels}</dd></div>
                     <div><dt class="label dim">{t('Crew')}</dt><dd>{t(s.crew)}</dd></div>
                   </dl>
                   {s.run.length > 0 && (
-                    <ol class="rota">{s.run.map(([h, x]) => <li><span>{h}</span><span>{t(x)}</span></li>)}</ol>
+                    <ol class="rota">{s.run.map(([h, x]) => <li><span>{hour(lang, h)}</span><span>{t(x)}</span></li>)}</ol>
                   )}
                   {s.run.length === 0 && <p class="sm soon">{t('The run of the day lands here a week before.')}</p>}
                 </article>
@@ -156,22 +156,22 @@ const words = { w2: t('2 scripts'), w1: t('1 script'), w0: t('Nothing'), before:
               </div>
             </div>
             <div class="kpis four">
-              {[['Views|Reach', '412k|186k', '+31% on last month|+22% on last month'], ['Watched to the end', '38%|29%', 'Reels under 20 seconds|Ad cuts under 15 seconds'], ['Saves and shares|Clicks', '9.6k|3.1k', 'Before and after leads|Click rate 1.7%'], ['Profile visits|Cost per click', '14.2k|0.41', 'Up from 9.8k|Down from 0.66 DT']].map(([l, v, d]) => (
-                <div class="card"><span class="label dim" data-m={t(l)}>{t(l).split('|')[0]}</span><span class="big"><bdi dir="ltr" data-m={v}>{v.split('|')[0]}</bdi></span><span class="sm" data-m={t(d)}>{t(d).split('|')[0]}</span></div>
+              {[['Views|Reach', '412k|186k', '+31% on last month|+22% on last month'], ['Watched to the end', '38%|29%', 'Reels under 20 seconds|Ad cuts under 15 seconds'], ['Saves and shares|Clicks', '9.6k|3.1k', 'Before and after leads|Click rate 1.7%'], ['Profile visits|Cost per click', lang === 'fr' ? '14.2k|0.41\u00a0DT' : '14.2k|0.41', 'Up from 9.8k|Down from 0.66 DT']].map(([l, v, d]) => (
+                <div class="card"><span class="label dim" data-m={t(l)}>{t(l).split('|')[0]}</span><span class="big"><bdi dir="ltr" data-m={figure(lang, v)}>{figure(lang, v).split('|')[0]}</bdi></span><span class="sm" data-m={t(d)}>{t(d).split('|')[0]}</span></div>
               ))}
             </div>
             <div class="cols">
               <div class="card">
-                <p class="ct"><span class="label">{t('Views a week')}</span><span class="label dim">{t('Thousands')}</span></p>
+                <p class="ct"><span class="label" data-m={t('Views a week|Reach a week')}>{t('Views a week|Reach a week').split('|')[0]}</span><span class="label dim">{t('Thousands')}</span></p>
                 <div class="chart" aria-hidden="true">
-                  {weeks.map((v, i) => <span class="col"><i style={`--h:${v / 100}`}></i><small>{i + 1}</small></span>)}
+                  {weeks.map(([v, ad], i) => <span class="col"><i style={`--h:${v / 100}`} data-h={`${v / 100}|${ad / 100}`}></i><small>{i + 1}</small></span>)}
                 </div>
               </div>
               <div class="card">
                 <p class="ct"><span class="label">{t('Hook A or hook B')}</span><span class="label dim">{t('Still watching at 3s')}</span></p>
                 <ul class="ab">
                   {[['The first coffee', 61, 78], ['Made this morning', 66, 59], ['Before the class', 54, 71], ['What’s in the box', 58, 74]].map(([n, a, b]) => (
-                    <li><span class="sm">{t(n as string)}</span><span class="pair"><i class="a" style={`--v:${(a as number) / 100}`}><em dir="ltr">A {a}%</em></i><i class="b" style={`--v:${(b as number) / 100}`}><em dir="ltr">B {b}%</em></i></span></li>
+                    <li><span class="sm">{t(n as string)}</span><span class="pair"><i class="a" style={`--v:${(a as number) / 100}`}><em dir="ltr">A {figure(lang, `${a}%`)}</em></i><i class="b" style={`--v:${(b as number) / 100}`}><em dir="ltr">B {figure(lang, `${b}%`)}</em></i></span></li>
                   ))}
                 </ul>
               </div>
@@ -241,12 +241,13 @@ const words = { w2: t('2 scripts'), w1: t('1 script'), w0: t('Nothing'), before:
       if (dot) dot.hidden = wait === 0;
     }));
 
-    // Results: organic or as ads. Each figure holds both values, split by "|".
+    // Results: organic or as ads. Each figure holds both values, split by "|"; a text with only one keeps it.
     const chipsM = [...ws.querySelectorAll<HTMLButtonElement>('[data-mode]')];
     chipsM.forEach((c) => c.addEventListener('click', () => {
       const j = c.dataset.mode === 'ads' ? 1 : 0;
       chipsM.forEach((x) => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
-      ws.querySelectorAll<HTMLElement>('[data-m]').forEach((el) => { el.textContent = el.dataset.m!.split('|')[j]; });
+      ws.querySelectorAll<HTMLElement>('[data-m]').forEach((el) => { const m = el.dataset.m!.split('|'); el.textContent = m[j] ?? m[0]; });
+      ws.querySelectorAll<HTMLElement>('[data-h]').forEach((el) => el.style.setProperty('--h', el.dataset.h!.split('|')[j]));
     }));
   });
 </script>

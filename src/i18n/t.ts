@@ -12,10 +12,13 @@ raw.split('\n').forEach((l) => {
 });
 export type T = (en: string, vars?: Record<string, string | number>) => string;
 export const useT = (lang: Locale): T => (en, vars) => {
-  let s = en.replace(/ \((tab|10)\)$/, '');
+  let s = en.replace(/ \((tab|10|field)\)$/, '');
   if (lang !== 'en') { const e = book.get(en); if (!e) throw new Error(`No ${lang} for: "${en}" (src/i18n/copy.txt)`); s = e; }
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
   return s;
 };
 // 2,999 in English, 2 999 in French.
+// Figures and hours as each language writes them: 9.6k and 18%, 9:45 in English; 9,6 k and 18 %, 9 h 45 in French.
+export const figure = (lang: Locale, s: string) => (lang === 'fr' ? s.replace(/(\d)\.(\d)/g, '$1,$2').replace(/(\d)([k%])/g, `$1${NB}$2`) : s);
+export const hour = (lang: Locale, s: string) => (lang === 'fr' ? s.replace(/(\d+):(\d\d)/g, (_, h, m) => `${h}${NB}h${m === '00' ? '' : NB + m}`) : s);
 export const money = (lang: Locale, s: string) => (lang === 'fr' ? s.replace(',', NB) : s);

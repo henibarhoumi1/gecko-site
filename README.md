@@ -79,4 +79,3 @@ The previous site (French and English, pricing, solutions, FAQ…) is kept on th
 
 - A free Web3Forms key in `site.formKey`, so every enquiry is also emailed.
 - The first real projects in `src/content/work/` (the Work page shows a short note until then).
-- A native read of the French lines added for the December design.

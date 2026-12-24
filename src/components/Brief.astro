@@ -39,7 +39,7 @@ const say = Object.fromEntries(['Step {n} of {total}', 'Draft', 'Ready to send',
 
     <div class="main">
       <form class="bf" data-brief novalidate data-wa={wa} data-mail={site.email} data-say={JSON.stringify(say)}>
-        <div class="trap" aria-hidden="true"><label for="b-website">Leave this empty</label><input id="b-website" name="botcheck" tabindex="-1" autocomplete="off" /></div>
+        <div class="trap" aria-hidden="true"><label for="b-website">{t('Leave this empty')}</label><input id="b-website" name="botcheck" tabindex="-1" autocomplete="off" /></div>
         <ol class="rail" aria-hidden="true">
           {['Need', 'Brand', 'Goal', 'Budget', 'You'].map((r, i) => <li class:list={{ on: i === 0 }} data-rail={i}><i></i><span class="label">{t(r)}</span></li>)}
         </ol>
@@ -63,7 +63,7 @@ const say = Object.fromEntries(['Step {n} of {total}', 'Draft', 'Ready to send',
           <p class="hint">{t('Email or WhatsApp: one is enough.')}</p>
           <div class="fields">
             <label class="fl"><span>{t('Your name')}</span><input class="input" name="name" autocomplete="name" required /></label>
-            <label class="fl"><span>{t('Brand')}</span><input class="input" name="brand" autocomplete="organization" required /></label>
+            <label class="fl"><span>{t('Brand (field)')}</span><input class="input" name="brand" autocomplete="organization" required /></label>
             <label class="fl"><span>{t('Email')}</span><input class="input" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" /></label>
             <label class="fl"><span>{t('WhatsApp')}</span><input class="input" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" /></label>
             <label class="fl wide"><span>{t('Instagram or website')} <span class="opt">{t('(optional)')}</span></span><input class="input" name="link" autocomplete="url" dir="ltr" /></label>
@@ -171,7 +171,8 @@ const say = Object.fromEntries(['Step {n} of {total}', 'Draft', 'Ready to send',
       `Needs: ${picked('need').join(', ')}`, `Brand: ${picked('kind')[0]}`, `Goal: ${picked('goal')[0]}`, `Budget: ${picked('budget')[0]}`,
     ].filter(Boolean).join('\n');
     // The same brief in the visitor's own language, for the WhatsApp or email they send themselves.
-    const own = () => [`${say['Your brief']}: ${val('brand')}`, ...([['Name', val('name')], ['Email', val('email')], ['WhatsApp', val('phone')], ['Instagram or website', val('link')], ['Needs', shown('need')], ['Brand', shown('kind')], ['Goal', shown('goal')], ['Budget', shown('budget')]] as const).filter(([, v]) => v).map(([k, v]) => `${say[k]}: ${v}`)].join('\n');
+    const colon = document.documentElement.lang === 'fr' ? '\u00a0:' : ':';
+    const own = () => [`${say['Your brief']}${colon} ${val('brand')}`, ...([['Name', val('name')], ['Email', val('email')], ['WhatsApp', val('phone')], ['Instagram or website', val('link')], ['Needs', shown('need')], ['Brand', shown('kind')], ['Goal', shown('goal')], ['Budget', shown('budget')]] as const).filter(([, v]) => v).map(([k, v]) => `${say[k]}${colon} ${v}`)].join('\n');
     const finish = (html: string, saved: boolean) => {
       steps.forEach((s) => s.classList.remove('on')); nav.hidden = true; count.textContent = saved ? say.Sent : ''; form.querySelector<HTMLElement>('[data-saved]')!.hidden = !saved; form.querySelector<HTMLElement>('[data-unsaved]')!.hidden = saved; rail.forEach((r) => { r.classList.remove('on'); r.classList.add('ok'); }); if (state) state.textContent = saved ? say.Sent : say['Ready to send'];
       done.hidden = false; intoView(); form.querySelector<HTMLElement>('[data-done-text]')!.innerHTML = html; done.focus({ preventScroll: true });
