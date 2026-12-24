@@ -30,7 +30,7 @@ const head = t(title);
   .close { padding-top: var(--section); overflow: hidden; overflow: clip; }
   .tail { margin-top: var(--section); padding-block: clamp(26px, 3.4vw, 52px); background: linear-gradient(var(--ink) 50%, var(--white) 50%); color: var(--ink); overflow: hidden; overflow: clip; }
   .inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px var(--gap); align-items: end; }
-  .title-s { max-width: 9em; text-wrap: balance; }
+  .title-s { max-width: min(9em, 100% - .5em); text-wrap: balance; }
   .do { display: grid; gap: 24px; justify-items: start; }
   .do .lead { max-width: 22em; }
   .mail a { display: inline-block; padding-block: 8px; }

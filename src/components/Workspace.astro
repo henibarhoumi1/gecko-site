@@ -182,7 +182,7 @@ const words = { w2: t('2 scripts'), w1: t('1 script'), w0: t('Nothing'), before:
       </div>
     </div>
   </div>
-  <figcaption class="caption">{t('An example month, with made-up figures. Click around it.')}</figcaption>
+  <figcaption class="caption" set:html={em(t('An example month, with made-up figures. Click around it.'))} />
 </figure>
 
 <script>
@@ -299,7 +299,7 @@ const words = { w2: t('2 scripts'), w1: t('1 script'), w0: t('Nothing'), before:
   .bars { display: grid; gap: 12px; }
   .bars li { display: grid; gap: 6px; }
   .row { display: flex; justify-content: space-between; gap: 8px; } .row b { font-weight: 500; font-variant-numeric: tabular-nums; }
-  .hooks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+  .hooks { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; margin-top: 18px; }
   .hooks div { padding: 10px 12px; border-radius: 12px; background: var(--paper); display: grid; gap: 4px; }
   .hooks dd { font-family: var(--serif); font-size: 22px; line-height: 1; }
   .note { margin-top: auto; padding-top: 16px; display: grid; gap: 6px; border-top: 1px solid var(--hair); }
@@ -387,7 +387,7 @@ const words = { w2: t('2 scripts'), w1: t('1 script'), w0: t('Nothing'), before:
       .hide-s { display: none; }
     .kpis.four .card:last-child { display: grid; }
     .facts { grid-template-columns: 1fr; }
-    .hooks { gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); } .hooks div { padding: 10px 8px; } .hooks dt { font-size: 13px; letter-spacing: -.02em; }
+    .hooks { gap: 6px; grid-template-columns: repeat(3, auto); } .hooks div { padding: 10px 8px; } .hooks dt { font-size: 13px; letter-spacing: -.02em; }
     .chrome { grid-template-columns: auto 1fr; } .ex { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { html:global(.js) .c { opacity: 1; transform: none; transition: none; } .pulse { animation: none; } .bar i, .track i { transition: none; } }
