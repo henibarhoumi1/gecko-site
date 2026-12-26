@@ -423,6 +423,124 @@ Workspace sections¦Sections de l’espace client
 Show¦Afficher
 An example of a client workspace in Gecko’s app¦Exemple d’espace client dans l’app Gecko
 Results (tab)¦Résultats
+## the page for pilates and wellness (data/niches.ts)
+Pilates and wellness¦Pilates et bien-être
+The hardest part is the *door*¦Le plus dur, c’est la *porte*
+Reels for the people who’ve wanted to come for months. We plan them, shoot them at your studio and edit them.¦Des reels pour ceux qui hésitent encore. Nous les préparons, les tournons dans votre studio et les montons.
+Film at my studio¦Filmer dans mon studio
+A month at your *studio*¦Un mois dans votre *studio*
+We start from what people ask you before a first class. You approve every script.¦Nous partons des questions qu’on vous pose avant un premier cours. Vous validez chaque script.
+Between classes, or while you’re closed. Only with people who said yes.¦Entre deux cours, ou studio fermé. Seulement avec des personnes qui ont dit oui.
+Two hooks on every reel. The better one wins.¦Deux accroches par reel. La meilleure gagne.
+Ready to post, or to run as an ad for a first class.¦À publier, ou à diffuser en pub pour un premier cours.
+Get a first class booked¦Faire réserver un premier cours
+Introduce your coaches¦Faire connaître vos coachs
+Give members something to share¦Faire parler vos membres
+Fill a quiet hour¦Remplir un créneau calme
+Three reels, at your *place*¦Trois reels, *chez vous*
+Examples. Yours will start from your studio.¦Des exemples. Les vôtres partiront de votre studio.
+The excuse¦L’excuse
+A first booking¦Une première réservation
+In her car, outside the studio, she rehearses. “I’m ill.” “I have a meeting.” Someone knocks on the window. It’s the coach: “We start in five minutes.”¦Dans sa voiture, devant le studio, elle répète. « Je suis malade. » « J’ai une réunion. » On frappe à la vitre. C’est la coach : « On commence dans cinq minutes. »
+The hair tie¦L’élastique
+A new follower¦Un nouvel abonné
+Six women from behind, six ponytails, one breath. A hair tie snaps. Without turning round, five hands hold out a spare. We never see a face.¦Six femmes de dos, six queues-de-cheval, un même souffle. Un élastique lâche. Sans se retourner, cinq mains en tendent un autre. On ne voit aucun visage.
+Where’s the milk?¦Où est le lait ?
+A full Saturday class¦Un cours du samedi complet
+Saturday, 10:00. At home, a father opens every cupboard, two children behind him. At the studio, she closes her eyes and smiles. She knows where the milk is.¦Samedi, 10 h. À la maison, un père ouvre tous les placards, deux enfants derrière lui. Au studio, elle ferme les yeux et sourit. Elle sait où est le lait.
+One shoot day a month, set around your timetable.¦Un jour de tournage par mois, calé sur votre planning.
+Still hesitating? The Test is three reels and a carousel, once, for {test} DT.¦Vous hésitez ? Le Test, c’est trois reels et un carrousel, une seule fois, pour {test} DT.
+Some members don’t want to be filmed.¦Des membres ne veulent pas être filmés. Comment faire ?
+They won’t be. We film outside classes, only with people who said yes. And plenty of good ideas need no face at all: hands, a back, a voice.¦Ils ne le seront pas. Nous tournons en dehors des cours, seulement avec des personnes qui ont dit oui. Et beaucoup de bonnes idées se passent de visage : des mains, un dos, une voix.
+Our studio is for women only.¦Notre studio est réservé aux femmes. C’est possible ?
+We come when the studio is closed, and you know beforehand the name of everyone who walks in. If you’d like an all-women crew, ask us at the start. We’ll tell you honestly if we can.¦Oui. Nous venons quand le studio est fermé, et vous connaissez à l’avance le nom de chaque personne qui entre. Vous préférez une équipe entièrement féminine ? Dites-le-nous dès le début, et nous vous répondrons franchement.
+Do we have to cancel classes?¦Faut-il annuler des cours ?
+That’s what we plan to avoid. You show us your timetable, we find the quiet hours, and the day is written around them.¦Nous préparons la journée pour l’éviter. Vous nous montrez votre planning, nous repérons les heures calmes, et le tournage s’organise autour.
+Our coach is shy on camera.¦Notre coach est timide devant la caméra.
+Most people are. She can talk while she works, or lend us only her hands or her voice. Putting her at ease is our job.¦Comme presque tout le monde. Elle peut parler en travaillant, ou ne prêter que ses mains ou sa voix. La mettre à l’aise, c’est notre métier.
+Will it bring us clients?¦Est-ce que ça va nous ramener des clients ?
+We don’t promise a number. Each reel has one job, and a word people send you on WhatsApp. After 30 days we count the messages together, and we know which one worked.¦Nous ne promettons pas de chiffre. Chaque reel a une seule mission, et un mot à vous envoyer sur WhatsApp. Après 30 jours, nous comptons les messages ensemble, et nous savons lequel a marché.
+Who’s still outside your *door?*¦Qui hésite encore devant votre *porte ?*
+Tell us about your studio. We read every message ourselves.¦Parlez-nous de votre studio. Nous lisons chaque message nous-mêmes.
+Reels for Pilates studios | GECKO Creative Studio¦Reels pour studios de Pilates | GECKO Creative Studio
+Gecko plans, shoots and edits reels for Pilates and wellness studios in Tunis. Ten reels a month for {presence} DT, or a first test at {test} DT.¦Gecko prépare, tourne et monte les reels des studios de Pilates et de bien-être à Tunis. Dix reels par mois à {presence} DT, ou un premier test à {test} DT.
+## the page for food (data/niches.ts)
+They choose before they *sit down*¦On choisit avant de *s’asseoir*
+Reels that make people hungry at the right time. We plan them, shoot them at your place and edit them.¦Des reels qui donnent faim au bon moment. Nous les préparons, les tournons chez vous et les montons.
+Film at my place¦Filmer chez moi
+A month at your *table*¦Un mois à votre *table*
+We start from the dish you’d serve a friend. You approve every script.¦Nous partons du plat que vous serviriez à un ami. Vous validez chaque script.
+Before you open, or in the quiet hours. With your own food.¦Avant l’ouverture, ou aux heures calmes. Avec vos vrais plats.
+Ready to post, or to run as an ad before the weekend.¦À publier, ou à diffuser en pub avant le week-end.
+Bring people in¦Faire venir
+Get orders or bookings¦Faire commander ou réserver
+Show the hands behind it¦Montrer les mains qui cuisinent
+Launch something new¦Lancer une nouveauté
+Examples. Yours will start from your menu.¦Des exemples. Les vôtres partiront de votre carte.
+Room 2¦Salle 2
+Fuller quiet hours¦Des heures creuses moins creuses
+Every day at three, the whole office is “in Room 2”. The boss goes looking. Room 2 is your corner table, in the good light, with six coffees on it. He pulls up a chair.¦Tous les jours à 15 h, le bureau est « en salle 2 ». Le patron cherche. La salle 2, c’est votre table du coin, dans la belle lumière, avec six cafés dessus. Il prend une chaise.
+For eight¦Pour huit
+An order¦Une commande
+“A cake for eight, please.” “How many will you be?” A silence. “Two.” That evening: two spoons, one cake, and nobody says a word.¦« Un gâteau pour huit, s’il vous plaît. » « Vous serez combien ? » Un silence. « Deux. » Le soir : deux cuillères, un gâteau, et personne ne dit un mot.
+No name yet¦Sans nom
+The new dish goes round the kitchen. Everyone has to find it a name. Nobody answers: they’re all on their second helping. On the menu, it says: “No name yet. Come and taste.”¦Le nouveau plat fait le tour de la cuisine. Chacun doit lui trouver un nom. Personne ne répond : tout le monde se ressert. Sur la carte, on lit : « Sans nom. Venez goûter. »
+One shoot day a month, outside your busy hours.¦Un jour de tournage par mois, loin du coup de feu.
+A menu that changes every month? Growth is {n} reels a month, for {growth} DT.¦Une carte qui change chaque mois ? Croissance, c’est {n} reels par mois, pour {growth} DT.
+Do we have to close for the shoot?¦Faut-il fermer pendant le tournage ?
+No. We film before you open or in the quiet hours, one corner at a time. No customer is filmed without saying yes.¦Non. Nous tournons avant l’ouverture ou aux heures calmes, un coin à la fois. Aucun client n’est filmé sans avoir dit oui.
+Who prepares the dishes?¦Qui prépare les plats ?
+Your kitchen, because they have to be yours. The list comes with the scripts, so nobody has to improvise on the day.¦Votre cuisine, parce que ce sont les vôtres qu’on doit voir. La liste arrive avec les scripts : le jour même, personne n’improvise.
+Our menu changes often. Does it still work?¦Notre carte change souvent. Ça marche quand même ?
+Yes. Each month starts from what you want to sell that month, and the scripts follow.¦Oui. Chaque mois part de ce que vous voulez vendre ce mois-là, et les scripts suivent.
+And during Ramadan?¦Et pendant Ramadan ?
+We film ahead and write for the evening. In a reel that runs that month, nobody eats in daylight. Talk to us a few weeks before.¦Nous tournons à l’avance, et nous écrivons pour le soir. Dans un reel publié ce mois-là, personne ne mange en plein jour. Parlez-nous-en quelques semaines avant.
+Can we use the photographs on our menu?¦Peut-on utiliser les photos sur notre carte ?
+Yes: on the menu, your website and the delivery apps, at no extra fee. Photographs come with the monthly plans.¦Oui : sur la carte, sur votre site et sur les applis de livraison, sans supplément. Les photos sont comprises dans les formules mensuelles.
+What are you serving next *month?*¦Que servez-vous le mois *prochain ?*
+Tell us about your place. We read every message ourselves.¦Parlez-nous de votre adresse. Nous lisons chaque message nous-mêmes.
+Reels for restaurants and cafés | GECKO Creative Studio¦Reels pour restaurants et cafés | GECKO Creative Studio
+Gecko plans, shoots and edits reels for restaurants, cafés and dessert shops in Tunis. Ten reels a month for {presence} DT, two hooks each.¦Gecko prépare, tourne et monte les reels des restaurants, cafés et pâtisseries à Tunis. Dix reels par mois à {presence} DT, deux accroches chacun.
+## the page for fashion (data/niches.ts)
+On a hanger, a dress says *nothing*¦Sur un cintre, une robe ne dit *rien*
+Reels that show how it moves, before anyone tries it on. We plan them, shoot them and edit them.¦Des reels qui la montrent en mouvement, avant même l’essayage. Nous les préparons, les tournons et les montons.
+Film my collection¦Filmer ma collection
+A month with your *pieces*¦Un mois avec vos *pièces*
+You choose the pieces. You approve every script.¦Vous choisissez les pièces. Vous validez chaque script.
+In your shop, your workshop, or a place we choose together.¦Dans votre boutique, votre atelier, ou un lieu choisi ensemble.
+Ready to post, or to run as an ad on launch day.¦À publier, ou à diffuser en pub le jour du lancement.
+Show one piece, worn¦Montrer une pièce, portée
+Get orders or visits¦Faire commander ou essayer
+Show who makes it¦Montrer qui la fabrique
+Launch the collection¦Lancer la collection
+Three reels, with your *pieces*¦Trois reels, avec vos *pièces*
+Examples. Yours will start from your pieces.¦Des exemples. Les vôtres partiront de vos pièces.
+The bad photo¦La photo ratée
+He takes forty photos of her. Forty times, she holds still. In the next one she laughs, the dress moves, it’s all a blur. That’s the one she keeps.¦Il la prend en photo quarante fois. Quarante fois, elle pose. Sur la suivante, elle rit, la robe bouge, tout est flou. C’est celle-là qu’elle garde.
+The button¦Le bouton
+In the workshop, a hand sews on a button. We follow it for a day: done up in a hurry, undone in a meeting, twisted by nervous fingers. That night, it’s still holding.¦À l’atelier, une main coud un bouton. On le suit toute une journée : fermé en vitesse, ouvert en réunion, tourné par des doigts nerveux. Le soir, il tient toujours.
+The hole in the paper¦Le trou dans le papier
+The night before the launch, paper covers your shop window, with one small hole in it. People stop and look in. Inside, someone is looking back. “Tomorrow, ten o’clock.”¦La veille du lancement, du papier couvre votre vitrine, avec un seul petit trou. On s’arrête, on regarde. À l’intérieur, quelqu’un nous regarde aussi. « Demain, 10 h. »
+One shoot day a month, with the pieces you pick.¦Un jour de tournage par mois, avec les pièces que vous choisissez.
+Just one launch? The Test is three reels and a carousel, once, for {test} DT.¦Un seul lancement ? Le Test, c’est trois reels et un carrousel, une seule fois, pour {test} DT.
+Who wears the clothes?¦Qui porte les vêtements ?
+You, someone from your team, or a model we choose together. A model is paid separately, and you see the price before you decide.¦Vous, quelqu’un de votre équipe, ou un modèle choisi ensemble. Le modèle est payé à part, et vous connaissez le prix avant de décider.
+Where do you film?¦Où tournez-vous ?
+In your shop or your workshop, whenever we can. If a reel needs another place and it has to be rented, you see the price first.¦Dans votre boutique ou votre atelier, chaque fois que c’est possible. Si un reel demande un autre lieu et qu’il faut le louer, vous connaissez le prix avant.
+How many pieces can we show?¦Combien de pièces peut-on montrer ?
+One reel, one leading piece: that’s the one people remember. Others can be in the frame. We set the list with you, along with the scripts.¦Un reel, une pièce principale : c’est celle qu’on retient. D’autres peuvent être dans le cadre. Nous fixons la liste avec vous, en même temps que les scripts.
+When should we talk, before a launch?¦Quand vous contacter avant un lancement ?
+As soon as you have a date. We plan backwards from it: scripts, your yes, the shoot, the edit. If it’s too tight, we’ll tell you.¦Dès que vous avez une date. Nous partons d’elle et remontons : scripts, votre oui, tournage, montage. Si c’est trop juste, nous vous le dirons.
+Can we use the photographs on our online shop?¦Peut-on utiliser les photos sur notre boutique en ligne ?
+Yes, at no extra fee. Photographs come with the monthly plans.¦Oui, sans supplément. Les photos sont comprises dans les formules mensuelles.
+Which piece goes *first?*¦Par quelle pièce on *commence ?*
+Reels for fashion brands | GECKO Creative Studio¦Reels pour marques de mode | GECKO Creative Studio
+Gecko plans, shoots and edits reels for fashion brands and concept stores in Tunis. Ten reels a month for {presence} DT, or a first test at {test} DT.¦Gecko prépare, tourne et monte les reels des marques de mode et concept stores à Tunis. Dix reels par mois à {presence} DT, ou un premier test à {test} DT.
+## the same words on the three pages
+See three ideas¦Voir trois idées
+Ten reels, for example¦Dix reels, par exemple
+Its job¦Sa mission
+The plan that *fits*¦La formule qui vous *va*
 ## search titles and descriptions
 GECKO Creative Studio | Reels and campaigns for brands, Tunis¦GECKO Creative Studio | Reels et campagnes pour les marques, Tunis
 A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from {price} DT.¦Studio de création à Tunis. Gecko prépare, tourne et monte les reels, campagnes et photos des marques, toujours au service d’un objectif précis. Formules mensuelles dès {price} DT.

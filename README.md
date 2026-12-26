@@ -18,6 +18,7 @@ npm run build    # static files in dist/
 | Monthly plans (Presence, Growth, Custom) and the lines under them | `src/data/plans.ts` |
 | How a month works, work around the month, how we work, who it's for | `src/data/offer.ts` |
 | Questions (home and Offer) | `src/data/faq.ts` |
+| The trade pages: Pilates and wellness, food, fashion | `src/data/niches.ts` (words), `src/components/Scene.astro` (drawings) |
 | Every line of the site in French, beside its English | `src/i18n/copy.txt` (one line each: `English¦Français`) |
 | Contact details, Web3Forms key, client workspace address | `src/data/site.ts` |
 | Project types and budget ranges in the enquiry form | `src/data/enquiry.ts` |
@@ -27,7 +28,7 @@ npm run build    # static files in dist/
 | Photographs (the site makes WebP sizes itself) | `src/assets/photos/` |
 | Logo SVGs (lockup, short), stitched gecko | `src/assets/brand/` |
 | Colours, the eight type sizes, boxes, buttons, forms | `src/styles/site.css` (rules at the top) |
-| Pages: home, offer, work, studio, contact, join, privacy | `src/pages/[lang]/` |
+| Pages: home, offer, work, studio, contact, join, privacy; `[niche].astro` makes `/pilates/`, `/food/`, `/fashion/` | `src/pages/[lang]/` |
 | Shared blocks: section head, plans, month, workspace, questions, closing field | `src/components/` |
 | Where enquiries go | `src/scripts/intake.ts` |
 | Motion: section links, reveals, films on screen (no scroll library, no frame loop) | `src/scripts/motion.ts` |

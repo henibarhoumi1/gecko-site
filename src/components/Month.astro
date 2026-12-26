@@ -1,16 +1,18 @@
 ---
-// How a month runs: four steps side by side. A word and a line each.
+// How a month runs: four steps side by side. A word and a line each. A trade's page passes its own four lines.
 import { month } from '../data/offer';
 import { useT } from '../i18n/t';
 import type { Locale } from '../i18n/locales';
-const t = useT((Astro.props as { lang: Locale }).lang);
+interface Props { lang: Locale; lines?: string[] }
+const { lang, lines } = Astro.props;
+const t = useT(lang);
 ---
 <ol class="steps">
   {month.map((s, i) => (
     <li class="rv">
       <p class="n label" aria-hidden="true">{i + 1}</p>
       <p class="head">{t(s.name)}</p>
-      <p class="body">{t(s.line)}</p>
+      <p class="body">{t(lines?.[i] ?? s.line)}</p>
     </li>
   ))}
 </ol>
@@ -18,7 +20,7 @@ const t = useT((Astro.props as { lang: Locale }).lang);
   .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px var(--gap); }
   li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; padding-top: 24px; border-top: 1px solid currentColor; }
   .n { margin-bottom: 24px; }
-  li > .body { max-width: 17em; }
+  li > .body { max-width: 17em; text-wrap: pretty; }
   @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .steps { grid-template-columns: 1fr; gap: 32px; } .n { margin-bottom: 0; } li > .body { max-width: none; } }
 </style>

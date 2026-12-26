@@ -1,7 +1,7 @@
 ---
 // Questions people ask before they start, as the conversation they are: on lilac, the questions are the messages you send,
 // and tapping one brings Gecko's reply. Plain <details>, so it works with a keyboard and without script; one open at a
-// time. Home passes `pick` to show a few; Offer shows them all.
+// time. Home passes `pick` to show a few; Offer shows them all; a trade's page passes its own (`own`).
 import Sh from './Sh.astro';
 import Logo from './Logo.astro';
 import { faq } from '../data/faq';
@@ -9,11 +9,11 @@ import { plans } from '../data/plans';
 import { site } from '../data/site';
 import { useT, money } from '../i18n/t';
 import type { Locale } from '../i18n/locales';
-interface Props { lang: Locale; pick?: number[] }
-const { lang, pick } = Astro.props;
+interface Props { lang: Locale; pick?: number[]; own?: [string, string][] }
+const { lang, pick, own } = Astro.props;
 const t = useT(lang);
 const test = plans.find((p) => p.id === 'test')!;
-const list = pick ? pick.map((i) => faq[i]) : faq;
+const list = own ?? (pick ? pick.map((i) => faq[i]) : faq);
 ---
 <section class="section f-mist" id="faq" aria-labelledby="faq-title">
   <div class="wrap grid fq">
