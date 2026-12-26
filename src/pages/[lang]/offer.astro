@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import Head from '../../components/Head.astro';
 import Sh from '../../components/Sh.astro';
 import Plans from '../../components/Plans.astro';
+import Seasons from '../../components/Seasons.astro';
 import Month from '../../components/Month.astro';
 import Faq from '../../components/Faq.astro';
 import Close from '../../components/Close.astro';
@@ -28,6 +29,8 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguag
       <Plans lang={lang} />
     </div>
   </section>
+
+  <Seasons lang={lang} />
 
   <section class="section f-ink" id="month" aria-labelledby="month-title">
     <div class="wrap">
