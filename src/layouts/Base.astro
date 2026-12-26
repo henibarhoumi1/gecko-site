@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 import { plans } from '../data/plans';
 import { around } from '../data/offer';
+import { pages } from '../data/niches';
 import { useT } from '../i18n/t';
 import { locales, type Locale } from '../i18n/locales';
 interface Props { lang: Locale; title: string; description: string; image?: string; preload?: string; noindex?: boolean; schema?: Record<string, unknown>; org?: boolean }
@@ -13,7 +14,7 @@ const t = useT(lang);
 // The same page in the other languages, for search engines.
 const twin = (l: string) => abs(Astro.url.pathname.replace(/^\/[a-z]{2}(?=\/)/, `/${l}`));
 // The picture shown when the page is shared: its own headline, or the logo (tools/share/render.py).
-const shared = ['offer', 'work', 'studio', 'contact', 'join'];
+const shared = ['offer', 'work', 'studio', 'contact', 'join', ...pages.map((p) => p.id)];
 const slug = Astro.url.pathname.split('/')[2];
 const image = Astro.props.image ?? (shared.includes(slug) && !noindex ? `/og/${slug}-${lang}.jpg` : '/og/home.jpg');
 const abs = (p: string) => new URL(p, Astro.site).href;

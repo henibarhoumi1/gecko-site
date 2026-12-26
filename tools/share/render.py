@@ -11,6 +11,9 @@ PAGES = {
     'studio': 'A studio in Tunis, for brands with *taste*',
     'contact': 'Tell us about your *brand*',
     'join': 'Make the work *with us*',
+    'pilates': 'The hardest part is the *door*',
+    'food': 'They choose before they *sit down*',
+    'fashion': 'On a hanger, a dress says *nothing*',
 }
 copy = dict(l.split('¦') for l in open(f'{root}/src/i18n/copy.txt', encoding='utf-8').read().split('\n') if '¦' in l and not l.startswith('#'))
 star = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C14 32 9 55 0 100C-9 55 -14 32 -23 23C-32 14 -55 9 -100 0C-55 -9 -32 -14 -23 -23C-14 -32 -9 -55 0 -100Z'

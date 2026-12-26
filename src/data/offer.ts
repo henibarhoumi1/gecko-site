@@ -18,11 +18,11 @@ export const principles = [
   { name: 'One place', line: 'Scripts, files and dates in your own workspace.' },
 ];
 
-// Who Gecko works with best.
-export const niches = [
-  { name: 'Wellness', line: 'Pilates studios, coaches, wellness' },
-  { name: 'Food', line: 'Cafés, desserts, restaurants' },
-  { name: 'Fashion', line: 'Labels and concept stores' },
+// Who Gecko works with best. `page`: the trade's own page (data/niches.ts).
+export const niches: { name: string; line: string; page?: string }[] = [
+  { name: 'Wellness', line: 'Pilates studios, coaches, wellness', page: 'pilates' },
+  { name: 'Food', line: 'Cafés, desserts, restaurants', page: 'food' },
+  { name: 'Fashion', line: 'Labels and concept stores', page: 'fashion' },
   { name: 'Beauty', line: 'Salons and beauty brands' },
   { name: 'E-commerce', line: 'Brands that sell online' },
   { name: 'Consumer brands', line: 'Products people buy every week' },

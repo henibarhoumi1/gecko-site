@@ -2,6 +2,7 @@
 // The footer: the stitched gecko, sewn in as it comes into view, then the pages and every way to reach the studio.
 import Logo from './Logo.astro';
 import { site } from '../data/site';
+import { pages } from '../data/niches';
 import { useT } from '../i18n/t';
 import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale }
@@ -33,6 +34,7 @@ const year = new Date().getFullYear();
         <a href={href(lang, 'work')}>{t('Work')}</a>
         <a href={href(lang, 'studio')}>{t('Studio')}</a>
         <a href={href(lang, 'contact')}>{t('Contact')}</a>
+        {pages.map((p) => <a href={href(lang, p.id)}>{t(p.name)}</a>)}
       </div>
       <div class="col">
         <p class="label">{t('More')}</p>
@@ -52,7 +54,7 @@ const year = new Date().getFullYear();
   .sign { width: min(760px, 92%); margin: 0 auto clamp(64px, 8vw, 120px); color: var(--ink); overflow: visible; }
   .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 3400ms cubic-bezier(.6, 0, .3, 1) 200ms; }
   :global(html:not(.js)) .draw, .sign:global(.in) .draw { stroke-dashoffset: 0; }
-  .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--gap); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr) repeat(2, minmax(0, 1fr)); gap: 32px var(--gap); }
   .col { display: grid; gap: 2px; align-content: start; justify-items: start; }
   .col .label { margin-bottom: 10px; }
   .col a { display: inline-flex; align-items: center; gap: .35em; min-height: 36px; text-decoration: none; }
