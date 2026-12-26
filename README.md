@@ -1,7 +1,7 @@
 # GECKO website
 
-The public site for GECKO Creative Studio, Tunis. English, static, built with [Astro](https://astro.build), served by Cloudflare.
-Website V2 (December 2026), in the "paper and ink" identity shared with Gecko's documents.
+The public site for GECKO Creative Studio, Tunis. English and French, static, built with [Astro](https://astro.build), served by Cloudflare.
+Website V2 (December 2026), in the "Powder room" identity shared with Gecko's documents.
 
 ## Run it
 
@@ -18,18 +18,21 @@ npm run build    # static files in dist/
 | Monthly plans (Presence, Growth, Custom) and the lines under them | `src/data/plans.ts` |
 | How a month works, work around the month, how we work, who it's for | `src/data/offer.ts` |
 | Questions (home and Offer) | `src/data/faq.ts` |
+| The trade pages: Pilates and wellness, food, fashion | `src/data/niches.ts` (words), `src/components/Scene.astro` (drawings) |
+| Every line of the site in French, beside its English | `src/i18n/copy.txt` (one line each: `English¦Français`) |
 | Contact details, Web3Forms key, client workspace address | `src/data/site.ts` |
 | Project types and budget ranges in the enquiry form | `src/data/enquiry.ts` |
 | Work: one Markdown file per project | `src/content/work/*.md` (copy `_template.md`; fields in `src/content.config.ts`) |
 | Reels and posters | `public/work/` |
+| The opening's drawn reel, its frames, the workspace covers | `public/work/slot/`, `public/work/covers/` (made by `tools/slot/render.py`) |
 | Photographs (the site makes WebP sizes itself) | `src/assets/photos/` |
 | Logo SVGs (lockup, short), stitched gecko | `src/assets/brand/` |
-| Colours, the seven type sizes, boxes, buttons, forms | `src/styles/site.css` (rules at the top) |
-| Pages: home, offer, work, studio, contact, join, privacy | `src/pages/[lang]/` |
+| Colours, the eight type sizes, boxes, buttons, forms | `src/styles/site.css` (rules at the top) |
+| Pages: home, offer, work, studio, contact, join, privacy; `[niche].astro` makes `/pilates/`, `/food/`, `/fashion/` | `src/pages/[lang]/` |
 | Shared blocks: section head, plans, month, workspace, questions, closing field | `src/components/` |
 | Where enquiries go | `src/scripts/intake.ts` |
 | Motion: section links, reveals, films on screen (no scroll library, no frame loop) | `src/scripts/motion.ts` |
-| Share image (1200×630) | `public/og.png` |
+| Share images (1200×630), one per page and language | `public/og/` (made by `tools/share/render.py`) |
 
 ### Add or publish a project
 
@@ -39,9 +42,16 @@ Copy a file in `src/content/work/`, change the fields, put the reel and poster i
 
 ## Fonts
 
-- **Instrument Serif** (titles, names, emphasis) and **Archivo** (everything you read, normal width): SIL Open Font
-  License, `public/fonts/OFL-*.txt`. Latin subsets, self-hosted. Only the `***` stars use Archivo at 125% width, 900.
-- Arabic: a matching Arabic face is still to choose before the Arabic version.
+- **Instrument Serif** (titles, names, emphasis) and **Instrument Sans** (everything you read): SIL Open Font
+  License, `public/fonts/OFL-*.txt`. Latin subsets, self-hosted.
+
+## Languages
+
+Every page exists at `/en/` and `/fr/`. The code is written in English: `t('Start a project')` looks that exact line up
+in `src/i18n/copy.txt` and returns the page's language. To change a translation, edit its line there. To change an English line,
+change it in the page or data file **and** in the first column of `copy.txt`. A line that is missing stops the build, so a page never
+ships half translated. `*word*` is the stressed word: set in italic.
+`/` opens the language someone chose last time, or their browser's, or English (`src/pages/index.astro`).
 
 ## Enquiries
 
@@ -53,7 +63,7 @@ testing one. "Sent" only shows once the enquiry is saved. If saving fails: with 
 ## Hosting
 
 Cloudflare Workers serves `dist/` (`wrangler.jsonc`) on `gecko-creative.com`. Security headers: `public/_headers`.
-Redirects: `public/_redirects` (`/` to `/en/`, French addresses to English for now, old Services and Packages
+Redirects: `public/_redirects` (old French addresses to their new French page, old Services and Packages
 to Offer, pages of the previous site to the matching page). Build variable `PUBLIC_LIVE=1` on the live build hides draft projects.
 
 The previous site (French and English, pricing, solutions, FAQ…) is kept on the branch `archive/site-v3`.
@@ -70,4 +80,3 @@ The previous site (French and English, pricing, solutions, FAQ…) is kept on th
 
 - A free Web3Forms key in `site.formKey`, so every enquiry is also emailed.
 - The first real projects in `src/content/work/` (the Work page shows a short note until then).
-- French, then Arabic (add the locale in `src/i18n/locales.ts` and the copy; Arabic needs its font).

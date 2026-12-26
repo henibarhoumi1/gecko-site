@@ -1,9 +1,9 @@
 // What Gecko does: the monthly content at the centre, and the work around it (Offer page and home page).
 export const month = [
-  { n: '01', name: 'Plan', line: 'Ideas and scripts. You approve each one before we film.' },
-  { n: '02', name: 'Shoot', line: 'At your place, planned to the shot.' },
-  { n: '03', name: 'Edit', line: 'Two hooks on every reel, so the best opening wins.' },
-  { n: '04', name: 'Deliver', line: 'Ready to post, or to run as an ad.' },
+  { name: 'Plan', line: 'You approve every script.' },
+  { name: 'Shoot', line: 'At your place, planned to the shot.' },
+  { name: 'Edit', line: 'Two hooks. The better one wins.' },
+  { name: 'Deliver', line: 'Ready to post, or run as an ad.' },
 ];
 
 export const around = [
@@ -18,11 +18,11 @@ export const principles = [
   { name: 'One place', line: 'Scripts, files and dates in your own workspace.' },
 ];
 
-// Who Gecko works with best.
-export const niches = [
-  { name: 'Wellness', line: 'Pilates studios, coaches, wellness' },
-  { name: 'Food', line: 'Cafés, desserts, restaurants' },
-  { name: 'Fashion', line: 'Labels and concept stores' },
+// Who Gecko works with best. `page`: the trade's own page (data/niches.ts).
+export const niches: { name: string; line: string; page?: string }[] = [
+  { name: 'Wellness', line: 'Pilates studios, coaches, wellness', page: 'pilates' },
+  { name: 'Food', line: 'Cafés, desserts, restaurants', page: 'food' },
+  { name: 'Fashion', line: 'Labels and concept stores', page: 'fashion' },
   { name: 'Beauty', line: 'Salons and beauty brands' },
   { name: 'E-commerce', line: 'Brands that sell online' },
   { name: 'Consumer brands', line: 'Products people buy every week' },

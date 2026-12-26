@@ -1,56 +1,63 @@
 ---
-// The plans as four cards that read row for row: the name, the price, what you get in one line, three short
-// points, the button. White cards with an ink outline; the recommended plan is lilac; only Custom, the quoted one,
-// is black. Each button opens the enquiry with that plan already chosen. The terms sit under them on the Offer page.
-import { plans, planTerms } from '../data/plans';
+// The plans: three cards that read row for row (name, price, what you get, four short points, the button), then
+// Custom as one line under them, and the way to ask for something in between. White cards; the recommended one carries
+// the soft wash. Each button opens the enquiry with that plan already chosen.
+import { plans, planTerms, between } from '../data/plans';
+import { useT, money } from '../i18n/t';
+import { site } from '../data/site';
 import { href, type Locale } from '../i18n/locales';
 interface Props { lang: Locale; terms?: boolean }
 const { lang, terms = true } = Astro.props;
-const cta = (id: string, name: string) => (id === 'test' ? 'Start with a test' : id === 'custom' ? 'Ask for a quote' : `Choose ${name}`);
+const t = useT(lang);
+const cta = (id: string, name: string) => (id === 'test' ? t('Start with a test') : `${t('Choose')} ${t(name)}`);
+const cards = plans.filter((p) => p.amount);
+const custom = plans.find((p) => p.id === 'custom')!;
+const ask = (pick: string) => `${href(lang, 'contact')}?type=${encodeURIComponent(pick)}`;
 ---
 <div class="plans">
-  {plans.map((p, i) => (
-    <article class:list={['plan rv', { feat: p.featured, 'f-ink': !p.amount }]} style={`--d:${i * 110}ms`}>
+  {cards.map((p) => (
+    <article class:list={['plan rv', { feat: p.featured }]}>
       <header class="hd">
-        <h3 class="pname">{p.name}</h3>
-        {p.tag ? <span class="flag">{p.tag}</span> : <span class="no label">0{i + 1}</span>}
+        <h2 class="head">{t(p.name)}</h2>
+        {p.tag && <span class="flag tag">{t(p.tag)}</span>}
       </header>
-      <p class="price"><span class="num">{p.price}</span><span class="per">{p.per ?? 'for your month'}</span></p>
-      <p class="key">{p.key}</p>
-      <ul class="inc">{p.short.map((it) => <li>{it}</li>)}</ul>
-      <a class:list={['btn', { ghost: !p.featured && !!p.amount, light: p.featured }]} href={`${href(lang, 'contact')}?type=${encodeURIComponent(p.pick)}`}>{cta(p.id, p.name)} <span class="arr" aria-hidden="true">→</span></a>
+      <p class="price"><span class="num">{money(lang, p.price)}</span><span class="per label">{t(p.per!)}</span></p>
+      <p class="key">{t(p.key)}</p>
+      <ul class="inc">{p.short.map((it) => <li>{t(it)}</li>)}</ul>
+      <a class:list={['btn', { ghost: !p.featured }]} href={ask(p.pick)}>{cta(p.id, p.name)} <span class="arr" aria-hidden="true">→</span></a>
     </article>
   ))}
 </div>
+<div class="custom rv">
+  <h2 class="head">{t(custom.name)}</h2>
+  <p class="body">{t(custom.key)}. {t('Quoted for your month.')}</p>
+  <a class="link" href={ask(custom.pick)}>{t('Ask for a quote')} <span aria-hidden="true">→</span></a>
+</div>
+<div class="under rv"><p class="body">{t(between)} <a href={site.whatsapp} rel="noopener">{t('Ask us')}</a>.</p><slot /></div>
 {terms && (
-  <ul class="terms rv" style="--d:100ms">
-    {planTerms.map(([t, d]) => <li><p class="name">{t}</p><p class="body">{d}</p></li>)}
+  <ul class="terms rv">
+    {planTerms.map(([h, d]) => <li><p class="name">{t(h)}</p><p class="body">{t(d)}</p></li>)}
   </ul>
 )}
 <style>
-  .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
-  .plan { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 18px; padding: clamp(22px, 2vw, 30px); border-radius: 24px; box-shadow: inset 0 0 0 1px var(--ink); background: var(--white); color: var(--ink); transition: transform 700ms var(--ease-out-lux), box-shadow 700ms var(--ease-out-lux); }
-  .plan:hover { transform: translateY(-6px); }
-  /* Growth leads with a white card, a firmer ink edge and a soft wash at the top: white first, pastel as a touch. */
-  .plan.feat { background: linear-gradient(180deg, rgba(218, 212, 243, .9) 0, rgba(207, 224, 242, .45) 72px, var(--white) 180px); box-shadow: inset 0 0 0 2px var(--ink); }
-  .feat .flag { background: var(--mist); }
-  .plan.f-ink { background: var(--ink); color: var(--white); box-shadow: none; }
-  .hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 30px; }
-  .pname { font: 400 clamp(28px, 2.3vw, 36px)/1 var(--serif); letter-spacing: -.01em; }
-  .no { opacity: .45; }
-  .flag { font: 500 13px/1 var(--sans); letter-spacing: 0; padding: 8px 12px; border-radius: 999px; background: var(--white); }
-  .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: clamp(18px, 2vw, 34px); }
-  .num { font: 400 clamp(52px, 4.4vw, 72px)/.9 var(--serif); letter-spacing: -.03em; }
-  .per { font-size: 14px; opacity: .65; }
-  .key { padding-top: 16px; border-top: 1px solid var(--hair); font-size: var(--t-name); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
-  .feat .key { border-color: rgba(10, 10, 10, .2); }
-  .f-ink .key { border-color: rgba(255, 255, 255, .18); }
-  .inc { display: grid; gap: 9px; align-content: start; font-size: 15px; line-height: 1.35; }
-  .inc li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: baseline; }
-  .inc li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55; translate: 0 -2px; }
-  .plan .btn { width: 100%; justify-content: space-between; margin-top: 8px; }
-  .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px var(--gap); margin-top: clamp(40px, 4vw, 64px); }
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
+  .plan { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 16px; padding: 40px 36px 36px; border-radius: 28px; box-shadow: var(--sh-1); background: var(--white); }
+  .plan.feat { background: linear-gradient(180deg, #DAD4F3 0%, #E3E5F6 16%, #EEF3FA 32%, #FFFFFF 54%); box-shadow: 0 0 0 1.5px var(--ink), 0 40px 72px -28px rgba(10, 10, 10, .4); }
+  .hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .flag { padding: 8px 12px; border-radius: 999px; background: var(--white); }
+  .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 24px; }
+  .num { font: 400 var(--t-title-s)/.9 var(--serif); letter-spacing: -.025em; }
+  .key { padding-top: 28px; margin-top: 16px; border-top: 1px solid var(--hair); font-size: var(--t-lead); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
+  .inc { display: grid; gap: 14px; align-content: start; line-height: 1.4; }
+  .inc li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; align-items: start; }
+  .inc li::before { content: ''; width: 13px; height: 7px; margin-top: .42em; border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg) scale(.85); }
+  .plan .btn { width: 100%; justify-content: space-between; margin-top: 32px; }
+  .custom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; gap: 8px var(--gap); margin-top: var(--gap); padding: 28px 36px; border-radius: 28px; box-shadow: var(--sh-1); }
+  .under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 24px; }
+  .under p a { display: inline-block; padding-block: 9px; font-weight: 500; }
+  .custom .link { justify-self: start; }
+  .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px var(--gap); margin-top: 64px; }
   .terms li { display: grid; gap: 8px; align-content: start; }
-  @media (max-width: 1180px) { .plans { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 760px) { .plans, .terms { grid-template-columns: 1fr; } .price { margin-top: 6px; } }
+  @media (max-width: 1020px) { .plans, .terms { grid-template-columns: 1fr; } .price { margin-top: 0; } .plan .btn { margin-top: 8px; } }
+  @media (max-width: 700px) { .plan { padding: 24px; } .custom { grid-template-columns: 1fr; padding: 24px; } }
 </style>

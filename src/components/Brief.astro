@@ -1,15 +1,19 @@
 ---
-// The Contact page: a brief in five quick steps, on black. One question at a time, answered with a tap; the brief
-// builds itself on the right as they go. A plan chosen on Offer (?type=…) is carried in and preselects the need. It is saved to the Gecko app like the Contact form
-// (scripts/intake.ts); if saving fails it is handed to WhatsApp instead, and the visitor is told so.
+// The Contact page: a brief in five quick steps, on a white card. One question at a time, answered with a tap; the
+// brief writes itself on the lilac note beside it. A plan chosen on Offer (?type=…) is carried in and ticks the need.
+// Answers are saved in English whatever the language (the team reads them), shown in the visitor's own.
+// It goes to the Gecko app (scripts/intake.ts); if saving fails it is handed to WhatsApp, and the visitor is told so.
+import Stars from './Stars.astro';
 import { em, plain } from '../data/text';
-import Strip from './Strip.astro';
 import { site } from '../data/site';
 import { niches } from '../data/offer';
 import { budgets } from '../data/enquiry';
+import { useT } from '../i18n/t';
 import { href, type Locale } from '../i18n/locales';
-interface Props { lang: Locale; title?: string; lead?: string }
-const { lang, title = 'Tell us about your *brand*', lead = 'Five taps and your name. We read every brief ourselves and reply by email or WhatsApp.' } = Astro.props;
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang);
+const title = t('Tell us about your *brand*');
 const wa = site.whatsapp.replace(/\D/g, '');
 const steps = [
   { key: 'need', q: 'What do you *need?*', hint: 'Pick as many as you like.', multi: true, opts: ['Reels every month', 'A first test', 'A campaign or film', 'Brand identity', 'A website', 'Not sure yet'] },
@@ -17,98 +21,92 @@ const steps = [
   { key: 'goal', q: 'What should it *move?*', hint: 'The one thing that matters most next month.', opts: ['More sales', 'More bookings', 'More followers', 'A launch', 'A new look'] },
   { key: 'budget', q: 'Roughly, the *budget?*', hint: 'In DT. It helps us suggest the right plan.', opts: budgets },
 ];
+const say = Object.fromEntries(['Step {n} of {total}', 'Draft', 'Ready to send', 'Sent', 'Add your name.', 'Add the brand’s name.', 'Add an email or a WhatsApp number so we can reply.', 'Check the email address.', 'Check the WhatsApp number.', 'Pick one to go on.', 'We’ll read it and reply by email or WhatsApp.', 'We couldn’t save it, so it’s ready in WhatsApp instead.', 'Open WhatsApp with your brief', 'and press send, or email it to', 'Your brief', 'Name', 'Email', 'WhatsApp', 'Instagram or website', 'Needs', 'Brand', 'Goal', 'Budget', 'Test', 'Presence', 'Growth', 'Custom'].map((k) => [k, t(k)]));
 ---
-<section class="section first f-ink brief" id="start" aria-labelledby="brief-title">
-  <div class="wrap">
-    <div class="top">
-      <h1 class="title" id="brief-title" tabindex="-1" aria-label={plain(title)} data-split><span set:html={em(title)} /><span class="stars" aria-hidden="true">***</span></h1>
-      <p class="lead rv" style="--d:250ms">{lead}</p>
+<section class="brief" id="start" aria-labelledby="brief-title">
+  <div class="wrap deck">
+    <div class="side">
+      <h1 class="title-s" id="brief-title" tabindex="-1" aria-label={plain(title)}><span set:html={em(title)} /><Stars /></h1>
+      <p class="lead" set:html={em(t('Five taps and your name. We read every brief ourselves and reply by email or WhatsApp.'))} />
+      <aside class="note" aria-label={t('Your brief so far')}>
+        <div class="ch"><span class="head">{t('Your brief')}</span><span class="tag label" data-plan hidden></span><span class="state label" data-state>{t('Draft')}</span></div>
+        <dl class="sum">
+          {[['Needs', 'need'], ['Brand', 'brand'], ['Goal', 'goal'], ['Budget', 'budget'], ['From', 'you']].map(([n, k]) => <div><dt class="label">{t(n)}</dt><dd data-sum={k}></dd></div>)}
+        </dl>
+      </aside>
+      <p class="or"><a class="link" href={site.whatsapp} rel="noopener">{t('Or message us on WhatsApp')} <span aria-hidden="true">→</span></a></p>
     </div>
 
-    <div class="deck rv" style="--d:300ms">
-      <form class="bf" data-brief novalidate data-wa={wa} data-mail={site.email}>
-        <div class="trap" aria-hidden="true"><label for="b-website">Leave this empty</label><input id="b-website" name="botcheck" tabindex="-1" autocomplete="off" /></div>
+    <div class="main">
+      <form class="bf" data-brief novalidate data-wa={wa} data-mail={site.email} data-say={JSON.stringify(say)}>
+        <div class="trap" aria-hidden="true"><label for="b-website">{t('Leave this empty')}</label><input id="b-website" name="botcheck" tabindex="-1" autocomplete="off" /></div>
         <ol class="rail" aria-hidden="true">
-          {['Need', 'Brand', 'Goal', 'Budget', 'You'].map((r, i) => <li class:list={{ on: i === 0 }} data-rail={i}><span class="rn">{i + 1}</span><span class="rl">{r}</span></li>)}
+          {['Need', 'Brand', 'Goal', 'Budget', 'You'].map((r, i) => <li class:list={{ on: i === 0 }} data-rail={i}><i></i><span class="label">{t(r)}</span></li>)}
         </ol>
-        <span class="big-n" aria-hidden="true" data-big>01</span>
-        <p class="count label sr" data-count>Step 1 of 5</p>
+        <p class="sr" data-count aria-live="polite">{t('Step {n} of {total}', { n: 1, total: 5 })}</p>
 
+        <div class="stage">
         {steps.map((s, i) => (
-          <fieldset class:list={['step', { on: i === 0 }]} data-step={i} data-key={s.key} data-multi={s.multi ? '' : undefined}>
-            <legend class="q" set:html={em(s.q)} />
-            <p class="hint caption">{s.hint}</p>
+          <fieldset class:list={['step', { on: i === 0 }]} data-step={i} data-key={s.key}>
+            <legend class="q" set:html={em(t(s.q))} />
+            <p class="hint">{t(s.hint)}</p>
             <div class="chips">
-              {s.opts.map((o, k) => (
-                <label class="chip" style={`--c:${k}`}>
-                  <input type={s.multi ? 'checkbox' : 'radio'} name={s.key} value={o} />
-                  <span>{o}</span>
-                </label>
+              {s.opts.map((o) => (
+                <label class="chip"><input type={s.multi ? 'checkbox' : 'radio'} name={s.key} value={o} data-l={t(o)} /><span>{t(o)}</span></label>
               ))}
             </div>
           </fieldset>
         ))}
 
         <fieldset class="step" data-step="4" data-key="you">
-          <legend class="q" set:html={em('And who are *you?*')} />
-          <p class="hint caption">Email or WhatsApp: one is enough.</p>
+          <legend class="q" set:html={em(t('And who are *you?*'))} />
+          <p class="hint">{t('Email or WhatsApp: one is enough.')}</p>
           <div class="fields">
-            <label class="fl"><span>Your name</span><input name="name" autocomplete="name" required /></label>
-            <label class="fl"><span>Brand</span><input name="brand" autocomplete="organization" required /></label>
-            <label class="fl"><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" /></label>
-            <label class="fl"><span>WhatsApp</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" /></label>
-            <label class="fl wide"><span>Instagram or website <em class="opt">(optional)</em></span><input name="link" autocomplete="url" /></label>
+            <label class="fl"><span>{t('Your name')}</span><input class="input" name="name" autocomplete="name" required /></label>
+            <label class="fl"><span>{t('Brand (field)')}</span><input class="input" name="brand" autocomplete="organization" required /></label>
+            <label class="fl"><span>{t('Email')}</span><input class="input" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" /></label>
+            <label class="fl"><span>{t('WhatsApp')}</span><input class="input" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" /></label>
+            <label class="fl wide"><span>{t('Instagram or website')} <span class="opt">{t('(optional)')}</span></span><input class="input" name="link" autocomplete="url" dir="ltr" /></label>
           </div>
         </fieldset>
 
         <div class="done" data-done hidden tabindex="-1">
-          <p class="q">Brief <em>received.</em></p>
-          <p class="body" data-done-text>We’ll read it and reply by email or WhatsApp.</p>
+          <p class="q" data-saved set:html={em(t('Brief *received.*'))} />
+          <p class="q" data-unsaved hidden set:html={em(t('One last *step*'))} />
+          <p class="lead" data-done-text></p>
+        </div>
         </div>
 
         <p class="err" data-err role="alert"></p>
         <div class="nav" data-nav>
-          <button type="button" class="back" data-back disabled>Back</button>
-          <span class="hint-k label" aria-hidden="true">Enter ↵</span>
-          <button type="button" class="btn" data-next>Next <span class="arr" aria-hidden="true">→</span></button>
-          <button type="submit" class="btn" data-send hidden>Send the brief <span class="arr" aria-hidden="true">→</span></button>
+          <button type="button" class="back" data-back disabled>{t('Back')}</button>
+          <button type="button" class="btn" data-next>{t('Next')} <span class="arr" aria-hidden="true">→</span></button>
+          <button type="submit" class="btn" data-send hidden>{t('Send the brief')} <span class="arr" aria-hidden="true">→</span></button>
         </div>
-        <p class="caption small">What you send goes to the Gecko team only. <a href={href(lang, 'privacy')}>Privacy</a>. Rather write it out? <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
       </form>
-
-      <aside class="card" aria-label="Your brief so far">
-        <div class="ch"><span class="label">Your brief</span><span class="state label" data-state>Draft</span></div>
-        <dl class="sum">
-          <div><dt class="label">Needs</dt><dd data-sum="need">…</dd></div>
-          <div><dt class="label">Brand</dt><dd data-sum="brand">…</dd></div>
-          <div><dt class="label">Goal</dt><dd data-sum="goal">…</dd></div>
-          <div><dt class="label">Budget</dt><dd data-sum="budget">…</dd></div>
-          <div><dt class="label">From</dt><dd data-sum="you">…</dd></div>
-        </dl>
-        <p class="tear caption">Goes straight to the Gecko team. Nobody else sees it.</p>
-        <a class="wa" href={site.whatsapp} rel="noopener">Or message us on WhatsApp <span aria-hidden="true">↗</span></a>
-      </aside>
+      <p class="small">{t('What you send goes to the Gecko team only.')} <a href={href(lang, 'privacy')}>{t('Privacy')}</a>. {t('Rather write it out?')} <a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></p>
     </div>
   </div>
-  <div class="tail"><Strip items={['Start a project', 'Tunis', 'Worldwide', 'Reels with a job']} tone="white" speed={36} tilt={-1.6} rev /></div>
 </section>
 
 <script>
   import { saveLead, track } from '../scripts/intake';
   const form = document.querySelector<HTMLFormElement>('[data-brief]');
   if (form) {
+    const say: Record<string, string> = JSON.parse(form.dataset.say!);
     // A plan chosen on the Offer page arrives as ?type=…: the matching need is ticked and the plan goes with the lead.
     const chosenLabel = new URLSearchParams(location.search).get('type') ?? '';
     const chosen = (['test', 'presence', 'growth', 'custom'].find((id) => chosenLabel.toLowerCase().startsWith(id))) ?? '';
     if (chosen) {
+      const tag = document.querySelector<HTMLElement>('[data-plan]');
+      if (tag) { tag.hidden = false; tag.textContent = say[chosen[0].toUpperCase() + chosen.slice(1)]; }
       const want = chosen === 'test' ? 'A first test' : 'Reels every month';
       const box = form.querySelector<HTMLInputElement>(`input[name="need"][value="${want}"]`);
-      if (box) { box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
+      if (box) { box.checked = true; }
     }
     const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
     const total = steps.length;
     const rail = [...form.querySelectorAll<HTMLElement>('[data-rail]')];
-    const big = form.querySelector<HTMLElement>('[data-big]')!;
     const state = document.querySelector<HTMLElement>('[data-state]');
     const count = form.querySelector<HTMLElement>('[data-count]')!;
     const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
@@ -119,38 +117,40 @@ const steps = [
     const done = form.querySelector<HTMLElement>('[data-done]')!;
     const val = (n: string) => (form.querySelector<HTMLInputElement>(`[name="${n}"]`)?.value ?? '').trim();
     const picked = (n: string) => [...form.querySelectorAll<HTMLInputElement>(`[name="${n}"]:checked`)].map((x) => x.value);
+    const shown = (n: string) => [...form.querySelectorAll<HTMLInputElement>(`[name="${n}"]:checked`)].map((x) => x.dataset.l!).join(', ');
     let at = 0; let started = false;
 
     const paint = () => {
-      const put = (k: string, v: string) => { const d = document.querySelector<HTMLElement>(`[data-sum="${k}"]`); if (d && d.textContent !== (v || '…')) { d.textContent = v || '…'; d.classList.remove('pop'); void d.offsetWidth; if (v) d.classList.add('pop'); } };
-      put('need', picked('need').join(', ')); put('brand', picked('kind')[0] ?? ''); put('goal', picked('goal')[0] ?? ''); put('budget', picked('budget')[0] ?? '');
+      const put = (k: string, v: string) => { const d = document.querySelector<HTMLElement>(`[data-sum="${k}"]`); if (d && d.textContent !== v) { d.textContent = v; d.classList.remove('pop'); void d.offsetWidth; if (v) d.classList.add('pop'); } };
+      put('need', shown('need')); put('brand', shown('kind')); put('goal', shown('goal')); put('budget', shown('budget'));
       put('you', [val('name'), val('brand')].filter(Boolean).join(', '));
-      if (state) state.textContent = picked('need').length && picked('kind').length && picked('goal').length && picked('budget').length && val('name') ? 'Ready to send' : 'Draft';
+      if (state) state.textContent = picked('need').length && picked('kind').length && picked('goal').length && picked('budget').length && val('name') ? say['Ready to send'] : say.Draft;
     };
+    // On a phone the next question may start above the screen: bring the card's top back.
+    const intoView = () => { const top = form.getBoundingClientRect().top; if (top < 60) scrollTo({ top: scrollY + top - 96, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
     const show = (n: number) => {
       steps[at].classList.remove('on'); steps[at].classList.add(n > at ? 'gone' : 'back');
       const was = steps[at]; setTimeout(() => was.classList.remove('gone', 'back'), 700);
       at = n; steps[at].classList.add('on');
       rail.forEach((r, k) => { r.classList.toggle('on', k === at); r.classList.toggle('ok', k < at); });
-      big.textContent = String(at + 1).padStart(2, '0'); big.classList.remove('flip'); void big.offsetWidth; big.classList.add('flip');
-      count.textContent = `Step ${at + 1} of ${total}`;
+      count.textContent = say['Step {n} of {total}'].replace('{n}', String(at + 1)).replace('{total}', String(total));
       back.disabled = at === 0; next.hidden = at === total - 1; send.hidden = at !== total - 1;
-      err.textContent = '';
+      err.textContent = ''; intoView();
       const first = steps[at].querySelector<HTMLInputElement>('input:not([type=hidden])');
       if (first && matchMedia('(pointer: fine)').matches) setTimeout(() => first.focus({ preventScroll: true }), 350);
     };
     const ok = () => {
       const key = steps[at].dataset.key!;
       if (key === 'you') {
-        if (!val('name')) return 'Add your name.';
-        if (!val('brand')) return 'Add the brand’s name.';
+        if (!val('name')) return say['Add your name.'];
+        if (!val('brand')) return say['Add the brand’s name.'];
         const email = val('email'), phone = val('phone');
-        if (!email && !phone) return 'Add an email or a WhatsApp number so we can reply.';
-        if (email && !(form.querySelector<HTMLInputElement>('[name="email"]')!).checkValidity()) return 'Check the email address.';
-        if (phone && phone.replace(/\D/g, '').length < 8) return 'Check the WhatsApp number.';
+        if (!email && !phone) return say['Add an email or a WhatsApp number so we can reply.'];
+        if (email && !(form.querySelector<HTMLInputElement>('[name="email"]')!).checkValidity()) return say['Check the email address.'];
+        if (phone && phone.replace(/\D/g, '').length < 8) return say['Check the WhatsApp number.'];
         return '';
       }
-      return picked(key).length ? '' : 'Pick one to go on.';
+      return picked(key).length ? '' : say['Pick one to go on.'];
     };
     const go = () => { const m = ok(); if (m) { err.textContent = m; return; } if (at < total - 1) show(at + 1); };
     next.addEventListener('click', go);
@@ -166,13 +166,16 @@ const steps = [
     form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && at < total - 1) { e.preventDefault(); go(); } });
 
     const summary = () => [
-      `Brief from the home page: ${val('brand')}`,
+      `Brief from the website: ${val('brand')}`,
       `Name: ${val('name')}`, val('email') && `Email: ${val('email')}`, val('phone') && `WhatsApp: ${val('phone')}`, val('link') && `Instagram / website: ${val('link')}`,
       `Needs: ${picked('need').join(', ')}`, `Brand: ${picked('kind')[0]}`, `Goal: ${picked('goal')[0]}`, `Budget: ${picked('budget')[0]}`,
     ].filter(Boolean).join('\n');
-    const finish = (html: string) => {
-      steps.forEach((s) => s.classList.remove('on')); nav.hidden = true; count.textContent = 'Sent'; rail.forEach((r) => { r.classList.remove('on'); r.classList.add('ok'); }); if (state) state.textContent = 'Sent';
-      done.hidden = false; form.querySelector<HTMLElement>('[data-done-text]')!.innerHTML = html; done.focus({ preventScroll: true });
+    // The same brief in the visitor's own language, for the WhatsApp or email they send themselves.
+    const colon = document.documentElement.lang === 'fr' ? '\u00a0:' : ':';
+    const own = () => [`${say['Your brief']}${colon} ${val('brand')}`, ...([['Name', val('name')], ['Email', val('email')], ['WhatsApp', val('phone')], ['Instagram or website', val('link')], ['Needs', shown('need')], ['Brand', shown('kind')], ['Goal', shown('goal')], ['Budget', shown('budget')]] as const).filter(([, v]) => v).map(([k, v]) => `${say[k]}${colon} ${v}`)].join('\n');
+    const finish = (html: string, saved: boolean) => {
+      steps.forEach((s) => s.classList.remove('on')); nav.hidden = true; count.textContent = saved ? say.Sent : ''; form.querySelector<HTMLElement>('[data-saved]')!.hidden = !saved; form.querySelector<HTMLElement>('[data-unsaved]')!.hidden = saved; rail.forEach((r) => { r.classList.remove('on'); r.classList.add('ok'); }); if (state) state.textContent = saved ? say.Sent : say['Ready to send'];
+      done.hidden = false; intoView(); form.querySelector<HTMLElement>('[data-done-text]')!.innerHTML = html; done.focus({ preventScroll: true });
     };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -185,79 +188,54 @@ const steps = [
         website: val('botcheck'),
       });
       send.disabled = false; delete send.dataset.busy;
-      if (saved) { track('brief_done'); finish('We’ll read it and reply by email or WhatsApp.'); return; }
-      const text = encodeURIComponent(summary());
+      if (saved) { track('brief_done'); finish(say['We’ll read it and reply by email or WhatsApp.'], true); return; }
+      const text = encodeURIComponent(own());
       const waUrl = `https://wa.me/${form.dataset.wa}?text=${text}`;
       open(waUrl, '_blank', 'noopener');
-      finish(`We couldn’t save it, so it’s ready in WhatsApp instead. <a href="${waUrl}" target="_blank" rel="noopener">Open WhatsApp with your brief</a> and press send, or email it to <a href="mailto:${form.dataset.mail}?body=${text}">${form.dataset.mail}</a>.`);
+      finish(`${say['We couldn’t save it, so it’s ready in WhatsApp instead.']} <a href="${waUrl}" target="_blank" rel="noopener">${say['Open WhatsApp with your brief']}</a> ${say['and press send, or email it to']} <a href="mailto:${form.dataset.mail}?body=${text}"><bdi dir="ltr">${form.dataset.mail}</bdi></a>.`, false);
     });
+    paint();
   }
 </script>
 
 <style>
-  .brief { padding-bottom: 0; overflow: hidden; overflow: clip; }
-  .top { display: grid; justify-items: center; gap: clamp(18px, 2vw, 28px); text-align: center; }
-  .top .label { opacity: .6; }
-  .top .title { max-width: 12em; text-wrap: balance; }
-  .top .lead { opacity: .72; max-width: 26em; text-wrap: balance; }
-  .deck { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap); margin-top: clamp(48px, 6vw, 88px); }
-  .bf { position: relative; display: grid; align-content: start; gap: 18px; min-height: 540px; padding: clamp(24px, 3vw, 44px); border-radius: 28px; background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); overflow: hidden; overflow: clip; isolation: isolate; }
+  .brief { padding-top: calc(var(--header) + clamp(32px, 4.5vw, 64px)); padding-bottom: var(--section); overflow-x: clip; }
+  .deck { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
+  .side { display: grid; gap: 24px; justify-items: start; } .side h1 { text-wrap: balance; } .side .lead { max-width: 24em; }
+  .note { width: 100%; margin-top: 16px; padding: 24px 28px 12px; border-radius: 28px; background: var(--mist); }
+  .ch { display: flex; align-items: center; gap: 8px; padding-bottom: 16px; } .ch .head { margin-inline-end: auto; }
+  .state, .tag { white-space: nowrap; padding: 7px 14px; border-radius: 999px; background: var(--white); } .tag { background: var(--ink); color: var(--white); } .tag[hidden] { display: none; }
+  .sum { margin: 0; } .sum div { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 16px; min-height: 52px; padding-block: 10px; border-top: 1px solid var(--hair); }
+  .sum dt { font-weight: 400; } .sum dd { margin: 0; font-weight: 500; line-height: 1.35; } .sum dd:empty::before { content: ''; display: block; width: 44px; height: 6px; border-radius: 6px; background: rgba(10, 10, 10, .1); }
+  .sum dd:global(.pop) { animation: pop 500ms var(--ease-out-lux); } @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+  .or { margin: 0; }
+  .main { position: relative; isolation: isolate; display: grid; gap: 20px; }
+  .bf { position: relative; display: grid; grid-template-rows: auto auto 1fr auto auto; min-height: 580px; padding: clamp(24px, 3vw, 44px); border-radius: 32px; background: var(--white); box-shadow: var(--sh-3); }
   .rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-  .rail li { display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 2px solid rgba(255, 255, 255, .14); font-size: 13px; color: rgba(255, 255, 255, .5); transition: border-color 600ms var(--ease-out-lux), color 600ms var(--ease); }
-  .rail .rn { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px currentColor; font-size: 11px; font-weight: 600; transition: background 500ms var(--ease), color 500ms var(--ease); }
-  .rail li.on { border-color: var(--white); color: var(--white); }
-  .rail li.on .rn { background: var(--white); color: var(--ink); box-shadow: none; }
-  .rail li.ok { border-color: rgba(255, 255, 255, .7); color: rgba(255, 255, 255, .85); }
-  .rail li.ok .rn { background: var(--white); color: var(--ink); box-shadow: none; }
-  .big-n { position: absolute; right: clamp(18px, 2.4vw, 40px); top: clamp(52px, 5vw, 76px); z-index: -1; font: 400 clamp(120px, 13vw, 210px)/.8 var(--serif); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .16); pointer-events: none; }
-  .big-n:global(.flip) { animation: flip 900ms var(--ease-out-lux); }
-  @keyframes flip { from { opacity: 0; transform: translate3d(0, 30px, 0); } }
-  .hint-k { margin-left: auto; opacity: .38; }
+  .rail li { display: grid; gap: 10px; color: rgba(10, 10, 10, .55); transition: color 300ms var(--ease); } .rail .label { font-weight: 400; }
+  .rail i { display: block; height: 4px; border-radius: 4px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 0% 100% no-repeat rgba(10, 10, 10, .1); transition: background-size 600ms var(--ease-out-lux); }
+  .rail li.on, .rail li.ok { color: var(--ink); } .rail li.on .label { font-weight: 500; } .rail li.on i, .rail li.ok i { background-size: 100% 100%; }
   .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .step { display: none; border: 0; padding: 0; margin: 0; min-width: 0; }
-  .step.on { display: grid; gap: 14px; animation: stepIn 800ms var(--ease-out-lux) both; }
-  @keyframes stepIn { from { opacity: 0; transform: translate3d(0, 24px, 0); } }
-  .q { font-family: var(--serif); font-size: clamp(40px, 4.4vw, 72px); line-height: 1; letter-spacing: -.02em; padding: 0; margin-top: clamp(18px, 2.4vw, 40px); }
-  .hint { opacity: .6; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-  .chip { position: relative; cursor: pointer; animation: chipIn 700ms var(--ease-out-lux) both; animation-delay: calc(var(--c) * 55ms + 120ms); }
-  @keyframes chipIn { from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.98); } }
-  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .chip span { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; font-size: 17px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28); transition: background 300ms var(--ease), color 300ms var(--ease), box-shadow 300ms var(--ease), transform 400ms var(--ease-out-lux); }
-  .chip:hover span { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .8); transform: translateY(-2px); }
-  .chip input:checked + span { background: var(--white); color: var(--ink); box-shadow: none; }
-  .chip input:checked + span::before { content: '✓'; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--white); font-size: 11px; }
-  .chip input:focus-visible + span { outline: 2px solid var(--white); outline-offset: 3px; }
-  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px var(--gap); margin-top: 14px; }
-  .fl { display: grid; gap: 8px; font-size: 14px; }
-  .fl span { opacity: .7; } .fl .opt { font-style: normal; opacity: .7; }
-  .fl.wide { grid-column: 1 / -1; }
-  .fl input { min-height: 52px; padding: 0 2px; border: 0; border-bottom: 1.5px solid rgba(255, 255, 255, .3); background: transparent; color: var(--white); font-size: 20px; border-radius: 0; transition: border-color 300ms var(--ease); }
-  .fl input:focus { outline: none; border-color: var(--white); }
-  .err { min-height: 1.4em; color: var(--white); font-size: 15px; }
-  .nav { display: flex; align-items: center; gap: 16px; margin-top: auto; }
-  .back { min-height: 48px; padding: 0 6px; background: none; border: 0; color: var(--white); font-size: 16px; opacity: .7; cursor: pointer; }
-  .back:disabled { opacity: .25; cursor: default; }
-  .nav [hidden] { display: none; }
-  .btn[data-busy] { opacity: .6; pointer-events: none; }
-  .small { opacity: .5; } .small a { color: inherit; }
-  .done { display: grid; gap: 14px; animation: stepIn 900ms var(--ease-out-lux) both; }
-  .done[hidden] { display: none; }
-  .done a { color: var(--white); }
-  .card { display: grid; align-content: start; gap: 18px; padding: clamp(22px, 2.6vw, 36px); border-radius: 28px; background: var(--white); color: var(--ink); }
-  .ch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
-  .state { padding: 6px 10px; border-radius: 999px; background: var(--sand); }
-  .tear { margin-top: 6px; padding-top: 16px; border-top: 1px dashed rgba(10, 10, 10, .35); opacity: .6; }
-  .sum { display: grid; }
-  .sum div { display: grid; gap: 6px; padding-block: 16px; border-bottom: 1px solid var(--hair); }
-  .sum dt { opacity: .55; }
-  .sum dd { font-family: var(--serif); font-size: 24px; line-height: 1.15; }
-  .sum dd:global(.pop) { animation: pop 600ms var(--ease-out-lux); }
-  @keyframes pop { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
-  .wa { align-self: end; font-size: 15px; text-decoration: none; border-bottom: 1px solid currentColor; justify-self: start; }
-  .tail { margin-top: var(--section); padding-block: clamp(26px, 3.4vw, 52px); background: linear-gradient(var(--ink) 50%, var(--white) 50%); color: var(--ink); overflow: hidden; overflow: clip; }
-  @media (max-width: 960px) { .deck { grid-template-columns: 1fr; } .card { display: none; } .bf { min-height: 480px; } }
-  @media (max-width: 620px) { .rail .rl { display: none; } .rail li { justify-content: center; } .hint-k { display: none; } .nav { justify-content: space-between; } }
-  @media (max-width: 560px) { .fields { grid-template-columns: 1fr; } .chip span { min-height: 46px; padding: 0 18px; font-size: 16px; } }
-  @media (prefers-reduced-motion: reduce) { .step.on, .chip, .done, .sum dd:global(.pop) { animation: none; } }
+  .stage { padding-top: clamp(32px, 4vw, 56px); }
+  .step { display: none; border: 0; padding: 0; margin: 0; min-width: 0; } .step.on { display: block; animation: stepIn 600ms var(--ease-out-lux) both; }
+  @keyframes stepIn { from { opacity: 0; transform: translateY(16px); } }
+  .q { font-family: var(--serif); font-size: var(--t-title-s); line-height: 1.04; letter-spacing: -.02em; padding: 0; margin: 0; text-wrap: balance; }
+  .hint { margin: 12px 0 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .chip { position: relative; cursor: pointer; } .chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .chip span { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; box-shadow: var(--sh-1); background: var(--white); transition: background 250ms var(--ease), color 250ms var(--ease), transform 400ms var(--ease-out-lux); }
+  .chip:hover span { background: var(--mist); } .chip:active span { transform: scale(.97); }
+  .chip input:checked + span { background: var(--ink); color: var(--white); } .chip input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin-top: 28px; }
+  .fl { display: grid; gap: 8px; } .fl > span:first-child { font-size: var(--t-label); font-weight: 500; } .fl .opt { font-style: normal; font-weight: 400; } .fl.wide { grid-column: 1 / -1; }
+  .fl .input { border-color: transparent; box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .32); border-radius: 14px; } .fl .input:focus-visible { box-shadow: none; }
+  .err { min-height: 1.5em; margin: 20px 0 12px; } .err:empty { display: block; }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .back { min-height: 48px; padding: 0; background: none; border: 0; color: var(--ink); font: inherit; cursor: pointer; } .back:hover { text-decoration: underline; text-underline-offset: 5px; } .back:disabled { visibility: hidden; }
+  .nav[hidden], .nav [hidden] { display: none; } .btn[data-busy] { opacity: .6; pointer-events: none; }
+  .small { margin: 0; padding-inline: clamp(8px, 3vw, 44px); font-size: var(--t-label); line-height: 1.6; } .small a { display: inline-block; }
+  .done { display: grid; gap: 16px; animation: stepIn 700ms var(--ease-out-lux) both; } .done[hidden], .q[hidden] { display: none; } .done:focus { outline: none; }
+  @media (max-width: 960px) { .deck { grid-template-columns: minmax(0, 1fr); } .side { display: contents; } .side h1 { order: 1; } .side .lead { order: 2; margin-top: -20px; } .main { order: 3; } .note { order: 4; margin-top: 0; } .or { order: 5; } .bf { min-height: 520px; } }
+  @media (max-width: 560px) { .rail li:not(.on) .label { visibility: hidden; } .rail .label { white-space: nowrap; } .ch { flex-wrap: wrap; } .ch .head { flex: 1 0 100%; } .fields { grid-template-columns: 1fr; } .chip span { min-height: 48px; padding: 0 20px; } .bf { border-radius: 28px; } }
+  @media (prefers-reduced-motion: reduce) { .step.on, .done, .sum dd:global(.pop) { animation: none; } }
 </style>

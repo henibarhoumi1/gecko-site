@@ -1,0 +1,124 @@
+---
+// The prices on the home page. On the left, the four plans, name and price always readable; a black bar slides to the
+// one you pick. On the right, what that means: how many reels, the rhythm it gives a thirty-day month, what's in it, and
+// the way to start. The full cards and the terms are on Offer.
+import { plans, between } from '../data/plans';
+import { useT, money } from '../i18n/t';
+import { site } from '../data/site';
+import { href, type Locale } from '../i18n/locales';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang);
+const first = plans.find((p) => p.featured)!.id;
+const n = (p: (typeof plans)[number]) => p.stats[0][0];
+const cta = (p: (typeof plans)[number]) => (p.id === 'test' ? t('Start with a test') : p.amount ? `${t('Choose')} ${t(p.name)}` : t('Ask for a quote'));
+// The days of the month that get a reel, spread evenly.
+const days = (count: number) => Array.from({ length: 30 }, (_, i) => Math.floor(((i + 1) * count) / 30) > Math.floor((i * count) / 30));
+---
+<div class="pick" data-pick>
+  <div class="tabs" role="tablist" aria-label={t('Plans')} aria-orientation="vertical">
+    <span class="bar" data-bar aria-hidden="true"></span>
+    {plans.map((p) => (
+      <button type="button" role="tab" id={`pt-${p.id}`} aria-controls={`pp-${p.id}`} aria-selected={String(p.id === first)} tabindex={p.id === first ? 0 : -1}>
+        <span class="tn">{t(p.name)}{p.tag && <span class="flag">{t(p.tag)}</span>}</span>
+        <span class="tp"><b>{p.amount ? money(lang, p.price) : t(p.price)}</b>{p.per && <small>{t(p.per)}</small>}</span>
+      </button>
+    ))}
+  </div>
+  <div class="panes">
+    {plans.map((p) => (
+      <div class:list={['pane', { on: p.id === first }]} id={`pp-${p.id}`} role="tabpanel" aria-labelledby={`pt-${p.id}`}>
+        <div class="top">
+          <p class="count"><span class="num">{n(p)}</span><span class="unit">{t(p.id === 'test' ? 'reels and a carousel, once' : p.id === 'presence' ? 'reels a month (10)' : 'reels a month')}</span></p>
+          <div class="pace">
+            {p.id === 'test'
+              ? <div class="cal few" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on wide"></i></div>
+              : <div class="cal" aria-hidden="true">{days(parseInt(n(p))).map((d, i) => <i class:list={[{ on: d }]} style={`--i:${i}`}></i>)}</div>}
+            <p class="label">{t(p.pace)}</p>
+          </div>
+        </div>
+        <ul class="in">{p.short.map((s) => <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" /></svg>{t(s)}</li>)}</ul>
+        <a class="btn" href={`${href(lang, 'contact')}?type=${encodeURIComponent(p.pick)}`}>{cta(p)} <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    ))}
+  </div>
+</div>
+<p class="more body">{t(between)} <a href={site.whatsapp} rel="noopener">{t('Ask us')}</a>{t(', or')} <a href={href(lang, 'offer')}>{t('compare the plans')}</a>.</p>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pick]').forEach((el) => {
+    const tabs = [...el.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const bar = el.querySelector<HTMLElement>('[data-bar]')!;
+    const place = () => {
+      const t = tabs.find((x) => x.getAttribute('aria-selected') === 'true')!;
+      bar.style.transform = `translate(${t.offsetLeft}px, ${t.offsetTop}px)`; bar.style.width = `${t.offsetWidth}px`; bar.style.height = `${t.offsetHeight}px`;
+    };
+    const show = (i: number, focus = false) => {
+      tabs.forEach((t, k) => {
+        const on = k === i;
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        el.querySelector(`#${t.getAttribute('aria-controls')}`)!.classList.toggle('on', on);
+        if (on && focus) t.focus();
+      });
+      place();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => {
+        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); }
+      });
+    });
+    new ResizeObserver(place).observe(el); document.fonts?.ready.then(place);
+  });
+</script>
+<style>
+  .pick { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-radius: 32px; background: var(--white); box-shadow: var(--sh-3); overflow: hidden; }
+  .tabs { position: relative; display: grid; align-content: stretch; gap: 4px; padding: 16px; border-inline-end: 1px solid var(--hair); }
+  .bar { position: absolute; left: 0; top: 0; border-radius: 18px; background: var(--ink); transition: transform 460ms var(--ease-out-lux), width 460ms var(--ease-out-lux), height 460ms var(--ease-out-lux); }
+  .tabs button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 112px; padding: 20px 28px; border-radius: 18px; text-align: start; transition: color 240ms linear, background 200ms linear; }
+  .tabs button:hover { background: rgba(10, 10, 10, .035); }
+  .tabs button[aria-selected='true'] { color: var(--white); background: none; }
+  .tabs button:focus-visible { outline-offset: -4px; }
+  .tn { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font: 400 var(--t-head)/1 var(--serif); letter-spacing: -.015em; }
+  .flag { padding: 7px 11px; border-radius: 999px; background: var(--mist); color: var(--ink); font: 500 13px/1 var(--sans); letter-spacing: 0; transition: background 240ms linear; }
+  [aria-selected='true'] .flag { background: var(--white); }
+  .tp { display: grid; justify-items: end; gap: 4px; flex: none; }
+  .tp b { font: 500 24px/1 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .tp small { font-size: 15px; line-height: 1.2; }
+  .panes { display: grid; grid-template-columns: minmax(0, 1fr); padding: 48px 52px 48px; }
+  html:global(:not(.js)) .panes { gap: 64px; } html:global(:not(.js)) .bar { display: none; } html:global(:not(.js)) .tabs button { color: inherit; }
+  html:global(.js) .pane { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 160ms linear, visibility 160ms; }
+  html:global(.js) .pane.on { visibility: visible; opacity: 1; transition: opacity 260ms linear 60ms, visibility 0ms; }
+  .pane { display: grid; grid-template-rows: 1fr auto auto; gap: 36px; }
+  .top { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 24px 48px; }
+  .count { display: grid; gap: 18px; }
+  .num { font: 400 clamp(150px, 15.5vw, 236px)/.74 var(--serif); letter-spacing: -.05em; }
+  .unit { font: 400 var(--t-name)/1.1 var(--serif); max-width: 9em; }
+  /* A month of thirty days; the ones with a reel are filled. */
+  .pace { display: grid; gap: 14px; justify-items: end; }
+  .cal { display: grid; grid-template-columns: repeat(10, minmax(0, 28px)); gap: 6px; }
+  .cal i { aspect-ratio: 9 / 13; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--hair); }
+  .cal i.on { background: var(--mist); box-shadow: none; } .cal i.on:nth-child(3n) { background: var(--powder); }
+  .cal.few { grid-template-columns: repeat(3, 58px) 84px; align-items: end; gap: 10px; } .cal.few i { border-radius: 10px; aspect-ratio: 9 / 16; } .cal.few .wide { aspect-ratio: 4 / 5; background: var(--linen); }
+  @media (prefers-reduced-motion: no-preference) {
+    .pane.on .cal .on { animation: pop 420ms var(--ease-out-lux) backwards; animation-delay: calc(var(--i, 0) * 11ms); }
+    @keyframes pop { from { transform: translateY(12px) scale(.6); opacity: 0; } }
+    .pane.on .num { animation: roll 460ms var(--ease-out-lux); }
+    @keyframes roll { from { translate: 0 .12em; opacity: 0; } }
+  }
+  .in { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; padding-top: 32px; border-top: 1px solid var(--hair); }
+  .in li { display: flex; gap: 10px; line-height: 1.35; } .in svg { flex: none; width: 18px; margin-top: .16em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; align-self: flex-start; }
+  .pane .btn { justify-self: start; min-height: 56px; }
+  .more { margin-top: 48px; padding-inline-start: 44px; } .more a { display: inline-block; padding-block: 9px; }
+  @media (max-width: 1100px) { .panes { padding: 40px 32px; } .top { grid-template-columns: 1fr; } .pace { justify-items: start; } .tabs button { padding: 20px; } }
+  @media (max-width: 860px) {
+    .pick { grid-template-columns: minmax(0, 1fr); border-radius: 28px; }
+    .tabs { grid-template-columns: 1fr 1fr; gap: 4px; padding: 10px; border-inline-end: 0; border-bottom: 1px solid var(--hair); }
+    .tabs button { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 14px; min-height: 108px; padding: 16px; }
+    .tn { font-size: 26px; gap: 6px 8px; } .flag { font-size: 13px; padding: 5px 8px; } .tp { justify-items: start; } .tp b { font-size: 20px; } .tp small { font-size: 13px; }
+    .panes { padding: 32px 24px 24px; } .pane { gap: 28px; } .num { font-size: 44vw; } .in { grid-template-columns: 1fr; gap: 12px; padding-top: 24px; }
+    .pane .btn { width: 100%; justify-content: space-between; } .more { padding-inline-start: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+  :global([lang='fr']) .unit { max-width: 12em; }
+</style>

@@ -1,0 +1,153 @@
+---
+// One page per trade (data/niches.ts): Pilates and wellness, food, fashion. In order: the promise, with the trade drawn in the
+// phone; how a month runs there; what ten reels do; three ideas; the plan; five questions; the way in.
+import Base from '../../layouts/Base.astro';
+import Sh from '../../components/Sh.astro';
+import Scene from '../../components/Scene.astro';
+import Month from '../../components/Month.astro';
+import Faq from '../../components/Faq.astro';
+import Close from '../../components/Close.astro';
+import { pages, type Niche } from '../../data/niches';
+import { plans } from '../../data/plans';
+import { em } from '../../data/text';
+import { useT, money } from '../../i18n/t';
+import { href, locales, type Locale } from '../../i18n/locales';
+export const getStaticPaths = () => locales.flatMap((lang) => pages.map((page) => ({ params: { lang, niche: page.id }, props: { page } })));
+const { page } = Astro.props as { page: Niche };
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const plan = (id: string) => plans.find((p) => p.id === id)!;
+const presence = plan('presence');
+const prices = { test: money(lang, plan('test').price), presence: money(lang, presence.price), growth: money(lang, plan('growth').price), n: plan('growth').stats[0][0] };
+const count = Number(presence.stats[0][0]);
+// The thirty days of a month that get a reel, spread evenly (as on home, components/Pick.astro).
+const days = Array.from({ length: 30 }, (_, i) => Math.floor(((i + 1) * count) / 30) > Math.floor((i * count) / 30));
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: page.questions.map(([q, a]) => ({ '@type': 'Question', name: t(q), acceptedAnswer: { '@type': 'Answer', text: t(a) } })) };
+---
+<Base lang={lang} title={t(page.search[0])} description={t(page.search[1], prices)} schema={schema} preload="/img/iphone-18-pro.webp">
+  <section class="top" aria-labelledby="page-title">
+    <span class="glow" aria-hidden="true"></span>
+    <div class="wrap open">
+      <div class="say">
+        <p class="label">{t(page.name)}</p>
+        <Sh as="h1" size="title" id="page-title" title={t(page.title)} lead={t(page.line)} />
+        <div class="acts">
+          <a class="btn" href={href(lang, 'contact')}>{t(page.button)} <span class="arr" aria-hidden="true">→</span></a>
+          <a class="link" href="#ideas">{t('See three ideas')} <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="phone"><div class="screen"><Scene id={page.id} /></div></div>
+    </div>
+  </section>
+
+  <section class="section f-ink" id="month" aria-labelledby="month-title">
+    <div class="wrap">
+      <Sh id="month-title" title={t(page.month)} />
+      <Month lang={lang} lines={page.steps} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ten-title">
+    <div class="wrap">
+      <h2 class="head" id="ten-title">{t('Ten reels, for example')}</h2>
+      <ul class="ten">
+        {page.ten.map(([n, line], i) => (
+          <li class="rv" style={`--n:${n}`}>
+            <span class="tiles" aria-hidden="true">{Array.from({ length: n }, () => <i class={`c${i}`}><svg viewBox="0 0 24 24"><path d="M8 5.6v12.8L18.6 12z" /></svg></i>)}</span>
+            <p><span class="num">{n}</span> <span class="name">{t(line)}</span></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight" id="ideas" aria-labelledby="ideas-title">
+    <div class="wrap">
+      <Sh id="ideas-title" title={t(page.ideas.title)} lead={t(page.ideas.line)} />
+      <ul class="ideas">
+        {page.ideas.list.map((x, i) => (
+          <li class="rv">
+            <div class="pic"><Scene id={page.id} n={i} /></div>
+            <h3 class="head">{t(x.name)}</h3>
+            <p class="body story" set:html={em(t(x.story))} />
+            <p class="job"><span class="label">{t('Its job')}</span><span class="name">{t(x.job)}</span></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight" id="plan" aria-labelledby="plan-title">
+    <div class="wrap fit">
+      <Sh id="plan-title" title={t('The plan that *fits*')} lead={t(page.plan)} />
+      <div class="pace rv">
+        <div class="cal" aria-hidden="true">{days.map((d) => <i class:list={[{ on: d }]}></i>)}</div>
+        <p class="label">{t(presence.pace)}</p>
+      </div>
+      <article class="card rv">
+        <h3 class="head">{t(presence.name)}</h3>
+        <p class="price"><span class="num">{prices.presence}</span><span class="label">{t(presence.per!)}</span></p>
+        <p class="key">{t(presence.key)}</p>
+        <ul class="inc">{presence.short.map((x) => <li>{t(x)}</li>)}</ul>
+        <a class="btn" href={`${href(lang, 'contact')}?type=${encodeURIComponent(presence.pick)}`}>{t('Choose')} {t(presence.name)} <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <div class="under rv">
+        <p class="body">{t(page.other, prices)}</p>
+        <a class="link" href={href(lang, 'offer')}>{t('See the plans')} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <Faq lang={lang} own={page.questions} />
+
+  <Close lang={lang} title={page.close[0]} line={page.close[1]} />
+</Base>
+<style>
+  .top { position: relative; isolation: isolate; padding-top: calc(var(--header) + clamp(24px, 2.6vw, 40px)); padding-bottom: clamp(64px, 6.6vw, 96px); overflow: clip; }
+  .glow { position: absolute; z-index: -1; right: -10vw; top: 0; width: 90vw; height: 100%; background: radial-gradient(34% 44% at 48% 50%, rgba(218, 212, 243, .85), rgba(218, 212, 243, 0)), radial-gradient(30% 44% at 74% 54%, rgba(207, 224, 242, .95), rgba(207, 224, 242, 0)); }
+  .open { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px clamp(32px, 5vw, 80px); align-items: center; }
+  .say { display: grid; gap: 24px; justify-items: start; } .say .acts { margin-top: 16px; align-items: center; gap: 12px 28px; }
+  .phone { width: clamp(250px, 23vw, 340px); margin-inline-end: clamp(0px, 4vw, 64px); }
+
+  /* Ten reels as ten films side by side, in the groups they work in. */
+  .ten { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 40px clamp(8px, .95vw, 14px); margin-top: 40px; }
+  .ten li { grid-column: span var(--n); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
+  .tiles { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(8px, .95vw, 14px); }
+  .tiles i { display: grid; place-items: center; aspect-ratio: 9 / 16; border-radius: clamp(10px, 1.1vw, 16px); }
+  .c0 { background: var(--mist); } .c1 { background: var(--powder); } .c2 { background: var(--linen); } .c3 { background: var(--ink); color: var(--white); }
+  .tiles svg { width: clamp(16px, 1.9vw, 28px); fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+  .ten p { display: grid; gap: 10px; } .ten .num { font: 400 var(--t-title-s)/.8 var(--serif); letter-spacing: -.03em; } .ten .name { font-size: var(--t-body); line-height: 1.35; max-width: 14em; }
+
+  .ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .ideas li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 16px; padding: 12px 12px 32px; border-radius: 28px; box-shadow: var(--sh-1); }
+  .ideas li > :not(.pic) { margin-inline: 20px; }
+  .pic { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; } .ideas .head { margin-top: 16px; } .story, .under .body, .ten .name { text-wrap: pretty; }
+  .job { display: grid; gap: 4px; margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--hair); } .job .label { font-weight: 400; }
+
+  .fit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'say card' 'pace card' '. under'; grid-template-rows: auto 1fr auto; gap: 40px var(--gap); }
+  .fit > :global(.sh) { grid-area: say; } .fit > :global(.sh + *) { margin-top: 0; }
+  .pace { grid-area: pace; align-self: end; display: grid; gap: 14px; justify-items: start; }
+  .cal { display: grid; grid-template-columns: repeat(10, clamp(22px, 2.5vw, 38px)); gap: 7px; }
+  .cal i { aspect-ratio: 9 / 13; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--hair); }
+  .cal i.on { background: var(--mist); box-shadow: none; } .cal i.on:nth-child(2n) { background: var(--powder); }
+  .card { grid-area: card; display: grid; gap: 16px; padding: 40px 36px 36px; border-radius: 28px; background: linear-gradient(180deg, #DAD4F3 0%, #E3E5F6 16%, #EEF3FA 32%, #FFFFFF 54%); box-shadow: var(--sh-3); }
+  .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 16px; } .price .num { font: 400 var(--t-title-s)/.9 var(--serif); letter-spacing: -.025em; }
+  .key { padding-top: 28px; margin-top: 12px; border-top: 1px solid var(--hair); font-size: var(--t-lead); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
+  .inc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; line-height: 1.4; }
+  .inc li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; } .inc li::before { content: ''; width: 13px; height: 7px; margin-top: .42em; border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg) scale(.85); }
+  .card .btn { justify-content: space-between; margin-top: 24px; }
+  .under { grid-area: under; display: grid; gap: 8px; justify-items: start; padding-inline: 36px; margin-top: -8px; } .under .body { max-width: 30em; }
+
+  @media (max-width: 1020px) { .ideas { grid-template-columns: 1fr; } .ideas li { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr auto; padding: 12px 12px 12px; column-gap: 0; } .pic { grid-row: 1 / -1; aspect-ratio: auto; min-height: 260px; height: 100%; } .job { margin-bottom: 20px; } }
+  @media (max-width: 860px) {
+    .top { padding-bottom: var(--section); } .open { grid-template-columns: 1fr; } .phone { width: min(66vw, 280px); margin: 16px auto 0; }
+    .fit { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'say' 'pace' 'card' 'under'; grid-template-rows: none; } .pace { justify-self: stretch; } .cal { grid-template-columns: repeat(10, minmax(0, 34px)); gap: 5px; }
+    .under { padding-inline: 0; }
+    .ten { grid-template-columns: 1fr; gap: 32px; } .ten li { grid-column: auto; gap: 16px; } .tiles { grid-template-columns: repeat(var(--n), 40px); } .tiles i { border-radius: 9px; } .ten p { display: flex; align-items: baseline; gap: 14px; } .ten .num { min-width: .55em; } .ten .name { max-width: none; }
+  }
+  @media (max-width: 700px) {
+    .say .acts { width: 100%; } .say .link { margin-inline-end: 40%; }
+    .ideas li { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding-bottom: 24px; } .pic { grid-row: auto; aspect-ratio: 4 / 3; min-height: 0; height: auto; } .job { margin-bottom: 0; }
+    .card { padding: 24px; } .inc { grid-template-columns: 1fr; } .price { margin-top: 0; }
+  }
+</style>

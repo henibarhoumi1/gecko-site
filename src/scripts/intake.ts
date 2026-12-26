@@ -15,14 +15,14 @@ const backend = live
       key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFyempxdHlzZWRheGt0enlveHVmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2NTUxOTksImV4cCI6MjEwOTIzMTE5OX0.pN85_gbvJS7r4IYbjWzVWWy6i2DxlxDaHkEkfBjyhNs',
     };
 
-function call(fn: string, body: unknown): Promise<boolean> {
+function call(fn: string, body: unknown, check: (r: Response) => boolean | Promise<boolean> = (r) => r.ok): Promise<boolean> {
   try {
     return fetch(`${backend.url}/rest/v1/rpc/${fn}`, {
       method: 'POST',
       keepalive: true,
       headers: { apikey: backend.key, Authorization: `Bearer ${backend.key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
-    }).then((r) => r.ok, () => false);
+    }).then(check).catch(() => false);
   } catch {
     // Never let counting or saving get in the visitor's way.
     return Promise.resolve(false);
@@ -37,10 +37,13 @@ export function track(kind: EventKind): void {
   void call('count_site_event', { p_kind: kind, p_lang: lang() });
 }
 
+// The app answers with the new lead's id. An empty answer means nothing was saved, so the visitor is sent to WhatsApp instead.
+const saved = async (r: Response) => r.ok && !!(await r.json());
+
 export function saveLead(data: {
   kind: 'brief' | 'contact' | 'lead';
   name?: string; brand?: string; email?: string; phone?: string; message?: string; plan?: string;
   answers?: Record<string, string>; website?: string;
 }): Promise<boolean> {
-  return call('submit_website_lead', { p_data: { ...data, lang: lang(), page: location.pathname } });
+  return call('submit_website_lead', { p_data: { ...data, lang: lang(), page: location.pathname } }, saved);
 }

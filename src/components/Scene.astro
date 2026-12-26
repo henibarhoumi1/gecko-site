@@ -1,0 +1,133 @@
+---
+// The drawings of the trade pages: flat paper shapes in the site's own colours, like the covers in tools/slot/covers.html.
+// `id` alone is the big one, for the phone at the top (390 x 800); with `n` it is the drawing of one idea (400 x 300), in the
+// order of data/niches.ts. Decoration only: the words beside each drawing say everything. Movement stops with reduced motion.
+interface Props { id: string; n?: number }
+const { id, n } = Astro.props;
+const P = '#CFE0F2', M = '#DAD4F3', L = '#F4EEE4', K = '#0A0A0A', W = '#fff';
+const key = n === undefined ? id : `${id}-${n}`;
+const cups = Array.from({ length: 6 }, (_, i) => i * 60 + 12);
+// A dress on its hanger, hook at 0,0.
+const hook = 'M-9 -4V-8a9 9 0 0 1 18 0Q9 1 1 5V12L-31 27M1 12L33 27';
+const dress = 'M-34 26L-20 18Q0 40 20 18L34 26L27 92Q26 106 36 122L78 262Q0 286-78 262L-36 122Q-26 106-27 92Z';
+---
+{n === undefined ? (
+  <svg class="scene" viewBox="0 0 390 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {key === 'pilates' && <>
+      <rect width="390" height="800" fill={M} />
+      <rect y="590" width="390" height="210" fill={L} />
+      <path class="spill" d="M112 590H278L372 800H18Z" fill={W} />
+      <rect x="100" y="196" width="190" height="394" fill={K} />
+      <rect x="112" y="208" width="166" height="382" fill={W} />
+      <g class="leaf"><path d="M112 208H278V590H112Z" fill={K} /><circle cx="256" cy="404" r="9" fill={W} /></g>
+      <g class="shoes" fill={K}><rect x="150" y="672" width="38" height="86" rx="19" /><rect x="202" y="672" width="38" height="86" rx="19" /><path d="M160 716h18M212 716h18" stroke={W} stroke-width="5" stroke-linecap="round" /></g>
+    </>}
+    {key === 'food' && <>
+      <rect width="390" height="800" fill={L} />
+      <g fill={P}>
+        <g transform="rotate(-90 195 400)"><rect x="150" y="196" width="90" height="82" rx="22" /><rect x="150" y="184" width="90" height="16" rx="8" fill={K} /></g>
+        <g transform="rotate(90 195 400)"><rect x="150" y="196" width="90" height="82" rx="22" /><rect x="150" y="184" width="90" height="16" rx="8" fill={K} /></g>
+        <g><rect x="150" y="196" width="90" height="82" rx="22" /><rect x="150" y="184" width="90" height="16" rx="8" fill={K} /></g>
+        <g class="chair"><rect x="150" y="522" width="90" height="82" rx="22" /><rect x="150" y="600" width="90" height="16" rx="8" fill={K} /></g>
+      </g>
+      <circle cx="195" cy="400" r="150" fill={K} />
+      <circle cx="195" cy="400" r="84" fill={W} /><circle cx="195" cy="400" r="58" fill={M} />
+      <path d="M306 360v80M84 360v80M76 360v22q8 10 16 0v-22" fill="none" stroke={W} stroke-width="6" stroke-linecap="round" />
+    </>}
+    {key === 'fashion' && <>
+      <rect width="390" height="800" fill={P} />
+      <rect y="196" width="390" height="12" fill={K} />
+      {[-14, 404].map((x) => <g transform={`translate(${x} 214) scale(1.34)`}><path d={hook} fill="none" stroke={K} stroke-width="4" stroke-linecap="round" /><path d={dress} fill={K} /></g>)}
+      <g transform="translate(195 214) scale(1.34)"><g class="sway"><path d={hook} fill="none" stroke={K} stroke-width="4" stroke-linecap="round" /><path d={dress} fill={W} /><path d="M-31 116Q0 126 31 116" fill="none" stroke={K} stroke-width="4" /></g></g>
+      <rect y="660" width="390" height="140" fill={L} />
+    </>}
+  </svg>
+) : (
+  <svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {key === 'pilates-0' && <>
+      <rect width="400" height="300" fill={P} /><rect y="236" width="400" height="64" fill={L} />
+      <path d="M22 236v-30q0-34 38-40l34-6l44-56q10-12 27-12h92q17 0 28 13l42 55q51 6 51 48v28z" fill={K} />
+      <path d="M122 160l34-44q5-6 13-6h36v50zM219 110h36q9 0 14 6l33 44h-83z" fill={W} />
+      <path d="M150 160a24 24 0 0 1 48 0z" fill={K} /><circle cx="174" cy="131" r="15" fill={K} />
+      {[104, 296].map((x) => <><circle cx={x} cy="238" r="33" fill={L} /><circle cx={x} cy="238" r="27" fill={K} /><circle cx={x} cy="238" r="10" fill={W} /></>)}
+      <path d="M400 74L292 122" stroke={M} stroke-width="26" /><circle cx="281" cy="127" r="19" fill={M} />
+      <path d="M246 88l-8-14M268 84l0-16M226 100l-15-7" stroke={K} stroke-width="5" stroke-linecap="round" />
+    </>}
+    {key === 'pilates-1' && <>
+      <rect width="400" height="300" fill={L} />
+      {[0, 1, 2, 3, 4, 5].map((i) => { const x = 40 + i * 64; return <g>
+        <path d={`M${x - 27} 300v-66q0-27 27-27t27 27v66z`} fill={i % 2 ? P : M} />
+        {i === 3
+          ? <path d={`M${x} 116c26 0 25 26 25 40c0 30 8 46 14 64q-8 10-15 2q-6 12-15 3q-9 10-18 0q-9 9-15-3q-7 8-15-2c6-18 14-34 14-64c0-14-1-40 25-40z`} fill={K} />
+          : <><circle cx={x} cy="148" r="24" fill={K} /><path d={`M${x} 154c20 22 14 62 2 88q-2 4-4 0c-12-26-18-66 2-88z`} fill={K} /><rect x={x - 10} y="162" width="20" height="9" rx="4.5" fill={W} /></>}
+      </g>; })}
+      <path d="M210 74a22 15 -18 1 1 34 7" fill="none" stroke={K} stroke-width="7" stroke-linecap="round" /><path d="M200 48l-9-10M232 38l2-14M262 52l11-8" stroke={K} stroke-width="5" stroke-linecap="round" />
+    </>}
+    {key === 'pilates-2' && <>
+      <rect width="400" height="300" fill={M} /><rect y="262" width="400" height="38" fill={L} />
+      {[0, 1, 2].map((c) => [0, 1].map((r) => { const x = 40 + c * 108, y = 30 + r * 110; return <g>
+        <rect x={x} y={y} width="64" height="90" fill={K} /><path d={`M${x + 8} ${y + 46}h48`} stroke={W} stroke-width="3" />
+        <path d={`M${x} ${y}l-15 9v90l15-9zM${x + 64} ${y}l15 9v90l-15-9z`} fill={W} /><circle cx={x - 10} cy={y + 52} r="2.6" fill={K} /><circle cx={x + 74} cy={y + 52} r="2.6" fill={K} />
+      </g>; }))}
+      <path d="M350 280v-50l9-17v-15h20v15l9 17v50z" fill={W} /><rect x="355" y="186" width="28" height="13" rx="4" fill={K} /><path d="M350 238h38v24h-38z" fill={P} />
+    </>}
+    {key === 'food-0' && <>
+      <rect width="400" height="300" fill={P} /><path d="M400 0v210L250 300H0V214L236 0z" fill={L} />
+      <circle cx="200" cy="150" r="106" fill={M} />
+      {cups.map((a) => <g transform={`rotate(${a} 200 150)`}><path d="M280 150h11" stroke={W} stroke-width="9" stroke-linecap="round" /><circle cx="260" cy="150" r="25" fill={W} /><circle cx="260" cy="150" r="16" fill={K} /></g>)}
+      <g transform="translate(338 240) rotate(-38)"><rect x="-36" y="-30" width="72" height="60" rx="18" fill={W} /><rect x="-36" y="28" width="72" height="13" rx="6.5" fill={K} /></g>
+    </>}
+    {key === 'food-1' && <>
+      <rect width="400" height="300" fill={P} /><rect y="236" width="400" height="64" fill={M} />
+      <rect x="60" y="226" width="280" height="18" rx="9" fill={K} />
+      <path d="M88 226V126q0-12 12-12h200q12 0 12 12v100z" fill={W} /><path d="M88 172h224v18H88z" fill={K} />
+      <path d="M88 128q0-14 12-14h200q12 0 12 14v10q-14 20-28 0q-14 22-28 0q-14 16-28 0q-14 24-28 0q-14 18-28 0q-14 22-28 0q-14 16-28 0q-14 20-28 0z" fill={L} />
+      {[[150, -14], [250, 14]].map(([x, a]) => <g transform={`translate(${x} 116) rotate(${a})`}><path d="M0 8v-62" stroke={K} stroke-width="8" stroke-linecap="round" /><ellipse cy="-68" rx="13" ry="20" fill={K} /></g>)}
+    </>}
+    {key === 'food-2' && <>
+      <rect width="400" height="300" fill={M} />
+      <g transform="rotate(-5 200 160)"><rect x="112" y="34" width="176" height="300" rx="6" fill={W} />
+        <path d="M176 66h48" stroke={K} stroke-width="8" stroke-linecap="round" />
+        {[102, 132, 222, 252].map((y, i) => <path d={`M136 ${y}h${[84, 70, 92, 62][i]}M250 ${y}h14`} stroke={K} stroke-width="6" stroke-linecap="round" />)}
+        <rect x="130" y="152" width="140" height="48" rx="24" fill="none" stroke={K} stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round" /></g>
+      <circle cx="344" cy="226" r="62" fill={K} /><circle cx="344" cy="226" r="40" fill={L} />
+    </>}
+    {key === 'fashion-0' && <>
+      <rect width="400" height="300" fill={L} />
+      {[[60, 40], [146, 40], [60, 156], [146, 156]].map(([x, y]) => <><rect x={x - 34} y={y - 16} width="76" height="106" fill={W} /><g transform={`translate(${x + 4} ${y - 9}) scale(.31)`}><path d={dress} fill={K} /></g><circle cx={x + 4} cy={y - 7} r="6" fill={K} /></>)}
+      <g transform="rotate(9 296 150)"><rect x="212" y="40" width="166" height="214" fill={W} /><rect x="224" y="52" width="142" height="166" fill={M} />
+        <g transform="translate(290 76) rotate(-17) scale(.46)">{[-26, 26].map((d) => <path d={dress} fill={K} opacity=".22" transform={`rotate(${d * 0.55}) translate(${d} 0)`} />)}<path d={dress} fill={K} /><circle cx="6" cy="2" r="20" fill={K} /></g></g>
+    </>}
+    {key === 'fashion-1' && <>
+      <rect width="400" height="300" fill={M} />
+      <path d="M0 0h232v300H0z" fill={L} /><path d="M218 0v300" stroke={K} stroke-width="3" stroke-dasharray="12 9" />
+      <circle cx="150" cy="150" r="78" fill={K} /><circle cx="150" cy="150" r="60" fill="none" stroke={W} stroke-width="3" />
+      {[[132, 132], [168, 132], [132, 168], [168, 168]].map(([x, y]) => <circle cx={x} cy={y} r="9" fill={W} />)}
+      <path d="M132 132L168 168C230 232 262 96 338 84" fill="none" stroke={P} stroke-width="6" stroke-linecap="round" />
+      <path d="M322 104L374 34" stroke={K} stroke-width="7" stroke-linecap="round" /><path d="M334 88l8-11" stroke={M} stroke-width="3" stroke-linecap="round" />
+    </>}
+    {key === 'fashion-2' && <>
+      <rect width="400" height="300" fill={P} /><rect y="256" width="400" height="44" fill={L} />
+      <rect x="54" y="28" width="292" height="228" fill={K} /><rect x="68" y="42" width="264" height="200" fill={W} />
+      <path d="M156 42v200M244 42v200" stroke={L} stroke-width="4" />
+      <circle cx="200" cy="136" r="30" fill={K} /><path d="M176 136q24-24 48 0q-24 24-48 0z" fill={W} /><circle cx="200" cy="136" r="9" fill={K} />
+    </>}
+  </svg>
+)}
+<style>
+  .scene { width: 100%; height: 100%; }
+  .leaf { transform-origin: 112px 399px; transform: scaleX(.34) skewY(7deg); } .spill { transform-origin: 195px 590px; }
+  .chair { transform-origin: 195px 610px; transform: translate(26px, 44px) rotate(-16deg); }
+  .sway { transform-origin: 0 0; transform: rotate(7deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    /* The door opens, hesitates, and opens again. */
+    .leaf { animation: door 9s cubic-bezier(.5, 0, .2, 1) infinite; } .spill { animation: spill 9s cubic-bezier(.5, 0, .2, 1) infinite; } .shoes { animation: step 9s cubic-bezier(.5, 0, .2, 1) infinite; }
+    @keyframes door { 0%, 8% { transform: scaleX(1); } 22%, 32% { transform: scaleX(.8) skewY(2deg); } 40% { transform: scaleX(.94) skewY(.6deg); } 58%, 90% { transform: scaleX(.34) skewY(7deg); } 100% { transform: scaleX(1); } }
+    @keyframes spill { 0%, 8% { opacity: 0; transform: scaleX(.1) translateX(330px); } 22%, 32% { opacity: 1; transform: scaleX(.34) translateX(110px); } 40% { opacity: 1; transform: scaleX(.2) translateX(200px); } 58%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scaleX(.1) translateX(330px); } }
+    @keyframes step { 0%, 60% { transform: none; } 76%, 90% { transform: translateY(-44px); } 100% { transform: none; } }
+    .chair { animation: sit 7s cubic-bezier(.5, 0, .2, 1) infinite; }
+    @keyframes sit { 0%, 30% { transform: translate(26px, 44px) rotate(-16deg); } 52%, 84% { transform: none; } 100% { transform: translate(26px, 44px) rotate(-16deg); } }
+    .sway { animation: sway 3.6s ease-in-out infinite alternate; }
+    @keyframes sway { from { transform: rotate(-7deg) skewX(3deg); } to { transform: rotate(8deg) skewX(-4deg); } }
+  }
+</style>

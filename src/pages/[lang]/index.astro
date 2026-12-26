@@ -1,217 +1,50 @@
 ---
-// Home answers one question: should I talk to them? The promise and the reels in phones; one crossing strip; what a month is, said once in one sentence; the workspace (only here); the prices at a glance; the way in.
-// The steps, the questions, the sectors and the brief each live on their own page (Offer, Studio, Contact).
+// Home, in six moves: one reel, from the job it is given to the job done (Reel); the crossing strips; the workspace; the prices, picked
+// by how many reels you need; five questions as a conversation, on lilac; the way in. Pictures carry it, words stay short.
 import Base from '../../layouts/Base.astro';
 import Sh from '../../components/Sh.astro';
+import Reel from '../../components/Reel.astro';
 import Crossing from '../../components/Crossing.astro';
 import Workspace from '../../components/Workspace.astro';
+import Pick from '../../components/Pick.astro';
+import Faq from '../../components/Faq.astro';
 import Close from '../../components/Close.astro';
 import { plans } from '../../data/plans';
-import { getCollection } from 'astro:content';
-import { href, langPaths, type Locale } from '../../i18n/locales';
+import { useT, money } from '../../i18n/t';
+import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
-// The hero phones keep playing the films Heni directed before Gecko (Heni's call, Dec 2026), whatever their status:
-// they are drafts, so they have no page, card or sitemap entry; the Work page shows the first-films slate instead.
-const work = (await getCollection('work', (p) => !!p.data.poster && !p.filePath?.split('/').pop()?.startsWith('_'))).sort((a, b) => a.data.order - b.data.order);
-const plan = (id: string) => plans.find((p) => p.id === id)!;
-const reels = (id: string) => plan(id).key.replace(' a month', '');
+const t = useT(lang);
+const from = plans.find((p) => p.id === 'presence')!.price;
 ---
-<Base lang={lang} title="GECKO Creative Studio | Reels and campaigns for brands, Tunis" description={`A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from ${plan('presence').price} DT.`} org>
-  <section class="hero gp" aria-labelledby="hero-title">
-    <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="wrap copy">
-      <span class="ast spin hero-ast" aria-hidden="true" style="--s:clamp(48px,5vw,84px)"><svg viewBox="0 0 100 100"><g fill="currentColor"><rect x="46" y="4" width="8" height="92" rx="4"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(45 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(90 50 50)"/><rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(135 50 50)"/></g></svg></span>
-      <h1 class="title" id="hero-title" aria-label="Every reel has a job." data-split>Every reel has a <em>job.</em><span class="stars" aria-hidden="true">***</span></h1>
-      <p class="lead rv" style="--d:120ms">We plan, shoot and edit your brand’s reels, every month.</p>
-      <div class="acts rv" style="--d:180ms">
-        <a class="btn" href={href(lang, 'contact')}>Start a project <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#plans">See the prices</a>
-      </div>
-      {work.length > 0 && <p class="credit caption rv" style="--d:240ms">Films in the phones: directed by Heni Barhoumi before GECKO. <a href={href(lang, 'work')}>See them</a></p>}
-    </div>
-    {work.length > 0 && (
-      <div class="stage" aria-hidden="true" data-in data-stage>
-        <div class="rig">
-          {[1, 2].map((n, k) => {
-            const w = work[n % work.length].data;
-            return (
-              <div class={`unit side s${k + 1}`}><div class="float" style={`--k:${k + 1}`} data-film>
-                <span class="phone"><span class="screen">
-                  <img src={w.poster} alt="" width="720" height="1280" loading="lazy" />
-                  {w.clip && <video muted playsinline loop preload="none" tabindex="-1" data-auto data-src={w.clip}></video>}
-                </span><span class="glare"></span></span>
-              </div></div>
-            );
-          })}
-          <div class="unit main"><div class="float" style="--k:0">
-            <span class="phone">
-              <span class="screen reel" data-cycle="#now">
-                {(work.length >= 4 ? [work[0], ...work.slice(3)] : work).map((p, i) => (
-                  <span class:list={['slide', { on: i === 0 }]} data-slide={p.data.title}>
-                    <img src={p.data.poster} alt="" width="720" height="1280" loading={i === 0 ? 'eager' : 'lazy'} />
-                    {p.data.clip && <video muted playsinline loop preload="none" tabindex="-1" data-src={p.data.clip}></video>}
-                  </span>
-                ))}
-                <span class="hud tl">● Rec</span>
-                <span class="hud br" id="now">{work[0].data.title}</span>
-              </span>
-              <span class="glare"></span>
-            </span>
-          </div></div>
-          <span class="tag-f t1"><i></i>Hook A</span>
-          <span class="tag-f t2"><i></i>Script approved</span>
-          <span class="tag-f t3"><i></i>Shoot day, 9:00</span>
-          <span class="tag-f t4"><i></i>Ready to post</span>
-        </div>
-      </div>
-    )}
-  </section>
+<Base lang={lang} title={t('GECKO Creative Studio | Reels and campaigns for brands, Tunis')} description={t('A creative studio in Tunis. Gecko plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal you can name. Monthly plans from {price} DT.', { price: money(lang, from) })} org preload="/img/iphone-18-pro.webp">
+  <Reel lang={lang} />
+  <Crossing lang={lang} lift to="var(--white)" />
 
-  <Crossing lift to="var(--white)" />
-
-  <section class="section month-h" aria-labelledby="month-h-title">
+  <section class="section ws" id="workspace" aria-labelledby="ws-title">
     <div class="wrap">
-      <h2 class="state" id="month-h-title" data-split>Every month, <em>{reels('presence')}</em> or <em>{reels('growth')},</em> two openings on each, shot at your place and delivered to one workspace.</h2>
-      <div class="state-foot rv" style="--d:300ms">
-        <p class="body measure">You approve every script before we film. The opening that holds people longer decides what we make next month.</p>
-        <a class="link" href={`${href(lang, 'offer')}#month`}>How a month runs <span aria-hidden="true">→</span></a>
-      </div>
+      <Sh id="ws-title" title={t('Your whole month, in one *place*')} center />
+      <div class="ws-app"><Workspace lang={lang} /></div>
     </div>
   </section>
 
-  <section class="section ws f-wash" id="workspace" aria-labelledby="ws-title">
+  <section class="section tight" id="plans" aria-labelledby="plans-title">
     <div class="wrap">
-      <Sh id="ws-title" title="Your whole month, in one *place*" lead="Scripts to approve, shoot days, every file and what’s working. Private to you." center />
-      <div class="ws-app rv" style="--d:150ms"><Workspace /></div>
+      <Sh id="plans-title" title={t('How many reels do you *need?*')} />
+      <Pick lang={lang} />
     </div>
   </section>
 
-  <section class="section prices-h" id="plans" aria-labelledby="plans-title">
-    <div class="wrap">
-      <div class="row-head">
-        <Sh id="plans-title" title="Prices, out in the *open*" lead="Start with a test, then choose a month. Every plan is shaped to the brand in a short proposal." />
-        <a class="link" href={href(lang, 'offer')}>What each plan holds <span aria-hidden="true">→</span></a>
-      </div>
-      <ul class="pr">
-        {plans.map((p, i) => (
-          <li class:list={['pr-row rv', { feat: p.featured }]} style={`--d:${i * 90}ms`}>
-            <a href={`${href(lang, 'offer')}#plans`}>
-              <span class="pr-name">{p.name}{p.tag && <span class="pr-tag">{p.tag}</span>}</span>
-              <span class="pr-key">{p.key}</span>
-              <span class="pr-price"><span class="num">{p.price}</span>{p.amount && <span class="per">{p.per}</span>}</span>
-              <span class="go" aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <Faq lang={lang} pick={[0, 1, 3, 5, 6]} />
 
   <Close lang={lang} title="Your next month starts with a *message*" line="A few questions, two minutes, and we’ll take it from there." />
 </Base>
-
-
 <style>
-  /* Hero: the promise, centred, over three phones playing the work. A soft lilac and beige light sits behind them;
-     small tags float around like notes on a set. The crossing strips run over the bottom of the phones. */
-  .hero-ast { position: absolute; left: clamp(16px, 9vw, 160px); top: clamp(-10px, 1vw, 20px); }
-  .copy { position: relative; }
-  .credit { margin-top: 2px; opacity: .6; text-align: center; font-size: 13px; }
-  .credit a { color: inherit; }
-  @media (max-width: 860px) { .hero-ast { left: auto; right: 12px; top: -30px; --s: 40px !important; } }
-  .hero { position: relative; padding-top: calc(var(--header) + clamp(24px, 3.2vw, 52px)); overflow: hidden; overflow: clip; isolation: isolate; }
-  .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: -1; pointer-events: none; background: linear-gradient(rgba(244, 238, 228, 0), var(--paper)); }
-  .halo i { position: absolute; border-radius: 50%; }
-  .halo i:nth-child(1) { width: 62vw; height: 62vw; left: 4%; top: 30%; background: radial-gradient(closest-side, rgba(218, 212, 243, .8), rgba(218, 212, 243, 0)); }
-  .halo i:nth-child(2) { width: 56vw; height: 56vw; right: 0; top: 38%; background: radial-gradient(closest-side, rgba(207, 224, 242, .85), rgba(207, 224, 242, 0)); }
-  .halo i:nth-child(3) { width: 40vw; height: 40vw; left: 30%; top: 62%; background: radial-gradient(closest-side, rgba(244, 238, 228, 1), rgba(244, 238, 228, 0)); }
-  .copy { display: grid; justify-items: center; gap: clamp(16px, 1.8vw, 26px); text-align: center; }
-  .copy .title { font-size: clamp(54px, 7vw, 124px); text-wrap: balance; max-width: 9.5em; }
-  .copy .lead { max-width: 24em; text-wrap: balance; }
-  .copy .acts { justify-content: center; }
-  /* The phones in 3D: .unit places each phone and spreads the side ones as the hero scrolls away (--p, 0 to 1);
-     .float deals it in. The rig holds still (the cursor tilt and the drift were retired for speed); a light sits on the
-     glass (--gx). */
-  /* The side phones spread as the hero scrolls away, driven by the browser's scroll timeline (no script). */
-  @property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
+  /* The workspace window grows to full size as it comes up the page, driven by the scroll itself. */
   @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) { .stage { animation: spread linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; } }
-    @keyframes spread { to { --p: 1; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .ws-app { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; transform-origin: 50% 0; }
+      @keyframes grow { from { transform: scale(.88); } to { transform: none; } }
+    }
   }
-  .stage { position: relative; display: grid; place-items: center; margin-top: clamp(28px, 3vw, 48px); perspective: 1600px; --p: 0; --rx: 0deg; --ry: 0deg; --gx: 50%; }
-  .rig { position: relative; display: grid; place-items: center; width: min(100%, 980px); transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); }
-  .unit, .float { transform-style: preserve-3d; }
-  .main { position: relative; z-index: 3; width: clamp(200px, 17vw, 270px); transform: translate3d(0, calc(var(--p) * -30px), 80px); }
-  .side { position: absolute; top: 14%; width: clamp(150px, 13.5vw, 214px); }
-  .s1 { left: 9%; z-index: 1; transform: translate3d(calc(var(--p) * -90px), calc(var(--p) * 40px), -110px) rotateY(calc(18deg + var(--p) * 12deg)) rotateZ(-6deg); }
-  .s2 { right: 9%; z-index: 2; transform: translate3d(calc(var(--p) * 90px), calc(var(--p) * 40px), -110px) rotateY(calc(-18deg - var(--p) * 12deg)) rotateZ(6deg); }
-  html:global(.js) .float { opacity: 0; transform: translate3d(0, 110px, -380px) rotateX(14deg); }
-  .stage:global(.in) .float { opacity: 1; transform: none; transition: opacity 900ms var(--ease-lux), transform 1800ms var(--ease-out-lux); }
-  .stage:global(.in) .float[style*="--k:0"] { transition-delay: 150ms; }
-  .stage:global(.in) .float[style*="--k:1"] { transition-delay: 420ms; }
-  .stage:global(.in) .float[style*="--k:2"] { transition-delay: 560ms; }
-  .side .screen video { opacity: 0; transition: opacity 600ms var(--ease); }
-  .side :global(.live) .screen video, .side .float:global(.live) video { opacity: 1; }
-  .glare { position: absolute; z-index: 4; left: 3.86%; right: 3.6%; top: 1.5%; bottom: 1.5%; border-radius: 14.4% / 6.7%; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .2) 48%, rgba(255, 255, 255, .05) 56%, transparent 70%) var(--gx) 0 / 260% 100% no-repeat; mix-blend-mode: screen; }
-  .slide { position: absolute; inset: 0; opacity: 0; }
-  .slide.on { opacity: 1; }
-  .hud { position: absolute; z-index: 5; padding: 6px 9px; border-radius: 999px; background: rgba(10, 10, 10, .62); color: var(--white); font: 600 10px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; overflow: hidden; max-width: calc(100% - 12cqw); }
-  .tl { left: 7cqw; top: 7.4cqw; animation: rec 1.6s steps(2) infinite; }
-  .br { bottom: 6cqw; left: 50%; translate: -50% 0; transition: opacity .22s ease; }
-  @keyframes rec { 50% { color: rgba(255, 255, 255, .5); } }
-  .slide.in { z-index: 2; animation: soft 420ms cubic-bezier(.2, .7, .2, 1) both; }
-  @keyframes soft { from { opacity: 0; transform: scale(1.03); filter: saturate(1.3); } to { opacity: 1; transform: none; filter: none; } }
-  /* Notes on set: small glass tags that float near the phones. */
-  .tag-f { position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: var(--white); box-shadow: 0 0 0 1px rgba(10, 10, 10, .08), 0 18px 30px -18px rgba(10, 10, 10, .35); font: 500 14px/1 var(--sans); white-space: nowrap; transform: translateZ(140px); animation: bob 7s var(--ease-lux) infinite alternate; opacity: 0; transition: opacity 900ms var(--ease) 1400ms; }
-  .stage:global(.in) .tag-f { opacity: 1; }
-  .tag-f i { width: 8px; height: 8px; border-radius: 50%; background: var(--lilac); }
-  .t1 { left: 24%; top: 10%; } .t1 i { background: var(--ink); }
-  .t2 { right: 21%; top: 30%; animation-delay: -2s; } .t2 i { background: var(--mist); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .15); }
-  .t3 { left: 18%; top: 58%; animation-delay: -4s; } .t3 i { background: var(--powder); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .15); }
-  .t4 { right: 25%; top: 64%; animation-delay: -1s; } .t4 i { background: var(--ink); }
-  @keyframes bob { to { translate: 0 -12px; } }
-  @media (max-width: 900px) {
-    .main { width: clamp(190px, 46vw, 270px); }
-    .side { width: clamp(140px, 34vw, 210px); top: 16%; }
-    .s1 { left: -4%; } .s2 { right: -4%; }
-    .t1 { left: 4%; top: 4%; } .t2 { right: 2%; top: 26%; } .t3, .t4 { display: none; }
-  }
-
-  /* Section heads with a link on the right. */
-  .row-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
-  .row-head :global(.sh) { flex: 1 1 520px; }
-
-  /* What a month is: one sentence, given the room of a headline. */
-  .month-h { padding-block: calc(var(--section) * 1.25); }
-  .state { max-width: 19em; font: 400 clamp(36px, 4.4vw, 80px)/1.04 var(--serif); letter-spacing: -.028em; text-wrap: balance; }
-  .state-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; margin-top: clamp(36px, 4vw, 64px); padding-top: 24px; border-top: 1px solid var(--hair); }
-  .state-foot .body { max-width: 34em; opacity: .78; }
-
-  /* The workspace sits on the soft wash, the one pastel field on the page. */
-  .f-wash { background: var(--wash); }
-
-  /* Prices at a glance: one row per plan, the figure set large on the right. The details live on Offer. */
-  .pr { margin-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--ink); }
-  .pr-row a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1fr) 40px; align-items: baseline; gap: 12px var(--gap); padding: clamp(20px, 2.2vw, 34px) clamp(4px, .8vw, 12px); border-bottom: 1px solid var(--hair); text-decoration: none; transition: background 500ms var(--ease); }
-  .pr-row a:hover { background: var(--linen); }
-  .pr-row.feat a { background: var(--mist); }
-  .pr-row.feat a:hover { background: var(--lilac-d); }
-  .pr-name { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font: 400 var(--t-head)/1 var(--serif); letter-spacing: -.02em; }
-  .pr-tag { padding: 5px 10px; border-radius: 999px; background: var(--white); font: 500 12px/1 var(--sans); letter-spacing: 0; }
-  .pr-key { opacity: .75; }
-  .pr-price { display: flex; align-items: baseline; gap: 10px; justify-content: flex-end; }
-  .pr-price .num { font: 400 clamp(34px, 3.4vw, 58px)/1 var(--serif); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .pr-price .per { font-size: 14px; opacity: .65; white-space: nowrap; }
-  .go { justify-self: end; transition: transform 400ms var(--ease-out-lux); }
-  .pr-row a:hover .go { transform: translateX(4px); }
-  @media (max-width: 760px) {
-    .pr-row a { grid-template-columns: minmax(0, 1fr) auto; }
-    .pr-key { grid-column: 1; grid-row: 2; }
-    .pr-price { grid-column: 2; grid-row: 1 / span 2; align-self: center; flex-direction: column; align-items: flex-end; gap: 4px; }
-    .go { display: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) { .tag-f, .tl { animation: none; } }
 </style>

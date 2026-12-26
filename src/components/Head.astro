@@ -1,0 +1,14 @@
+---
+// The top of every page but home: the page headline, one lead, and the actions if there are any.
+import Sh from './Sh.astro';
+interface Props { title: string; lead?: string; id?: string }
+const { title, lead, id } = Astro.props;
+---
+<header class="wrap ph-head">
+  <div class="say"><Sh as="h1" size="title" id={id} title={title} lead={lead} />{Astro.slots.has('default') && <div class="acts"><slot /></div>}</div>
+</header>
+<style>
+  .ph-head { padding-top: calc(var(--header) + clamp(32px, 4.5vw, 64px)); isolation: isolate; }
+  .say { display: grid; gap: 40px; justify-items: start; } .say :global(.sh + *) { margin-top: 0; }
+  @media (max-width: 860px) { .say { gap: 28px; } }
+</style>
