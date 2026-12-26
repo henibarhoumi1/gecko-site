@@ -1,5 +1,5 @@
 ---
-// The offers that aren't monthly: two white cards, in the same shape as the plans above them.
+// The offers that aren't monthly: the words on the left, a white card in the shape of the plans on the right.
 import Sh from './Sh.astro';
 import { seasons } from '../data/seasons';
 import { useT, money } from '../i18n/t';
@@ -10,9 +10,9 @@ const t = useT(lang);
 const ask = (pick: string) => `${href(lang, 'contact')}?type=${encodeURIComponent(pick)}`;
 ---
 <section class="section" id="seasons" aria-labelledby="seasons-title">
-  <div class="wrap">
-    <Sh id="seasons-title" title={t('One season, or one *country*')} lead={t('Two ways to work with us without a monthly plan.')} />
-    <div class="two">
+  <div class="wrap side">
+    <Sh id="seasons-title" title={t('One brand, one *season*')} lead={t('A story people follow, episode after episode.')} />
+    <div class="cards">
       {seasons.map((s) => (
         <article class="card rv" id={s.id}>
           <h3 class="head">{t(s.name)}</h3>
@@ -26,7 +26,8 @@ const ask = (pick: string) => `${href(lang, 'contact')}?type=${encodeURIComponen
   </div>
 </section>
 <style>
-  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 5vw, 64px); }
+  .side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--gap); align-items: center; }
+  .cards { display: grid; gap: var(--gap); }
   .card { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 16px; padding: 40px 36px 36px; border-radius: 28px; box-shadow: var(--sh-1); background: var(--white); scroll-margin-top: calc(var(--header) + 24px); }
   .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 24px; }
   .num { font: 400 var(--t-title-s)/.9 var(--serif); letter-spacing: -.025em; }
@@ -35,6 +36,6 @@ const ask = (pick: string) => `${href(lang, 'contact')}?type=${encodeURIComponen
   .inc li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; align-items: start; }
   .inc li::before { content: ''; width: 13px; height: 7px; margin-top: .42em; border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg) scale(.85); }
   .card .btn { width: 100%; justify-content: space-between; margin-top: 32px; }
-  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } .price { margin-top: 0; } .card .btn { margin-top: 8px; } }
+  @media (max-width: 860px) { .side { grid-template-columns: 1fr; } .price { margin-top: 0; } .card .btn { margin-top: 8px; } }
   @media (max-width: 700px) { .card { padding: 24px; } }
 </style>
