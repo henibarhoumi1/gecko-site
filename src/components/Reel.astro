@@ -1,0 +1,133 @@
+---
+// The opening of the home page, in one move. The headline reads straight across the phone, line by line, where the Pilates reel plays; then the
+// food and fashion reels slide out from behind it, and the answer each one gets lands on it. Films: tools/reel.
+// What travels is written as one transform per element from a single eased scroll value; the loop sleeps when the page rests.
+import Stars from './Stars.astro';
+import { em, plain } from '../data/text';
+import { useT } from '../i18n/t';
+import { href, type Locale } from '../i18n/locales';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang);
+const reels = [
+  { id: 'food', name: 'Food', says: '“We’re going.”' },
+  { id: 'pilates', name: 'Pilates', says: 'I’m in. Saturday, 10:00.' },
+  { id: 'fashion', name: 'Fashion', says: 'Still available?' },
+];
+---
+<section class="film" data-reel aria-labelledby="hero-title">
+  <div class="stage" data-stage>
+    <span class="glow" aria-hidden="true"></span>
+    <h1 id="hero-title" class="h" aria-label={t('We run your content, from A to Z.')}>
+      <span class="l" data-hl>{t('We run')}<br />{t('content,')}</span> <span class="r" data-hr>{t('your')}<br /><Fragment set:html={em(t('A to *Z.*'))} /><Stars /></span>
+    </h1>
+    <p class="two title-s" aria-label={plain(t('Content people *answer.*'))}><span set:html={em(t('Content people *answer.*'))} /></p>
+
+    {reels.map((r, i) => (
+      <div class:list={['one', { main: i === 1 }]} style={`--i:${i}`} data-one>
+        <span class="phone" aria-hidden="true"><span class="screen"><img src={`/work/reels/${r.id}.webp`} alt="" width="540" height="960" fetchpriority={i === 1 ? 'high' : 'low'} /><video muted playsinline loop preload="none" tabindex="-1" data-src={`/work/reels/${r.id}.mp4`}></video></span></span>
+        <span class="says" aria-hidden="true">{t(r.says)}</span>
+        <a class="par to" href={href(lang, r.id)}>{t(r.name)}</a>
+      </div>
+    ))}
+
+    <div class="foot" data-foot>
+      <p class="lead">{t('The ideas, the shoots, the edits, the results. One team, and one place to follow it all.')}</p>
+      <div class="acts">
+        <a class="btn" href={href(lang, 'contact')}>{t('Start a project')} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="link" href="#portal">{t('See how it works')} <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+  const soft = (x: number) => x * x * (3 - 2 * x);
+  document.querySelectorAll<HTMLElement>('[data-reel]').forEach((film) => {
+    const $ = (q: string) => film.querySelector<HTMLElement>(q)!;
+    const stage = $('[data-stage]'), hl = $('[data-hl]'), hr = $('[data-hr]'), foot = $('[data-foot]');
+    const ones = [...film.querySelectorAll<HTMLElement>('[data-one]')], vids = ones.map((o) => o.querySelector('video')!);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, saving = !!(navigator as any).connection?.saveData;
+    const play = (i: number, on: boolean) => { const v = vids[i]; if (still || saving || on === !v.paused) return; if (!on) return v.pause(); if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); };
+
+    let W = 0, H = 0, top = 0, len = 1, small = false, pw = 0;
+    const measure = () => { top = film.getBoundingClientRect().top + scrollY; W = stage.clientWidth; H = stage.clientHeight; len = Math.max(1, film.offsetHeight - H); small = W <= 860; pw = ones[1].offsetWidth; };
+    const render = (p: number) => {
+      // the promise folds back behind the phone, the two other reels come out of it
+      const fold = soft(clamp(p / 0.42)), fade = 1 - clamp((p - 0.12) / 0.24), out = soft(clamp((p - 0.2) / 0.5));
+      hl.style.translate = small ? `0 ${-fold * 24}px` : `${fold * 46}% 0`; hr.style.translate = small ? `0 ${-fold * 24}px` : `${fold * -46}% 0`;
+      [hl, hr, foot].forEach((el) => { el.style.opacity = String(fade); el.style.visibility = fade < 0.02 ? 'hidden' : 'visible'; });
+      const s = mix(1, small ? 0.8 : 0.78, out), gap = small ? pw * 0.7 : Math.min(pw * 1.12, W * 0.3);
+      ones.forEach((el, i) => {
+        const d = i - 1, k = d ? s * mix(0.9, small ? 0.86 : 1, out) : s;
+        el.style.transform = `translate3d(${(d * gap * out).toFixed(1)}px,${(out * (H * 0.035 + (d ? H * 0.02 : 0))).toFixed(1)}px,0) rotate(${(d * 5 * out).toFixed(2)}deg) scale(${k.toFixed(4)})`;
+        if (d) el.style.visibility = out < 0.01 ? 'hidden' : 'visible';
+      });
+      film.classList.toggle('three', p > 0.5); film.classList.toggle('said', p > 0.62);
+      const near = scrollY < top + film.offsetHeight; play(1, near); play(0, near && out > 0.01); play(2, near && out > 0.01);
+    };
+    const goal = () => { const p = clamp((scrollY - top) / len); return still ? (p < 0.35 ? 0 : 1) : p; };
+    let cur = 0, raf = 0, last = 0;
+    const tick = (now: number) => { const g = goal(), dt = Math.min(64, now - last || 16); last = now; cur = still || Math.abs(g - cur) < 0.0008 ? g : cur + (g - cur) * (1 - Math.exp(-dt / 90)); render(cur); raf = cur === g ? 0 : requestAnimationFrame(tick); };
+    const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    const fit = () => { measure(); cur = goal(); render(cur); };
+    const start = () => { fit(); addEventListener('scroll', wake, { passive: true }); addEventListener('resize', fit); };
+    start(); document.fonts?.ready.then(fit);
+  });
+</script>
+
+<style>
+  .film { position: relative; }
+  html:global(.js) .film { height: 230svh; }
+  .stage { --ph: min(76svh, 720px, 62vw); --pw: calc(var(--ph) * .48625); --w: min(16.6vw, 31svh, 300px); --gap2: clamp(20px, 2.6vw, 44px);
+    position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; overflow: clip; isolation: isolate; background: var(--white); }
+  .glow { position: absolute; z-index: -1; left: 50%; top: 54%; width: 110vw; height: 100svh; translate: -50% -50%; background: radial-gradient(40% 46% at 50% 50%, var(--linen), rgba(244, 238, 228, 0)); }
+
+  .h { margin: 0; font: 400 var(--w)/.86 var(--serif); letter-spacing: -.035em; }
+  .l, .r { position: absolute; z-index: 1; top: calc(50% + var(--header) * .3); width: calc(50% - var(--pw) / 2 - var(--gap2) - var(--m) * .5); transform: translateY(-60%); white-space: nowrap; }
+  .l { inset-inline-end: calc(50% + var(--pw) / 2 + var(--gap2)); text-align: end; }
+  .r { inset-inline-start: calc(50% + var(--pw) / 2 + var(--gap2)); }
+  .h :global(.stars svg) { width: .34em; inset-inline-start: .02em; }
+  /* Longer words (French) are set a little smaller so they never touch the edge. */
+  .h { font-size: calc(var(--w) * .74); } :global([lang='fr']) .h { font-size: calc(var(--w) * .66); }
+  .two { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--header) + 2.6svh); text-align: center; font-size: min(var(--t-title-s), 8.6svh); opacity: 0; translate: 0 24px; transition: opacity 240ms linear, translate 600ms var(--ease-out-lux); }
+  .three .two { opacity: 1; translate: 0 0; }
+
+  .one { position: absolute; z-index: 3; left: calc(50% - var(--pw) / 2); top: calc(50% + var(--header) * .42 - var(--ph) / 2); width: var(--pw); will-change: transform; }
+  .main { z-index: 5; } .one:not(.main) { visibility: hidden; }
+  .phone::before { box-shadow: 0 2px 6px rgba(10, 10, 10, .12), 0 30px 50px -18px rgba(10, 10, 10, .34); }
+  /* What each reel brings: a message, popping in one after the other. */
+  .says { position: absolute; z-index: 6; left: 50%; bottom: 6%; padding: .62em 1em .68em; border: 2.5px solid var(--ink); border-radius: 1.4em; border-end-start-radius: .3em; background: var(--white); color: var(--ink); font: 600 24px/1.1 var(--sans); letter-spacing: -.02em; white-space: nowrap; translate: -50% 0; opacity: 0; scale: .6; transform-origin: 0 100%; transition: opacity 140ms linear, scale 480ms cubic-bezier(.2, 1.4, .4, 1); transition-delay: calc(var(--i) * 130ms); }
+  .main .says { background: var(--button); }
+  .said .says { opacity: 1; scale: 1; }
+  .to { position: absolute; left: 50%; top: calc(100% + 6px); display: inline-flex; align-items: center; min-height: 48px; font-size: 34px; text-decoration: none; translate: -50% 0; opacity: 0; visibility: hidden; transition: opacity 240ms linear, visibility 240ms; }
+  .three .to { opacity: 1; visibility: visible; } .to:hover { font-style: italic; }
+
+  .foot { position: absolute; z-index: 6; left: 0; right: 0; bottom: clamp(24px, 5svh, 56px); max-width: var(--page); margin-inline: auto; padding-inline: var(--m); display: flex; align-items: end; justify-content: space-between; gap: 24px; pointer-events: none; }
+  .foot > * { pointer-events: auto; }
+  .foot .lead { max-width: min(21em, 50vw - var(--pw) / 2 - var(--m) - 24px); } .foot .acts { align-items: center; gap: 12px 28px; }
+  @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+    .h .l { animation: from-l 1000ms var(--ease-out-lux); } .h .r { animation: from-r 1000ms var(--ease-out-lux); }
+    @keyframes from-l { from { translate: 34% 0; } } @keyframes from-r { from { translate: -34% 0; } }
+  }
+  @media (min-width: 861px) and (max-width: 1140px) { :global([lang='fr']) .h :global(.stars) { display: none; } }
+  @media (min-width: 861px) and (max-width: 1240px) { .foot .acts { flex-direction: column; align-items: flex-end; } }
+  @media (max-width: 860px) {
+    /* Headline, phone, buttons: the phone takes exactly the room the other two leave. */
+    .stage { --hf: min(18.5vw, 10svh); --top: calc(var(--header) + 3.6svh + var(--hf) * 1.86); --ph: min(100svh - var(--top) - 158px, 124vw); }
+    .one { top: var(--top); }
+    .h, :global([lang='fr']) .h { position: absolute; inset: calc(var(--header) + 1.5svh) var(--m) auto; font-size: calc(var(--hf) * .92); line-height: .92; display: flex; justify-content: center; gap: .2em; }
+    :global([lang='fr']) .h { font-size: calc(var(--hf) * .84); }
+    .l, .r { position: static; width: auto; transform: none; } .h .l { text-align: end; } .h .r { text-align: start; }
+    .two { font-size: calc(var(--hf) * .78); text-wrap: balance; padding-inline: var(--m); line-height: .95; }
+    .says { font-size: 21px; } .one:not(.main) .says { bottom: calc(100% + 10px); } .one:first-of-type .says { translate: -26% 0; } .one:last-of-type .says, .one.main + .one .says { translate: -76% 0; border-radius: 1.4em; border-end-end-radius: .3em; transform-origin: 100% 100%; } .to { font-size: 30px; }
+    .foot { flex-direction: column; align-items: stretch; text-align: center; gap: 12px; bottom: 20px; }
+    .foot .lead { max-width: none; font-size: var(--t-body); text-wrap: balance; }
+    .foot .acts { flex-wrap: nowrap; justify-content: center; gap: 18px; } .foot .btn { flex: none; font-size: 16px; white-space: nowrap; padding-inline: 18px; } .foot .acts span[aria-hidden] { display: none; } .foot .link { flex: none; font-size: 16px; }
+    @media (max-width: 370px) { .foot :is(.btn, .link) { font-size: 15px; } .foot .btn { padding-inline: 16px; } }
+  }
+  html:global(:not(.js)) .two { display: none; }
+  @media (prefers-reduced-motion: reduce) { .stage * { transition-duration: 1ms !important; transition-delay: 0ms !important; animation: none !important; } }
+</style>

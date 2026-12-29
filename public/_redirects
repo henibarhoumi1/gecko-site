@@ -1,14 +1,15 @@
-# The home address goes to the English site.
-/ /en/ 301
-# English only for now (Dec 2026): French addresses go to the English page until the French version is back.
-/fr/ /en/ 302
-/fr/work/* /en/work/:splat 302
-/fr/about/ /en/studio/ 302
-/fr/pricing/ /en/offer/ 302
-/fr/contact/ /en/contact/ 302
-/fr/privacy/ /en/privacy/ 302
-/fr/join/ /en/join/ 302
-/fr/* /en/ 302
+# The home address (/) picks the language itself: src/pages/index.astro.
+# French pages of the previous site, now named differently.
+/fr/pricing/ /fr/offer/ 301
+/fr/offers/ /fr/offer/ 301
+/fr/process/ /fr/offer/ 301
+/fr/about/ /fr/studio/ 301
+/fr/apply/ /fr/contact/ 301
+/fr/faq/ /fr/offer/ 301
+/fr/brand-world/ /fr/offer/ 301
+/fr/solutions/ /fr/offer/ 301
+/fr/solutions/* /fr/offer/ 301
+/fr/creators/ /fr/join/ 301
 # Pages of the previous site, now named differently.
 /en/pricing/ /en/offer/ 301
 /en/offers/ /en/offer/ 301
@@ -28,3 +29,13 @@
 /en/work/chatgpt-fad-meni/ /en/work/ 302
 /en/work/sad-vs-happy/ /en/work/ 302
 /en/work/us-vs-the-world/ /en/work/ 302
+/fr/packages/ /fr/offer/ 301
+/fr/services/ /fr/offer/ 301
+/fr/work/atef-the-chef/ /fr/work/ 302
+/fr/work/chatgpt-fad-meni/ /fr/work/ 302
+/fr/work/sad-vs-happy/ /fr/work/ 302
+/fr/work/us-vs-the-world/ /fr/work/ 302
+# The old share image.
+/og.png /og/home.jpg 301
+# There is no Arabic version.
+/ar/* /en/ 302

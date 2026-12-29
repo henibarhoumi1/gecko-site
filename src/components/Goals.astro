@@ -1,0 +1,35 @@
+---
+// What the content is for: one goal a row, set large, with what we make for it and, on home, what we watch. A trade's page
+// passes its own. The name slides a little and the line fills in as the row comes on screen.
+import type { Goal } from '../data/offer';
+import { em } from '../data/text';
+import { useT } from '../i18n/t';
+import type { Locale } from '../i18n/locales';
+interface Props { lang: Locale; list: Goal[] }
+const { lang, list } = Astro.props;
+const t = useT(lang);
+---
+<ul class:list={['goals', { w: list.some((x) => x.watch) }]}>
+  {list.map((x) => (
+    <li data-in>
+      <h3 class="g" set:html={em(t(x.name))} />
+      <p class="body">{t(x.line)}</p>
+      {x.watch && <p class="watch"><span class="label">{t('We watch')}</span><span>{t(x.watch)}</span></p>}
+    </li>
+  ))}
+</ul>
+<style>
+  li { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 12px var(--gap); align-items: baseline; padding-block: clamp(26px, 2.6vw, 40px); border-top: 1px solid rgba(10, 10, 10, .2); }
+  .w li { grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr); }
+  li:last-child { border-bottom: 1px solid rgba(10, 10, 10, .2); }
+  li::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--ink); transform-origin: 0 50%; }
+  .g { font: 400 var(--t-title-s)/1 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
+  ul:not(.w) .g { font-size: var(--t-head); line-height: 1.08; }
+  .body { max-width: 29em; text-wrap: pretty; }
+  .watch { display: grid; gap: 6px; line-height: 1.35; } .watch .label { opacity: .66; } .watch span:last-child { font-weight: 500; }
+  @media (prefers-reduced-motion: no-preference) {
+    html:global(.js) li::before { scale: 0 1; transition: scale 900ms var(--ease-out-lux) 120ms; } html:global(.js) li:global(.in)::before { scale: 1 1; }
+  }
+  @media (max-width: 960px) { .w li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .watch { grid-column: 2; } }
+  @media (max-width: 700px) { li, .w li { grid-template-columns: minmax(0, 1fr); gap: 14px; } .watch { grid-column: 1; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; } }
+</style>

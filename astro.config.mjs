@@ -1,3 +1,4 @@
+import { rename, rmdir } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 
 // Every px in the site's CSS becomes rem (16px = 1rem), and on screens 1100px and wider the root size follows the
@@ -13,7 +14,11 @@ const pxToRem = {
   },
 };
 
+// Cloudflare answers a wrong /fr/ address with /fr/404.html; Astro builds that page as /fr/404/index.html.
+const french404 = { name: 'french-404', hooks: { 'astro:build:done': async ({ dir }) => { await rename(new URL('fr/404/index.html', dir), new URL('fr/404.html', dir)); await rmdir(new URL('fr/404/', dir)); } } };
+
 export default defineConfig({
+  integrations: [french404],
   // The live address, used for canonical links, the sitemap and share previews. SITE_URL can override it.
   site: process.env.SITE_URL || 'https://gecko-creative.com',
   trailingSlash: 'always',

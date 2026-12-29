@@ -1,0 +1,20 @@
+<!doctype html><!-- The opening's reel, drawn: one free hour in a full week. draw(f) paints frame f of 180 (30 fps, 540 x 960). render.py films it. -->
+<style>@font-face{font-family:S;src:url(../../public/fonts/instrument-serif.woff2)}body{margin:0;font-family:S}canvas{display:block}</style><canvas id="c" width="540" height="960"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=540,H=960,INK='#0A0A0A',MIST='#DAD4F3',POW='#CFE0F2';
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),so=v=>v*v*(3-2*v),out=v=>1-(1-v)**3,seg=(f,a,b)=>cl((f-a)/(b-a));
+function type(s,px,X,Y,fill){x.font=`${px}px S`;x.textAlign='center';x.textBaseline='alphabetic';x.letterSpacing=`${-px*.035}px`;x.fillStyle=fill;x.fillText(s,X-px*.017,Y)}
+// 1: the hour, found by a light that crosses it
+function one(f){x.fillStyle=INK;x.fillRect(0,0,W,H);const k=so(seg(f,0,52)),X=-160+k*430,Y=300+k*200,r=260+k*620;const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,'#fff');g.addColorStop(.45,'#fff');g.addColorStop(1,'#191919');
+ x.save();x.translate(W/2,H/2);const z=1.06-.06*out(seg(f,0,59));x.scale(z,z);x.translate(-W/2,-H/2);type('10',500,W/2,462,g);type('00',500,W/2,818,g);x.restore()}
+// 2: the week fills up, one hour stays free, and we go to it
+const C=5,R=9,G=104,free=[2,4];
+function two(f){x.fillStyle=MIST;x.fillRect(0,0,W,H);const z=1+1.9*so(seg(f,34,74));x.save();x.translate(W/2,H/2);x.scale(z,z);
+ for(let r=0;r<R;r++)for(let i=0;i<C;i++){const X=(i-2)*G,Y=(r-4)*G;if(i===free[0]&&r===free[1]){const p=1+.05*Math.sin(f*.24);x.beginPath();x.arc(X,Y,38*p,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=2.5;x.strokeStyle=INK;x.stroke();continue}
+  const o=((i*7+r*11)%45)/45*30-6,k=out(seg(f,o,o+9));x.beginPath();x.arc(X,Y,36,0,7);x.fillStyle='rgba(10,10,10,.1)';x.fill();if(k>0){x.beginPath();x.arc(X,Y,36*k,0,7);x.fillStyle=INK;x.fill()}}
+ x.restore()}
+// 3: the free hour is taken
+function three(f){x.fillStyle=POW;x.fillRect(0,0,W,H);const k=out(seg(f,3,26)),z=1+.03*seg(f,0,46);x.save();x.translate(W/2,H/2);x.scale(z,z);x.beginPath();x.arc(0,0,214,0,7);x.fillStyle='#fff';x.fill();x.save();x.clip();x.beginPath();x.arc(0,0,216*k,0,7);x.fillStyle=INK;x.fill();x.restore();
+ type('10:00',178,0,56,INK);x.save();x.beginPath();x.arc(0,0,216*k,0,7);x.clip();type('10:00',178,0,56,'#fff');x.restore();x.beginPath();x.arc(0,0,214,0,7);x.lineWidth=4;x.strokeStyle=INK;x.stroke();x.restore()}
+function draw(f){f<60?one(f):f<134?two(f-60):three(f-134)}
+</script>

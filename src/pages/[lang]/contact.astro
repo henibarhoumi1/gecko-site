@@ -1,12 +1,13 @@
 ---
-// Contact answers: how do we start? The brief in five taps, on black, is the whole page; WhatsApp and email sit in
-// its side card. Plans on Offer link here with ?type=… and the brief carries the choice.
+// Contact answers: how do we start? The brief in five taps is the whole page; WhatsApp and email sit beside it. Plans on Offer link here with ?type=… and the brief carries the choice.
 import Base from '../../layouts/Base.astro';
 import Brief from '../../components/Brief.astro';
+import { useT } from '../../i18n/t';
 import { langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
+const t = useT(lang);
 ---
-<Base lang={lang} title="Contact | GECKO Creative Studio" description="Tell Gecko about your brand and what the next months should move. Five quick steps, or WhatsApp and email.">
+<Base lang={lang} title={t('Contact | GECKO Creative Studio')} description={t('Tell Gecko about your brand and what the next months should move. Five quick steps, or WhatsApp and email.')}>
   <Brief lang={lang} />
 </Base>

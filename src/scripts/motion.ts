@@ -1,5 +1,5 @@
 // GECKO motion. Native scrolling, always: the browser owns the wheel, so the page moves exactly as far as you
-// scroll, even on a slow PC. Nothing runs in a frame loop. Titles rise word by word once, sections reveal once,
+// scroll, even on a slow PC. Nothing runs in a frame loop. Titles are never hidden; sections reveal once,
 // films play only while on screen, and the running strips are pure CSS (site.css). Endless CSS animations pause
 // while their section is off screen. Everything is off with reduced motion, and every page reads fine without it.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,34 +21,10 @@ document.addEventListener('click', (e) => {
   if (h) setTimeout(() => h.focus({ preventScroll: true }), still ? 0 : 700);
 });
 
-// ---- Titles rise word by word --------------------------------------------------------------------------
-// Each word is wrapped twice (.w > span) so it can rise from under its own line. Italic words and the stars
-// keep their own markup. Screen readers read the heading's aria-label, which the components already set.
-let wi = 0;
-const splitNode = (node: Node) => {
-  if (node.nodeType === Node.TEXT_NODE) {
-    const parts = (node.textContent ?? '').split(/(\s+)/);
-    const frag = document.createDocumentFragment();
-    for (const p of parts) {
-      if (!p) continue;
-      if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); continue; }
-      const w = document.createElement('span'); w.className = 'w';
-      const i = document.createElement('span'); i.textContent = p; i.style.setProperty('--wi', String(wi++));
-      w.appendChild(i); frag.appendChild(w);
-    }
-    node.parentNode!.replaceChild(frag, node);
-  } else if (node.nodeType === Node.ELEMENT_NODE) {
-    const el = node as HTMLElement;
-    if (el.classList.contains('stars') || el.tagName === 'BR') return;
-    [...el.childNodes].forEach(splitNode);
-  }
-};
-if (!still) document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => { wi = 0; [...el.childNodes].forEach(splitNode); });
-
 // ---- Reveal on first sight -----------------------------------------------------------------------------
 // A picture that opens like a curtain is fully clipped at first, and a clipped element never counts as on screen,
 // so its parent is watched in its place.
-const items = [...document.querySelectorAll<HTMLElement>('.rv, .wipe, [data-split], [data-in]')];
+const items = [...document.querySelectorAll<HTMLElement>('.rv, .wipe, [data-in]')];
 if (still || !('IntersectionObserver' in window)) items.forEach((el) => el.classList.add('in'));
 else {
   const watch = new Map<Element, HTMLElement[]>();
@@ -90,7 +66,7 @@ if (canPlay) {
 // ---- The hero reel: moves to the next film every few seconds, with a soft cut -----------------------------
 document.querySelectorAll<HTMLElement>('[data-cycle]').forEach((box) => {
   const slides = [...box.querySelectorAll<HTMLElement>('[data-slide]')];
-  const label = document.querySelector<HTMLElement>(box.dataset.cycle || '');
+  const label = box.dataset.cycle ? document.querySelector<HTMLElement>(box.dataset.cycle) : null;
   if (slides.length < 2) return;
   let i = 0; let on = true;
   const vids = slides.map((s) => s.querySelector('video'));
@@ -113,5 +89,5 @@ document.querySelectorAll<HTMLElement>('[data-cycle]').forEach((box) => {
     if (on) { load(v); v.play().catch(() => {}); } else v.pause();
   }).observe(box);
   if (still) return;
-  setInterval(() => { if (!on || document.hidden) return; i = (i + 1) % slides.length; show(i); }, 5200);
+  setInterval(() => { if (!on || document.hidden || (box.closest<HTMLElement>('[data-s]')?.dataset.s ?? '0') !== '0') return; i = (i + 1) % slides.length; show(i); }, 5200);
 });

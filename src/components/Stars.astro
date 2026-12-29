@@ -1,0 +1,6 @@
+---
+// Gecko's sparkle: a four-pointed star, three together beside a headline. They take no width, so they never drop to a
+// line of their own; they hang just after the last word. One alone runs in the strips (components/Strip.astro).
+const s = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C14 32 9 55 0 100C-9 55 -14 32 -23 23C-32 14 -55 9 -100 0C-55 -9 -32 -14 -23 -23C-14 -32 -9 -55 0 -100Z';
+---
+<span class="stars" aria-hidden="true"><svg viewBox="0 0 300 260"><path d={s} transform="translate(100 150)" /><path d={s} transform="translate(204 58) scale(.52)" /><path d={s} transform="translate(226 192) scale(.72)" /></svg></span>
