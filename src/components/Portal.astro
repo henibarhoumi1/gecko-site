@@ -1,0 +1,218 @@
+---
+// The client portal, shown by following one reel (the Pilates one that opens the page) through the six stages the real app
+// uses: Plan, Prep, Shoot, Edit, Delivery, Results. One stage at a time, one clear thing on screen, and whose turn it is.
+// On a computer it plays through once while in view (a CSS animation moves it on, no timer) and hands over at the first
+// touch, hover or key. Everything in it is an example. Words: src/i18n/copy.txt.
+import { em, plain } from '../data/text';
+import { site } from '../data/site';
+import { useT, figure, hour } from '../i18n/t';
+import type { Locale } from '../i18n/locales';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang), h = (s: string) => hour(lang, s), n = (s: string) => figure(lang, s);
+const stages = [
+  { id: 'plan', name: 'Plan (tab)', turn: 'Your turn', say: 'Every idea arrives with its reason. Say yes, or say what’s missing.' },
+  { id: 'prep', name: 'Prep (tab)', turn: 'Your turn', say: 'The script, word for word. Comment on the exact line.' },
+  { id: 'shoot', name: 'Shoot (tab)', turn: 'Our turn', say: 'The hour, the place, who’s coming. Your whole team sees the same day.' },
+  { id: 'edit', name: 'Edit (tab)', turn: 'Your turn', say: 'Watch the edit and leave your note on the exact second.' },
+  { id: 'delivery', name: 'Delivery (tab)', turn: 'Yours to keep', say: 'Finished files and invoices side by side. You choose who sees the money.' },
+  { id: 'results', name: 'Results (tab)', turn: 'Together', say: 'What people did, in plain words, and what we do about it next month.' },
+];
+const script = [
+  ['0:00', 'The hardest move in Pilates isn’t the bridge.'], ['0:05', 'It’s the front door.'], ['0:08', 'She’s been watching your studio for weeks.'], ['0:10', 'She even knows the socks.'], ['0:23', 'Show her she’d fit right in.'],
+];
+const day = [['8:30', 'We set up the light'], ['9:00', 'The front door, both openings'], ['10:30', 'Hands, socks, the back row'], ['12:00', 'We leave it as we found it']];
+const files = [['The reel, opening A', 'Ready to post'], ['The reel, opening B', 'Ready to run as an ad'], ['The cover', 'For your grid'], ['The caption', 'Written, ready to paste']];
+---
+<div class="ws" data-ws>
+  <div class="rail" role="tablist" aria-label={t('The stages of one reel')} data-rail>
+    {stages.map((s, i) => (
+      <button type="button" role="tab" class="st" id={`pt-${s.id}`} aria-controls={`pp-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab>
+        <i class="fill" data-fill aria-hidden="true"></i>
+        <span class="nm">{t(s.name)}</span>
+        <span class="more" aria-hidden="true"><span>{t(s.say)}<b>{t(s.turn)}</b></span></span>
+      </button>
+    ))}
+  </div>
+
+  <div class="win">
+    <p class="bar"><span class="g">(gecko)</span><span class="what"><b>{t('The front door')}</b> {t('Reel for a Pilates studio')}</span><span class="ex">{t('Example')}</span></p>
+    <div class="panes">
+      {stages.map((s, i) => (
+        <section class:list={['pane', s.id, { on: i === 0 }]} id={`pp-${s.id}`} role="tabpanel" aria-labelledby={`pt-${s.id}`} data-pane>
+          <p class="say">{t(s.say)} <b>{t(s.turn)}</b></p>
+
+          {s.id === 'plan' && <>
+            <div class="txt">
+              <p class="big" set:html={em(t('The hardest part of Pilates is the *front door.*'))} />
+              <dl>
+                <div><dt>{t('Why it works')}</dt><dd>{t('Nobody is afraid of the exercise. They’re afraid of walking in.')}</dd></div>
+                <div><dt>{t('What it’s for')}</dt><dd>{t('A first class booked')}</dd></div>
+              </dl>
+              <button type="button" class="yes" data-yes data-done={t('Approved')}>{t('Yes, let’s make it')}</button>
+            </div>
+            <img class="tall" src="/work/reels/shot-7.webp" alt="" width="720" height="960" loading="lazy" />
+          </>}
+
+          {s.id === 'prep' && <div class="txt wide">
+            <ol class="script">
+              {script.map(([at, line], k) => <li class:list={{ hot: k === 3 }}><span>{at}</span><p>{t(line)}</p>
+                {k === 3 && <div class="talk"><p><b>{t('You')}</b>{t('Ha. Please keep this one.')}</p><p><b>Gecko</b>{t('We’d never cut the socks.')}</p></div>}
+              </li>)}
+            </ol>
+            <button type="button" class="yes" data-yes data-done={t('Approved')}>{t('Approve the script')}</button>
+          </div>}
+
+          {s.id === 'shoot' && <>
+            <div class="txt">
+              <p class="huge"><span>{t('Thursday')}</span> <em>{h('9:00')}</em></p>
+              <dl>
+                <div><dt>{t('Where')}</dt><dd>{t('At your studio, before the noon class')}</dd></div>
+                <div><dt>{t('Who’s coming')}</dt><dd>{t('Director, camera, light, styling')}</dd></div>
+                <div><dt>{t('What we need from you')}</dt><dd>{t('The door open, and one coach who said yes')}</dd></div>
+              </dl>
+            </div>
+            <ol class="day">{day.map(([at, what]) => <li><span>{h(at)}</span><p>{t(what)}</p></li>)}</ol>
+          </>}
+
+          {s.id === 'edit' && <>
+            <span class="cut"><img src="/work/reels/pilates.webp" alt="" width="540" height="960" loading="lazy" /><video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true" data-cut data-src="/work/reels/pilates.mp4"></video><i class="mark" aria-hidden="true">{t('Preview')}</i><span class="line" aria-hidden="true"><i style="--at:18%"></i><i style="--at:62%"></i></span></span>
+            <div class="txt">
+              <p class="mid" set:html={em(t('Two notes. *No meeting.*'))} />
+              <ul class="talk notes">
+                <li><span>0:05</span><p><b>{t('You')}</b>{t('Can the door open a second later?')}</p><p><b>Gecko</b>{t('Done. You’ll feel the wait.')}</p></li>
+                <li><span>0:18</span><p><b>{t('You')}</b>{t('The shaky legs. Don’t touch them.')}</p></li>
+              </ul>
+              <button type="button" class="yes" data-yes data-done={t('Approved')}>{t('Approve the edit')}</button>
+            </div>
+          </>}
+
+          {s.id === 'delivery' && <>
+            <div class="txt">
+              <p class="mid" set:html={em(t('All yours. *Post it,* or run it as an ad.'))} />
+              <ul class="files">{files.map(([f, k]) => <li><b>{t(f)}</b><span>{t(k)}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4.5-4.5M10 13 5.500 8.500M3.500 17h13" /></svg></li>)}</ul>
+            </div>
+            <div class="bill">
+              <p class="lb">{t('Invoice')}</p>
+              <ul><li>{t('To book the shoot')}<b>{t('Paid')}</b></li><li>{t('On delivery')}<b>{t('Paid')}</b></li></ul>
+              <p class="nt">{t('Both halves paid, so the final files are open. Every invoice stays here, ready for your accountant.')}</p>
+            </div>
+          </>}
+
+          {s.id === 'results' && <div class="txt wide">
+            <p class="big" set:html={em(t('More people stayed for *her* than for the exercise.'))} />
+            <div class="vs">
+              <p><span>{t('Opening A: the bridge')}</span><b>{n('54%')}</b><i style="--v:54%"></i></p>
+              <p class="won"><span>{t('Opening B: the woman outside')}</span><b>{n('71%')}</b><i style="--v:71%"></i></p>
+              <small>{t('Still watching after three seconds. Example figures.')}</small>
+            </div>
+            <dl><div><dt>{t('Next month')}</dt><dd>{t('We start with the person, never the machine. Two new ideas are already waiting in Plan.')}</dd></div></dl>
+          </div>}
+        </section>
+      ))}
+    </div>
+  </div>
+</div>
+<p class="in"><span>{t('Already a client?')}</span> <a class="link" href={site.portal} rel="noopener">{t('Sign in to your portal')} <span aria-hidden="true">→</span></a></p>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ws]').forEach((ws) => {
+    const tabs = [...ws.querySelectorAll<HTMLButtonElement>('[data-tab]')], panes = [...ws.querySelectorAll<HTMLElement>('[data-pane]')];
+    const rail = ws.querySelector<HTMLElement>('[data-rail]')!, film = ws.querySelector<HTMLVideoElement>('[data-cut]')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width: 1001px)');
+    let at = 0, seen = false;
+    const roll = () => { if (seen && !still && panes[at].contains(film)) { if (!film.src) film.src = film.dataset.src!; film.play().catch(() => {}); } else film.pause(); };
+    const show = (i: number, focus = false) => {
+      at = i;
+      tabs.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; b.classList.toggle('past', k < i); panes[k].classList.toggle('on', k === i); });
+      if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: tabs[i].offsetLeft - 20, behavior: still ? 'auto' : 'smooth' });
+      if (focus) tabs[i].focus({ preventScroll: true });
+      roll();
+    };
+    // It plays through once by itself, on a computer only; the first sign of a visitor stops it for good.
+    const stop = () => ws.classList.remove('auto');
+    if (!still && wide.matches) ws.classList.add('auto');
+    ws.addEventListener('animationend', (e) => { if (!(e.target as Element).matches('[data-fill]')) return; if (at < tabs.length - 1) show(at + 1); if (at === tabs.length - 1) stop(); });
+    ['pointerdown', 'keydown', 'focusin'].forEach((x) => ws.addEventListener(x, stop));
+    ws.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') stop(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; ws.classList.toggle('seen', seen); roll(); }, { threshold: 0.35 }).observe(ws);
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => show(i));
+      b.addEventListener('keydown', (e) => {
+        const last = tabs.length - 1, to = ({ ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: last } as Record<string, number>)[e.key];
+        if (to === undefined) return; e.preventDefault(); show(to < 0 ? last : to > last ? 0 : to, true);
+      });
+    });
+    ws.querySelectorAll<HTMLButtonElement>('[data-yes]').forEach((b) => b.addEventListener('click', () => { b.textContent = b.dataset.done!; b.classList.add('ok'); b.setAttribute('aria-disabled', 'true'); }));
+  });
+</script>
+
+<style>
+  .ws { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8.4fr); gap: clamp(28px, 4vw, 64px); margin-top: clamp(40px, 4.4vw, 68px); }
+  /* The six stages. The line beside them fills as the reel moves on. */
+  .rail { position: relative; display: flex; flex-direction: column; }
+  .st { position: relative; display: block; padding: 11px 0 11px 28px; text-align: start; color: var(--white); cursor: pointer; }
+  .st::before, .fill { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: rgba(255, 255, 255, .22); }
+  .fill { background: var(--white); transform: scaleY(0); transform-origin: 50% 0; }
+  .st.past .fill, .st[aria-selected='true'] .fill { transform: none; }
+  .nm { display: block; font: 400 clamp(38px, 3.6vw, 54px)/1.14 var(--serif); letter-spacing: -.02em; opacity: .56; transition: opacity 240ms linear; }
+  .st:hover .nm, .st.past .nm { opacity: .8; } .st[aria-selected='true'] .nm { opacity: 1; font-style: italic; }
+  .more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 480ms var(--ease-out-lux), opacity 240ms linear; } .more > span { min-height: 0; overflow: hidden; max-width: 19em; font-size: var(--t-body); line-height: 1.4; text-wrap: pretty; }
+  .st[aria-selected='true'] .more { grid-template-rows: 1fr; opacity: 1; }
+  .more b { display: block; padding-block: 10px 6px; font-size: var(--t-label); font-weight: 600; }
+  .auto .st[aria-selected='true'] .fill { animation: fill 5600ms linear both; animation-play-state: paused; } .auto.seen .st[aria-selected='true'] .fill { animation-play-state: running; }
+  @keyframes fill { from { transform: scaleY(0); } to { transform: none; } }
+
+  /* The window: one piece of work, one thing to look at. */
+  .win { display: flex; flex-direction: column; min-width: 0; border-radius: 24px; background: var(--white); color: var(--ink); overflow: hidden; }
+  .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 16px 28px; border-bottom: 1px solid var(--hair); font-size: var(--t-label); }
+  .bar .g { font: 400 24px/1 var(--serif); letter-spacing: -.03em; } .bar b { font-weight: 600; margin-inline-end: 6px; } .bar .ex { justify-self: end; }
+  .panes { flex: 1; display: grid; } .pane { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); min-height: 600px; padding: clamp(24px, 3vw, 44px); visibility: hidden; opacity: 0; transition: opacity 200ms linear, visibility 200ms; }
+  .pane.on { visibility: visible; opacity: 1; transition: opacity 380ms linear 120ms; }
+  .pane > * { min-width: 0; } .say { display: none; }
+  .txt { display: flex; flex-direction: column; } .txt.wide { grid-column: 1 / -1; } .txt > :last-child { margin-top: auto; }
+  .big, .huge, .mid { font-family: var(--serif); font-weight: 400; letter-spacing: -.025em; text-wrap: balance; }
+  .big { font-size: clamp(44px, 4.4vw, 66px); line-height: .98; } .mid { font-size: var(--t-head); line-height: 1.05; }
+  .huge { font-size: clamp(64px, 6.9vw, 104px); line-height: .88; } .huge > * { display: block; }
+  dl { display: grid; margin-top: 32px; } dl div { display: grid; gap: 3px; padding: 14px 0; border-top: 1px solid var(--hair); } dt { font-size: var(--t-label); opacity: .68; } dd { margin: 0; font-size: var(--t-body); font-weight: 500; line-height: 1.35; text-wrap: pretty; }
+  .yes { align-self: flex-start; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: var(--white); font: 600 17px/1.2 var(--sans); letter-spacing: -.012em; cursor: pointer; transition: scale 260ms var(--ease-out-lux), background 200ms linear, color 200ms linear; }
+  .yes:active { scale: .96; } .yes.ok { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); cursor: default; } .yes.ok::before { content: '✓'; margin-inline-end: 8px; }
+  @media (hover: hover) { .yes:not(.ok):hover { background: #333; } }
+  .tall { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 16px; }
+
+  .script { display: grid; align-content: start; margin-bottom: 24px; } .script li { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: baseline; padding: 11px 0; }
+  .script li > span, .day span, .notes li > span { font-size: var(--t-label); font-variant-numeric: tabular-nums; opacity: .68; } .script li > p { font: 400 clamp(26px, 2.5vw, 36px)/1.08 var(--serif); letter-spacing: -.02em; }
+  .script .hot > p { width: fit-content; padding-inline: .2em; margin-inline-start: -.2em; background: var(--linen); border-radius: 6px; }
+  .talk p { font-size: 16px; line-height: 1.4; } .talk b { margin-inline-end: 8px; font-weight: 600; } .script .talk { grid-column: 2; display: grid; gap: 4px; margin-top: 12px; padding-inline-start: 16px; border-inline-start: 2px solid var(--ink); }
+
+  .day { align-self: stretch; display: grid; grid-auto-rows: 1fr; padding: 10px 26px; border-radius: 16px; background: var(--linen); } .day li { display: grid; align-content: center; gap: 3px; } .day li + li { border-top: 1px solid var(--hair); } .day p { font-size: var(--t-body); font-weight: 500; line-height: 1.3; }
+
+  .edit { grid-template-columns: auto minmax(0, 1fr); } .cut { position: relative; display: block; height: 100%; min-height: 512px; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: var(--ink); } .cut :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mark { position: absolute; left: 50%; top: 47%; translate: -50% -50%; rotate: -18deg; font: italic 400 64px/1 var(--serif); color: var(--white); opacity: .8; }
+  .line { position: absolute; left: 18px; right: 18px; bottom: 20px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .5); } .line i { position: absolute; left: var(--at); top: 50%; width: 15px; height: 15px; border: 3px solid var(--ink); border-radius: 50%; background: var(--white); translate: -50% -50%; }
+  .notes { display: grid; margin-block: 24px; } .notes li { display: grid; gap: 6px; padding: 16px 0; border-top: 1px solid var(--hair); }  .notes b { display: block; font-size: var(--t-label); } .notes p { font-size: var(--t-body); }
+
+  .files { display: grid; margin-top: 28px; } .txt > .files { margin-top: auto; } .files li { position: relative; display: grid; gap: 2px; padding: 15px 40px 15px 0; border-top: 1px solid var(--hair); } .files b { font-size: var(--t-body); font-weight: 600; } .files span { font-size: var(--t-label); opacity: .72; }
+  .files svg { position: absolute; right: 4px; top: 50%; width: 20px; translate: 0 -50%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .bill { display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: var(--linen); } .lb { font: 400 var(--t-head)/1 var(--serif); letter-spacing: -.02em; } .bill ul { margin-top: 28px; } .bill li { display: flex; justify-content: space-between; gap: 12px; padding: 15px 0; border-top: 1px solid var(--hair); font-size: var(--t-body); } .bill li b { font-weight: 600; } .nt { margin-top: auto; padding-top: 28px; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+
+  .results .big { max-width: 11em; } .vs { display: grid; gap: 18px; margin-top: 36px; } .vs p { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px; font-size: var(--t-body); } .vs b { font: 400 var(--t-head)/.9 var(--serif); }
+  .vs i { grid-column: 1 / -1; height: 14px; border-radius: 99px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / var(--v) 100% no-repeat, rgba(10, 10, 10, .08); } .vs p:not(.won) i { background-image: linear-gradient(#B9B5AE, #B9B5AE); } .vs small { font-size: var(--t-label); opacity: .72; }
+  .in { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 32px; font-size: var(--t-body); }
+
+  @media (max-width: 1000px) {
+    /* Phones and tablets: the stages in a row you can swipe, the window under them. */
+    .ws { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .rail { flex-direction: row; gap: 24px; margin-inline: calc(var(--m) * -1); padding-inline: var(--m); overflow-x: auto; scrollbar-width: none; } .rail::-webkit-scrollbar { display: none; }
+    .st { flex: none; padding: 14px 0 8px; } .nm { font-size: 30px; } .st::before, .fill { top: 0; bottom: auto; width: 100%; height: 2px; } .more { display: none; }
+    .say { display: block; grid-column: 1 / -1; font-size: var(--t-body); line-height: 1.4; } .say b { display: block; margin-top: 6px; font-size: var(--t-label); font-weight: 600; }
+    .pane:not(.on) { display: none; } .pane { min-height: 0; }
+  }
+  @media (max-width: 700px) {
+    .win { border-radius: 20px; } .bar { grid-template-columns: auto 1fr; padding: 14px 20px; } .bar .what { display: none; }
+    .pane, .edit { grid-template-columns: minmax(0, 1fr); padding: 22px 20px 24px; gap: 24px; }
+    .txt > :last-child { margin-top: 28px; } dl { margin-top: 24px; } .txt > .files { margin-top: 20px; } .tall { aspect-ratio: 4 / 3; height: auto; }
+    .cut { height: auto; min-height: 0; width: min(100%, 250px); } .yes { width: 100%; } .script li { grid-template-columns: 48px minmax(0, 1fr); } .day li { padding: 14px 0; } .day { padding-inline: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ws * { transition-duration: 1ms !important; } }
+</style>

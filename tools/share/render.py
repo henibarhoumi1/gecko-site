@@ -6,7 +6,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '../..'); out = os.path.join(root, 'public/og')
 PAGES = {
-    'offer': 'A month of content, one *standard*',
+    'offer': 'Your content, *run for you*',
     'work': 'Our first shoot is in *January 2027.*',
     'studio': 'A studio in Tunis, for brands with *taste*',
     'contact': 'Tell us about your *brand*',
@@ -18,9 +18,9 @@ PAGES = {
 copy = dict(l.split('¦') for l in open(f'{root}/src/i18n/copy.txt', encoding='utf-8').read().split('\n') if '¦' in l and not l.startswith('#'))
 star = 'M0 -100C9 -55 14 -32 23 -23C32 -14 55 -9 100 0C55 9 32 14 23 23C14 32 9 55 0 100C-9 55 -14 32 -23 23C-32 14 -55 9 -100 0C-55 -9 -32 -14 -23 -23C-14 -32 -9 -55 0 -100Z'
 stars = f'<svg viewBox="0 0 300 260"><path d="{star}" transform="translate(100 150)"/><path d="{star}" transform="translate(204 58) scale(.52)"/><path d="{star}" transform="translate(226 192) scale(.72)"/></svg>'
-file = lambda p: 'file://' + os.path.abspath(f'{root}/public/{p}')
+file = lambda p: 'file://' + os.path.abspath(f'{root}/public/{p}').replace(' ', '%20')
 css = f'''@font-face{{font-family:S;src:url({file('fonts/instrument-serif.woff2')})}}@font-face{{font-family:S;font-style:italic;src:url({file('fonts/instrument-serif-italic.woff2')})}}
-*{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;overflow:hidden;color:#0A0A0A;background:radial-gradient(46% 70% at 88% 100%,rgba(207,224,242,.75),rgba(207,224,242,0)),radial-gradient(40% 60% at 60% 108%,rgba(218,212,243,.75),rgba(218,212,243,0)),#fff}}
+*{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;overflow:hidden;color:#0A0A0A;background:#fff}}
 h1{{position:absolute;left:80px;top:72px;max-width:980px;font:400 132px/.94 S;letter-spacing:-.025em;text-wrap:balance}}em{{letter-spacing:-.02em}}svg{{display:inline-block;width:.5em;margin-left:.14em;vertical-align:.3em}}
 img{{position:absolute;left:80px;bottom:66px;width:340px}}body.home{{display:grid;place-items:center}}body.home img{{position:static;width:860px}}'''
 logo = f'<img src="{file("img/logo-one-line.png")}">'

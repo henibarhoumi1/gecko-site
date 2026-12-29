@@ -19,9 +19,11 @@
      are soft fields and washes behind ink type: never type, never a logo colour, never on black.
      The older names (sky, lilac, paper, sand, tan) point at the new colours so every component follows. */
   --powder: #CFE0F2;
-  --mist: #DAD4F3;
+  --button: #BAD5F0;
+  --violet: #B8ACF8;
+  --mist: #EADFCD;
   --linen: #F4EEE4;
-  --wash: linear-gradient(155deg, #D3E3F4 0%, #DDD7F4 100%);
+  --wash: var(--linen);
   --grid: #EEF1F5;
   --cobalt: #0A0A0A;
   --sky: var(--powder);
@@ -29,12 +31,12 @@
   --sand: var(--linen);
   --tan: var(--mist);
   --lilac: var(--mist);
-  --lilac-d: #CBC3EE;
+  --lilac-d: #AB9CFB;
   --hair: rgba(10, 10, 10, .12);
-  /* Shadows: one soft light from above, three heights. Resting cards, lifted cards, and windows standing off the page. */
-  --sh-1: 0 0 0 1px rgba(10, 10, 10, .06), 0 1px 2px rgba(10, 10, 10, .05), 0 12px 28px -14px rgba(10, 10, 10, .18);
-  --sh-2: 0 0 0 1px rgba(10, 10, 10, .06), 0 2px 6px rgba(10, 10, 10, .05), 0 28px 56px -22px rgba(10, 10, 10, .28);
-  --sh-3: 0 0 0 1px rgba(10, 10, 10, .06), 0 4px 12px rgba(10, 10, 10, .05), 0 30px 60px -24px rgba(10, 10, 10, .24), 0 80px 140px -56px rgba(10, 10, 10, .3);
+  /* Cards are drawn, not floated: one ink line, no blur. Only the phone and what lies over it cast a shadow. */
+  --sh-1: 0 0 0 1.5px var(--ink);
+  --sh-2: 0 0 0 1.5px var(--ink);
+  --sh-3: 0 0 0 2px var(--ink);
 
   --serif: 'Instrument Serif', 'Serif Fallback', Georgia, serif;
   --sans: 'Instrument Sans', 'Sans Fallback', Arial, sans-serif;
@@ -98,7 +100,7 @@ main:focus { outline: none; }
 /* Colour fields: full width, never a white box sitting on them. */
 .f-sky { background: var(--sky); }
 .f-sand { background: var(--sand); }
-.f-lilac, .f-mist { background: var(--lilac); }
+.f-lilac { background: var(--lilac); }
 .f-paper { background: var(--paper); }
 /* Melt: a section's edge fades into the colour of its neighbour, so fields run into each other instead of meeting
    on a hard line. Set --prev / --next when the neighbour isn't white. */
@@ -116,7 +118,7 @@ main:focus { outline: none; }
 .name { font-size: var(--t-name); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
 .lead { font-size: var(--t-lead); font-weight: 300; line-height: 1.3; letter-spacing: -.015em; }
 .head { font: 400 var(--t-head)/1.1 var(--serif); letter-spacing: -.015em; }
-.title-s { font: 400 var(--t-title-s)/.96 var(--serif); letter-spacing: -.02em; }
+.title-s { font: 400 var(--t-title-s)/.96 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
 .title { font: 400 var(--t-title)/.94 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; padding-right: .04em; }
 .body em, .lead em, .name em { font-size: 1.15em; line-height: 1; }
@@ -128,7 +130,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 
 /* Section head: "01 · Name", the title with its stars, then an optional lead. */
 .sh { display: grid; gap: 24px; }
-.sh .lead { max-width: 30em; }
+.sh .lead { max-width: 30em; text-wrap: pretty; }
 .sh h1.title { max-width: 7.6em; }
 .sh.c h1.title { max-width: none; }
 .sh.c { justify-items: center; text-align: center; }
@@ -137,29 +139,41 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .sh + * { margin-top: clamp(40px, 4.45vw, 64px); }
 
 /* ---------- actions ---------- */
-/* Pills. The main action is ink with white type and a white circle for the arrow; on hover it lifts. On black it
-   turns white with ink type (black carries white only). The second action is an ink outline that fills with linen. */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding-block: 0; padding-inline: 24px 7px; border: 0; border-radius: 999px; background: var(--ink); color: var(--white); font: 500 17px/1.2 var(--sans); letter-spacing: -.005em; text-decoration: none; cursor: pointer; isolation: isolate; overflow: hidden; transition: transform 400ms var(--ease-out-lux), box-shadow 400ms var(--ease-out-lux), color 300ms var(--ease); }
+/* The Gecko button, one everywhere: a black capsule with a white dot at its end (the dot of "06•03"). On hover the dot
+   floods the button and becomes the arrow; pressed, the button gives a little. `ghost` is the outline alone.
+   On black it is white. */
+.btn { --edge: var(--ink); --flood: var(--white); --on: var(--ink); --dot: var(--white); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding-block: 0; padding-inline: 24px 14px; border: 2px solid var(--edge); border-radius: 999px; background: var(--ink); color: var(--white); font: 600 17px/1.2 var(--sans); letter-spacing: -.012em; text-decoration: none; cursor: pointer; isolation: isolate; overflow: hidden; -webkit-tap-highlight-color: transparent; transition: color 220ms linear 60ms, scale 320ms var(--ease-out-lux); }
 .btn:not(:has(.arr)) { padding-inline-end: 24px; }
-.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #2A2A2A; transform: translateY(101%); transition: transform 520ms var(--ease-out-lux); }
-.btn:hover::before { transform: none; }
-.btn:hover { transform: translateY(-1px); }
-.btn:active { transform: scale(.98); transition-duration: 90ms; }
-.btn .arr { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--white); color: var(--ink); font-size: 17px; transition: transform 400ms var(--ease-out-lux); }
-.btn:hover .arr { transform: translateX(3px) rotate(-45deg); }
-.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.btn.ghost::before { background: var(--sand); }
-.btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); }
-.f-ink .btn:not(.ghost) { background: var(--white); color: var(--ink); }
-.f-ink .btn:not(.ghost)::before { background: var(--linen); }
-.f-ink .btn .arr { background: var(--ink); color: var(--white); }
-.f-ink .btn:hover { box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .6); }
-.f-ink .btn.ghost { color: var(--white); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); }
-.f-ink .btn.ghost::before { background: rgba(255, 255, 255, .12); }
-.f-ink .btn.ghost .arr { background: var(--white); color: var(--ink); }
+.btn::before { content: ''; position: absolute; z-index: -1; inset-inline-end: 27px; top: 50%; width: 230%; aspect-ratio: 1; border-radius: 50%; background: var(--flood); translate: 50% -50%; scale: 0; transition: scale 520ms var(--ease-out-lux); }
+.btn:not(:has(.arr))::before { inset-inline-end: 50%; width: 130%; }
+.btn .arr { position: relative; flex: none; display: grid; place-items: center; width: 26px; height: 26px; font-size: 19px; line-height: 1; color: transparent; transition: color 160ms linear; }
+.btn .arr::before { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: currentColor; color: var(--dot, var(--ink)); translate: -50% -50%; transition: scale 260ms var(--ease-out-lux); }
+.btn:is(:focus-visible, :active) { color: var(--on); } .btn:is(:focus-visible, :active)::before { scale: 1; }
+.btn:is(:focus-visible, :active) .arr { color: var(--on); } .btn:is(:focus-visible, :active) .arr::before { scale: 0; }
+.btn:active { scale: .96; transition-duration: 90ms; }
+@media (hover: hover) {
+  .btn:hover { color: var(--on); } .btn:hover::before { scale: 1; }
+  .btn:hover .arr { color: var(--on); } .btn:hover .arr::before { scale: 0; }
+  @media (prefers-reduced-motion: no-preference) { .btn:hover .arr { animation: arr-in 420ms var(--ease-out-lux); } }
+}
+@keyframes arr-in { from { transform: translateX(-12px); } }
+.btn.ghost { --flood: var(--ink); --on: var(--white); --dot: var(--ink); background: transparent; color: var(--ink); } .btn.ghost:is(:hover, :focus-visible, :active) { color: var(--white); }
+.f-ink .btn { --edge: var(--white); --flood: var(--ink); --on: var(--white); --dot: var(--ink); background: var(--white); color: var(--ink); } .f-ink .btn:is(:hover, :focus-visible, :active) { color: var(--white); }
+.f-ink .btn.ghost { --flood: var(--white); --dot: var(--white); background: transparent; color: var(--white); }
+.f-ink .btn.ghost:is(:hover, :focus-visible, :active) { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .btn, .btn::before, .btn .arr::before { transition-duration: 1ms; } }
+/* Small capsules (dates, states, tags) share the outline. */
+.pill { display: inline-flex; align-items: center; white-space: nowrap; padding: 6px 12px; border-radius: 999px; box-shadow: inset 0 0 0 2px currentColor; font: 600 15px/1.1 var(--sans); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+/* White leads, then black. Off-white beige is the one paper colour, on one section a page at most; pale blue is kept for a
+   detail or two, never a button. */
+:root { --field: var(--linen); }
+.f-mist { background: var(--field); }
+/* The (parentheses) of the logo, around one word at a time. */
+.par::before { content: '('; } .par::after { content: ')'; }
+.par { font: 400 var(--t-name)/1 var(--serif); letter-spacing: -.01em; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; }
-.link { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-weight: 500; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 100% 1px no-repeat; transition: background-size 400ms var(--ease); }
-.link:hover { background-size: 0 1px; background-position: 100% calc(100% - 8px); }
+.link { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-weight: 600; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 100% 2px no-repeat; transition: background-size 400ms var(--ease); }
+.link:hover { background-size: 0 2px; background-position: 100% calc(100% - 8px); }
 .link span[aria-hidden] { transition: transform 300ms var(--ease); }
 .link:hover span[aria-hidden] { transform: translateX(4px); }
 
@@ -187,7 +201,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .field { display: grid; gap: 8px; align-content: start; }
 .field label, .lab { font-size: var(--t-label); font-weight: 500; }
 .opt { font-weight: 400; opacity: .7; }
-.input { width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 10px; background: var(--white); font-size: 16px; }
+.input { width: 100%; min-height: 52px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--white); font-size: 16px; }
 textarea.input { padding: 14px 16px; min-height: 120px; resize: vertical; line-height: 1.5; }
 select.input { appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230A0A0A' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 18px center; }
 .input::placeholder { color: var(--ink); opacity: .45; }
@@ -258,7 +272,7 @@ html.js .wipe.in > :first-child { transform: none; }
 .cell .top .label { opacity: .6; }
 .cell .head { margin-top: auto; padding-top: 32px; }
 .cell .body { opacity: .78; max-width: 22em; min-height: 3.1em; }
-.ring { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor; font-size: 17px; line-height: 1; transition: background 500ms var(--ease), color 500ms var(--ease), transform 600ms var(--ease-out-lux); }
+.ring { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid currentColor; font-size: 17px; line-height: 1; transition: background 500ms var(--ease), color 500ms var(--ease), transform 600ms var(--ease-out-lux); }
 a.cell:hover .ring { background: var(--ink); color: var(--white); border-color: var(--ink); transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) { .cell::before, .ring { transition: none; } }
 @media (max-width: 700px) { .cell { min-height: 0; } .cell .head { padding-top: 20px; } .cell .body { min-height: 0; } }
@@ -283,9 +297,6 @@ mark, .mk { background: linear-gradient(transparent 42%, var(--sky) 42%, var(--s
 
 bdi { unicode-bidi: isolate; }
 
-/* While the opening's stage is dark (Reel.astro), the bar turns white. */
-html.on-ink header.hd:not(.scrolled):not(.open) :is(a, button):not(.btn) { color: var(--white); }
-html.on-ink header.hd:not(.scrolled):not(.open) :is(.side > .btn, .menu-b) { background: var(--white); color: var(--ink); }
 /* On a phone the page headline leaves room at the end of its line for the sparkles. */
 @media (max-width: 860px) { .sh:not(.c) h1.title { padding-inline-end: .55em; } }
 

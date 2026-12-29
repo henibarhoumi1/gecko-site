@@ -1,13 +1,14 @@
 ---
 // The plans: three cards that read row for row (name, price, what you get, four short points, the button), then
-// Custom as one line under them, and the way to ask for something in between. White cards; the recommended one carries
-// the soft wash. Each button opens the enquiry with that plan already chosen.
-import { plans, planTerms, between } from '../data/plans';
+// Custom as one line under them, what is always in and what is apart. White cards; the recommended one carries the soft
+// wash and the only filled button. Each button opens the enquiry with that plan already chosen.
+import { plans, always, between } from '../data/plans';
+import { em } from '../data/text';
 import { useT, money } from '../i18n/t';
 import { site } from '../data/site';
 import { href, type Locale } from '../i18n/locales';
-interface Props { lang: Locale; terms?: boolean }
-const { lang, terms = true } = Astro.props;
+interface Props { lang: Locale }
+const { lang } = Astro.props;
 const t = useT(lang);
 const cta = (id: string, name: string) => (id === 'test' ? t('Start with a test') : `${t('Choose')} ${t(name)}`);
 const cards = plans.filter((p) => p.amount);
@@ -22,42 +23,39 @@ const ask = (pick: string) => `${href(lang, 'contact')}?type=${encodeURIComponen
         {p.tag && <span class="flag tag">{t(p.tag)}</span>}
       </header>
       <p class="price"><span class="num">{money(lang, p.price)}</span><span class="per label">{t(p.per!)}</span></p>
-      <p class="key">{t(p.key)}</p>
+      <div class="key"><p class="promise" set:html={em(t(p.promise))} /><p class="body">{t(p.for)}</p></div>
       <ul class="inc">{p.short.map((it) => <li>{t(it)}</li>)}</ul>
-      <a class:list={['btn', { ghost: !p.featured }]} href={ask(p.pick)}>{cta(p.id, p.name)} <span class="arr" aria-hidden="true">→</span></a>
+      {p.featured
+        ? <a class="btn" href={ask(p.pick)}>{cta(p.id, p.name)} <span class="arr" aria-hidden="true">→</span></a>
+        : <a class="link" href={ask(p.pick)}>{cta(p.id, p.name)} <span aria-hidden="true">→</span></a>}
     </article>
   ))}
 </div>
 <div class="custom rv">
   <h2 class="head">{t(custom.name)}</h2>
-  <p class="body">{t(custom.key)}. {t('Quoted for your month.')}</p>
+  <p class="body">{t(custom.for)} {t('Quoted for your month.')}</p>
   <a class="link" href={ask(custom.pick)}>{t('Ask for a quote')} <span aria-hidden="true">→</span></a>
 </div>
-<div class="under rv"><p class="body">{t(between)} <a href={site.whatsapp} rel="noopener">{t('Ask us')}</a>.</p><slot /></div>
-{terms && (
-  <ul class="terms rv">
-    {planTerms.map(([h, d]) => <li><p class="name">{t(h)}</p><p class="body">{t(d)}</p></li>)}
-  </ul>
-)}
+<div class="under rv"><p class="body">{t(always)}</p><p class="body">{t(between)} <a href={site.whatsapp} rel="noopener">{t('Ask us')}</a>.</p></div>
 <style>
   .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
   .plan { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 16px; padding: 40px 36px 36px; border-radius: 28px; box-shadow: var(--sh-1); background: var(--white); }
-  .plan.feat { background: linear-gradient(180deg, #DAD4F3 0%, #E3E5F6 16%, #EEF3FA 32%, #FFFFFF 54%); box-shadow: 0 0 0 1.5px var(--ink), 0 40px 72px -28px rgba(10, 10, 10, .4); }
+  .plan.feat { background: var(--linen); box-shadow: 0 0 0 2px var(--ink); }
   .hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .flag { padding: 8px 12px; border-radius: 999px; background: var(--white); }
+  .flag { padding: 8px 12px; border-radius: 999px; box-shadow: inset 0 0 0 2px currentColor; font-weight: 600; }
   .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 24px; }
   .num { font: 400 var(--t-title-s)/.9 var(--serif); letter-spacing: -.025em; }
-  .key { padding-top: 28px; margin-top: 16px; border-top: 1px solid var(--hair); font-size: var(--t-lead); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
+  .key { display: grid; gap: 12px; align-content: start; padding-top: 28px; margin-top: 16px; border-top: 1px solid var(--hair); }
+  .promise { font: 400 var(--t-head)/1.06 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
   .inc { display: grid; gap: 14px; align-content: start; line-height: 1.4; }
   .inc li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; align-items: start; }
   .inc li::before { content: ''; width: 13px; height: 7px; margin-top: .42em; border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg) scale(.85); }
-  .plan .btn { width: 100%; justify-content: space-between; margin-top: 32px; }
+  .inc { margin-top: 12px; } .plan .btn, .plan .link { margin-top: 24px; } .plan .btn { width: 100%; justify-content: space-between; } .plan .link { justify-self: start; min-height: 52px; }
   .custom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; gap: 8px var(--gap); margin-top: var(--gap); padding: 28px 36px; border-radius: 28px; box-shadow: var(--sh-1); }
-  .under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 24px; }
+  .under { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; gap: 12px var(--gap); margin-top: 32px; padding-inline: 36px; } .under p:first-child { max-width: 42em; text-wrap: pretty; } .under p:last-child { justify-self: end; margin-top: -9px; }
   .under p a { display: inline-block; padding-block: 9px; font-weight: 500; }
   .custom .link { justify-self: start; }
-  .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px var(--gap); margin-top: 64px; }
-  .terms li { display: grid; gap: 8px; align-content: start; }
-  @media (max-width: 1020px) { .plans, .terms { grid-template-columns: 1fr; } .price { margin-top: 0; } .plan .btn { margin-top: 8px; } }
-  @media (max-width: 700px) { .plan { padding: 24px; } .custom { grid-template-columns: 1fr; padding: 24px; } }
+  @media (min-width: 1021px) { .plan { grid-row: span 5; grid-template-rows: subgrid; } }
+  @media (max-width: 1020px) { .plans { grid-template-columns: 1fr; } .price { margin-top: 0; } }
+  @media (max-width: 700px) { .plan { padding: 24px; } .custom { grid-template-columns: 1fr; padding: 24px; } .under { grid-template-columns: 1fr; padding-inline: 0; } .under p:last-child { justify-self: start; margin-top: 0; } }
 </style>

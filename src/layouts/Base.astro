@@ -22,11 +22,11 @@ const url = abs(Astro.url.pathname);
 // Who GECKO is, for search engines: the studio, where it is, how to reach it, the monthly plans and the rest of its work.
 const orgData = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': abs('/#studio'), name: site.name, alternateName: 'GECKO',
-  url: abs(`/${lang}/`), logo: abs('/icon-512.png'), image: abs('/og/home.jpg'), description: t('A creative studio in Tunis that plans, shoots and edits reels, campaigns and photographs for brands, each made to move a goal.'),
+  url: abs(`/${lang}/`), logo: abs('/icon-512.png'), image: abs('/og/home.jpg'), description: t('A creative studio in Tunis that runs a brand’s content from the first idea to the results.'),
   email: site.email, telephone: site.phone, areaServed: ['Tunisia', 'Worldwide'],
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.country }, sameAs: [site.instagram],
   hasOfferCatalog: { '@type': 'OfferCatalog', name: t('Plans and projects'), itemListElement: [
-    ...plans.filter((p) => p.amount).map((p) => ({ '@type': 'Offer', name: t(p.name), description: `${t(p.key)}. ${p.short.map((x) => t(x)).join(', ')}.`,
+    ...plans.filter((p) => p.amount).map((p) => ({ '@type': 'Offer', name: t(p.name), description: `${t(p.for)} ${p.short.map((x) => t(x)).join(', ')}.`,
       priceSpecification: p.id === 'test' ? { '@type': 'PriceSpecification', price: p.amount, priceCurrency: 'TND' } : { '@type': 'UnitPriceSpecification', price: p.amount, priceCurrency: 'TND', unitText: 'MONTH' } })),
     ...around.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t(s.name), description: t(s.line) } })),
   ] },

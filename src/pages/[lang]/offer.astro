@@ -1,28 +1,30 @@
 ---
-// Offer answers: what do I get, and for how much? The plans in full with their terms; how a month runs (only here);
-// the questions (only here); the way in. Replaces the old
-// Services and Packages pages (both redirect here).
+// Offer answers: what do you run for me, and for how much? The plans; how a month runs; what we do around it; every
+// question, in groups (only here); the way in.
 import Base from '../../layouts/Base.astro';
 import Head from '../../components/Head.astro';
 import Sh from '../../components/Sh.astro';
 import Plans from '../../components/Plans.astro';
 import Month from '../../components/Month.astro';
+import Goals from '../../components/Goals.astro';
 import Faq from '../../components/Faq.astro';
 import Close from '../../components/Close.astro';
 import { plans } from '../../data/plans';
-import { faq } from '../../data/faq';
+import { all } from '../../data/faq';
+import { around } from '../../data/offer';
 const from = plans.find((p) => p.id === 'presence')!.price;
 import { useT, money } from '../../i18n/t';
-import { langPaths, type Locale } from '../../i18n/locales';
+import { href, langPaths, type Locale } from '../../i18n/locales';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 // The questions on this page, for search engines, in the words shown on it.
-const test = plans.find((p) => p.id === 'test')!;
-const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: t(q), acceptedAnswer: { '@type': 'Answer', text: t(a, { key: t(test.key), price: money(lang, test.price) }) } })) };
+const price = (id: string) => money(lang, plans.find((p) => p.id === id)!.price);
+const vars = { key: t(plans[0].key), test: price('test'), presence: price('presence'), growth: price('growth') };
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: all.map(({ q, a }) => ({ '@type': 'Question', name: t(q), acceptedAnswer: { '@type': 'Answer', text: t(a, vars) } })) };
 ---
-<Base lang={lang} title={t('Offer and plans | GECKO Creative Studio')} description={t('Monthly content plans from {price} DT: reels with two hooks each, carousels and photographs, shoot days, editing and your own workspace.', { price: money(lang, from) })} schema={schema}>
-  <Head id="offer-title" title={t('A month of content, one *standard*')} lead={t('A test to start, then a monthly plan. Every plan is shaped to the brand in a short proposal; the figures below are where it starts. Prices in Tunisian dinars (DT).')} />
+<Base lang={lang} title={t('Offer and plans | GECKO Creative Studio')} description={t('One team runs your content every month: a plan built on one goal, scripts you approve, shoots, editing, ads and a client portal. From {price} DT a month.', { price: money(lang, from) })} schema={schema}>
+  <Head id="offer-title" title={t('Your content, *run for you*')} lead={t('One team plans it, films it, edits it and reads the results. You choose the pace. Prices in Tunisian dinars (DT).')} />
   <section class="section" id="plans" aria-labelledby="offer-title">
     <div class="wrap">
       <Plans lang={lang} />
@@ -31,12 +33,23 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguag
 
   <section class="section f-ink" id="month" aria-labelledby="month-title">
     <div class="wrap">
-      <Sh id="month-title" title={t('Four steps. Every *month.*')} lead={t('The same rhythm each month, so you always know what comes next and when.')} />
+      <Sh id="month-title" title={t('Every month, the same good *habits*')} />
       <Month lang={lang} />
+      <a class="link seep" href={`${href(lang)}#portal`}>{t('See the client portal')} <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <Faq lang={lang} />
+  <section class="section" aria-labelledby="around-title">
+    <div class="wrap">
+      <Sh id="around-title" title={t('When the brand needs *more*')} lead={t('Same team, same portal. Quoted for the project.')} />
+      <Goals lang={lang} list={around} />
+    </div>
+  </section>
 
-  <Close lang={lang} title="Pick a plan, or ask *first*" line="Tell us the brand and the goal. We’ll say which plan fits, or whether a test comes first." />
+  <Faq lang={lang} full />
+
+  <Close lang={lang} title="Not sure? Ask *first*" line="Tell us the brand and the goal. We’ll say which plan fits, or whether a test comes first." />
 </Base>
+<style>
+  .seep { margin-top: 56px; }
+</style>

@@ -15,21 +15,21 @@ npm run build    # static files in dist/
 
 | What | File |
 |---|---|
-| Monthly plans (Presence, Growth, Custom) and the lines under them | `src/data/plans.ts` |
-| How a month works, work around the month, how we work, who it's for | `src/data/offer.ts` |
-| Questions (home and Offer) | `src/data/faq.ts` |
+| Plans (Test, Presence, Growth, Custom): promise, price, what's in, what's apart | `src/data/plans.ts` |
+| The goals we work towards, how a month works, work around the month, who it's for | `src/data/offer.ts` |
+| Questions, in six groups (all on Offer; the ones marked `home` on the home page) | `src/data/faq.ts` |
 | The trade pages: Pilates and wellness, food, fashion | `src/data/niches.ts` (words), `src/components/Scene.astro` (drawings) |
 | Every line of the site in French, beside its English | `src/i18n/copy.txt` (one line each: `English¦Français`) |
-| Contact details, Web3Forms key, client workspace address | `src/data/site.ts` |
+| Contact details, Web3Forms key, client portal address | `src/data/site.ts` |
 | Project types and budget ranges in the enquiry form | `src/data/enquiry.ts` |
 | Work: one Markdown file per project | `src/content/work/*.md` (copy `_template.md`; fields in `src/content.config.ts`) |
 | Reels and posters | `public/work/` |
-| The opening's drawn reel, its frames, the workspace covers | `public/work/slot/`, `public/work/covers/` (made by `tools/slot/render.py`) |
+| The three Gecko reels (Pilates, food, fashion) and the photograph in the client portal (`shot-7.webp`) | `public/work/reels/` (words, timing and pictures in `tools/reel/film.html`; made by `tools/reel/make.sh`) |
 | Photographs (the site makes WebP sizes itself) | `src/assets/photos/` |
 | Logo SVGs (lockup, short), stitched gecko | `src/assets/brand/` |
 | Colours, the eight type sizes, boxes, buttons, forms | `src/styles/site.css` (rules at the top) |
 | Pages: home, offer, work, studio, contact, join, privacy; `[niche].astro` makes `/pilates/`, `/food/`, `/fashion/` | `src/pages/[lang]/` |
-| Shared blocks: section head, plans, month, workspace, questions, closing field | `src/components/` |
+| Shared blocks: section head, goals, plans, month, client portal (`Portal.astro`), questions, closing field | `src/components/` |
 | Where enquiries go | `src/scripts/intake.ts` |
 | Motion: section links, reveals, films on screen (no scroll library, no frame loop) | `src/scripts/motion.ts` |
 | Share images (1200×630), one per page and language | `public/og/` (made by `tools/share/render.py`) |

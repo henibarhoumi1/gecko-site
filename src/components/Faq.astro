@@ -1,56 +1,66 @@
 ---
-// Questions people ask before they start, as the conversation they are: on lilac, the questions are the messages you send,
-// and tapping one brings Gecko's reply. Plain <details>, so it works with a keyboard and without script; one open at a
-// time. Home passes `pick` to show a few; Offer shows them all; a trade's page passes its own (`own`).
+// Questions people ask before they start. White and quiet: a question, a line, the answer. Plain <details>, so it works with
+// a keyboard and without script; one open at a time. Offer shows every group (`full`); home shows the ones marked `home`; a
+// trade's page passes its own (`own`). The short lists end with the way to all of them.
 import Sh from './Sh.astro';
-import Logo from './Logo.astro';
-import { faq } from '../data/faq';
+import { groups, all } from '../data/faq';
 import { plans } from '../data/plans';
 import { site } from '../data/site';
 import { useT, money } from '../i18n/t';
-import type { Locale } from '../i18n/locales';
-interface Props { lang: Locale; pick?: number[]; own?: [string, string][] }
-const { lang, pick, own } = Astro.props;
+import { href, type Locale } from '../i18n/locales';
+interface Props { lang: Locale; full?: boolean; own?: [string, string][] }
+const { lang, full = false, own } = Astro.props;
 const t = useT(lang);
-const test = plans.find((p) => p.id === 'test')!;
-const list = own ?? (pick ? pick.map((i) => faq[i]) : faq);
+const p = (id: string) => plans.find((x) => x.id === id)!;
+const vars = { key: t(p('test').key), test: money(lang, p('test').price), presence: money(lang, p('presence').price), growth: money(lang, p('growth').price) };
+const short = own ? own.map(([q, a]) => ({ q, a })) : all.filter((x) => x.home);
+const sets = full ? groups : [{ name: '', list: short }];
 ---
-<section class="section f-mist" id="faq" aria-labelledby="faq-title">
-  <div class="wrap grid fq">
+<section class:list={['section', { full }]} id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
     <div class="side">
-      <Sh id="faq-title" title={t('Before you *ask*')} lead={t('The short answers. Anything else, ask us on WhatsApp.')} />
-      <a class="btn" href={site.whatsapp} rel="noopener">{t('Ask us')} <span class="arr" aria-hidden="true">→</span></a>
+      <Sh id="faq-title" title={t('Before you *ask*')} lead={full ? t('Rights, payment, changes, the day itself. If yours isn’t here, write to us.') : undefined} />
+      <a class="link" href={full ? site.whatsapp : `${href(lang, 'offer')}#faq`} rel={full ? 'noopener' : undefined}>{full ? t('Ask on WhatsApp') : t('All the questions')} <span aria-hidden="true">→</span></a>
     </div>
-    <div class="chat">
-      {list.map(([q, a], i) => (
-        <details name="faq" open={i === 0}>
-          <summary><span class="q">{t(q)}</span><span class="pm" aria-hidden="true"></span></summary>
-          <div class="a"><span class="av" aria-hidden="true"><Logo variant="mark" /></span><p>{t(a, { key: t(test.key), price: money(lang, test.price) })}</p></div>
-        </details>
+    <div class="sets">
+      {sets.map((g, k) => (
+        <div class="set">
+          {g.name && <h3 class="head">{t(g.name)}</h3>}
+          <div class="qs">
+            {g.list.map(({ q, a }, i) => (
+              <details name="faq" open={k === 0 && i === 0}>
+                <summary><span class="q">{t(q)}</span><span class="pm" aria-hidden="true"></span></summary>
+                <div class="a"><p>{t(a, vars)}</p></div>
+              </details>
+            ))}
+          </div>
+        </div>
       ))}
     </div>
   </div>
 </section>
 <style>
-  .fq { row-gap: 48px; align-items: start; }
-  .side { grid-column: 1 / span 5; position: sticky; top: calc(var(--header) + 48px); display: grid; gap: 32px; justify-items: start; }
-  .side .btn { margin-top: 0; }
-  .chat { grid-column: 6 / -1; display: grid; gap: 14px; }
-  details { interpolate-size: allow-keywords; display: grid; }
-  details::details-content { height: 0; overflow: clip; overflow-clip-margin: 60px; opacity: 0; transition: height 380ms var(--ease-out-lux), opacity 200ms linear, content-visibility 380ms allow-discrete; }
+  .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px var(--gap); align-items: start; }
+  .side { grid-column: 1 / span 4; position: sticky; top: calc(var(--header) + 48px); display: grid; gap: 20px; justify-items: start; } .side .link { margin-top: 0; }
+  .side .lead { text-wrap: balance; }
+  .sets { grid-column: 6 / -1; }
+  .full .side, .full .sets { grid-column: 1 / -1; position: static; }
+  .full .side { grid-template-columns: 1fr auto; align-items: end; justify-items: stretch; } .full .side .link { justify-self: start; }
+  .full .sets { display: grid; gap: clamp(48px, 5vw, 76px); }
+  .full .set { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px var(--gap); }
+  .full .set .head { grid-column: 1 / span 4; position: sticky; top: calc(var(--header) + 32px); align-self: start; padding-top: 18px; } .full .qs { grid-column: 6 / -1; }
+  .qs { border-top: 2px solid var(--ink); }
+  details { interpolate-size: allow-keywords; border-bottom: 1px solid var(--hair); }
+  details::details-content { height: 0; overflow: clip; opacity: 0; transition: height 380ms var(--ease-out-lux), opacity 200ms linear, content-visibility 380ms allow-discrete; }
   details[open]::details-content { height: auto; opacity: 1; }
-  summary { display: flex; align-items: center; gap: 18px; width: fit-content; max-width: min(100%, 36em); margin-inline-start: auto; padding: 18px 20px 18px 28px; border-radius: 28px; border-end-end-radius: 8px; background: var(--white); box-shadow: 0 1px 2px rgba(60, 46, 130, .08), 0 18px 34px -20px rgba(60, 46, 130, .42); cursor: pointer; list-style: none; transition: transform 260ms var(--ease-out-lux), box-shadow 260ms linear; }
-
-  summary:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(60, 46, 130, .08), 0 26px 40px -20px rgba(60, 46, 130, .5); }
+  summary { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 20px; padding-block: 21px; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  .q { font-size: var(--t-lead); font-weight: 500; line-height: 1.3; letter-spacing: -.01em; }
-  .pm { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: rgba(10, 10, 10, .06); transition: background 200ms linear, rotate 320ms var(--ease-out-lux); }
-  .pm::before, .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.6px; border-radius: 2px; background: var(--ink); translate: -50% -50%; transition: background 200ms linear; } .pm::after { rotate: 90deg; }
-  details[open] .pm { background: var(--ink); rotate: 45deg; } details[open] .pm::before, details[open] .pm::after { background: var(--white); }
-  .a { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: end; max-width: 40em; padding-block: 14px 22px; }
-  .av { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--white); } .av :global(.logo) { width: 22px; }
-  .a p { width: fit-content; padding: 20px 26px 22px; border-radius: 28px; border-end-start-radius: 8px; background: var(--ink); color: var(--white); line-height: 1.55; transform-origin: 0 100%; }
-  @media (prefers-reduced-motion: no-preference) { details[open] .a p { animation: say 420ms var(--ease-out-lux); } @keyframes say { from { opacity: 0; transform: translateY(14px) scale(.94); } } }
-  @media (max-width: 960px) { .side, .chat { grid-column: 1 / -1; } .side { position: static; } }
-  @media (max-width: 560px) { summary { padding: 14px 14px 14px 20px; gap: 12px; border-radius: 24px; border-end-end-radius: 8px; } .a { grid-template-columns: 34px minmax(0, 1fr); gap: 8px; } .av { width: 34px; height: 34px; } .av :global(.logo) { width: 17px; } .a p { padding: 16px 20px 18px; border-radius: 24px; border-end-start-radius: 8px; } }
+  .q { font-size: var(--t-name); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; transition: translate 320ms var(--ease-out-lux); }
+  @media (hover: hover) { summary:hover .q { translate: 8px 0; } }
+  .pm { position: relative; width: 24px; height: 24px; transition: rotate 320ms var(--ease-out-lux); }
+  .pm::before, .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 18px; height: 2px; background: var(--ink); translate: -50% -50%; } .pm::after { rotate: 90deg; }
+  details[open] .pm { rotate: 45deg; }
+  .a { padding: 0 44px 28px 0; } .a p { max-width: 35em; line-height: 1.55; text-wrap: pretty; }
+  @media (max-width: 960px) { .side, .sets, .full .set .head, .full .qs { grid-column: 1 / -1; position: static; } .wrap { row-gap: 32px; } .full .side { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .a { padding-inline-end: 12px; } }
 </style>

@@ -4,7 +4,7 @@
 // order of data/niches.ts. Decoration only: the words beside each drawing say everything. Movement stops with reduced motion.
 interface Props { id: string; n?: number }
 const { id, n } = Astro.props;
-const P = '#CFE0F2', M = '#DAD4F3', L = '#F4EEE4', K = '#0A0A0A', W = '#fff';
+const P = '#DCE6EF', M = '#EADFCD', L = '#F4EEE4', K = '#0A0A0A', W = '#fff';
 const key = n === undefined ? id : `${id}-${n}`;
 const cups = Array.from({ length: 6 }, (_, i) => i * 60 + 12);
 // A dress on its hanger, hook at 0,0.

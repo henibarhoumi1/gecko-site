@@ -1,8 +1,7 @@
 ---
 // The top bar, always on screen: the logo on the left; the four pages in the middle, with a soft highlight that slides
-// under the pointer and rests on the current page; the language and "Start a project" on the right. It is one bar with two
-// states: open at the top, then drawn in to a floating bar with the same things in it, same sizes, same order. On the
-// home page that happens once the opening has played, so nothing competes with it; elsewhere after a short scroll.
+// under the pointer and rests on the current page; the language and "Start a project" on the right. It never
+// changes: same width, same height, solid white, from the top of the page to the bottom.
 // On phones: the short logo and a Menu button that opens a white sheet.
 import Logo from './Logo.astro';
 import { href, locales, langNames, type Locale } from '../i18n/locales';
@@ -21,8 +20,8 @@ const here = (code: string) => (/^\/[a-z]{2}\/(?!404)/.test(path) ? path.replace
       <Logo class="full" /><Logo variant="short" class="short" />
     </a>
     <nav class="nav" aria-label={t('Main')}>
-      <ul data-track>
-        {links.map(([id, label]) => <li><a href={href(lang, id)} aria-current={path.startsWith(href(lang, id)) ? 'page' : undefined}>{t(label)}</a></li>)}
+      <ul>
+        {links.map(([id, label]) => <li><a href={href(lang, id)} aria-current={path.startsWith(href(lang, id)) ? 'page' : undefined}><span class="w">{t(label)}</span></a></li>)}
       </ul>
     </nav>
     <div class="side">
@@ -35,7 +34,7 @@ const here = (code: string) => (/^\/[a-z]{2}\/(?!404)/.test(path) ? path.replace
           {locales.map((l) => <li><a class:list={['lo', { on: l === lang }]} href={here(l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined} data-set-lang={l}>{langNames[l].name}</a></li>)}
         </ul>
       </div>
-      <a class="btn" href={href(lang, 'contact')}>{t('Start a project')}</a>
+      <a class="btn ghost" href={href(lang, 'contact')}>{t('Start a project')}</a>
       <button type="button" class="menu-b" aria-expanded="false" aria-controls="menu" data-menu-b>
         <span class="mb-open">{t('Menu')}</span><span class="mb-close">{t('Close')}</span>
       </button>
@@ -62,19 +61,6 @@ const here = (code: string) => (/^\/[a-z]{2}\/(?!404)/.test(path) ? path.replace
   const hd = document.querySelector<HTMLElement>('[data-header]')!;
   const btn = hd.querySelector<HTMLButtonElement>('[data-menu-b]')!;
   const sheet = hd.querySelector<HTMLElement>('[data-menu]')!;
-  const film = document.querySelector<HTMLElement>('.film');
-  const onScroll = () => hd.classList.toggle('scrolled', scrollY > (film ? film.offsetHeight - innerHeight + 60 : 60));
-  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
-  // The highlight slides to the link under the pointer, and back to the current page.
-  const track = hd.querySelector<HTMLElement>('[data-track]')!;
-  const here = track.querySelector<HTMLElement>('a[aria-current]');
-  const moveTo = (a: HTMLElement | null) => {
-    track.style.setProperty('--o', a ? '1' : '0'); if (!a) return;
-    track.style.setProperty('--x', `${a.parentElement!.offsetLeft}px`); track.style.setProperty('--w', `${a.offsetWidth}px`);
-  };
-  track.querySelectorAll<HTMLElement>('a').forEach((a) => { a.addEventListener('pointerenter', () => moveTo(a)); a.addEventListener('focus', () => moveTo(a)); });
-  track.addEventListener('pointerleave', () => moveTo(here)); track.addEventListener('focusout', () => moveTo(here));
-  moveTo(here); document.fonts?.ready.then(() => { moveTo(here); requestAnimationFrame(() => track.classList.add('live')); });
   // The language someone picks is remembered for their next visit to the home address (pages/index.astro).
   hd.querySelectorAll<HTMLElement>('[data-set-lang]').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.setLang!); } catch { /* private window */ } }));
   // Menu sheet (phones): Escape closes it, focus stays inside while it is open.
@@ -113,35 +99,29 @@ const here = (code: string) => (/^\/[a-z]{2}\/(?!404)/.test(path) ? path.replace
   /* A finger gets 44px even where the eye sees 38. */
   .side :is(.btn, .lang-b)::after, .nav a::after { content: ''; position: absolute; inset: -4px 0; }
   .lang-b { position: relative; }
-  /* On a black scene (the shoot, on home) the bar turns white. */
-  .hd { transition: color 300ms linear; }
-  /* White behind the bar at the top of a page; on home the first screen shows through. */
-  .hd::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--white); transition: opacity 260ms linear; }
-  .hd:global(.scrolled)::before, :global(body:has(.film)) .hd::before { opacity: 0; }
-  .bar { --t: 620ms var(--ease-out-lux); position: relative; width: min(100%, var(--page)); height: var(--header); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; transition: width var(--t), height var(--t), padding var(--t), transform var(--t); }
-  .bar::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: rgba(255, 255, 255, .95); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); box-shadow: 0 0 0 1px rgba(10, 10, 10, .07), 0 2px 6px rgba(10, 10, 10, .05), 0 24px 48px -20px rgba(10, 10, 10, .32); opacity: 0; transition: opacity 260ms linear; }
-  .hd:global(.scrolled:not(.open)) .bar { width: min(100% - 32px, 940px); height: 56px; padding-inline: 24px 9px; transform: translateY(12px); }
-  .hd:global(.scrolled:not(.open)) .bar::before { opacity: 1; }
+  .hd { background: var(--white); border-bottom: 1px solid var(--hair); }
+  .bar { height: var(--header); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
   .brand { justify-self: start; display: flex; align-items: center; min-height: 44px; color: inherit; }
   .brand :global(.full) { width: 200px; }
   .brand :global(.short) { display: none; width: 84px; }
   .nav ul { position: relative; display: flex; }
-  .nav ul::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w, 0); transform: translateX(var(--x, 0)); opacity: var(--o, 0); border-radius: 999px; background: rgba(10, 10, 10, .06); }
-  .nav ul:global(.live)::before { transition: transform 420ms var(--ease-out-lux), width 420ms var(--ease-out-lux), opacity 200ms linear; }
   .nav a { position: relative; display: inline-flex; align-items: center; min-height: 38px; padding: 0 15px; border-radius: 999px; font-size: 15px; font-weight: 500; letter-spacing: -.005em; text-decoration: none; }
+  /* Where you are, and where you point, stands in the logo's parentheses. */
+  .w::before, .w::after { position: absolute; top: 50%; font: 400 22px/1 var(--serif); opacity: 0; transition: opacity 160ms linear, translate 320ms var(--ease-out-lux); } .w::before { content: '('; left: 5px; translate: 6px -56%; } .w::after { content: ')'; right: 5px; translate: -6px -56%; }
+  .nav a:is([aria-current], :hover, :focus-visible) .w::before, .nav a:is([aria-current], :hover, :focus-visible) .w::after { opacity: 1; translate: 0 -56%; }
   .side { justify-self: end; display: flex; align-items: center; gap: 4px; }
-  .side .btn { min-height: 38px; padding-inline: 17px; font-size: 15px; }
-  .side .btn, .lang-b { flex: none; white-space: nowrap; transition: background 300ms linear, color 300ms linear; }
+  .side .btn { min-height: 40px; padding-inline: 17px; font-size: 15px; }
+  .side .btn, .lang-b { flex: none; white-space: nowrap; }
   .lang { position: relative; }
   .lang-b { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 10px; border-radius: 999px; font-size: 15px; font-weight: 500; transition: background 200ms var(--ease); }
   .lang-b:hover, .lang-b[aria-expanded='true'] { background: rgba(10, 10, 10, .05); }
   .globe { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; flex: none; }
-  .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); min-width: 200px; padding: 8px; border-radius: 16px; background: var(--white); box-shadow: 0 0 0 1px var(--hair), 0 16px 40px -16px rgba(10, 10, 10, .28); display: grid; gap: 2px; }
+  .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); min-width: 200px; padding: 8px; border-radius: 16px; background: var(--white); box-shadow: 0 0 0 2px var(--ink); display: grid; gap: 2px; }
   .lang-list[hidden] { display: none; }
   .lo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 16px; text-decoration: none; color: var(--ink); }
   a.lo:hover, .lo.on { background: rgba(10, 10, 10, .05); }
   .lo.on { font-weight: 600; }
-  .menu-b { display: none; min-height: 42px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 16px; font-weight: 500; }
+  .menu-b { display: none; min-height: 42px; padding: 0 18px; border: 2px solid currentColor; border-radius: 999px; font-size: 16px; font-weight: 600; letter-spacing: -.012em; }
   .mb-close { display: none; }
   .hd:global(.open) .mb-open { display: none; } .hd:global(.open) .mb-close { display: inline; }
   .sheet { position: fixed; inset: var(--header) 0 0 0; background: var(--white); overflow-y: auto; }
@@ -153,7 +133,6 @@ const here = (code: string) => (/^\/[a-z]{2}\/(?!404)/.test(path) ? path.replace
   .sheet ol .label { opacity: .6; font-style: normal; }
   .sheet-foot { display: grid; gap: 8px; justify-items: start; }
   .sheet-foot .btn { width: 100%; justify-content: space-between; margin-bottom: 8px; min-height: 60px; }
-  .sheet-foot .btn .arr { width: 46px; height: 46px; }
   .sheet-lang { display: flex; gap: 8px; margin-block-start: 8px; margin-inline-start: -8px; }
   .sheet-lang > * { display: grid; place-items: center; padding-inline: 8px; min-height: 48px; color: inherit; text-decoration: none; }
   .sheet-lang .on { font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
@@ -163,7 +142,5 @@ const here = (code: string) => (/^\/[a-z]{2}\/(?!404)/.test(path) ? path.replace
     .bar { grid-template-columns: 1fr auto; }
     .menu-b { display: block; }
   }
-    .hd:global(.open) { background: var(--white); }
-  @media (max-width: 900px) { .hd:global(.scrolled:not(.open)) .bar { width: calc(100% - 24px); height: 58px; padding-inline: 20px 8px; transform: translateY(10px); } }
-  @media (prefers-reduced-motion: reduce) { .bar, .nav ul::before { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .w::before, .w::after { transition: none !important; } }
 </style>

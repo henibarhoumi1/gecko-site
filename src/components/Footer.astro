@@ -1,6 +1,5 @@
 ---
 // The footer: the stitched gecko, sewn in as it comes into view, then the pages and every way to reach the studio.
-import Logo from './Logo.astro';
 import { site } from '../data/site';
 import { pages } from '../data/niches';
 import { useT } from '../i18n/t';
@@ -12,16 +11,12 @@ const d = (await import('../assets/brand/stitched-gecko.svg?raw')).default.match
 const year = new Date().getFullYear();
 ---
 <footer class="ft">
-  <div class="wrap">
+  <div class="wrap duo">
     <svg class="sign" viewBox="-620 -1650 4700 2500" data-in aria-hidden="true">
       <defs><mask id="stitch-mask"><path d={d} fill="none" stroke="#fff" stroke-width="140" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw" /></mask></defs>
-      <path d={d} fill="none" stroke="currentColor" stroke-width="16" stroke-dasharray="1 52" stroke-linecap="round" stroke-linejoin="round" mask="url(#stitch-mask)" />
+      <path d={d} fill="none" stroke="currentColor" stroke-width="30" stroke-dasharray="1 58" stroke-linecap="round" stroke-linejoin="round" mask="url(#stitch-mask)" />
     </svg>
     <div class="cols">
-      <div class="col">
-        <p class="label">{t('Studio')}</p>
-        <p class="body"><bdi>{site.name}</bdi><br />{t('Tunis, Tunisia. Working worldwide.')}</p>
-      </div>
       <div class="col">
         <p class="label">{t('Reach us')}</p>
         <a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a>
@@ -38,33 +33,28 @@ const year = new Date().getFullYear();
       </div>
       <div class="col">
         <p class="label">{t('More')}</p>
-        <a href={site.portal} rel="noopener">{t('Client workspace')}</a>
+        <a href={site.portal} rel="noopener">{t('Client portal')}</a>
         <a href={href(lang, 'join')}>{t('Work with us')}</a>
         <a href={href(lang, 'privacy')}>{t('Privacy')}</a>
       </div>
     </div>
-    <div class="base">
-      <a class="brand" href={href(lang)} aria-label={t('GECKO Creative Studio, home')}><Logo variant="mark" /></a>
-      <p class="label"><bdi dir="ltr">© {year} {site.name}</bdi></p>
-    </div>
+    <p class="label copy"><bdi dir="ltr">© {year} {site.name}</bdi> · {t('Tunis, Tunisia. Working worldwide.')}</p>
   </div>
 </footer>
 <style>
-  .ft { padding: clamp(72px, 9vw, 140px) 0 clamp(28px, 3vw, 40px); }
-  .sign { width: min(760px, 92%); margin: 0 auto clamp(64px, 8vw, 120px); color: var(--ink); overflow: visible; }
+  /* One block: the signature on the left, the ways in on the right. */
+  .ft { position: relative; margin-top: -1px; background: var(--white); padding: clamp(56px, 5.6vw, 88px) 0 clamp(24px, 2.4vw, 36px); }
+  .duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 5vw, 72px) var(--gap); align-items: center; }
+  .sign { width: min(430px, 88%); color: var(--ink); overflow: visible; }
   .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 3400ms cubic-bezier(.6, 0, .3, 1) 200ms; }
   :global(html:not(.js)) .draw, .sign:global(.in) .draw { stroke-dashoffset: 0; }
-  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr) repeat(2, minmax(0, 1fr)); gap: 32px var(--gap); }
+  .cols { display: grid; grid-template-columns: minmax(max-content, 1.4fr) repeat(2, minmax(max-content, 1fr)); gap: 32px var(--gap); align-self: start; }
   .col { display: grid; gap: 2px; align-content: start; justify-items: start; }
   .col .label { margin-bottom: 10px; }
   .col a { display: inline-flex; align-items: center; gap: .35em; min-height: 36px; text-decoration: none; }
   .col a:hover { text-decoration: underline; }
-  .base { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-top: clamp(56px, 7vw, 104px); }
-  /* The (g) mark: the name is already written above, so the sign-off only needs the mark, a little larger than the type around it. */
-  .brand { display: block; width: 84px; transition: opacity 200ms var(--ease); }
-  .brand:hover { opacity: .7; }
-  .base { align-items: center; }
-  @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } .col a { min-height: 44px; } }
-  @media (max-width: 460px) { .cols { grid-template-columns: 1fr; } }
+  .copy { grid-column: 1 / -1; padding-top: 20px; border-top: 2px solid var(--ink); }
+  @media (max-width: 1020px) { .duo { grid-template-columns: minmax(0, 1fr); } .sign { width: min(320px, 72%); } }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } .col:first-child { grid-column: 1 / -1; } .col a { min-height: 44px; } }
   @media (prefers-reduced-motion: reduce) { .draw { stroke-dashoffset: 0; transition: none; } }
 </style>
